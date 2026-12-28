@@ -232,6 +232,14 @@ jobs:
           test -f build/web/index.html
           test -f build/web/index.wasm
           test -f build/web/index.pck
+      - name: Play the first chapter on the map inside the exported package
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The export drops or converts source files. Only a run of the package
+          # itself shows whether a player can still enter the manor map.
+          scripts/raven/tools/run_smoke_in_package.sh godot build/web/index.pck \
+            chapter_one_map_flow_smoke.gd player_screens_no_stubs_smoke.gd
       - name: Verify actual imported Web portraits and alpha
         run: |
           set -euo pipefail

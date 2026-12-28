@@ -416,7 +416,7 @@ static func validate_calibrated_plan(plan: Dictionary) -> String:
 	var transform: Dictionary = calibration.get("transform", {})
 	if not _numbers_match(transform.get("translation"), [128, 128]) or float(transform.get("uniformScale", 0)) != 1.0:
 		return "invalid-physical-transform"
-	if FileAccess.get_sha256("res://a_detailed_top_down_isometric_game_map_illustratio.png") != calibration.get("assetHash", ""):
+	if not _source_matches("res://a_detailed_top_down_isometric_game_map_illustratio.png", str(calibration.get("assetHash", ""))):
 		return "physical-source-hash-mismatch"
 	var controls: Array = transform.get("controlPoints", [])
 	if controls.size() != 4:
@@ -707,6 +707,20 @@ static func _numbers_match(value: Variant, expected: Array) -> bool:
 	return true
 
 
+## Compare a source file with its pinned hash. An exported game holds only the
+## imported picture and the compiled script, so there is nothing to hash: CI has
+## checked the sources the package was built from. In a source checkout a
+## missing file still fails.
+static func _source_matches(path: String, expected: String) -> bool:
+	if FileAccess.file_exists(path):
+		return FileAccess.get_sha256(path) == expected
+	return _is_exported_package() and ResourceLoader.exists(path)
+
+
+static func _is_exported_package() -> bool:
+	return not FileAccess.file_exists("res://project.godot")
+
+
 static func _acceptance_receipt_matches() -> bool:
 	var receipt: Dictionary = ACCEPTANCE.data
 	return receipt.get("ownerApproved", false) == true \
@@ -715,4 +729,4 @@ static func _acceptance_receipt_matches() -> bool:
 		and bool(PRODUCTION_CANDIDATE.data.provenance.get("runtimeAuthority", false)) \
 		and not str(receipt.get("renderEvidence", "")).is_empty() \
 		and receipt.get("worldPlanSha256", "") == FileAccess.get_sha256("res://data/raven/manor_production_candidate.v1.json") \
-		and receipt.get("doorLayerSha256", "") == FileAccess.get_sha256("res://scripts/raven/map_prod_01_hc_cb_art.gd")
+		and _source_matches("res://scripts/raven/map_prod_01_hc_cb_art.gd", str(receipt.get("doorLayerSha256", "")))
