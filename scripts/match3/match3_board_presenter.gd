@@ -157,6 +157,8 @@ func _build() -> void:
 		tile_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tile_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tile_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# The art is several times larger than a cell on an ordinary screen.
+		tile_image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		tile_image.visible = false
 		stack.add_child(tile_image)
 		tile_image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -316,6 +318,7 @@ func _build() -> void:
 func _add_tile_icon(stack: Control, node_name: String, area: Rect2) -> TextureRect:
 	var icon := TextureRect.new()
 	icon.name = node_name
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
