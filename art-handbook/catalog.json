@@ -19318,6 +19318,42 @@
       "sourceCommit": "643a8ec5d39812ec4a00294df6378b12d165280c",
       "sourcePath": "src/assets/board/board-surface-v2.png",
       "reuseReason": "Existing Raven Manor Match-3 visual asset reused in the Godot port; no generation or pixel edits."
+    },
+    {
+      "id": "RM-UI-PORTRAIT-EVELYN",
+      "image": "assets/raven/ui/portraits/evelyn.webp",
+      "sha256": "7fd49429a4b3297de47f669870af1d67ffe312eaa87812101bfd393d1370bc8c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/characters/evelyn/base_amused.webp",
+      "reuseReason": "GAME-UI-01: round 224x224 crop of the existing character art on a flat colour with a cream ring; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-PORTRAIT-ADA",
+      "image": "assets/raven/ui/portraits/ada.webp",
+      "sha256": "3b85d648f61daa33f72db588a5ed31e910beee996e8eda65821c351d20aef536",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/characters/ada/base_warm.webp",
+      "reuseReason": "GAME-UI-01: round 224x224 crop of the existing character art on a flat colour with a cream ring; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-PORTRAIT-ROWAN",
+      "image": "assets/raven/ui/portraits/rowan.webp",
+      "sha256": "bd9ab80a7668eebb8574d8e5e8473b1dffaeb2c1f2b9bd0f98581a7f1138e4e9",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/characters/rowan/base_friendly.webp",
+      "reuseReason": "GAME-UI-01: round 224x224 crop of the existing character art on a flat colour with a cream ring; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-APP-ICON",
+      "image": "assets/raven/ui/brand/app_icon.png",
+      "sha256": "49702de6c41ed37ce0f850cfaa50f7c287db2277693e8d57d466252ddf90d335",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/characters/evelyn/base_amused.webp",
+      "reuseReason": "GAME-UI-01: 512x512 composition of existing Evelyn art, assets/raven/vn_backgrounds/entry/dusk_approachable.webp (brightened) and the new raven.svg and key.svg tiles; no generation. Pending owner review."
     }
   ],
   "environmentSnapshot": {
