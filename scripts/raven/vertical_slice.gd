@@ -212,7 +212,7 @@ func _render() -> void:
 	# vertical slice gives way to the production map ONLY if the canonical
 	# navigation source is fully approved. An embedded presentation never
 	# tries to create a second map or switch scenes.
-	if normal_game_flow and not embedded_in_manor and not _map_entry_scheduled and str(step.get("id", "")) in ["access", "restore1"] and MapEntry.can_enter(state):
+	if normal_game_flow and not embedded_in_manor and not _map_entry_scheduled and str(step.get("id", "")) in Director.MAP_ACTION_STEPS and MapEntry.can_enter(state):
 		_map_entry_scheduled = true
 		call_deferred("_enter_player_map")
 		return
@@ -225,7 +225,10 @@ func _render() -> void:
 				"scene": approved["beatId"], "title": approved["title"], "config": approved}
 	var is_vn: bool = step.get("kind") in ["vn", "vn_production"]
 	var is_match3: bool = step.get("kind") == "match3"
-	technical_shell.visible = not is_vn and not is_match3
+	# The manor map closes this view on its own steps and at the chapter end, so
+	# the QA shell must not flash for a frame inside the normal game.
+	var returns_to_map: bool = embedded_in_manor and normal_game_flow and not is_vn and not is_match3
+	technical_shell.visible = not is_vn and not is_match3 and not returns_to_map
 	vn_frame.visible = is_vn
 	match3_frame.visible = is_match3
 	if not is_vn and is_instance_valid(vn_view):
@@ -243,15 +246,15 @@ func _render() -> void:
 		"map","restore","clue":
 			body.add_child(_paragraph(str(step.body)))
 			# The embedded UI must not grant map actions without real physical
-			# arrival. Its parent closes this view at these two story steps.
-			if normal_game_flow and str(step.get("id", "")) in ["access", "restore1"] and not embedded_in_manor:
+			# arrival. Its parent closes this view at the map action steps.
+			if normal_game_flow and str(step.get("id", "")) in Director.MAP_ACTION_STEPS and not embedded_in_manor:
 				body.add_child(_paragraph({
 					"ru": "Ожидается утверждённая физическая карта. Действие недоступно до прибытия персонажа.",
 					"be": "Чакаецца зацверджаная фізічная мапа. Дзеянне недаступнае да прыбыцця персанажа.",
 					"en": "Awaiting approved physical map. This action requires Evelyn's arrival.",
 				}.get(preferences.locale, "Approved map required")))
 				_add_button(body, {"ru": "Вернуться в меню", "be": "Вярнуцца ў меню", "en": "Return to menu"}.get(preferences.locale, "Menu"), func(): get_tree().change_scene_to_file("res://scenes/raven/main_menu.tscn"))
-			elif not embedded_in_manor or str(step.get("id", "")) not in ["access", "restore1"]:
+			elif not embedded_in_manor or not normal_game_flow and str(step.get("id", "")) not in ["access", "restore1"]:
 				_add_button(body, "ВЫПОЛНИТЬ", _complete_action)
 		"vn", "vn_production": _render_vn()
 		"match3": _render_match3()

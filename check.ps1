@@ -166,3 +166,4 @@ Invoke-GodotCheck 'GAME-LOOP-02 player map' @('--headless', '--path', $projectPa
 Invoke-GodotCheck 'MAP-PROD-01 candidate' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/map_prod_01_hc_cb_candidate_smoke.gd', '--quit-after', '300') 'MAP-PROD-01 candidate: Evelyn, 4 HC/CB directions, gates, relock, cancel, NO-GO and 65-degree art validation PASS'
 
 Invoke-GodotCheck 'G2 production integration' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/game_loop_g2_production_integration_smoke.gd', '--quit-after', '1000') 'G2 production-contract integrated map, Evelyn, traversal, VN/Match-3, save/recovery and RU/BE/EN PASS'
+Invoke-GodotCheck 'Chapter I map flow' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/chapter_one_map_flow_smoke.gd', '--quit-after', '1000') 'Chapter I map flow, Continue on every step and ending smoke passed'

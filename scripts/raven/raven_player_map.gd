@@ -5,6 +5,9 @@ extends Node2D
 const Host = preload("res://scripts/raven/raven_gameplay_host.gd")
 const Entry = preload("res://scripts/raven/raven_player_map_entry.gd")
 const Source = preload("res://scripts/raven/manor_navigation_source.gd")
+const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
+const Notice = preload("res://scripts/raven/raven_map_notice.gd")
 const Bridge = preload("res://scripts/raven/raven_hotspot_gameplay_bridge.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const SettingsDialog = preload("res://scripts/raven/raven_settings_dialog.gd")
@@ -25,8 +28,17 @@ const LABELS := {
 const HOTSPOT_NAMES := {
 	"RM-HS-005": {"ru": "Дверь спальни", "be": "Дзверы спальні", "en": "Bedroom access"},
 	"RM-HS-002": {"ru": "Обустройство", "be": "Аднаўленне", "en": "Restore bedroom"},
+	"RM-HS-003": {"ru": "Ванная", "be": "Ванная", "en": "Bathroom"},
+	"RM-HS-004": {"ru": "Вещь из детства", "be": "Рэч з дзяцінства", "en": "Childhood keepsake"},
 	"RM-HS-TEA-TABLE": {"ru": "Чайный столик", "be": "Чайны столік", "en": "Tea table"},
 }
+const TARGET_BUTTON_SIZE := Vector2(136, 50)
+const TARGET_BUTTON_GAP := 6.0
+## Buttons sit just below the target's floor point, so they do not hide Evelyn
+## when she stands there. The bathroom button is drawn over the bathroom itself.
+const TARGET_BUTTON_DROP := 12.0
+const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0}
+const CHAPTER_COMPLETE_NOTICE := "chapter-complete"
 const ROOM_NAMES := {
 	"RM-ROOM-HALL": 10,
 	"RM-ROOM-CORRIDOR": 11,
@@ -39,6 +51,8 @@ var background: Sprite2D
 var targets: Node2D
 var ui_layer: CanvasLayer
 var status: Label
+var objective: Label
+var notice: Control
 var heading: Label
 var resume_button: Button
 var pause_button: Button
@@ -56,6 +70,8 @@ var _presentation_dismissed := false
 var _ready_for_input := false
 var _room_id := ""
 var _zoom := 1.0
+var _hud_top: Control
+var _hud_bottom: Control
 var _door_art: Node2D
 var _door_foreground: Node2D
 
@@ -76,7 +92,7 @@ func _ready() -> void:
 		host = Host.new()
 	add_child(host)
 	targets = Node2D.new()
-	targets.z_index = 10
+	targets.z_index = 14 # Above the z 12 door foreground, which must not cover buttons.
 	add_child(targets)
 	camera = Camera2D.new()
 	add_child(camera)
@@ -126,6 +142,7 @@ func _build_hud() -> void:
 	top.offset_top = 8.0 + insets.y
 	top.offset_right = -8.0
 	surface.add_child(top)
+	_hud_top = top
 	var top_column := VBoxContainer.new()
 	top.add_child(top_column)
 	heading = Label.new()
@@ -135,6 +152,12 @@ func _build_hud() -> void:
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.add_theme_font_size_override("font_size", 12)
 	top_column.add_child(status)
+	objective = Label.new()
+	objective.name = "MapObjective"
+	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	objective.add_theme_font_size_override("font_size", 15)
+	objective.add_theme_color_override("font_color", Color("#f0d9a8"))
+	top_column.add_child(objective)
 	var bottom := PanelContainer.new()
 	bottom.anchor_left = 0.0
 	bottom.anchor_right = 1.0
@@ -145,6 +168,7 @@ func _build_hud() -> void:
 	bottom.offset_top = -164.0 - insets.w
 	bottom.offset_bottom = -8.0 - insets.w
 	surface.add_child(bottom)
+	_hud_bottom = bottom
 	var controls := GridContainer.new()
 	controls.columns = 2
 	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -248,6 +272,12 @@ func _refresh_ui_copy() -> void:
 	settings_button.text = _copy(4)
 	menu_button.text = _copy(5)
 	resume_button.text = _copy(6)
+	_refresh_objective()
+
+
+func _refresh_objective() -> void:
+	objective.text = Guidance.objective(host.current_activity(), str(prefs.locale))
+	objective.visible = not objective.text.is_empty()
 
 
 func _resize_camera() -> void:
@@ -276,14 +306,7 @@ func _rebuild_targets() -> void:
 				tea_caption if tea_available else "🔒 " + tea_caption,
 				Callable(self, "_request_runtime").bind(hotspot_id), tea_available)
 			continue
-		if not Bridge.HOTSPOT_STEPS.has(hotspot_id):
-			continue
-		var label_set: Dictionary = HOTSPOT_NAMES.get(hotspot_id, {})
-		var caption := str(label_set.get(str(prefs.locale), hotspot_id))
-		var allowed := Bridge.story_available(host.state, hotspot_id)
-		_world_button(anchor.get("position", []),
-			caption if allowed else "🔒 " + caption,
-			Callable(self, "_request_story").bind(hotspot_id), allowed)
+		_add_story_button(anchor)
 	for transition in host.source.get("contract", {}).get("transitions", []):
 		if str(transition.get("sourceRoomId", "")) != _room_id:
 			continue
@@ -300,19 +323,75 @@ func _rebuild_targets() -> void:
 				break
 
 
-func _world_button(coords: Variant, caption: String, action: Callable, enabled: bool) -> void:
+## Show the point where the story continues, or a lock on the bedroom work that
+## is still ahead. Finished points disappear; the bathroom and the keepsake
+## stay hidden until their step so they do not spoil it.
+func _add_story_button(anchor: Dictionary) -> void:
+	var anchor_hotspot := str(anchor.get("hotspotId", ""))
+	for story_id: String in Bridge.HOTSPOT_STEPS:
+		if host.story_map_hotspot(story_id) != anchor_hotspot:
+			continue
+		var allowed := Bridge.story_available(host.state, story_id)
+		var ahead: bool = story_id == "RM-HS-002" and not host.state.get("completedRestorations", []).has("RM-REST-001")
+		if not allowed and not ahead:
+			continue
+		var caption := str(HOTSPOT_NAMES[story_id].get(str(prefs.locale), story_id))
+		_world_button(anchor.get("position", []), caption if allowed else "🔒 " + caption,
+			Callable(self, "_request_story").bind(story_id), allowed,
+			float(HOTSPOT_BUTTON_DROP.get(story_id, TARGET_BUTTON_DROP)))
+
+
+func _world_button(coords: Variant, caption: String, action: Callable, enabled: bool,
+		drop: float = TARGET_BUTTON_DROP) -> void:
 	if not coords is Array or coords.size() != 2:
 		return
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(136, 50)
-	button.position = Vector2(float(coords[0]) - 68.0, float(coords[1]) - 76.0)
+	button.custom_minimum_size = TARGET_BUTTON_SIZE
+	button.position = Vector2(float(coords[0]) - TARGET_BUTTON_SIZE.x * 0.5, float(coords[1]) + drop)
+	button.set_meta("home", button.position)
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		button.add_theme_stylebox_override(state, _target_style(state))
 	button.modulate = Color.WHITE if enabled else Color(0.75, 0.72, 0.74, 0.8)
 	# Visual dimming alone still leaves a focusable/clickable button. A locked
 	# authored target must be disabled for touch, keyboard and accessibility.
 	button.disabled = not enabled
 	button.pressed.connect(action)
 	targets.add_child(button)
+
+
+func _target_style(state: String) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#4a2838") if state in ["hover", "pressed"] else Color(0.12, 0.08, 0.14, 0.9)
+	style.border_color = Color("#6d6070") if state == "disabled" else Color("#c9a86a")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	return style
+
+
+## A room is wider than a portrait phone and the player cannot pan the camera.
+## Keep every target on screen: one that lies outside the view is pinned to the
+## nearest edge between the two HUD panels, and buttons never cover each other.
+func _layout_targets() -> void:
+	var to_world := get_viewport().get_canvas_transform().affine_inverse()
+	var top_left: Vector2 = to_world * Vector2(8.0, _hud_top.get_global_rect().end.y + 8.0)
+	var bottom_right: Vector2 = to_world * Vector2(get_viewport_rect().size.x - 8.0,
+		_hud_bottom.get_global_rect().position.y - 8.0)
+	var last := bottom_right - TARGET_BUTTON_SIZE
+	var placed: Array[Rect2] = []
+	for button in targets.get_children():
+		if button.is_queued_for_deletion() or not button.has_meta("home"):
+			continue
+		var home: Vector2 = button.get_meta("home")
+		var rect := Rect2(home.clamp(top_left, last.max(top_left)), TARGET_BUTTON_SIZE)
+		# Step away from taken space; go upwards if the bottom panel is close.
+		var direction := -1.0 if rect.position.y + TARGET_BUTTON_SIZE.y + TARGET_BUTTON_GAP > last.y else 1.0
+		for _attempt in placed.size():
+			for other in placed:
+				if rect.intersects(other):
+					rect.position.y = other.position.y + direction * (TARGET_BUTTON_SIZE.y + TARGET_BUTTON_GAP)
+		placed.append(rect)
+		button.position = rect.position
 
 
 func _request_story(hotspot_id: String) -> void:
@@ -329,7 +408,7 @@ func _request_door(transition_id: String) -> void:
 
 func _can_request() -> bool:
 	return _ready_for_input and not _moving and not _paused and not _exit_requested \
-		and not is_instance_valid(overlay) and not settings.visible
+		and not is_instance_valid(overlay) and not is_instance_valid(notice) and not settings.visible
 
 
 func _accept_request(result: Dictionary) -> void:
@@ -345,6 +424,7 @@ func _process(delta: float) -> void:
 		return
 	if is_instance_valid(host.navigation.actor):
 		camera.position = host.navigation.actor.position
+		_layout_targets()
 	if _moving and not _paused:
 		var result: Dictionary = host.advance(delta)
 		if not bool(result.get("ok", false)):
@@ -363,6 +443,8 @@ func _process(delta: float) -> void:
 				"action-committed":
 					_moving = false
 					_rebuild_targets()
+					_refresh_objective()
+					_show_notice(str(result.get("hotspotId", "")))
 					_maybe_open_presentation()
 				"runtime-scene-unavailable":
 					_moving = false
@@ -372,14 +454,19 @@ func _process(delta: float) -> void:
 					_maybe_open_presentation()
 	if is_instance_valid(overlay):
 		var active_step: Variant = overlay.get("step")
-		if active_step is Dictionary and str(active_step.get("id", "")) in ["access", "restore1"]:
-			_close_presentation(false)
+		if active_step is Dictionary:
+			var step_id := str(active_step.get("id", ""))
+			if step_id in Director.MAP_ACTION_STEPS:
+				_close_presentation(false)
+			elif step_id == "done":
+				_close_presentation(false)
+				_show_notice(CHAPTER_COMPLETE_NOTICE)
 	if _exit_requested and not _moving and not host.navigation.actor.has_active_segment():
 		get_tree().change_scene_to_file(MENU)
 
 
 func _maybe_open_presentation() -> void:
-	if not _ready_for_input or _presentation_dismissed or is_instance_valid(overlay):
+	if not _ready_for_input or _presentation_dismissed or is_instance_valid(overlay) or is_instance_valid(notice):
 		return
 	var activity: Dictionary = host.current_activity()
 	if str(activity.get("kind", "")) not in ["vn", "vn_production", "match3"]:
@@ -392,6 +479,32 @@ func _maybe_open_presentation() -> void:
 		resume_button.visible = false
 	else:
 		_set_status(_copy(9) + "presentation-unavailable")
+
+
+## Tell the player what just happened. The result is already saved, so leaving
+## the game while the card is open loses nothing.
+func _show_notice(id: String) -> void:
+	var copy: Array = Guidance.notice(id, str(prefs.locale))
+	if copy.is_empty() or is_instance_valid(notice) or not _ready_for_input:
+		return
+	var actions: Array = ["stay", "menu"] if id == CHAPTER_COMPLETE_NOTICE else ["continue"]
+	notice = Notice.new()
+	notice.name = "RavenMapNotice"
+	ui_layer.add_child(notice)
+	notice.setup(copy[0], copy[1], actions.map(func(action: String) -> Array:
+		return [action, Guidance.action(action, str(prefs.locale))]))
+	notice.action_selected.connect(_close_notice)
+
+
+func _close_notice(action: String) -> void:
+	if not is_instance_valid(notice):
+		return
+	notice.queue_free()
+	notice = null
+	if action == "menu":
+		_request_menu()
+	else:
+		_maybe_open_presentation()
 
 
 func _dismiss_presentation() -> void:
@@ -409,6 +522,7 @@ func _close_presentation(dismissed: bool) -> void:
 		return
 	resume_button.visible = dismissed and str(host.current_activity().get("kind", "")) in ["vn", "vn_production", "match3"]
 	_rebuild_targets()
+	_refresh_objective()
 
 
 func _resume_presentation() -> void:
