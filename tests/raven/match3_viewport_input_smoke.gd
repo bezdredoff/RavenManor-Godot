@@ -37,7 +37,7 @@ func _run() -> void:
 	var level: Dictionary = Content.data.levels[0].duplicate(true)
 	level.objective.target = 999  # Isolated input fixture must survive multiple valid moves.
 	var game := Game.new(level)
-	board.setup(game, RavenTheme.placeholder())
+	board.setup(game, RavenTheme.for_level())
 	board.reduced_motion = true
 	board.set_reduced_motion(false)
 	assert(not board.reduced_motion)

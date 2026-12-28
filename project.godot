@@ -12,6 +12,9 @@ config_version=5
 
 config/name="Raven Manor"
 run/main_scene="res://scenes/raven/main_menu.tscn"
+config/icon="res://assets/raven/ui/brand/app_icon.png"
+boot_splash/bg_color=Color(0.0941176, 0.0588235, 0.133333, 1)
+boot_splash/show_image=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -30,6 +33,10 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/vn_studio/plugin.cfg")
+
+[gui]
+
+theme/custom="res://assets/raven/ui/raven_theme.tres"
 
 [rendering]
 

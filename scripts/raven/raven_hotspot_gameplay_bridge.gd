@@ -8,8 +8,13 @@ const Director = preload("res://scripts/raven/raven_slice_director.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 
-const HOTSPOT_STEPS := {"RM-HS-005": "access", "RM-HS-002": "restore1"}
-const ACTION_STEPS := {"access": "level1", "restore1": "bedroom"}
+const HOTSPOT_STEPS := {"RM-HS-005": "access", "RM-HS-002": "restore1",
+	"RM-HS-003": "restore2", "RM-HS-004": "clue"}
+const ACTION_STEPS := {"access": "level1", "restore1": "bedroom",
+	"restore2": "clue", "clue": "night"}
+## Which screen follows each action. "map" means the player keeps walking.
+const ACTION_PRESENTATIONS := {"access": "match3", "restore1": "vn",
+	"restore2": "map", "clue": "vn"}
 
 var store: RefCounted
 var state: Dictionary = {}
@@ -145,7 +150,7 @@ static func story_arrival_proposal(snapshot: Dictionary, hotspot_id: String) -> 
 		return {"ok": false, "error": "unexpected-story-transition"}
 	return {"ok": true, "state": proposed, "status": "action-committed",
 		"hotspotId": hotspot_id, "nextStep": ACTION_STEPS[step_id],
-		"presentation": "match3" if step_id == "access" else "vn"}
+		"presentation": ACTION_PRESENTATIONS[step_id]}
 
 
 func _commit_arrival(hotspot_id: String) -> Dictionary:

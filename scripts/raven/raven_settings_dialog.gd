@@ -3,6 +3,8 @@ extends Window
 ## Campaign state and audio playback remain owned by their existing systems.
 signal locale_selected(locale: String)
 
+const UI = preload("res://scripts/raven/raven_ui.gd")
+
 const COPY := {
 	"ru": {"settings": "Настройки", "language": "Язык", "music": "Музыка", "effects": "Эффекты", "mute": "Без звука", "haptics": "Вибрация", "motion": "Уменьшить анимацию", "preview_music": "Проверить музыку", "preview_effects": "Проверить эффекты", "haptics_available": "Вибрация доступна", "haptics_unavailable": "Устройство не поддерживает вибрацию", "close": "Готово", "save_error": "Не удалось сохранить настройки"},
 	"be": {"settings": "Налады", "language": "Мова", "music": "Музыка", "effects": "Эфекты", "mute": "Без гуку", "haptics": "Вібрацыя", "motion": "Паменшыць анімацыю", "preview_music": "Праверыць музыку", "preview_effects": "Праверыць эфекты", "haptics_available": "Вібрацыя даступная", "haptics_unavailable": "Прылада не падтрымлівае вібрацыю", "close": "Гатова", "save_error": "Не ўдалося захаваць налады"},
@@ -30,13 +32,14 @@ func setup(source_preferences: RefCounted, runtime: Variant) -> void:
 	title = str(COPY.get(preferences.locale, COPY.ru).get("settings", "Settings"))
 	min_size = Vector2i(260, 300)
 	close_requested.connect(hide)
+	var root := UI.window_column(self)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "RavenSettingsScroll"
 	_scroll.custom_minimum_size = Vector2(230, 240)
 	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(_scroll)
+	root.add_child(_scroll)
 	_body = VBoxContainer.new()
 	_body.name = "RavenSettingsControls"
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,8 +48,9 @@ func setup(source_preferences: RefCounted, runtime: Variant) -> void:
 	_done = Button.new()
 	_done.name = "RavenSettingsDone"
 	_done.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_done.custom_minimum_size.y = 48
 	_done.pressed.connect(hide)
-	add_child(_done)
+	root.add_child(_done)
 	language = OptionButton.new()
 	language.name = "RavenSettingsLanguage"
 	_body.add_child(_label_row("language", language))
@@ -69,18 +73,18 @@ func setup(source_preferences: RefCounted, runtime: Variant) -> void:
 	haptics_capability.add_theme_font_size_override("font_size", 12)
 	reduced_motion = _toggle_row("motion", "RavenSettingsReducedMotion")
 	reduced_motion.toggled.connect(func(value: bool) -> void: _update_accessibility({"reducedMotion": value}))
-	var previews := HBoxContainer.new()
+	var previews := VBoxContainer.new()
 	previews.add_theme_constant_override("separation", 6)
 	_body.add_child(previews)
 	var preview_music := Button.new()
 	preview_music.name = "RavenPreviewMusic"
-	preview_music.custom_minimum_size.y = 32
+	preview_music.custom_minimum_size.y = 44
 	preview_music.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_music.pressed.connect(Callable(audio_runtime, "preview_music"))
 	previews.add_child(preview_music)
 	var preview_effects := Button.new()
 	preview_effects.name = "RavenPreviewEffects"
-	preview_effects.custom_minimum_size.y = 32
+	preview_effects.custom_minimum_size.y = 44
 	preview_effects.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_effects.pressed.connect(Callable(audio_runtime, "preview_effects"))
 	previews.add_child(preview_effects)
@@ -160,6 +164,9 @@ func _refresh() -> void:
 		if language.get_item_metadata(index) == preferences.locale:
 			language.select(index)
 	var words: Dictionary = COPY.get(preferences.locale, COPY.ru)
+	# Mention vibration support only when the switch cannot do anything.
+	haptics.disabled = not audio_runtime.haptics_supported
+	haptics_capability.visible = haptics.disabled
 	(_body.find_child("RavenSettingsLanguageLabel", true, false) as Label).text = str(words.language)
 	(_body.find_child("RavenSettingsMusicLabel", true, false) as Label).text = str(words.music)
 	(_body.find_child("RavenSettingsEffectsLabel", true, false) as Label).text = str(words.effects)

@@ -115,7 +115,7 @@ func _render_level() -> void:
 	board_view = Match3Board.new()
 	board_view.name = "QA_UPDSMatch3Board"
 	body.add_child(board_view)
-	board_view.setup(match_game, Match3Theme.placeholder())
+	board_view.setup(match_game, Match3Theme.for_level(match_game.level_data))
 	board_view.level_won.connect(_level_won_in_preview)
 	level_status = _paragraph("Режим QA: свайпы, спецфишки, цели и результат. Без записи в Raven-save.")
 	body.add_child(level_status)

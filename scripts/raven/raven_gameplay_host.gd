@@ -170,7 +170,7 @@ func request_story_hotspot(hotspot_id: String) -> Dictionary:
 		return loaded
 	if not Bridge.story_available(state, hotspot_id):
 		return _error("locked-hotspot")
-	var map_id := str(_story_bindings.get(hotspot_id, hotspot_id))
+	var map_id := story_map_hotspot(hotspot_id)
 	var graph = navigation.controller.room_graph(navigation.controller.room_id())
 	if graph == null or graph.interaction_anchor(map_id).is_empty():
 		return _error("hotspot-not-in-current-room")
@@ -179,6 +179,11 @@ func request_story_hotspot(hotspot_id: String) -> Dictionary:
 		_pending_story = hotspot_id
 		_pending_map_hotspot = map_id
 	return outcome
+
+
+## Stable map anchor hotspot for a story hotspot in the current source.
+func story_map_hotspot(hotspot_id: String) -> String:
+	return str(_story_bindings.get(hotspot_id, hotspot_id))
 
 
 func request_transition(transition_id: String) -> Dictionary:
@@ -367,6 +372,8 @@ func _commit_story_arrival(map_hotspot: String) -> Dictionary:
 	_presentation_step = str(proposal.nextStep)
 	if not bool(source.get("draftOnly", true)) and _presentation_step == "level1":
 		_presentation_step = "" # Bedroom entry owns when its Match-3 can open.
+	elif str(proposal.presentation) == "map":
+		_presentation_step = "" # The next step is another walk, not a screen.
 	proposal.erase("state")
 	story_action_ready.emit(proposal.duplicate(true))
 	return proposal

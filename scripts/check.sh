@@ -140,3 +140,5 @@ run_check 'GAME-LOOP-02 player map' 'GAME-LOOP-02 player map entry and productio
 run_check 'MAP-PROD-01 candidate' 'MAP-PROD-01 candidate: Evelyn, 4 HC/CB directions, gates, relock, cancel, NO-GO and 65-degree art validation PASS' --script res://tests/raven/map_prod_01_hc_cb_candidate_smoke.gd --quit-after 300
 
 run_check 'G2 production integration' 'G2 production-contract integrated map, Evelyn, traversal, VN/Match-3, save/recovery and RU/BE/EN PASS' --script res://tests/raven/game_loop_g2_production_integration_smoke.gd --quit-after 1000
+run_check 'Chapter I map flow' 'Chapter I map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_one_map_flow_smoke.gd --quit-after 1000
+run_check 'Player screens without stubs' 'Raven player screens without developer stubs smoke passed' --script res://tests/raven/player_screens_no_stubs_smoke.gd --quit-after 4000

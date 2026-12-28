@@ -22,6 +22,10 @@ const STEPS := [
 	{"id":"done","kind":"done","title":"RM-VS-01 завершён","body":"Бытовой первый этап завершён и сохранён. Следующий сюжетный крючок — кухня и визит Роуэна к саду/оранжерее; причина возвращающейся памяти остаётся тайной."}
 ]
 
+## Steps completed by walking to a point on the manor map. In the normal game
+## no other screen may offer them.
+const MAP_ACTION_STEPS := ["access", "restore1", "restore2", "clue"]
+
 
 static func next_step(state: Dictionary) -> Dictionary:
 	if not state.storyBeatsSeen.has("RM-BEAT-00-01"): return STEPS[0]

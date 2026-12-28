@@ -1,54 +1,51 @@
 extends RefCounted
-## Raven-only temporary skin and help copy over the original UPDS match rules.
+## Raven skin over the original UPDS match rules. Words live in raven_match3_copy.gd.
 ## Five special kinds come from UPDS Match3Game, not new Raven gameplay.
-const COLORS := {"raven": Color("40506b"), "key": Color("b8954d"), "rose": Color("884f62"), "candle": Color("d5c38b"), "book": Color("5d704d"), "cup": Color("e8dcc8"), "brooch": Color("a883bc"), "quill": Color("bc9b73")}
-# Existing Web font has no emoji/special pictograms. Distinct ASCII marks
-# keep this temporary skin readable on native and Web without new assets.
-const MARKS := {"raven":"R", "key":"K", "rose":"F", "candle":"C", "book":"B", "cup":"U", "brooch":"J", "quill":"Q"}
-const TILE_NAMES := {"raven":"Ворон", "key":"Ключ", "rose":"Роза", "candle":"Свеча", "book":"Книга", "cup":"Чашка", "brooch":"Брошь", "quill":"Перо"}
-const SPECIAL_BADGES := {"flash-row":"--", "flash-column":"|", "evidence":"O", "lead":"+", "insight":"*"}
-const SPECIAL_NAMES := {"flash-row":"линия по горизонтали", "flash-column":"линия по вертикали", "evidence":"область вокруг", "lead":"крест и полезный предмет", "insight":"фишки одного типа"}
+## Colours of the clearing flash and of the letter fallback, close to each picture.
+const COLORS := {"raven": Color("8a68b8"), "key": Color("c9973f"), "rose": Color("b01c3a"), "candle": Color("f3dca2"), "book": Color("c4a36a"), "cup": Color("efe2c6"), "brooch": Color("3f62e8"), "quill": Color("3fae9b")}
+const Copy = preload("res://scripts/raven/raven_match3_copy.gd")
+# ART-M3-01: the painted gothic items of Raven Manor, enlarged and brightened
+# with a rim so they read on the dark board without coloured squares. Special
+# items are gilded ornaments with stained-glass gems.
+const BLOCKER_ICON = preload("res://assets/raven/match3/gothic/cobweb.webp")
+const DELIVER_ICON = preload("res://assets/raven/ui/icons/deliver.svg")
+const SPECIAL_ICONS := {
+	"flash-row": preload("res://assets/raven/match3/gothic/special_row.webp"),
+	"flash-column": preload("res://assets/raven/match3/gothic/special_column.webp"),
+	"evidence": preload("res://assets/raven/match3/gothic/special_area.webp"),
+	"lead": preload("res://assets/raven/match3/gothic/special_cross.webp"),
+	"insight": preload("res://assets/raven/match3/gothic/special_star.webp"),
+}
 const TILE_IMAGES := {
-	"candle": preload("res://assets/raven/match3/legacy_art/candle-v2.png"),
-	"key": preload("res://assets/raven/match3/legacy_art/key-v2.png"),
-	"rose": preload("res://assets/raven/match3/legacy_art/rose-v2.png"),
-	"brooch": preload("res://assets/raven/match3/legacy_art/crystal-v2.png"),
-	"raven": preload("res://assets/raven/match3/legacy_art/bat-v2.png"),
-	"book": preload("res://assets/raven/match3/legacy_art/scroll-v2.png"),
-	"cup": preload("res://assets/raven/match3/generated/cup-chatgpt-candidate-v1.png"),
-	"quill": preload("res://assets/raven/match3/generated/quill-chatgpt-candidate-v1.png")
+	"raven": preload("res://assets/raven/match3/gothic/raven.webp"),
+	"key": preload("res://assets/raven/match3/gothic/key.webp"),
+	"rose": preload("res://assets/raven/match3/gothic/rose.webp"),
+	"candle": preload("res://assets/raven/match3/gothic/candle.webp"),
+	"book": preload("res://assets/raven/match3/gothic/book.webp"),
+	"cup": preload("res://assets/raven/match3/gothic/cup.webp"),
+	"brooch": preload("res://assets/raven/match3/gothic/brooch.webp"),
+	"quill": preload("res://assets/raven/match3/gothic/quill.webp"),
 }
 
-static func placeholder() -> Dictionary:
-	return {
+## Skin for one board. The level is used for its localized goal lines.
+static func for_level(level: Dictionary = {}, locale: String = "ru") -> Dictionary:
+	var skin: Dictionary = Copy.BOARD.get(locale, Copy.BOARD.ru).duplicate(true)
+	var goals: Array[Dictionary] = []
+	for objective: Dictionary in level.get("objectives", [level.objective] if level.has("objective") else []):
+		var icons: Array[Texture2D] = []
+		if str(objective.get("kind", "")) == "clearBlockers":
+			icons.append(BLOCKER_ICON)
+		for item in Copy.goal_items(objective):
+			icons.append(TILE_IMAGES.get(item))
+		goals.append({"text": Copy.goal(objective, locale), "icons": icons})
+	skin.merge({
 		"colors": COLORS.duplicate(true),
-		"marks": MARKS.duplicate(true),
-		"tile_names": TILE_NAMES.duplicate(true),
+		"tile_names": Copy.TILE_NAMES.get(locale, Copy.TILE_NAMES.ru).duplicate(true),
 		"tile_images": TILE_IMAGES.duplicate(),
-		"special_badges": SPECIAL_BADGES.duplicate(true),
-		"special_names": SPECIAL_NAMES.duplicate(true),
-		"moves": "Ходы:",
-		"hint": "Показать возможный ход",
-		"hint_message": "Подсвечен возможный ход",
-		"no_hint": "Нет доступных ходов",
-		"invalid": "Неверный ход — попробуйте другую комбинацию",
-		"matched": "Комбинация!",
-		"chain": "Цепочка",
-		"special_impact": "Особая комбинация!",
-		"reshuffle": "Поле перемешано",
-		"won": "Подготовка завершена",
-		"lost": "Ходы закончились — уровень не завершён",
-		"retry": "Попробовать снова",
-		"retry_message": "Новая попытка — прогресс комнаты не изменён",
-		"help_button": "Как играть",
-		"help_title": "Сортировка вещей",
-		"help_intro": "Соединяйте три и более одинаковых предмета свайпом или двумя нажатиями на соседние фишки. Подсказка только показывает ход.",
-		"help_blockers": "Блокеры: тёмная клетка с числом слоёв. Разбивайте соседними комбинациями. Сквозь заблокированную клетку нельзя поменять фишки.",
-		"help_specials": "Спецфишки: -- — горизонтальная линия, | — вертикальная линия, O — область, + — крест и целевой предмет, * — все предметы одного типа. Нажмите спецфишку дважды или обменяйте с соседней.",
-		"help_goal": "Цели и оставшиеся ходы показаны над полем. При поражении можно начать новую попытку без потери очков реставрации.",
-		"help_close": "Закрыть",
-		"motion_on": "Анимация: вкл.",
-		"motion_off": "Анимация: выкл.",
-		"invalid_blocked": "Клетка заблокирована: сначала уберите препятствие",
-		"invalid_adjacent": "Переставлять можно только соседние фишки"
-	}
+		"special_icons": SPECIAL_ICONS.duplicate(),
+		"special_names": Copy.SPECIAL_NAMES.get(locale, Copy.SPECIAL_NAMES.ru).duplicate(true),
+		"blocker_icon": BLOCKER_ICON,
+		"deliver_icon": DELIVER_ICON,
+		"goals": goals,
+	})
+	return skin
