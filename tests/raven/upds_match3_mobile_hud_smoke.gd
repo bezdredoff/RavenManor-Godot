@@ -23,7 +23,7 @@ func _run() -> void:
 	root.add_child(host)
 	var board := Board.new()
 	host.add_child(board)
-	board.setup(game, RavenSkin.placeholder())
+	board.setup(game, RavenSkin.for_level())
 	await process_frame
 	for viewport_width in [320.0, 390.0, 412.0, 430.0]:
 		var usable := Layout.content_width(viewport_width)

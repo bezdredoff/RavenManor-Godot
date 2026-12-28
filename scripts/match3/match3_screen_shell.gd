@@ -4,6 +4,9 @@ extends RefCounted
 ## This creates only Control/layout nodes; Raven owns game/reward/save state.
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 const BACKDROP = preload("res://assets/raven/vn_backgrounds/hall/evening_dusty.webp")
+const ICON_BACK = preload("res://assets/raven/ui/icons/back.svg")
+const ICON_HELP = preload("res://assets/raven/ui/icons/help.svg")
+const ICON_SETTINGS = preload("res://assets/raven/ui/icons/settings.svg")
 const COPY := {
 	"ru": {"title": "Сортировка вещей", "level": "УРОВЕНЬ", "goal": "ЦЕЛЬ", "moves": "ХОДЫ", "back": "Назад", "settings": "Настройки", "hint": "Подсказка", "help": "Как играть"},
 	"be": {"title": "Сартаванне рэчаў", "level": "УЗРОВЕНЬ", "goal": "МЭТА", "moves": "ХАДЫ", "back": "Назад", "settings": "Налады", "hint": "Падказка", "help": "Як гуляць"},
@@ -48,8 +51,14 @@ static func _button(parent: Node, name: String, caption: String, action: Callabl
 	return button
 
 
+static func _set_icon(button: Button, icon: Texture2D) -> void:
+	button.icon = icon
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.expand_icon = true
+
+
 static func build(host: Control, level: Dictionary, locale: String,
-		on_back: Callable, on_settings: Callable) -> Dictionary:
+		on_back: Callable, on_settings: Callable, title: String = "", fiction_text: String = "") -> Dictionary:
 	var copy: Dictionary = COPY.get(locale, COPY.ru)
 	var surface := Control.new()
 	surface.name = "UPDSMatch3FullScreen"
@@ -93,18 +102,20 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var nav := HBoxContainer.new()
 	nav.add_theme_constant_override("separation", 7)
 	header.add_child(nav)
-	var back := _button(nav, "UPDSMatch3Back", "<", on_back)
+	var back := _button(nav, "UPDSMatch3Back", "", on_back)
 	back.tooltip_text = str(copy.back)
-	back.add_theme_font_size_override("font_size", 23)
+	_set_icon(back, ICON_BACK)
 	var heading := VBoxContainer.new()
 	heading.name = "UPDSMatch3TitleStack"
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.add_theme_constant_override("separation", 1)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nav.add_child(heading)
-	var short := "%s %02d" % [str(copy.level), int(level.get("campaignIndex", 0))] if level.has("campaignIndex") else str(level.get("id", "MATCH-3"))
-	_label(heading, "UPDSMatch3Level", short, 9, Color("#ffb36b"))
-	_label(heading, "UPDSMatch3Title", str(copy.title), 13, Color.WHITE)
+	# campaignIndex is zero-based; the level list and players count from one.
+	# Story levels have no number, so they show the kind of work instead.
+	var short := "%s %02d" % [str(copy.level), int(level.campaignIndex) + 1] if level.has("campaignIndex") else str(copy.title)
+	_label(heading, "UPDSMatch3Level", short, 11, Color("#ffb36b"))
+	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 15, Color.WHITE)
 	var actions := HBoxContainer.new()
 	actions.name = "UPDSMatch3HeaderActions"
 	actions.add_theme_constant_override("separation", 5)
@@ -112,9 +123,9 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var help_slot := HBoxContainer.new()
 	help_slot.name = "UPDSHelpSlot"
 	actions.add_child(help_slot)
-	var settings := _button(actions, "UPDSMatch3Settings", "SET", on_settings)
+	var settings := _button(actions, "UPDSMatch3Settings", "", on_settings)
 	settings.tooltip_text = str(copy.settings)
-	settings.add_theme_font_size_override("font_size", 12)
+	_set_icon(settings, ICON_SETTINGS)
 
 	var margin := MarginContainer.new()
 	margin.name = "UPDSMatch3PageMargin"
@@ -179,7 +190,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var bark_slot := VBoxContainer.new()
 	bark_slot.name = "UPDSMatch3BarkContent"
 	bark_card.add_child(bark_slot)
-	var fiction := _label(bark_slot, "UPDSMatch3Fiction", str(level.get("fiction", "")), 11, Color("#29243d"))
+	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 12, Color("#29243d"))
 	fiction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var feedback_slot := VBoxContainer.new()
 	feedback_slot.name = "UPDSMatch3Feedback"
@@ -221,13 +232,16 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	board.feedback.add_theme_color_override("font_color", Color("#214936"))
 	board.help_button.reparent(slots.help_slot)
 	board.help_button.tooltip_text = str(slots.copy.help)
-	board.help_button.text = "?"
+	board.help_button.text = ""
+	_set_icon(board.help_button, ICON_HELP)
 	board.help_button.custom_minimum_size = Vector2(44, MobileLayout.MIN_TAP)
-	board.help_button.add_theme_font_size_override("font_size", 20)
 	board.hint_button.reparent(slots.hint_slot)
 	board.hint_button.tooltip_text = board.hint_button.text
 	board.hint_button.text = str(slots.copy.hint)
+	# Reduced motion already lives in Settings, where it is saved.
 	board.motion_button.reparent(slots.motion_slot)
+	slots.motion_slot.hide()
+	board.show_goal_rows(slots.goal_slot)
 	board.retry_button.reparent(slots.retry_slot)
 	var surface := board.board_area.get_node_or_null("RavenBoardSurface") as TextureRect
 	if surface != null:

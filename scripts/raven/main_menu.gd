@@ -1,5 +1,7 @@
 extends Control
-## GAME-UI-01: player-facing entry point. Prototype Lab stays one tap away.
+## GAME-UI-01: player-facing entry point. Prototype Lab stays in the same build,
+## but only developers see its button (raven_ui.gd lab_enabled).
+const UI = preload("res://scripts/raven/raven_ui.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const Preferences = preload("res://scripts/shared/upds/player_preferences.gd")
 const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
@@ -73,7 +75,7 @@ func _ready() -> void:
 	continue_button = _add_action("Continue", 1, _continue_game)
 	_add_action("Match3Levels", 19, _open_match3_levels)
 	_add_action("Settings", 2, _show_settings)
-	_add_action("PrototypeLab", 3, func(): get_tree().change_scene_to_file(LAB))
+	_add_action("PrototypeLab", 3, func(): get_tree().change_scene_to_file(LAB)).visible = UI.lab_enabled()
 	_add_action("HowToPlay", 18, _show_onboarding)
 	message = Label.new()
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -135,6 +137,7 @@ func _refresh() -> void:
 	continue_button.disabled = not _has_progress()
 	continue_button.modulate = Color(1, 1, 1, DISABLED_ACTION_ALPHA) if continue_button.disabled else Color.WHITE
 	_refresh_save_status()
+	confirm.title = _tr(0)
 	confirm.dialog_text = _tr(4)
 	confirm.ok_button_text = _tr(5)
 	confirm.cancel_button_text = _tr(6)
@@ -154,7 +157,7 @@ func _refresh_save_status() -> void:
 
 func _new_game() -> void:
 	if _has_progress() or _save_is_unknown():
-		confirm.popup_centered()
+		UI.popup_message(confirm)
 	else:
 		_start_after_guide = true
 		_show_onboarding()
@@ -276,12 +279,14 @@ func _show_settings() -> void:
 	preview_music.name = "PreviewMusic"
 	preview_music.text = _tr(16)
 	preview_music.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_music.add_theme_font_size_override("font_size", 13)
 	preview_music.pressed.connect(audio_runtime.preview_music)
 	previews.add_child(preview_music)
 	var preview_effects := Button.new()
 	preview_effects.name = "PreviewEffects"
 	preview_effects.text = _tr(17)
 	preview_effects.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_effects.add_theme_font_size_override("font_size", 13)
 	preview_effects.pressed.connect(audio_runtime.preview_effects)
 	previews.add_child(preview_effects)
 	var back := Button.new()

@@ -13,17 +13,24 @@ const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const SettingsDialog = preload("res://scripts/raven/raven_settings_dialog.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
+const UI = preload("res://scripts/raven/raven_ui.gd")
+const ICON_ARROW = preload("res://assets/raven/ui/icons/arrow.svg")
+const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
+
 const MENU := "res://scenes/raven/main_menu.tscn"
 const LABELS := {
-	"ru": ["Поместье", "Пауза", "Продолжить", "Отмена", "Настройки", "Меню", "Сцена",
-		"Карта недоступна: ожидается утверждённая геометрия", "Маршрут отменён",
-		"Нельзя взаимодействовать: ", "Холл", "Коридор", "Спальня", "Открыть"],
-	"be": ["Маёнтак", "Паўза", "Працягнуць", "Скасаваць", "Налады", "Меню", "Сцэна",
-		"Мапа недаступная: чакаецца зацверджаная геаметрыя", "Маршрут скасаваны",
-		"Немагчыма ўзаемадзейнічаць: ", "Хол", "Калідор", "Спальня", "Адчыніць"],
-	"en": ["Manor", "Pause", "Resume", "Cancel", "Settings", "Menu", "Scene",
-		"Map unavailable: approved geometry required", "Route cancelled",
-		"Interaction unavailable: ", "Hall", "Corridor", "Bedroom", "Open"],
+	"ru": ["Поместье", "Пауза", "Продолжить", "Остановиться", "Настройки", "Меню", "Сцена",
+		"Карта сейчас не открывается. Вернитесь в меню и попробуйте ещё раз.", "Эвелин остановилась",
+		"Сейчас туда не пройти.", "Холл", "Коридор", "Спальня",
+		"Не удалось прочитать или записать сохранение. Вернитесь в меню и попробуйте ещё раз."],
+	"be": ["Маёнтак", "Паўза", "Працягнуць", "Спыніцца", "Налады", "Меню", "Сцэна",
+		"Мапа зараз не адкрываецца. Вярніцеся ў меню і паспрабуйце яшчэ раз.", "Эвелін спынілася",
+		"Зараз туды не прайсці.", "Хол", "Калідор", "Спальня",
+		"Не ўдалося прачытаць або запісаць захаванне. Вярніцеся ў меню і паспрабуйце яшчэ раз."],
+	"en": ["Manor", "Pause", "Resume", "Stop", "Settings", "Menu", "Scene",
+		"The map cannot be opened right now. Return to the menu and try again.", "Evelyn has stopped",
+		"She cannot go there right now.", "Hall", "Corridor", "Bedroom",
+		"The save could not be read or written. Return to the menu and try again."],
 }
 const HOTSPOT_NAMES := {
 	"RM-HS-005": {"ru": "Дверь спальни", "be": "Дзверы спальні", "en": "Bedroom access"},
@@ -38,6 +45,7 @@ const TARGET_BUTTON_GAP := 6.0
 ## when she stands there. The bathroom button is drawn over the bathroom itself.
 const TARGET_BUTTON_DROP := 12.0
 const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0}
+const SAVE_PROBLEM := 13
 const CHAPTER_COMPLETE_NOTICE := "chapter-complete"
 const ROOM_NAMES := {
 	"RM-ROOM-HALL": 10,
@@ -108,12 +116,12 @@ func _ready() -> void:
 		_hold("save-unreadable")
 		return
 	if not Entry.can_enter(snapshot):
-		_hold(_copy(7))
+		_hold("map-entry-refused")
 		return
 	var start: Dictionary = host.configure({"schemaVersion": Source.SCHEMA_VERSION, "kind": Source.REQUEST_KIND,
 		"mode": Source.MODE_PRODUCTION, "locale": str(prefs.locale)})
 	if not bool(start.get("ok", false)):
-		_hold(_copy(7) + ": " + str(start.get("error", "")))
+		_hold(str(start.get("error", "map-start-refused")))
 		return
 	host.save_refused.connect(_on_save_refused)
 	host.room_changed.connect(func(_room: Dictionary) -> void: call_deferred("_refresh_room"))
@@ -165,28 +173,28 @@ func _build_hud() -> void:
 	bottom.anchor_bottom = 1.0
 	bottom.offset_left = 8.0
 	bottom.offset_right = -8.0
-	bottom.offset_top = -164.0 - insets.w
+	bottom.offset_top = -8.0 - insets.w
 	bottom.offset_bottom = -8.0 - insets.w
+	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	surface.add_child(bottom)
 	_hud_bottom = bottom
-	var controls := GridContainer.new()
-	controls.columns = 2
+	# One row: walking controls while Evelyn moves, the rest when she stands.
+	var controls := HBoxContainer.new()
 	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	controls.add_theme_constant_override("h_separation", 6)
-	controls.add_theme_constant_override("v_separation", 6)
+	controls.add_theme_constant_override("separation", 6)
 	bottom.add_child(controls)
+	resume_button = _hud_button(controls, _copy(6), _resume_presentation)
+	resume_button.visible = false
 	pause_button = _hud_button(controls, _copy(1), _toggle_pause)
 	cancel_button = _hud_button(controls, _copy(3), _cancel)
 	settings_button = _hud_button(controls, _copy(4), _show_settings)
 	menu_button = _hud_button(controls, _copy(5), _request_menu)
-	resume_button = _hud_button(controls, _copy(6), _resume_presentation)
-	resume_button.visible = false
+	_refresh_controls()
 	settings = SettingsDialog.new()
 	settings.setup(prefs, audio_runtime)
 	settings.locale_selected.connect(func(_locale: String) -> void: _refresh_room())
 	settings.visibility_changed.connect(func() -> void:
-		if _ready_for_input and settings.visible:
-			_set_status(_copy(4)))
+		_refresh_controls())
 	ui_layer.add_child(settings)
 
 
@@ -258,14 +266,9 @@ func _refresh_room() -> bool:
 
 func _refresh_ui_copy() -> void:
 	# Status survives room/locale refreshes; translate its existing meaning too.
-	for index in [0, 4, 7, 8]:
+	for index in [0, 7, 8, 9, SAVE_PROBLEM]:
 		if status.text in [LABELS.ru[index], LABELS.be[index], LABELS.en[index]]:
 			status.text = _copy(index)
-			break
-	for locale in LABELS:
-		var prefix: String = str(LABELS[locale][9])
-		if status.text.begins_with(prefix):
-			status.text = _copy(9) + status.text.trim_prefix(prefix)
 			break
 	pause_button.text = _copy(2) if _paused else _copy(1)
 	cancel_button.text = _copy(3)
@@ -303,7 +306,7 @@ func _rebuild_targets() -> void:
 			var tea_available: bool = host.runtime_hotspot_available(hotspot_id)
 			var tea_caption: String = str(HOTSPOT_NAMES[hotspot_id].get(str(prefs.locale), _copy(6)))
 			_world_button(anchor.get("position", []),
-				tea_caption if tea_available else "🔒 " + tea_caption,
+				tea_caption,
 				Callable(self, "_request_runtime").bind(hotspot_id), tea_available)
 			continue
 		_add_story_button(anchor)
@@ -314,12 +317,12 @@ func _rebuild_targets() -> void:
 		var door_id := str(transition.get("doorId", ""))
 		var unlocked: bool = host.state.get("unlockedDoors", []).has(door_id)
 		var room_label := _room_name(str(transition.get("destinationRoomId", "")))
-		var caption := "→ " + room_label if unlocked else "🔒 " + room_label
 		for anchor in room_data.get("graph", {}).get("anchors", []):
 			if str(anchor.get("id", "")) == approach:
 				var transition_id := str(transition.get("id", ""))
-				_world_button(anchor.get("position", []), caption,
-					Callable(self, "_request_door").bind(transition_id), unlocked)
+				_world_button(anchor.get("position", []), room_label,
+					Callable(self, "_request_door").bind(transition_id), unlocked,
+					TARGET_BUTTON_DROP, ICON_ARROW)
 				break
 
 
@@ -336,23 +339,27 @@ func _add_story_button(anchor: Dictionary) -> void:
 		if not allowed and not ahead:
 			continue
 		var caption := str(HOTSPOT_NAMES[story_id].get(str(prefs.locale), story_id))
-		_world_button(anchor.get("position", []), caption if allowed else "🔒 " + caption,
+		_world_button(anchor.get("position", []), caption,
 			Callable(self, "_request_story").bind(story_id), allowed,
 			float(HOTSPOT_BUTTON_DROP.get(story_id, TARGET_BUTTON_DROP)))
 
 
 func _world_button(coords: Variant, caption: String, action: Callable, enabled: bool,
-		drop: float = TARGET_BUTTON_DROP) -> void:
+		drop: float = TARGET_BUTTON_DROP, icon: Texture2D = null) -> void:
 	if not coords is Array or coords.size() != 2:
 		return
 	var button := Button.new()
 	button.text = caption
+	button.add_theme_font_size_override("font_size", 14)
+	# The Web font has no arrow or lock glyph, so both are drawn icons.
+	if icon != null or not enabled:
+		UI.set_icon(button, icon if enabled else ICON_LOCK, 16)
 	button.custom_minimum_size = TARGET_BUTTON_SIZE
 	button.position = Vector2(float(coords[0]) - TARGET_BUTTON_SIZE.x * 0.5, float(coords[1]) + drop)
 	button.set_meta("home", button.position)
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(state, _target_style(state))
-	button.modulate = Color.WHITE if enabled else Color(0.75, 0.72, 0.74, 0.8)
+	button.modulate = Color.WHITE if enabled else Color(0.92, 0.9, 0.92, 0.95)
 	# Visual dimming alone still leaves a focusable/clickable button. A locked
 	# authored target must be disabled for touch, keyboard and accessibility.
 	button.disabled = not enabled
@@ -366,6 +373,8 @@ func _target_style(state: String) -> StyleBoxFlat:
 	style.border_color = Color("#6d6070") if state == "disabled" else Color("#c9a86a")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
 	return style
 
 
@@ -413,9 +422,10 @@ func _can_request() -> bool:
 
 func _accept_request(result: Dictionary) -> void:
 	if not bool(result.get("ok", false)):
-		_set_status(_copy(9) + str(result.get("error", "rejected")))
+		_report_problem(str(result.get("error", "rejected")))
 		return
 	_moving = true
+	_refresh_controls()
 	_set_status(_copy(0))
 
 
@@ -429,7 +439,7 @@ func _process(delta: float) -> void:
 		var result: Dictionary = host.advance(delta)
 		if not bool(result.get("ok", false)):
 			_moving = false
-			_set_status(_copy(9) + str(result.get("error", "movement-rejected")))
+			_report_problem(str(result.get("error", "movement-rejected")))
 		else:
 			match str(result.get("status", "")):
 				"ready":
@@ -439,7 +449,7 @@ func _process(delta: float) -> void:
 						if not _refresh_room():
 							_hold("approved-room-visual-unavailable")
 					else:
-						_set_status(_copy(9) + str(crossing.get("error", "handoff-rejected")))
+						_report_problem(str(crossing.get("error", "handoff-rejected")))
 				"action-committed":
 					_moving = false
 					_rebuild_targets()
@@ -448,10 +458,11 @@ func _process(delta: float) -> void:
 					_maybe_open_presentation()
 				"runtime-scene-unavailable":
 					_moving = false
-					_set_status(_copy(9) + "scene-approval-pending")
+					_report_problem("scene-approval-pending")
 				"arrived", "idle", "cancelled":
 					_moving = false
 					_maybe_open_presentation()
+		_refresh_controls()
 	if is_instance_valid(overlay):
 		var active_step: Variant = overlay.get("step")
 		if active_step is Dictionary:
@@ -478,7 +489,7 @@ func _maybe_open_presentation() -> void:
 		overlay.connect("map_return_requested", _dismiss_presentation)
 		resume_button.visible = false
 	else:
-		_set_status(_copy(9) + "presentation-unavailable")
+		_report_problem("presentation-unavailable")
 
 
 ## Tell the player what just happened. The result is already saved, so leaving
@@ -537,9 +548,13 @@ func _cancel() -> void:
 	if _paused:
 		_toggle_pause()
 	var answer: Dictionary = host.cancel()
-	_set_status(_copy(8) if bool(answer.get("ok", false)) else str(answer.get("error", "")))
+	if bool(answer.get("ok", false)):
+		_set_status(_copy(8))
+	else:
+		_report_problem(str(answer.get("error", "cancel-refused")))
 	if not bool(answer.get("finishCurrentSegment", false)):
 		_moving = false
+	_refresh_controls()
 
 
 func _toggle_pause() -> void:
@@ -555,8 +570,8 @@ func _show_settings() -> void:
 		# Do not allow a physical segment to progress under a settings modal.
 		if _moving and not _paused:
 			_toggle_pause()
-		settings.popup_centered(Vector2i(mini(360, int(get_viewport_rect().size.x) - 12),
-			mini(520, int(get_viewport_rect().size.y) - 12)))
+		settings.popup_centered(Vector2i(mini(340, int(get_viewport_rect().size.x) - 40),
+			mini(600, int(get_viewport_rect().size.y) - 90)))
 
 
 func _request_menu() -> void:
@@ -574,7 +589,9 @@ func _on_save_refused(reason: String) -> void:
 func _hold(reason: String) -> void:
 	_ready_for_input = false
 	_moving = false
-	_set_status(reason)
+	push_warning("Manor map stopped: " + reason)
+	_set_status(_copy(SAVE_PROBLEM if reason.contains("save") else 7))
+	_refresh_controls()
 	if is_instance_valid(pause_button):
 		pause_button.disabled = true
 	if is_instance_valid(resume_button):
@@ -584,6 +601,21 @@ func _hold(reason: String) -> void:
 func _set_status(message: String) -> void:
 	if is_instance_valid(status):
 		status.text = message
+		# The heading already names the manor; show this line only for news.
+		status.visible = not message.is_empty() and message != _copy(0)
+
+
+## The player sees a plain sentence. The technical reason goes to the log.
+func _report_problem(code: String) -> void:
+	push_warning("Manor map request refused: " + code)
+	_set_status(_copy(9))
+
+
+func _refresh_controls() -> void:
+	pause_button.visible = _moving
+	cancel_button.visible = _moving
+	settings_button.visible = not _moving
+	menu_button.visible = not _moving
 
 
 func _request_runtime(hotspot_id: String) -> void:

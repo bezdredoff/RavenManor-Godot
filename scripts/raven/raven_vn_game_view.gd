@@ -7,6 +7,10 @@ const PortraitLayout = preload("res://scripts/raven/raven_vn_portrait_layout.gd"
 const FxRuntime = preload("res://scripts/raven/raven_vn_fx_runtime.gd")
 const Copy = preload("res://scripts/raven/raven_production_localization.gd")
 const Paging = preload("res://scripts/shared/upds/dialogue_paging.gd")
+const UI = preload("res://scripts/raven/raven_ui.gd")
+const ICON_MENU = preload("res://assets/raven/ui/icons/menu.svg")
+const ICON_HISTORY = preload("res://assets/raven/ui/icons/history.svg")
+const ICON_SETTINGS = preload("res://assets/raven/ui/icons/settings.svg")
 
 var scene_id := ""
 var background: TextureRect
@@ -114,25 +118,23 @@ func _build() -> void:
 	# header, separate from the lower dialogue/nameplate shell.
 	header_menu = Button.new()
 	header_menu.name = "VNHeaderMenu"
-	header_menu.text = "..."
+	UI.set_icon(header_menu, ICON_MENU)
 	header_menu.tooltip_text = "Menu"
 	header_menu.pressed.connect(func() -> void:
 		if _menu_callback.is_valid(): _menu_callback.call())
 	add_child(header_menu)
 	header_history = Button.new()
 	header_history.name = "VNHeaderHistory"
-	header_history.text = "Log"
+	UI.set_icon(header_history, ICON_HISTORY)
 	header_history.tooltip_text = "History"
 	header_history.pressed.connect(_show_history)
 	add_child(header_history)
 	header_settings = Button.new()
 	header_settings.name = "VNHeaderSettings"
-	header_settings.text = "RU"
+	UI.set_icon(header_settings, ICON_SETTINGS)
 	header_settings.tooltip_text = "Settings"
 	header_settings.pressed.connect(func() -> void:
 		if _settings_callback.is_valid(): _settings_callback.call())
-	for action in [header_menu, header_history, header_settings]:
-		action.add_theme_font_size_override("font_size", 12)
 	add_child(header_settings)
 
 	dialogue_panel = Panel.new()
@@ -302,7 +304,8 @@ func _show_history() -> void:
 		log.add_text(str(entry.get("speaker", "")) + ": " + str(entry.get("text", "")) + "\n\n")
 	popup.add_child(log)
 	add_child(popup)
-	popup.popup_centered_ratio(0.85)
+	popup.ok_button_text = {"ru": "Закрыть", "be": "Закрыць", "en": "Close"}.get(_display_locale, "Close")
+	popup.popup_centered_ratio(0.8)
 	popup.tree_exited.connect(func() -> void: set_interaction_blocked(false))
 	popup.confirmed.connect(popup.queue_free)
 	popup.canceled.connect(popup.queue_free)
@@ -439,7 +442,7 @@ func _show_page() -> void:
 		progress.text = _line_progress
 		return
 	dialogue.text = Paging.continuation(_pages[_page_index], _page_index < _pages.size() - 1)
-	progress.text = "%s · %d/%d" % [_line_progress, _page_index + 1, _pages.size()]
+	progress.text = _line_progress
 	if skip_button != null: skip_button.disabled = not _can_skip or _at_checkpoint
 	_schedule_auto()
 
@@ -537,13 +540,10 @@ func _auto_caption() -> String:
 
 
 func _refresh_control_copy() -> void:
-	# The existing Web font lacks the old Unicode menu/history/gear glyphs.
-	# Plain text keeps actions legible without adding font or icon assets.
+	# The Web font has no menu/history/gear glyphs, so the header uses icons.
 	header_menu.tooltip_text = {"ru": "Меню", "be": "Меню", "en": "Menu"}.get(_display_locale, "Menu")
-	header_history.text = {"ru": "Ист.", "be": "Гіст.", "en": "Log"}.get(_display_locale, "Log")
 	header_history.tooltip_text = {"ru": "История", "be": "Гісторыя", "en": "History"}.get(_display_locale, "History")
-	header_settings.text = _display_locale.to_upper()
-	header_settings.tooltip_text = {"ru": "Язык", "be": "Мова", "en": "Language"}.get(_display_locale, "Language")
+	header_settings.tooltip_text = {"ru": "Настройки", "be": "Налады", "en": "Settings"}.get(_display_locale, "Settings")
 	skip_button.text = {"ru": "Пропуск", "be": "Пропуск", "en": "Skip"}.get(_display_locale, "Skip")
 	skip_button.tooltip_text = {"ru": "Только прочитанные реплики; остановка перед новым текстом и выбором", "be": "Толькі прачытаныя рэплікі; прыпынак перад новым тэкстам і выбарам", "en": "Previously read lines only; stop at unread text and choices"}.get(_display_locale, "")
 	auto_button.text = _auto_caption()

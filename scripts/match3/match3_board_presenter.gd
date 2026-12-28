@@ -26,6 +26,7 @@ var feedback: Label
 var objective: Label
 var moves_label: Label
 var separate_hud := false
+var goal_labels: Array[Label] = []
 var hint_button: Button
 var help_button: Button
 var help_panel: PanelContainer
@@ -163,24 +164,18 @@ func _build() -> void:
 		tile_image.offset_top = 3
 		tile_image.offset_right = -3
 		tile_image.offset_bottom = -3
-		var special_badge := Label.new()
-		special_badge.name = "SpecialBadge"
-		special_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		special_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		special_badge.add_theme_color_override("font_color", Color("fff3b8"))
-		special_badge.add_theme_font_size_override("font_size", 17)
-		stack.add_child(special_badge)
-		special_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-		special_badge.offset_left = -27.0
-		special_badge.offset_right = -2.0
-		special_badge.offset_top = 0.0
-		special_badge.offset_bottom = 23.0
+		# Drawn icons, anchored in fractions so they scale with the cell.
+		_add_tile_icon(stack, "BlockerIcon", Rect2(0.0, 0.0, 1.0, 1.0)).modulate.a = 0.62
+		_add_tile_icon(stack, "SpecialBadge", Rect2(0.46, 0.46, 0.52, 0.52))
+		_add_tile_icon(stack, "DeliverBadge", Rect2(0.60, 0.58, 0.38, 0.38))
 		var blocker_badge := Label.new()
 		blocker_badge.name = "BlockerBadge"
 		blocker_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		blocker_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		blocker_badge.add_theme_color_override("font_color", Color("ffffff"))
 		blocker_badge.add_theme_font_size_override("font_size", 15)
+		blocker_badge.add_theme_color_override("font_outline_color", Color("2a1420"))
+		blocker_badge.add_theme_constant_override("outline_size", 7)
 		stack.add_child(blocker_badge)
 		blocker_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		blocker_badge.offset_left = 2.0
@@ -278,6 +273,7 @@ func _build() -> void:
 	help_text.scroll_active = true
 	help_text.custom_minimum_size = Vector2(240, 200)
 	help_dialog.add_child(help_text)
+	help_dialog.ok_button_text = str(skin.get("help_close", "Закрыть"))
 	help_dialog.min_size = Vector2i(280, 340)
 	# Includes Esc/cancel, window close and programmatic hide. A modal must
 	# never leave the board permanently locked after disappearing.
@@ -317,6 +313,50 @@ func _build() -> void:
 
 
 
+func _add_tile_icon(stack: Control, node_name: String, area: Rect2) -> TextureRect:
+	var icon := TextureRect.new()
+	icon.name = node_name
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.visible = false
+	stack.add_child(icon)
+	icon.anchor_left = area.position.x
+	icon.anchor_top = area.position.y
+	icon.anchor_right = area.end.x
+	icon.anchor_bottom = area.end.y
+	return icon
+
+
+## Replace the plain goal text with one line per goal and a picture of the item
+## to look for. Used only when the skin describes every goal of this level.
+func show_goal_rows(slot: Container) -> void:
+	var goals: Array = skin.get("goals", [])
+	if goals.is_empty() or goals.size() != game.level_data.get("objectives", []).size():
+		return
+	objective.hide()
+	for goal: Dictionary in goals:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		slot.add_child(row)
+		for texture: Texture2D in goal.icons:
+			var icon := TextureRect.new()
+			icon.texture = texture
+			icon.custom_minimum_size = Vector2(22, 22)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			if texture == skin.get("blocker_icon"):
+				icon.modulate = Color("#214936")
+			row.add_child(icon)
+		var label := Label.new()
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.add_theme_color_override("font_color", Color("#214936"))
+		label.add_theme_font_size_override("font_size", 13)
+		row.add_child(label)
+		goal_labels.append(label)
+
+
 func _on_board_resized() -> void:
 	# Deferred resize notifications can arrive after a board is detached during
 	# level completion or a scene change. The viewport is no longer available.
@@ -352,8 +392,6 @@ func apply_available_width(available_width: float) -> void:
 		cell.custom_minimum_size = Vector2(next_size, next_size)
 		var glyph := cell.get_node("TileStack/Glyph") as Label
 		glyph.add_theme_font_size_override("font_size", clampi(int(next_size * 0.44), 12, 21))
-		var badge := cell.get_node("TileStack/SpecialBadge") as Label
-		badge.add_theme_font_size_override("font_size", clampi(int(next_size * 0.34), 10, 17))
 	# Full-rect child layers follow board_area automatically; avoid rebuilding
 	# nodes or reseeding the UPDS game when rotating / resizing the viewport.
 
@@ -459,6 +497,7 @@ func toggle_motion() -> void:
 	if input_locked:
 		return
 	set_reduced_motion(not reduced_motion)
+	feedback.text = motion_button.text
 
 
 func set_reduced_motion(enabled: bool) -> void:
@@ -467,7 +506,6 @@ func set_reduced_motion(enabled: bool) -> void:
 		motion_layer.call("cancel_motions")
 		_clear_impacts()
 	motion_button.text = str(skin.get("motion_off" if reduced_motion else "motion_on", "Анимация"))
-	feedback.text = motion_button.text
 
 
 func set_interaction_blocked(blocked: bool) -> void:
@@ -511,6 +549,8 @@ func retry_level() -> void:
 func _refresh_controls() -> void:
 	if is_instance_valid(hint_button):
 		hint_button.disabled = input_locked or help_open or str(game.state) != "playing"
+		# After a loss the retry button takes the place of the hint.
+		hint_button.visible = str(game.state) != "lost"
 	if is_instance_valid(retry_button):
 		retry_button.visible = str(game.state) == "lost" and not _completed
 		retry_button.disabled = input_locked
@@ -659,7 +699,7 @@ func _clear_impacts() -> void:
 func _show_clear_impacts(frame: Dictionary) -> void:
 	_clear_impacts()
 	var feedback_kind := str(frame.get("feedback", ""))
-	var badge_map: Dictionary = skin.get("special_badges", {})
+	var special_icons: Dictionary = skin.get("special_icons", {})
 	for index in FrameVisuals.cleared_indices(frame, cells.size()):
 		if not cells[index].visible:
 			continue
@@ -673,15 +713,13 @@ func _show_clear_impacts(frame: Dictionary) -> void:
 		flash.modulate.a = 0.44 if not special.is_empty() else 0.65
 		impact_layer.add_child(flash)
 		if not special.is_empty():
-			var glyph := Label.new()
-			glyph.text = str(badge_map.get(special, "✦"))
-			glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			glyph.add_theme_font_size_override("font_size", 22)
-			glyph.add_theme_color_override("font_color", Color("161625"))
-			flash.add_child(glyph)
-			glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			var icon := TextureRect.new()
+			icon.texture = special_icons.get(special) as Texture2D
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			flash.add_child(icon)
+			icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		var fade := create_tween()
 		fade.tween_property(flash, "modulate:a", 0.0, 0.18)
 		fade.tween_callback(flash.queue_free)
@@ -771,6 +809,8 @@ func _paint_live() -> void:
 		var target := int(entry.get("target", 0))
 		var value := int(game.objective_value(index))
 		descriptions.append("%s %d/%d" % [label, mini(target, value), target])
+		if index < goal_labels.size():
+			goal_labels[index].text = "%s %d/%d" % [str(skin.goals[index].text), mini(target, value), target]
 	if separate_hud and is_instance_valid(moves_label):
 		objective.text = "  ·  ".join(descriptions)
 		moves_label.text = str(game.moves_left)
@@ -783,42 +823,53 @@ func _paint_live() -> void:
 
 
 func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: Array) -> void:
-	var holes: Array = game.level_data.get("boardHoles", [])
 	var colors: Dictionary = skin.get("colors", {})
-	var marks: Dictionary = skin.get("marks", {})
+	var tile_images: Dictionary = skin.get("tile_images", {})
+	var tile_names: Dictionary = skin.get("tile_names", {})
 	for i in cells.size():
 		var cell := cells[i]
 		var stack := stacks[i]
 		stack.modulate = Color.WHITE
 		stack.visible = true
-		if holes.has(i):
-			cell.hide()
+		# A hole must keep its place: GridContainer skips hidden children, and
+		# that would shift every later tile. JSON holes are floats, so ask the
+		# game instead of searching the raw array for an int.
+		var active: bool = game._is_active(i)
+		cell.modulate.a = 1.0 if active else 0.0
+		cell.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
+		if not active:
+			cell.disabled = true
+			cell.tooltip_text = ""
 			continue
-		cell.show()
 		var tile := str(tiles[i])
-		var symbol := str(marks.get(tile, "·"))
-		if not str(ingredients[i]).is_empty():
-			symbol = "◇"
+		var ingredient := str(ingredients[i])
+		var item := ingredient if not ingredient.is_empty() else tile
 		var special := str(specials[i])
 		var blocker_layers := int(blockers[i])
 		var glyph := stack.get_node("Glyph") as Label
-		glyph.text = symbol
 		var tile_image := stack.get_node("TileImage") as TextureRect
-		var tile_images: Dictionary = skin.get("tile_images", {})
-		tile_image.texture = tile_images.get(tile, null) as Texture2D
-		tile_image.visible = tile_image.texture != null and not tile.is_empty() and str(ingredients[i]).is_empty()
+		tile_image.texture = tile_images.get(item, null) as Texture2D
+		tile_image.visible = tile_image.texture != null
+		# Text is only the fallback for a skin without art for this item.
+		glyph.text = str(tile_names.get(item, item)).left(1).to_upper()
 		glyph.visible = not tile_image.visible
-		var special_badge := stack.get_node("SpecialBadge") as Label
-		special_badge.text = str(skin.get("special_badges", {}).get(special, "✦"))
+		var special_badge := stack.get_node("SpecialBadge") as TextureRect
+		special_badge.texture = skin.get("special_icons", {}).get(special) as Texture2D
 		special_badge.visible = not special.is_empty()
+		var deliver_badge := stack.get_node("DeliverBadge") as TextureRect
+		deliver_badge.texture = skin.get("deliver_icon") as Texture2D
+		deliver_badge.visible = not ingredient.is_empty()
+		var blocker_icon := stack.get_node("BlockerIcon") as TextureRect
+		blocker_icon.texture = skin.get("blocker_icon") as Texture2D
+		blocker_icon.visible = blocker_layers > 0
 		var blocker_badge := stack.get_node("BlockerBadge") as Label
 		blocker_badge.text = str(blocker_layers)
 		blocker_badge.visible = blocker_layers > 0
-		var description := str(skin.get("tile_names", {}).get(tile, tile))
+		var description := str(tile_names.get(item, item))
 		if not special.is_empty():
 			description += " · %s" % str(skin.get("special_names", {}).get(special, special))
 		if blocker_layers > 0:
-			description += " · блокер: %d сл." % blocker_layers
+			description += " · " + str(skin.get("blocker", "%d")) % blocker_layers
 		cell.tooltip_text = description
 		var selectable: bool = game.can_interact_with_tile(i)
 		if target_selection_mode:
@@ -826,6 +877,7 @@ func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: A
 		cell.disabled = not selectable or str(game.state) != "playing"
 		var style := (cell.get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
 		style.bg_color = colors.get(tile, Color("344054"))
+		cell.set_meta("deliver", not ingredient.is_empty())
 		if blocker_layers > 0:
 			style.bg_color = style.bg_color.darkened(0.35)
 			style.border_color = Color("d5aa79")
@@ -858,8 +910,9 @@ func _paint_selection() -> void:
 			style.shadow_color = Color("7ddfd8")
 			style.shadow_size = 15
 		else:
-			style.border_color = Color("d5aa79") if blocked else Color.TRANSPARENT
-			style.set_border_width_all(2 if blocked else 0)
+			var deliver: bool = cells[i].get_meta("deliver", false)
+			style.border_color = Color("d5aa79") if blocked else Color("f0c969") if deliver else Color.TRANSPARENT
+			style.set_border_width_all(2 if blocked else 3 if deliver else 0)
 		cells[i].add_theme_stylebox_override("normal", style)
 		cells[i].add_theme_stylebox_override("hover", style)
 		cells[i].add_theme_stylebox_override("pressed", style)

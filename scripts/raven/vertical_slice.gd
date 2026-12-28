@@ -25,6 +25,9 @@ const SettingsDialog = preload("res://scripts/raven/raven_settings_dialog.gd")
 const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
 const OptionalCampaign = preload("res://scripts/raven/raven_optional_campaign_controller.gd")
 const MapEntry = preload("res://scripts/raven/raven_player_map_entry.gd")
+const Match3Copy = preload("res://scripts/raven/raven_match3_copy.gd")
+const UI = preload("res://scripts/raven/raven_ui.gd")
+const ICON_BACK = preload("res://assets/raven/ui/icons/back.svg")
 const MAIN_MENU_SCENE := "res://scenes/raven/main_menu.tscn"
 const CAMPAIGN_ROUTE_META := "raven_open_match3_campaign_from_main_menu"
 const NORMAL_GAME_ROUTE_META := "raven_normal_gameplay_from_menu"
@@ -50,6 +53,9 @@ var normal_game_flow := false
 var _map_entry_scheduled := false
 var content: Dictionary
 var technical_shell: MarginContainer
+var shell_title: Label
+var shell_back: Button
+var qa_footer: GridContainer
 var campaign_backdrop: TextureRect
 var campaign_backdrop_shade: ColorRect
 var vn_frame: Control
@@ -60,11 +66,12 @@ var pause_dialog: ConfirmationDialog
 var settings_dialog: Window
 var onboarding_dialog: Window
 var onboarding_button: Button
+const QA_TITLE := "RAVEN MANOR · RM-VS-01"
 const ONBOARDING_LABEL := {"ru": "Как играть", "be": "Як гуляць", "en": "How to play"}
 const PAUSE_COPY := {
-	"ru": ["Пауза", "Сохранить прогресс и выйти в главное меню?", "Сохранить и выйти", "Продолжить", "Не удалось сохранить прогресс. Выход отменён."],
-	"be": ["Паўза", "Захаваць прагрэс і выйсці ў галоўнае меню?", "Захаваць і выйсці", "Працягнуць", "Не ўдалося захаваць прагрэс. Выхад скасаваны."],
-	"en": ["Pause", "Save progress and return to the main menu?", "Save and exit", "Resume", "Could not save progress. Exit cancelled."]
+	"ru": ["Пауза", "Сохранить прогресс и выйти в главное меню?", "Выйти", "Продолжить", "Не удалось сохранить прогресс. Выход отменён."],
+	"be": ["Паўза", "Захаваць прагрэс і выйсці ў галоўнае меню?", "Выйсці", "Працягнуць", "Не ўдалося захаваць прагрэс. Выхад скасаваны."],
+	"en": ["Pause", "Save progress and return to the main menu?", "Exit", "Resume", "Could not save progress. Exit cancelled."]
 }
 
 
@@ -127,7 +134,18 @@ func _build_shell() -> void:
 	margin.add_theme_constant_override("margin_bottom", MobileLayout.gutter(MobileLayout.BASE_GUTTER, insets.w))
 	add_child(margin)
 	var root := VBoxContainer.new(); root.add_theme_constant_override("separation", 10); margin.add_child(root)
-	var title := _label("RAVEN MANOR · RM-VS-01", 18, Color("eadbbf")); title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; root.add_child(title)
+	var header := HBoxContainer.new(); header.add_theme_constant_override("separation", 10); root.add_child(header)
+	shell_back = Button.new()
+	shell_back.name = "RavenShellBack"
+	shell_back.custom_minimum_size = Vector2(MobileLayout.MIN_TAP, MobileLayout.MIN_TAP)
+	UI.set_icon(shell_back, ICON_BACK)
+	shell_back.pressed.connect(_leave_optional_campaign)
+	header.add_child(shell_back)
+	shell_title = _label(QA_TITLE, 20, Color("f0d9a8"))
+	shell_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	shell_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shell_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(shell_title)
 	status = _label("", 12, Color("9fc8bc")); status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; root.add_child(status)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -144,7 +162,8 @@ func _build_shell() -> void:
 	footer.add_theme_constant_override("h_separation", 6)
 	footer.add_theme_constant_override("v_separation", 6)
 	root.add_child(footer)
-	_add_button(footer, "☰ Меню", _open_pause)
+	qa_footer = footer
+	_add_button(footer, "Меню", _open_pause)
 	_add_button(footer, MenuCopy.text("settings", preferences.locale), _open_settings)
 	onboarding_button = _add_button(footer, str(ONBOARDING_LABEL.get(preferences.locale, ONBOARDING_LABEL.ru)), _open_onboarding)
 	_add_button(footer, "Save", _save)
@@ -171,6 +190,7 @@ func _build_shell() -> void:
 	resized.connect(_layout_match3_frame)
 	_layout_match3_frame()
 	pause_dialog = ConfirmationDialog.new()
+	pause_dialog.dialog_autowrap = true
 	_refresh_pause_copy()
 	pause_dialog.confirmed.connect(_save_and_exit)
 	pause_dialog.visibility_changed.connect(func() -> void:
@@ -199,6 +219,7 @@ func _render() -> void:
 	campaign_backdrop.visible = optional_campaign
 	campaign_backdrop_shade.visible = optional_campaign
 	match3_frame.visible = false
+	_refresh_shell_chrome()
 	if optional_campaign:
 		# Keep an active bonus board alive while changing locale or selecting
 		# boosters. Only show the level list when no stage is in progress.
@@ -249,9 +270,9 @@ func _render() -> void:
 			# arrival. Its parent closes this view at the map action steps.
 			if normal_game_flow and str(step.get("id", "")) in Director.MAP_ACTION_STEPS and not embedded_in_manor:
 				body.add_child(_paragraph({
-					"ru": "Ожидается утверждённая физическая карта. Действие недоступно до прибытия персонажа.",
-					"be": "Чакаецца зацверджаная фізічная мапа. Дзеянне недаступнае да прыбыцця персанажа.",
-					"en": "Awaiting approved physical map. This action requires Evelyn's arrival.",
+					"ru": "Карта поместья сейчас не открывается. Прогресс сохранён, попробуйте продолжить игру позже.",
+					"be": "Мапа маёнтка зараз не адкрываецца. Прагрэс захаваны, паспрабуйце працягнуць гульню пазней.",
+					"en": "The manor map cannot be opened right now. Your progress is saved, so try to continue later.",
 				}.get(preferences.locale, "Approved map required")))
 				_add_button(body, {"ru": "Вернуться в меню", "be": "Вярнуцца ў меню", "en": "Return to menu"}.get(preferences.locale, "Menu"), func(): get_tree().change_scene_to_file("res://scenes/raven/main_menu.tscn"))
 			elif not embedded_in_manor or not normal_game_flow and str(step.get("id", "")) not in ["access", "restore1"]:
@@ -263,6 +284,16 @@ func _render() -> void:
 			body.add_child(_paragraph("Уровни: %s\nРеставрации: %s\nУлики: %s" % [state.firstClearLevels, state.completedRestorations, state.recordedClues]))
 			if not normal_game_flow:
 				_add_button(body, "ОТКРЫТЬ КАРТУ", func(): get_tree().change_scene_to_file("res://scenes/raven/manor_greybox.tscn"))
+
+
+## Save, Reload, Reset, the snapshot line and the slice id are tools for checks
+## started from Prototype Lab. A player gets a plain title and a way back.
+func _refresh_shell_chrome() -> void:
+	var player := normal_game_flow or return_to_main_menu_after_campaign
+	qa_footer.visible = not player
+	shell_back.visible = player and optional_campaign
+	status.visible = not player or optional_campaign
+	shell_title.text = str(OptionalCampaign.campaign_step(preferences.locale).title) if player and optional_campaign else "Raven Manor" if player else QA_TITLE
 
 
 func _render_vn() -> void:
@@ -327,7 +358,7 @@ func _open_vn_settings() -> void:
 func _open_settings() -> void:
 	audio_runtime.play_effect("uiClick")
 	_on_settings_visibility_changed()
-	settings_dialog.popup_centered(Vector2i(360, 520))
+	settings_dialog.popup_centered(Vector2i(mini(340, int(size.x) - 40), mini(600, int(size.y) - 90)))
 
 
 func _on_settings_locale_selected(locale: String) -> void:
@@ -384,13 +415,15 @@ func _render_match3() -> void:
 		match3_frame.remove_child(child)
 		child.queue_free()
 	var slots: Dictionary = Match3ScreenShell.build(match3_frame, level,
-		str(preferences.locale), _open_pause, _open_settings)
+		str(preferences.locale), _open_pause, _open_settings,
+		Match3Copy.level_title(level, str(preferences.locale)),
+		Match3Copy.level_fiction(level, str(preferences.locale)))
 	BoosterUI.render_bar(slots.booster_slot, state, str(preferences.locale),
 		active_booster, _toggle_hammer, _use_shuffle)
 	var board_view := Match3Board.new()
 	board_view.name = "RavenMatch3Board"
 	slots.board_slot.add_child(board_view)
-	board_view.setup(match_game, Match3Theme.placeholder())
+	board_view.setup(match_game, Match3Theme.for_level(match_game.level_data, str(preferences.locale)))
 	Match3ScreenShell.adopt_board(board_view, slots, match3_frame)
 	board_view.set_interaction_blocked((is_instance_valid(settings_dialog) and settings_dialog.visible) or (is_instance_valid(onboarding_dialog) and onboarding_dialog.visible))
 	board_view.set_reduced_motion(bool(preferences.accessibility.reducedMotion))
@@ -651,7 +684,7 @@ func _refresh_pause_copy() -> void:
 
 func _open_pause() -> void:
 	_refresh_pause_copy()
-	pause_dialog.popup_centered()
+	UI.popup_message(pause_dialog)
 
 func _save_and_exit() -> void:
 	if not store.save_campaign(state):
@@ -673,7 +706,7 @@ func _show_save_error() -> void:
 			if is_instance_valid(vn_view): vn_view.set_interaction_blocked(false))
 		error.confirmed.connect(error.queue_free)
 		error.canceled.connect(error.queue_free)
-		error.popup_centered()
+		UI.popup_message(error)
 	status.add_theme_color_override("font_color", Color("ffb8b8"))
 
 func _save() -> void:

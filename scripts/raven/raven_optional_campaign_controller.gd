@@ -3,21 +3,24 @@ extends RefCounted
 ## This module is deliberately read-only with respect to campaign state: only
 ## RavenReducer/RavenCampaignStore may award levels, boosters or save progress.
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
+const ICON_CHECK = preload("res://assets/raven/ui/icons/check.svg")
+const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
+const UI = preload("res://scripts/raven/raven_ui.gd")
 const RETURN_COPY := {"ru": "В главное меню", "be": "У галоўнае меню", "en": "To Main Menu"}
-const STATUS_COPY := "Дополнительные уровни · награда за подготовку не начисляется"
-const INTRO_COPY := "Match-3 помогает осмотреть и подготовить вещи. Ремонт выполняет специалист."
+const STATUS_COPY := "Дополнительные уровни. Историю они не меняют"
+const INTRO_COPY := "Разбирайте вещи поместья в удобном порядке. Пройденный уровень открывает следующий."
 # Mirror the locale-keyed presentation map of UPDS Match3CampaignScreen.
 # The game/save/level state is intentionally not owned by these strings.
 const UI_COPY := {
-	"ru": {"intro": INTRO_COPY, "status": STATUS_COPY, "title": "Подготовка имущества", "next": "ДАЛЕЕ · ", "level": "Уровень %02d",
-		"locked": "Закрыто", "play": "Играть", "replay": "Повторить", "return_story": "Вернуться к истории"},
-	"be": {"intro": "Match-3 дапамагае агледзець і падрыхтаваць рэчы. Рамонт выконвае спецыяліст.",
-		"status": "Дадатковыя ўзроўні · ачкі за падрыхтоўку не налічваюцца", "title": "Падрыхтоўка маёмасці",
-		"next": "ДАЛЕЙ · ", "level": "Узровень %02d", "locked": "Заблакавана",
+	"ru": {"intro": INTRO_COPY, "status": STATUS_COPY, "title": "Подготовка имущества", "level": "Уровень %02d",
+		"play": "Играть", "replay": "Повторить", "return_story": "Вернуться к истории"},
+	"be": {"intro": "Разбірайце рэчы маёнтка ў зручным парадку. Пройдзены ўзровень адкрывае наступны.",
+		"status": "Дадатковыя ўзроўні. Гісторыю яны не мяняюць", "title": "Падрыхтоўка маёмасці",
+		"level": "Узровень %02d",
 		"play": "Гуляць", "replay": "Паўтарыць", "return_story": "Вярнуцца да гісторыі"},
-	"en": {"intro": "Match-3 helps inspect and prepare belongings. A specialist handles repairs.",
-		"status": "Bonus levels · no preparation points awarded", "title": "Preparing the estate",
-		"next": "NEXT · ", "level": "Level %02d", "locked": "Locked",
+	"en": {"intro": "Sort through the manor at your own pace. Each finished level opens the next one.",
+		"status": "Bonus levels. They do not change the story", "title": "Preparing the estate",
+		"level": "Level %02d",
 		"play": "Play", "replay": "Replay", "return_story": "Return to story"}
 }
 
@@ -75,13 +78,16 @@ static func render_list(body: VBoxContainer, levels: Array, completed: Array,
 		var entry: Dictionary = campaign[position]
 		var completed_level := bool(entry.completed)
 		var unlocked := bool(entry.unlocked)
-		var prefix := str(copy.next) if bool(entry.isNext) else ""
-		var level_caption := str(copy.level) % (position + 1)
-		var title := "✓ " + level_caption if completed_level else (level_caption if unlocked else str(copy.locked))
-		var action := str(copy.replay) if completed_level else str(copy.play)
-		var button := _button(body, "%s%s · %s" % [prefix, title, action],
-			on_level.bind(str(entry.levelId)))
+		var caption := str(copy.level) % (position + 1)
+		if unlocked:
+			caption += " · " + (str(copy.replay) if completed_level else str(copy.play))
+		var button := _button(body, caption, on_level.bind(str(entry.levelId)))
 		button.disabled = not unlocked
+		# The Web font has no check mark or lock glyph, so the state is an icon.
+		if completed_level or not unlocked:
+			UI.set_icon(button, ICON_CHECK if completed_level else ICON_LOCK, 18)
+		if bool(entry.isNext):
+			button.add_theme_stylebox_override("normal", button.get_theme_stylebox("pressed"))
 	_button(body, str(RETURN_COPY.get(locale, RETURN_COPY.ru)) if from_main_menu else str(copy.return_story), on_leave)
 
 

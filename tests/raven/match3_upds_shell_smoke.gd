@@ -21,7 +21,7 @@ func _run() -> void:
 	var board := Board.new()
 	board.name = "RavenMatch3Board"
 	slots.board_slot.add_child(board)
-	board.setup(game, RavenTheme.placeholder())
+	board.setup(game, RavenTheme.for_level())
 	Shell.adopt_board(board, slots, host)
 	board.set_reduced_motion(true)
 	await process_frame
@@ -35,7 +35,7 @@ func _run() -> void:
 	assert(board.moves_label.text == str(game.moves_left))
 	assert(board.hint_button.get_parent() == slots.hint_slot)
 	assert(board.help_button.get_parent() == slots.help_slot)
-	assert(board.help_button.text == "?")
+	assert(board.help_button.icon != null and board.help_button.text.is_empty())
 	assert(board.help_dialog != null, "UPDS Help modal must still belong to existing board presenter")
 	var initial_moves: int = game.moves_left
 	for width in [320.0, 340.0, 360.0, 390.0, 430.0]:

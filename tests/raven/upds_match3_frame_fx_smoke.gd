@@ -32,7 +32,7 @@ func _run() -> void:
 	root.add_child(host)
 	var board := Board.new()
 	host.add_child(board)
-	board.setup(game, RavenSkin.placeholder())
+	board.setup(game, RavenSkin.for_level())
 	await process_frame
 
 	# The original UPDS motion layer must honor exactly the segment passed by
@@ -58,7 +58,7 @@ func _run() -> void:
 	var effect := board.impact_layer.get_node("ClearImpact_7") as ColorRect
 	assert(effect.mouse_filter == Control.MOUSE_FILTER_IGNORE)
 	assert(effect.color == FrameVisuals.impact_color("flash-row", "special"))
-	assert((effect.get_child(0) as Label).text == str(RavenSkin.SPECIAL_BADGES["flash-row"]))
+	assert((effect.get_child(0) as TextureRect).texture == RavenSkin.SPECIAL_ICONS["flash-row"])
 	board._clear_impacts()
 	assert(board.impact_layer.get_child_count() == 0)
 	game.specials[7] = ""
@@ -94,7 +94,7 @@ func _run() -> void:
 	var another := Game.new(Content.data.levels[0])
 	var reduced_board := Board.new()
 	host.add_child(reduced_board)
-	reduced_board.setup(another, RavenSkin.placeholder())
+	reduced_board.setup(another, RavenSkin.for_level())
 	reduced_board.reduced_motion = true
 	var hint: Dictionary = another.get_hint_move()
 	assert(not hint.is_empty())

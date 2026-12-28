@@ -37,9 +37,9 @@ func _run() -> void:
 	# Integration proof: locale selection in the shared shell must rerender
 	# the campaign status and metadata without changing progress or routing.
 	var localized_states := [
-		{"index": 0, "locale": "ru", "level_prefix": "ДАЛЕЕ · Уровень 01"},
-		{"index": 1, "locale": "be", "level_prefix": "ДАЛЕЙ · Узровень 01"},
-		{"index": 2, "locale": "en", "level_prefix": "NEXT · Level 01"},
+		{"index": 0, "locale": "ru", "level_prefix": "Уровень 01"},
+		{"index": 1, "locale": "be", "level_prefix": "Узровень 01"},
+		{"index": 2, "locale": "en", "level_prefix": "Level 01"},
 	]
 	for locale_state: Dictionary in localized_states:
 		slice._switch_locale(int(locale_state.index))

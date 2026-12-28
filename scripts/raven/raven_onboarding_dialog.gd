@@ -2,16 +2,18 @@ extends Window
 ## Replayable, spoiler-safe first-session guide. It describes player-facing rules, not story outcomes.
 signal closed
 
+const UI = preload("res://scripts/raven/raven_ui.gd")
+
 const COPY := {
 	"ru": {
 		"title": "Как играть",
 		"intro": "Короткая памятка. Её можно открыть снова из меню в любой момент.",
 		"sections": [
-			["Исследуйте дом", "Выбирайте доступные двери и заметные точки интереса. Эвелин проходит к ним по проложенному маршруту. Если путь или дверь пока закрыты, осмотрите другие доступные места."],
-			["Готовьте работу", "Задачи «три в ряд» обозначают подготовку: разобрать вещи, расчистить место или найти нужные материалы. Награда за подготовку не заменяет ремонт."],
-			["Зовите специалиста", "Технические работы выполняет подходящий специалист. Сначала подготовьте место и соберите нужные сведения; затем следуйте подсказке истории к доступному специалисту."],
-			["Играйте в «три в ряд»", "Меняйте местами соседние фишки, чтобы собрать три или больше одинаковых и выполнить цели до конца ходов. Подсказка показывает допустимый ход и не тратит ход; кнопка «Как играть» объясняет особые фишки и блокеры."],
-			["Сохраняйте прогресс", "Используйте «Сохранить» перед выходом. В главном меню выберите «Продолжить», чтобы вернуться к сохранённому состоянию. Если сохранение не удалось, игра покажет сообщение и не подтвердит выход."]
+			["Исследуйте дом", "Нажимайте на двери и отмеченные места, и Эвелин подойдёт к ним сама. Вверху карты написано, что делать дальше. Замок означает, что сюда пока рано."],
+			["Готовьте работу", "Чтобы привести комнату в порядок, сначала разберите вещи, расчистите место или найдите нужные материалы. Для этого и нужны уровни «три в ряд»."],
+			["Зовите специалиста", "Трубы и проводку чинит мастер. Подготовьте для него место, а потом следуйте подсказкам истории."],
+			["Играйте в «три в ряд»", "Меняйте местами соседние предметы, чтобы собрать три или больше одинаковых, и выполните цели, пока не закончились ходы. Подсказка не тратит ход. Кнопка со знаком вопроса расскажет про паутину и особые предметы."],
+			["Прогресс сохраняется сам", "Игра запоминает каждую реплику, каждый ход и каждое событие на карте. Чтобы вернуться, выберите в главном меню «Продолжить». Если сохранить не получится, игра об этом скажет."]
 		],
 		"close": "Понятно",
 	},
@@ -19,11 +21,11 @@ const COPY := {
 		"title": "Як гуляць",
 		"intro": "Кароткая памятка. Яе можна зноў адкрыць з меню ў любы час.",
 		"sections": [
-			["Даследуйце дом", "Выбірайце даступныя дзверы і прыкметныя кропкі цікавасці. Эвелін ідзе да іх па пракладзеным маршруце. Калі шлях або дзверы пакуль закрытыя, агледзьце іншыя даступныя месцы."],
-			["Падрыхтуйце працу", "Задачы «тры ў рад» азначаюць падрыхтоўку: разабраць рэчы, расчысціць месца або знайсці патрэбныя матэрыялы. Узнагарода за падрыхтоўку не замяняе рамонт."],
-			["Звярніцеся да спецыяліста", "Тэхнічную працу выконвае адпаведны спецыяліст. Спачатку падрыхтуйце месца і збярыце патрэбныя звесткі; затым ідзіце за падказкай гісторыі да даступнага спецыяліста."],
-			["Гуляйце ў «тры ў рад»", "Мяняйце месцамі суседнія фішкі, каб сабраць тры ці больш аднолькавых і выканаць мэты да канца хадоў. Падказка паказвае дазволены ход і не траціць ход; кнопка «Як гуляць» тлумачыць спецыяльныя фішкі і перашкоды."],
-			["Захоўвайце прагрэс", "Націсніце «Захаваць» перад выхадам. У галоўным меню выберыце «Працягнуць», каб вярнуцца да захаванага стану. Калі захаванне не ўдалося, гульня пакажа паведамленне і не пацвердзіць выхад."]
+			["Даследуйце дом", "Націскайце на дзверы і пазначаныя месцы, і Эвелін падыдзе да іх сама. Уверсе карты напісана, што рабіць далей. Замок азначае, што сюды пакуль рана."],
+			["Рыхтуйце працу", "Каб прывесці пакой у парадак, спачатку разбярыце рэчы, расчысціце месца або знайдзіце патрэбныя матэрыялы. Для гэтага і патрэбны ўзроўні «тры ў рад»."],
+			["Клічце спецыяліста", "Трубы і праводку рамантуе майстар. Падрыхтуйце для яго месца, а потым ідзіце за падказкамі гісторыі."],
+			["Гуляйце ў «тры ў рад»", "Мяняйце месцамі суседнія прадметы, каб сабраць тры ці больш аднолькавых, і выканайце мэты, пакуль не скончыліся хады. Падказка не траціць ход. Кнопка са знакам пытання раскажа пра павуцінне і асаблівыя прадметы."],
+			["Прагрэс захоўваецца сам", "Гульня запамінае кожную рэпліку, кожны ход і кожную падзею на карце. Каб вярнуцца, выберыце ў галоўным меню «Працягнуць». Калі захаваць не атрымаецца, гульня пра гэта скажа."]
 		],
 		"close": "Зразумела",
 	},
@@ -31,11 +33,11 @@ const COPY := {
 		"title": "How to Play",
 		"intro": "A short guide. Reopen it from the menu whenever you need it.",
 		"sections": [
-			["Explore the manor", "Choose an available door or point of interest. Evelyn follows an authored route to it. If a route or door is still closed, inspect another available place."],
-			["Prepare the work", "Match-3 tasks stand for preparation: sort belongings, clear a space, or find needed materials. Preparation rewards do not perform repairs."],
-			["Call a specialist", "A suitable specialist performs technical work. Prepare the area and gather the needed clues first, then follow the story prompt to an available specialist."],
-			["Play Match-3", "Swap neighboring tiles to match three or more and complete the objectives before you run out of moves. Hint shows a legal move without spending a turn; the in-game Help explains special tiles and blockers."],
-			["Save your progress", "Choose Save before leaving. Select Continue from the main menu to return to your saved state. If saving fails, the game reports it and does not confirm the exit."]
+			["Explore the manor", "Tap doors and marked places, and Evelyn will walk there. The top of the map says what to do next. A lock means it is too early for that place."],
+			["Prepare the work", "To put a room in order, first sort the belongings, clear a space or find the right materials. That is what the match-three levels are for."],
+			["Call a specialist", "Pipes and wiring are a job for a professional. Prepare the place, then follow the story."],
+			["Play match-three", "Swap neighbouring items to match three or more of a kind, and complete the goals before you run out of moves. A hint does not cost a move. The question mark button explains cobwebs and special items."],
+			["Progress saves itself", "The game remembers every line, every move and every event on the map. To return, choose Continue in the main menu. If saving fails, the game will tell you."]
 		],
 		"close": "Got it",
 	}
@@ -53,10 +55,8 @@ func setup(locale: String) -> void:
 	size = Vector2i(360, 560)
 	exclusive = true
 	close_requested.connect(_close_guide)
-	var root := VBoxContainer.new()
+	var root := UI.window_column(self)
 	root.name = "RavenOnboardingRoot"
-	root.add_theme_constant_override("separation", 8)
-	add_child(root)
 	var scroll := ScrollContainer.new()
 	scroll.name = "RavenOnboardingScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -78,6 +78,8 @@ func setup(locale: String) -> void:
 		heading.name = "RavenOnboardingTopic%d" % index
 		heading.text = str(section[0])
 		heading.add_theme_font_size_override("font_size", 18)
+		heading.add_theme_color_override("font_color", Color("#f0d9a8"))
+		heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_content.add_child(heading)
 		var body := Label.new()
 		body.name = "RavenOnboardingBody%d" % index
@@ -95,7 +97,8 @@ func setup(locale: String) -> void:
 
 func open_centered() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
-	var target := Vector2i(mini(360, maxi(280, int(viewport_size.x) - 24)), mini(560, maxi(360, int(viewport_size.y) - 24)))
+	# The frame and the title bar are drawn outside the window size.
+	var target := Vector2i(mini(360, maxi(280, int(viewport_size.x) - 40)), mini(620, maxi(360, int(viewport_size.y) - 90)))
 	size = target
 	popup_centered(target)
 
