@@ -18,10 +18,10 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 # UPDS board surface: dark glass over the room, a thin grid and no colour behind
 # the items, so every item is told apart by its own silhouette and colour.
 const CELL_GAP := 3
-const CELL_FILL := Color("5a859940")
-const CELL_FILL_BLOCKED := Color("0b1530b0")
-const CELL_FILL_SELECTED := Color("fff2a866")
-const CELL_LINE := Color("dbe0be59")
+const CELL_FILL := Color("4a2f5a59")
+const CELL_FILL_BLOCKED := Color("120a1ab8")
+const CELL_FILL_SELECTED := Color("e3bd6a66")
+const CELL_LINE := Color("c9a86a4d")
 
 var game: RefCounted
 var skin: Dictionary = {}
@@ -352,7 +352,7 @@ func show_goal_rows(slot: Container) -> void:
 		var label := Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_color_override("font_color", Color("#214936"))
+		label.add_theme_color_override("font_color", Color("#4a1a2c"))
 		label.add_theme_font_size_override("font_size", 13)
 		row.add_child(label)
 		goal_labels.append(label)

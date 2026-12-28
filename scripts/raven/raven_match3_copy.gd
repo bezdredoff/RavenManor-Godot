@@ -3,9 +3,9 @@ extends RefCounted
 ## titles and goals. Presentation copy only: rules, targets and rewards stay in
 ## the level data and the reducer. Item names describe the tile art on screen.
 const TILE_NAMES := {
-	"ru": {"raven": "вороны", "key": "ключи", "rose": "розы", "candle": "свечи", "book": "книги", "cup": "чашки", "brooch": "броши", "quill": "перья"},
-	"be": {"raven": "крумкачы", "key": "ключы", "rose": "ружы", "candle": "свечкі", "book": "кнігі", "cup": "кубкі", "brooch": "брошкі", "quill": "пёры"},
-	"en": {"raven": "ravens", "key": "keys", "rose": "roses", "candle": "candles", "book": "books", "cup": "cups", "brooch": "brooches", "quill": "quills"},
+	"ru": {"raven": "летучие мыши", "key": "ключи", "rose": "розы", "candle": "свечи", "book": "свитки", "cup": "чашки", "brooch": "кристаллы", "quill": "перья"},
+	"be": {"raven": "кажаны", "key": "ключы", "rose": "ружы", "candle": "свечкі", "book": "скруткі", "cup": "кубкі", "brooch": "крышталі", "quill": "пёры"},
+	"en": {"raven": "bats", "key": "keys", "rose": "roses", "candle": "candles", "book": "scrolls", "cup": "cups", "brooch": "crystals", "quill": "quills"},
 }
 const SPECIAL_NAMES := {
 	"ru": {"flash-row": "убирает ряд", "flash-column": "убирает столбец", "evidence": "убирает клетки вокруг", "lead": "убирает крест и нужный предмет", "insight": "убирает все предметы одного вида"},
@@ -56,7 +56,7 @@ const BOARD := {
 		"help_title": "Как играть",
 		"help_intro": "Меняйте местами соседние предметы, чтобы собрать три или больше одинаковых. Можно провести пальцем или нажать на два предмета по очереди. Подсказка не тратит ход.",
 		"help_blockers": "Паутина держит предмет на месте. Соберите комбинацию рядом, чтобы её снять. Число показывает, сколько слоёв осталось.",
-		"help_specials": "За большие комбинации появляются особые предметы. Фонарь со стрелками убирает целый ряд или столбец, лупа убирает клетки вокруг, компас убирает крест и один нужный предмет, звезда убирает все предметы одного вида. Нажмите на такой предмет дважды или поменяйте его с соседним.",
+		"help_specials": "За большие комбинации появляются особые предметы. Золотая стрела с сапфиром убирает целый ряд или столбец, витражная роза убирает клетки вокруг, крест с рубином убирает крест и один нужный предмет, звезда убирает все предметы одного вида. Нажмите на такой предмет дважды или поменяйте его с соседним.",
 		"help_goal": "Предмет в золотой рамке нужно опустить до нижнего края поля. Цели и оставшиеся ходы показаны над полем. Если ходы закончатся, уровень можно начать заново.",
 		"help_close": "Понятно",
 		"motion_on": "Анимация: вкл.",
@@ -83,7 +83,7 @@ const BOARD := {
 		"help_title": "Як гуляць",
 		"help_intro": "Мяняйце месцамі суседнія прадметы, каб сабраць тры ці больш аднолькавых. Можна правесці пальцам або націснуць на два прадметы па чарзе. Падказка не траціць ход.",
 		"help_blockers": "Павуцінне трымае прадмет на месцы. Збярыце камбінацыю побач, каб яго зняць. Лік паказвае, колькі слаёў засталося.",
-		"help_specials": "За вялікія камбінацыі з'яўляюцца асаблівыя прадметы. Ліхтар са стрэлкамі прыбірае цэлы рад ці слупок, лупа прыбірае клеткі вакол, компас прыбірае крыж і адзін патрэбны прадмет, зорка прыбірае ўсе прадметы аднаго віду. Націсніце на такі прадмет двойчы або памяняйце яго з суседнім.",
+		"help_specials": "За вялікія камбінацыі з'яўляюцца асаблівыя прадметы. Залатая страла з сапфірам прыбірае цэлы рад ці слупок, вітражная ружа прыбірае клеткі вакол, крыж з рубінам прыбірае крыж і адзін патрэбны прадмет, зорка прыбірае ўсе прадметы аднаго віду. Націсніце на такі прадмет двойчы або памяняйце яго з суседнім.",
 		"help_goal": "Прадмет у залатой рамцы трэба апусціць да ніжняга краю поля. Мэты і рэшта хадоў паказаны над полем. Калі хады скончацца, узровень можна пачаць зноў.",
 		"help_close": "Зразумела",
 		"motion_on": "Анімацыя: укл.",
@@ -110,7 +110,7 @@ const BOARD := {
 		"help_title": "How to play",
 		"help_intro": "Swap neighbouring items to match three or more of a kind. Swipe an item, or tap two items one after the other. A hint does not cost a move.",
 		"help_blockers": "A cobweb holds an item in place. Make a match next to it to clear it. The number shows how many layers are left.",
-		"help_specials": "Bigger matches create special items. The lantern with arrows clears a whole row or column, the magnifier clears the cells around it, the compass clears a cross and one goal item, and the star clears every item of one kind. Tap a special item twice or swap it with a neighbour.",
+		"help_specials": "Bigger matches create special items. The gold arrow with a sapphire clears a whole row or column, the rose window clears the cells around it, the ruby cross clears a cross and one goal item, and the star clears every item of one kind. Tap a special item twice or swap it with a neighbour.",
 		"help_goal": "Bring an item in a gold frame down to the bottom edge. Goals and moves left are shown above the board. If you run out of moves, you can start the level again.",
 		"help_close": "Got it",
 		"motion_on": "Animation: on",

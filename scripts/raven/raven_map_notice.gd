@@ -3,6 +3,7 @@ extends Control
 ## already been saved, so closing it never changes campaign state.
 signal action_selected(action_id: String)
 
+const UI = preload("res://scripts/raven/raven_ui.gd")
 const CARD_WIDTH := 320.0
 const SIDE_MARGIN := 24.0
 
@@ -33,8 +34,12 @@ func setup(title: String, text: String, actions: Array) -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 14)
 	card.add_child(column)
-	column.add_child(_label("MapNoticeTitle", title, 20, Color("#5b2333")))
-	column.add_child(_label("MapNoticeText", text, 16, Color("#33262e")))
+	var heading := _label("MapNoticeTitle", title, 25, Color("#5b2333"))
+	heading.add_theme_font_override("font", UI.TITLE_FONT)
+	column.add_child(heading)
+	var message := _label("MapNoticeText", text, 19, Color("#33262e"))
+	message.add_theme_font_override("font", UI.STORY_FONT)
+	column.add_child(message)
 	for entry: Array in actions:
 		var button := Button.new()
 		button.name = "MapNotice_" + str(entry[0])

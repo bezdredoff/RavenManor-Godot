@@ -17,7 +17,7 @@ const COPY := {
 const COPY_SAVE_READ_FAILED := 21
 const COPY_SAVE_RECOVERED := 22
 const DISABLED_ACTION_ALPHA := 0.38
-const BACKDROP := "res://assets/raven/vn_backgrounds/entry/day_approachable.webp"
+const BACKDROP := "res://assets/raven/vn_backgrounds/entry/dusk_approachable.webp"
 const LOGO := "res://assets/raven/ui/brand/logo.svg"
 const CONTENT_WIDTH := 380.0
 const TAGLINE := {
@@ -57,11 +57,12 @@ func _ready() -> void:
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.texture = load(BACKDROP)
 	add_child(backdrop)
-	# UPDS menu: a light veil under the title that turns navy behind the buttons.
+	# UPDS menu order in the manor's own dusk: the painting glows between a dark
+	# sky behind the logo and a dark ground behind the buttons.
 	var veil := TextureRect.new()
 	var gradient := Gradient.new()
 	gradient.offsets = PackedFloat32Array([0.0, 0.42, 0.72, 1.0])
-	gradient.colors = PackedColorArray([Color("#fffdf8d9"), Color("#fffdf880"), Color("#1d254f99"), Color("#141a3cf0")])
+	gradient.colors = PackedColorArray([Color("#150b1fe0"), Color("#1c102659"), Color("#1c1026a6"), Color("#120819f5")])
 	var veil_texture := GradientTexture2D.new()
 	veil_texture.gradient = gradient
 	veil_texture.fill_to = Vector2(0.0, 1.0)
@@ -85,12 +86,15 @@ func _ready() -> void:
 	tagline.name = "Tagline"
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tagline.add_theme_color_override("font_color", Color("#29243d"))
+	tagline.add_theme_color_override("font_color", Color("#f0dfbd"))
+	tagline.add_theme_font_override("font", UI.STORY_FONT)
+	tagline.add_theme_color_override("font_outline_color", Color("#150b1f"))
+	tagline.add_theme_constant_override("outline_size", 5)
 	column.add_child(tagline)
 	medallions = HBoxContainer.new()
 	medallions.name = "Medallions"
 	medallions.alignment = BoxContainer.ALIGNMENT_CENTER
-	medallions.add_theme_constant_override("separation", -6)
+	medallions.add_theme_constant_override("separation", 8)
 	for character in ["evelyn", "ada", "rowan"]:
 		medallions.add_child(UI.portrait(character, 78.0))
 	column.add_child(medallions)
@@ -136,10 +140,10 @@ func _layout() -> void:
 	page.add_theme_constant_override("margin_top", 10 if compact else 34)
 	page.add_theme_constant_override("margin_bottom", 12 if compact else 28)
 	column.add_theme_constant_override("separation", 6 if compact else 9)
-	logo.custom_minimum_size.y = 84.0 if narrow else 140.0 if compact else 212.0
-	tagline.add_theme_font_size_override("font_size", 12 if narrow else 15)
+	logo.custom_minimum_size.y = 92.0 if narrow else 150.0 if compact else 218.0
+	tagline.add_theme_font_size_override("font_size", 14 if narrow else 19)
 	for picture: TextureRect in medallions.get_children():
-		picture.custom_minimum_size = Vector2.ONE * (48.0 if narrow else 58.0 if compact else 78.0)
+		picture.custom_minimum_size = Vector2(1.0, UI.PORTRAIT_RATIO) * (40.0 if narrow else 54.0 if compact else 76.0)
 	for button in action_buttons:
 		button.custom_minimum_size.y = 52.0
 
@@ -149,7 +153,7 @@ func _action_style(fill: Color, border: Color) -> StyleBoxFlat:
 	style.bg_color = fill
 	style.border_color = border
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(9)
+	style.set_corner_radius_all(4)
 	return style
 
 
@@ -160,16 +164,17 @@ func _add_action(action_name: String, copy_index: int, callback: Callable) -> Bu
 	var button := Button.new()
 	button.name = action_name
 	button.text = _tr(copy_index)
-	button.add_theme_font_size_override("font_size", 17)
-	# One rose primary action, cream for the rest.
+	button.add_theme_font_override("font", UI.TITLE_FONT)
+	button.add_theme_font_size_override("font_size", 23)
+	# One burgundy primary action, dark glass with a gilt line for the rest.
 	var primary := action_name == "NewGame"
-	var fill := Color("#d96279") if primary else Color("#fffdf8")
-	var border := Color("#f3a5b3") if primary else Color("#d8ced7")
+	var fill := Color("#7a1f38f2") if primary else Color("#1f122aeb")
+	var border := Color("#e3bd6a") if primary else Color("#a98550")
 	button.add_theme_stylebox_override("normal", _action_style(fill, border))
-	button.add_theme_stylebox_override("hover", _action_style(fill.lightened(0.12) if primary else Color("#ffeef0"), border))
+	button.add_theme_stylebox_override("hover", _action_style(fill.lightened(0.1), border))
 	button.add_theme_stylebox_override("pressed", _action_style(fill.darkened(0.12), border))
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
-		button.add_theme_color_override(state, Color.WHITE if primary else Color("#29243d"))
+		button.add_theme_color_override(state, Color("#fbeccb"))
 	button.pressed.connect(func() -> void: audio_runtime.play_effect("uiClick"))
 	button.pressed.connect(callback)
 	column.add_child(button)
@@ -296,9 +301,14 @@ func _show_settings() -> void:
 	settings_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.get_parent().add_child(settings_container)
 	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UI.ornate_frame("window", 10.0, 14.0))
 	settings_container.add_child(card)
 	card.add_child(settings_panel)
 	_settings_heading(_tr(2))
+	var title := settings_panel.get_child(0) as Label
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", UI.TITLE_FONT)
+	title.add_theme_font_size_override("font_size", 24)
 	var language := OptionButton.new()
 	for item in [["Русский", "ru"], ["Беларуская", "be"], ["English", "en"]]:
 		language.add_item(item[0])

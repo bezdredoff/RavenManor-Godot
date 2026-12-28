@@ -3,10 +3,11 @@ extends RefCounted
 ## project theme (assets/raven/ui/raven_theme.tres).
 const DIALOG_WIDTH := 330.0
 const SCREEN_MARGIN := 40.0
-const WINDOW_COLOR := Color("#142b4b")
-# UPDS pairs a serif for titles and story text with a plain face for controls.
-const TITLE_FONT := preload("res://assets/raven/ui/fonts/title_font.tres")
-const STORY_FONT := preload("res://assets/raven/ui/fonts/NotoSerif-wdth-wght.ttf")
+const PORTRAIT_RATIO := 256.0 / 208.0
+const WINDOW_COLOR := Color("#1c1026")
+# An elegant serif carries titles, an old-style one the story, a plain face the controls.
+const TITLE_FONT := preload("res://assets/raven/ui/fonts/Cormorant-Bold.ttf")
+const STORY_FONT := preload("res://assets/raven/ui/fonts/EBGaramond-Medium.ttf")
 const LAB_QUERY := "lab"
 
 
@@ -36,11 +37,21 @@ static func window_column(window: Window) -> VBoxContainer:
 	return column
 
 
-## The round character pictures used by the menu and the Match-3 comment card.
+## A frame with gilded corner ornament. It needs at least 110 px on each side.
+static func ornate_frame(kind: String, padding: float = 0.0, outset: float = 0.0) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = load("res://assets/raven/ui/frames/frame_%s.svg" % kind)
+	style.set_texture_margin_all(54.0)
+	style.set_content_margin_all(padding)
+	style.set_expand_margin_all(outset)
+	return style
+
+
+## The oval cameo portraits used by the menu and the Match-3 comment card.
 static func portrait(character: String, size: float) -> TextureRect:
 	var picture := TextureRect.new()
 	picture.texture = load("res://assets/raven/ui/portraits/%s.webp" % character)
-	picture.custom_minimum_size = Vector2(size, size)
+	picture.custom_minimum_size = Vector2(size, size * PORTRAIT_RATIO)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS

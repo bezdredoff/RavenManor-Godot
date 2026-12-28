@@ -103,10 +103,10 @@ func _build() -> void:
 
 	var heading := ColorRect.new()
 	heading.name = "VNHeadingBar"
-	heading.color = Color("#102744f2")
+	heading.color = Color("#1c1026e6")
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(heading)
-	chapter = _label(15, Color("f8e6bd"))
+	chapter = _label(21, Color("f3dca2"))
 	chapter.name = "VNSceneTitle"
 	chapter.add_theme_font_override("font", UI.TITLE_FONT)
 	chapter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -140,29 +140,25 @@ func _build() -> void:
 
 	dialogue_panel = Panel.new()
 	dialogue_panel.name = "VNDialoguePanel"
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("fbf3e0f5")
-	style.border_color = Color("d5b269")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
-	dialogue_panel.add_theme_stylebox_override("panel", style)
+	dialogue_panel.add_theme_stylebox_override("panel", UI.ornate_frame("parchment"))
 	add_child(dialogue_panel)
 
-	nameplate = _label(17, Color("ffffff"))
+	nameplate = _label(20, Color("f8e6bd"))
+	nameplate.add_theme_font_override("font", UI.TITLE_FONT)
 	nameplate.name = "VNSpeaker"
 	nameplate.clip_text = true
 	nameplate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nameplate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nameplate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var name_style := StyleBoxFlat.new()
-	name_style.bg_color = Color("274b80")
-	name_style.border_color = Color("e6cf98")
+	name_style.bg_color = Color("5a1a30")
+	name_style.border_color = Color("d3aa62")
 	name_style.set_border_width_all(1)
-	name_style.set_corner_radius_all(7)
+	name_style.set_corner_radius_all(4)
 	nameplate.add_theme_stylebox_override("normal", name_style)
 	dialogue_panel.add_child(nameplate)
 
-	dialogue = _label(18, Color("29243d"))
+	dialogue = _label(20, Color("2b1a26"))
 	dialogue.add_theme_font_override("font", UI.STORY_FONT)
 	dialogue.name = "VNDialogue"
 	dialogue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -171,13 +167,15 @@ func _build() -> void:
 
 	progress = _label(12, Color("665044"))
 	progress.name = "VNLineProgress"
+	# Centred, so the counter stays clear of the corner ornament.
+	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dialogue_panel.add_child(progress)
 	# UPDS _build_controls: independent bottom strip, outside the text panel.
 	controls_panel = Panel.new()
 	controls_panel.name = "VNControls"
 	var strip := StyleBoxFlat.new()
-	strip.bg_color = Color("f7ebc8")
-	strip.border_color = Color("d5b269")
+	strip.bg_color = Color("1c1026")
+	strip.border_color = Color("b08a50")
 	strip.border_width_top = 2
 	controls_panel.add_theme_stylebox_override("panel", strip)
 	add_child(controls_panel)

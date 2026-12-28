@@ -77,7 +77,8 @@ func setup(locale: String) -> void:
 		var heading := Label.new()
 		heading.name = "RavenOnboardingTopic%d" % index
 		heading.text = str(section[0])
-		heading.add_theme_font_size_override("font_size", 18)
+		heading.add_theme_font_override("font", UI.TITLE_FONT)
+		heading.add_theme_font_size_override("font_size", 23)
 		heading.add_theme_color_override("font_color", Color("#f0d9a8"))
 		heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_content.add_child(heading)

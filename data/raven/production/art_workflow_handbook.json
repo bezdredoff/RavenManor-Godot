@@ -19322,38 +19322,164 @@
     {
       "id": "RM-UI-PORTRAIT-EVELYN",
       "image": "assets/raven/ui/portraits/evelyn.webp",
-      "sha256": "7fd49429a4b3297de47f669870af1d67ffe312eaa87812101bfd393d1370bc8c",
+      "sha256": "47fd82419318490fd9b12ee3fa09c8f2e35c54eeee9c7a327235b07fad3e2bf5",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
-      "sourcePath": "assets/raven/characters/evelyn/base_amused.webp",
-      "reuseReason": "GAME-UI-01: round 224x224 crop of the existing character art on a flat colour with a cream ring; no generation. Pending owner review."
+      "sourcePath": "assets/raven/characters/evelyn/base_neutral.webp",
+      "reuseReason": "GAME-UI-01: crop of the existing character art in a drawn oval gilt frame; no generation. Pending owner review."
     },
     {
       "id": "RM-UI-PORTRAIT-ADA",
       "image": "assets/raven/ui/portraits/ada.webp",
-      "sha256": "3b85d648f61daa33f72db588a5ed31e910beee996e8eda65821c351d20aef536",
+      "sha256": "0c1403a3cca4d51cfc15aeae60167f8d81b2409b0889f71d538690505527c7e9",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
-      "sourcePath": "assets/raven/characters/ada/base_warm.webp",
-      "reuseReason": "GAME-UI-01: round 224x224 crop of the existing character art on a flat colour with a cream ring; no generation. Pending owner review."
+      "sourcePath": "assets/raven/characters/ada/base_neutral.webp",
+      "reuseReason": "GAME-UI-01: crop of the existing character art in a drawn oval gilt frame; no generation. Pending owner review."
     },
     {
       "id": "RM-UI-PORTRAIT-ROWAN",
       "image": "assets/raven/ui/portraits/rowan.webp",
-      "sha256": "bd9ab80a7668eebb8574d8e5e8473b1dffaeb2c1f2b9bd0f98581a7f1138e4e9",
+      "sha256": "70502d6442914b35ce84df962616e0ba60b5287a8443f1afc19f060d5ad3c05b",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
-      "sourcePath": "assets/raven/characters/rowan/base_friendly.webp",
-      "reuseReason": "GAME-UI-01: round 224x224 crop of the existing character art on a flat colour with a cream ring; no generation. Pending owner review."
+      "sourcePath": "assets/raven/characters/rowan/base_neutral.webp",
+      "reuseReason": "GAME-UI-01: crop of the existing character art in a drawn oval gilt frame; no generation. Pending owner review."
     },
     {
       "id": "RM-UI-APP-ICON",
       "image": "assets/raven/ui/brand/app_icon.png",
-      "sha256": "49702de6c41ed37ce0f850cfaa50f7c287db2277693e8d57d466252ddf90d335",
+      "sha256": "d0683a03c74533bc4820d3bfb604e3d4e43ede5b6dbace6bfb38c56bce67498c",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
-      "sourcePath": "assets/raven/characters/evelyn/base_amused.webp",
-      "reuseReason": "GAME-UI-01: 512x512 composition of existing Evelyn art, assets/raven/vn_backgrounds/entry/dusk_approachable.webp (brightened) and the new raven.svg and key.svg tiles; no generation. Pending owner review."
+      "sourcePath": "assets/raven/characters/evelyn/base_neutral.webp",
+      "reuseReason": "GAME-UI-01: composition of existing Evelyn art, assets/raven/vn_backgrounds/entry/dusk_approachable.webp, the painted key and a drawn gilt frame; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-RAVEN",
+      "image": "assets/raven/match3/gothic/raven.webp",
+      "sha256": "f3790f91f33a91ede3a06cadffa88a3680289e0104e21321f82fb2f9d2eb9f16",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/legacy_art/bat-v2.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-KEY",
+      "image": "assets/raven/match3/gothic/key.webp",
+      "sha256": "920f31304bdbb2ff3576f66ac400feb7c627eea1797dcb71aeb85decba6cb08d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/legacy_art/key-v2.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-ROSE",
+      "image": "assets/raven/match3/gothic/rose.webp",
+      "sha256": "3f0b743d2c9ce105aef2ec9743824aa900d3b988dc64cf4a297d5b2d072f5a3e",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/legacy_art/rose-v2.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-CANDLE",
+      "image": "assets/raven/match3/gothic/candle.webp",
+      "sha256": "65550b4fa6785c77f4bf3642d4dd0cc37fd43b8e23a429c7cda26c75451c3883",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/legacy_art/candle-v2.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-BOOK",
+      "image": "assets/raven/match3/gothic/book.webp",
+      "sha256": "082e38401471ac1cc6ab38f86f8c42458dffa94b618cf0b799283da03161a887",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/legacy_art/scroll-v2.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-BROOCH",
+      "image": "assets/raven/match3/gothic/brooch.webp",
+      "sha256": "436dd8086a94cd1b0aa09201dce3d30c3aa94746d5502fd2c1e3e35de089f38d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/legacy_art/crystal-v2.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-CUP",
+      "image": "assets/raven/match3/gothic/cup.webp",
+      "sha256": "9efb00f20780e7ba69e61f0bbb732253730292713c27288dd12e433e53eb8236",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/generated/cup-chatgpt-candidate-v1.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-QUILL",
+      "image": "assets/raven/match3/gothic/quill.webp",
+      "sha256": "59ce9b199177a60e094329e272291d1963de4f9c2d01e127b74ff7bab1e6b640",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/generated/quill-chatgpt-candidate-v1.png",
+      "reuseReason": "GAME-UI-01: enlarged, brightened copy with a rim for the dark board, recoloured from red to teal so it differs from the rose; the source is unchanged. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-SPECIAL-ROW",
+      "image": "assets/raven/match3/gothic/special_row.webp",
+      "sha256": "54cca9f13592851ec25e50e5382776012365771aee9c9db4a822b1495a1d6fa7",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/gothic/special_row.webp",
+      "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-SPECIAL-COLUMN",
+      "image": "assets/raven/match3/gothic/special_column.webp",
+      "sha256": "89b5f70e3cc8d502da0d7af8543cd7dbfa3dfeb1283c77f331695b0d69974729",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/gothic/special_column.webp",
+      "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-SPECIAL-AREA",
+      "image": "assets/raven/match3/gothic/special_area.webp",
+      "sha256": "9605e325324fd81547ffdf44dbd9dc10f1891284ef4296c02e8a192303ab72db",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/gothic/special_area.webp",
+      "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-SPECIAL-CROSS",
+      "image": "assets/raven/match3/gothic/special_cross.webp",
+      "sha256": "61a8e225adb95a91110a0fb8b384f7b103f88ab370cec647acf5066b9a0e16e1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/gothic/special_cross.webp",
+      "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-SPECIAL-STAR",
+      "image": "assets/raven/match3/gothic/special_star.webp",
+      "sha256": "487b26ae36882045353d22881db27d5ecc6be04a97374ba93e58bcaad5aa4baf",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/gothic/special_star.webp",
+      "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
+    },
+    {
+      "id": "RM-M3-GOTHIC-COBWEB",
+      "image": "assets/raven/match3/gothic/cobweb.webp",
+      "sha256": "7c8d0cc10815e30419b1e3b03b208ea572284b12e8b2169edceb4e7cc03a9300",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
+      "sourcePath": "assets/raven/match3/gothic/cobweb.webp",
+      "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
     }
   ]
 }

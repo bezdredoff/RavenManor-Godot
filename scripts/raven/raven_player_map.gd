@@ -156,7 +156,9 @@ func _build_hud() -> void:
 	var top_column := VBoxContainer.new()
 	top.add_child(top_column)
 	heading = Label.new()
-	heading.add_theme_font_size_override("font_size", 17)
+	heading.add_theme_font_override("font", UI.TITLE_FONT)
+	heading.add_theme_color_override("font_color", Color("#f3dca2"))
+	heading.add_theme_font_size_override("font_size", 21)
 	top_column.add_child(heading)
 	status = Label.new()
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -396,8 +398,8 @@ func _world_button(coords: Variant, caption: String, action: Callable, enabled: 
 
 func _target_style(state: String) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#b8475f") if state in ["hover", "pressed"] else Color("#102744e6")
-	style.border_color = Color("#56627a") if state == "disabled" else Color("#e0b95f")
+	style.bg_color = Color("#7a1f38") if state in ["hover", "pressed"] else Color("#1c1026e8")
+	style.border_color = Color("#6d6070") if state == "disabled" else Color("#c9a86a")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
 	style.content_margin_left = 10.0

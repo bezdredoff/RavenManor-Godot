@@ -4,15 +4,18 @@ extends RefCounted
 ## This creates only Control/layout nodes; Raven owns game/reward/save state.
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
-# The room being sorted stays visible and bright behind the board, as in UPDS.
+# Ink on the parchment cards.
+const INK := Color("#4a1a2c")
+# The room being sorted stays visible behind the board, as in UPDS, in the
+# manor's own evening light where such a painting exists.
 const ROOMS := "res://assets/raven/vn_backgrounds/%s.webp"
 const STORY_ROOMS := {
 	"RM-LVL-001": "bedroom/day_livable",
 	"RM-LVL-002": "bath_vignette/day_wet_unsafe",
 	"RM-LVL-003": "bath_vignette/day_wet_unsafe",
 }
-const OPTIONAL_ROOMS := ["hall/day_habitable", "kitchen/day_power_off", "library/day_usable",
-	"conservatory/day_partially_safe", "garden/day_unsafe_path", "bedroom/day_livable", "entry/day_approachable"]
+const OPTIONAL_ROOMS := ["hall/night_habitable", "kitchen/evening_partial_lighting", "library/evening_usable",
+	"conservatory/dusk_partially_safe", "garden/day_unsafe_path", "bedroom/night_livable", "entry/dusk_approachable"]
 const ICON_BACK = preload("res://assets/raven/ui/icons/back.svg")
 const ICON_HELP = preload("res://assets/raven/ui/icons/help.svg")
 const ICON_SETTINGS = preload("res://assets/raven/ui/icons/settings.svg")
@@ -87,12 +90,11 @@ static func build(host: Control, level: Dictionary, locale: String,
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	backdrop.self_modulate = Color(1.25, 1.25, 1.25)
 	surface.add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var wash := ColorRect.new()
 	wash.name = "UPDSMatch3BackdropWash"
-	wash.color = Color("#14204014")
+	wash.color = Color("#1a0f244d")
 	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	surface.add_child(wash)
 	wash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -108,7 +110,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var header := PanelContainer.new()
 	header.name = "UPDSMatch3Header"
 	header.custom_minimum_size.y = 60
-	var header_style := _panel(Color("#102744f5"), Color("#d5b269"), 0, 7)
+	var header_style := _panel(Color("#1c1026f5"), Color("#b08a50"), 0, 7)
 	header_style.set_corner_radius_all(0)
 	header_style.border_width_bottom = 2
 	header_style.content_margin_left = 9
@@ -130,8 +132,8 @@ static func build(host: Control, level: Dictionary, locale: String,
 	# campaignIndex is zero-based; the level list and players count from one.
 	# Story levels have no number, so they show the kind of work instead.
 	var short := "%s %02d" % [str(copy.level), int(level.campaignIndex) + 1] if level.has("campaignIndex") else str(copy.title)
-	_label(heading, "UPDSMatch3Level", short, 11, Color("#ffb36b"))
-	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 15, Color.WHITE).add_theme_font_override("font", UI.TITLE_FONT)
+	_label(heading, "UPDSMatch3Level", short, 11, Color("#c9a86a"))
+	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 20, Color("#f3dca2")).add_theme_font_override("font", UI.TITLE_FONT)
 	var actions := HBoxContainer.new()
 	actions.name = "UPDSMatch3HeaderActions"
 	actions.add_theme_constant_override("separation", 5)
@@ -170,28 +172,28 @@ static func build(host: Control, level: Dictionary, locale: String,
 	goal_card.name = "UPDSGoalCard"
 	goal_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	goal_card.custom_minimum_size.y = 66
-	goal_card.add_theme_stylebox_override("panel", _panel(Color("#ede7d9ef"), Color("#f7ebc8"), 3, 6))
+	goal_card.add_theme_stylebox_override("panel", _panel(Color("#efe2c6f2"), Color("#b08a50"), 2, 6))
 	hud.add_child(goal_card)
 	var goal_slot := VBoxContainer.new()
 	goal_slot.name = "UPDSGoalContent"
 	goal_slot.add_theme_constant_override("separation", 2)
 	goal_card.add_child(goal_slot)
-	_label(goal_slot, "UPDSGoalHeading", str(copy.goal), 10, Color("#214936"))
+	_label(goal_slot, "UPDSGoalHeading", str(copy.goal), 10, INK)
 	var stage_card := PanelContainer.new()
 	stage_card.name = "UPDSMovesCard"
 	stage_card.custom_minimum_size = Vector2(76, 66)
-	stage_card.add_theme_stylebox_override("panel", _panel(Color("#ede7d9ef"), Color("#f7ebc8"), 3, 6))
+	stage_card.add_theme_stylebox_override("panel", _panel(Color("#efe2c6f2"), Color("#b08a50"), 2, 6))
 	hud.add_child(stage_card)
 	var moves_slot := VBoxContainer.new()
 	moves_slot.name = "UPDSMovesContent"
 	moves_slot.alignment = BoxContainer.ALIGNMENT_CENTER
 	stage_card.add_child(moves_slot)
-	var moves_title := _label(moves_slot, "UPDSMovesHeading", str(copy.moves), 10, Color("#214936"))
+	var moves_title := _label(moves_slot, "UPDSMovesHeading", str(copy.moves), 10, INK)
 	moves_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	var board_card := PanelContainer.new()
 	board_card.name = "UPDSMatch3BoardFrame"
-	board_card.add_theme_stylebox_override("panel", _panel(Color("#071328b8"), Color("#f7ebc8"), 3, 3))
+	board_card.add_theme_stylebox_override("panel", _panel(Color("#140b1cd0"), Color("#c9a86a"), 2, 4))
 	column.add_child(board_card)
 	var board_slot := VBoxContainer.new()
 	board_slot.name = "UPDSMatch3BoardSlot"
@@ -201,7 +203,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var bark_card := PanelContainer.new()
 	bark_card.name = "UPDSMatch3Bark"
 	bark_card.custom_minimum_size.y = 54
-	bark_card.add_theme_stylebox_override("panel", _panel(Color("#ede7d9ef"), Color("#f7ebc8"), 3, 8))
+	bark_card.add_theme_stylebox_override("panel", _panel(Color("#efe2c6f2"), Color("#b08a50"), 2, 8))
 	column.add_child(bark_card)
 	# UPDS lets a character comment on the board; here Evelyn sorts the house.
 	var bark_row := HBoxContainer.new()
@@ -216,7 +218,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	bark_slot.alignment = BoxContainer.ALIGNMENT_CENTER
 	bark_slot.name = "UPDSMatch3BarkContent"
 	bark_row.add_child(bark_slot)
-	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 12, Color("#29243d"))
+	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 12, INK)
 	fiction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var feedback_slot := VBoxContainer.new()
 	feedback_slot.name = "UPDSMatch3Feedback"
@@ -249,13 +251,13 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	# Reparent the existing view controls rather than reimplementing hint,
 	# feedback, Help, retry or any UPDS game/session logic.
 	board.objective.reparent(slots.goal_slot)
-	board.objective.add_theme_color_override("font_color", Color("#214936"))
+	board.objective.add_theme_color_override("font_color", INK)
 	board.objective.add_theme_font_size_override("font_size", 12)
-	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 24, Color("#214936"))
+	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 24, INK)
 	board.moves_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	board.separate_hud = true
 	board.feedback.reparent(slots.feedback_slot)
-	board.feedback.add_theme_color_override("font_color", Color("#214936"))
+	board.feedback.add_theme_color_override("font_color", INK)
 	board.feedback.add_theme_font_size_override("font_size", 14)
 	board.help_button.reparent(slots.help_slot)
 	board.help_button.tooltip_text = str(slots.copy.help)

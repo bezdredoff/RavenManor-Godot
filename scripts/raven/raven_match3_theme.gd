@@ -2,28 +2,29 @@ extends RefCounted
 ## Raven skin over the original UPDS match rules. Words live in raven_match3_copy.gd.
 ## Five special kinds come from UPDS Match3Game, not new Raven gameplay.
 ## Colours of the clearing flash and of the letter fallback, close to each picture.
-const COLORS := {"raven": Color("5a55a0"), "key": Color("ffd95a"), "rose": Color("e8487a"), "candle": Color("fff6e0"), "book": Color("d9542b"), "cup": Color("3f6fd8"), "brooch": Color("8a44d8"), "quill": Color("25c2bd")}
+const COLORS := {"raven": Color("8a68b8"), "key": Color("c9973f"), "rose": Color("b01c3a"), "candle": Color("f3dca2"), "book": Color("c4a36a"), "cup": Color("efe2c6"), "brooch": Color("3f62e8"), "quill": Color("3fae9b")}
 const Copy = preload("res://scripts/raven/raven_match3_copy.gd")
-# ART-M3-01: Raven items drawn from scratch in the UPDS tile language: one bright
-# object per tile, dark outline, its own silhouette and colour. No UPDS art is copied.
-const BLOCKER_ICON = preload("res://assets/raven/match3/upds_style/cobweb.svg")
+# ART-M3-01: the painted gothic items of Raven Manor, enlarged and brightened
+# with a rim so they read on the dark board without coloured squares. Special
+# items are gilded ornaments with stained-glass gems.
+const BLOCKER_ICON = preload("res://assets/raven/match3/gothic/cobweb.webp")
 const DELIVER_ICON = preload("res://assets/raven/ui/icons/deliver.svg")
 const SPECIAL_ICONS := {
-	"flash-row": preload("res://assets/raven/match3/upds_style/special_row.svg"),
-	"flash-column": preload("res://assets/raven/match3/upds_style/special_column.svg"),
-	"evidence": preload("res://assets/raven/match3/upds_style/special_area.svg"),
-	"lead": preload("res://assets/raven/match3/upds_style/special_cross.svg"),
-	"insight": preload("res://assets/raven/match3/upds_style/special_star.svg"),
+	"flash-row": preload("res://assets/raven/match3/gothic/special_row.webp"),
+	"flash-column": preload("res://assets/raven/match3/gothic/special_column.webp"),
+	"evidence": preload("res://assets/raven/match3/gothic/special_area.webp"),
+	"lead": preload("res://assets/raven/match3/gothic/special_cross.webp"),
+	"insight": preload("res://assets/raven/match3/gothic/special_star.webp"),
 }
 const TILE_IMAGES := {
-	"raven": preload("res://assets/raven/match3/upds_style/raven.svg"),
-	"key": preload("res://assets/raven/match3/upds_style/key.svg"),
-	"rose": preload("res://assets/raven/match3/upds_style/rose.svg"),
-	"candle": preload("res://assets/raven/match3/upds_style/candle.svg"),
-	"book": preload("res://assets/raven/match3/upds_style/book.svg"),
-	"cup": preload("res://assets/raven/match3/upds_style/cup.svg"),
-	"brooch": preload("res://assets/raven/match3/upds_style/brooch.svg"),
-	"quill": preload("res://assets/raven/match3/upds_style/quill.svg"),
+	"raven": preload("res://assets/raven/match3/gothic/raven.webp"),
+	"key": preload("res://assets/raven/match3/gothic/key.webp"),
+	"rose": preload("res://assets/raven/match3/gothic/rose.webp"),
+	"candle": preload("res://assets/raven/match3/gothic/candle.webp"),
+	"book": preload("res://assets/raven/match3/gothic/book.webp"),
+	"cup": preload("res://assets/raven/match3/gothic/cup.webp"),
+	"brooch": preload("res://assets/raven/match3/gothic/brooch.webp"),
+	"quill": preload("res://assets/raven/match3/gothic/quill.webp"),
 }
 
 ## Skin for one board. The level is used for its localized goal lines.

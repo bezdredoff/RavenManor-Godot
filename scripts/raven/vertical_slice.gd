@@ -141,7 +141,8 @@ func _build_shell() -> void:
 	UI.set_icon(shell_back, ICON_BACK)
 	shell_back.pressed.connect(_leave_optional_campaign)
 	header.add_child(shell_back)
-	shell_title = _label(QA_TITLE, 20, Color("f0d9a8"))
+	shell_title = _label(QA_TITLE, 24, Color("f3dca2"))
+	shell_title.add_theme_font_override("font", UI.TITLE_FONT)
 	shell_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	shell_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shell_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
