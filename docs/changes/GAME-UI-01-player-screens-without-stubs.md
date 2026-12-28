@@ -19,14 +19,14 @@ Status impact: GAME-UI-01 evidence only; status, priority and approval are uncha
 
 ## How it works now
 
-- `assets/raven/ui/raven_theme.tres` is the project theme. Icons are plain SVG files in `assets/raven/ui/icons/`, written for this change. No character, environment or tile art was added or replaced.
-- `raven_match3_copy.gd` holds Match-3 words. Item names describe the art on screen, for example "scrolls" for the tile id `book`. Tile ids, targets and rewards are untouched.
+- `assets/raven/ui/raven_theme.tres` is the project theme. Icons are plain SVG files in `assets/raven/ui/icons/`, written for this change. Tile art, the logo and the UPDS colours came later, see `GAME-UI-01-upds-style.md`.
+- `raven_match3_copy.gd` holds Match-3 words. Item names describe the art on screen, for example "brooches" for the tile id `brooch`. Tile ids, targets and rewards are untouched.
 - `raven_ui.gd::lab_enabled` shows Prototype Lab in debug builds and on the Web page opened with `?lab`. This narrows the earlier "one tap from the menu" scope for players and needs owner confirmation.
 - The slice keeps its QA tools when it is opened from Prototype Lab.
 
 ## Reuse decision
 
-UPDS board rules, motion, paging and dialogs are reused unchanged. Theme, icons and copy are Raven-specific. `UPDS-godot` was not accessible in this session, so a donor comparison is NOT_DONE.
+UPDS board rules, motion, paging and dialogs are reused unchanged. Theme, icons and copy are Raven-specific. The visual comparison with UPDS is in `GAME-UI-01-upds-style.md`.
 
 ## Save and migration
 

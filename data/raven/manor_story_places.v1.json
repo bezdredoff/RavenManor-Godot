@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "kind": "raven-story-places",
+  "provenance": {
+    "taskId": "MAP-PLACE-01",
+    "ownerRequest": "2026-12-28: \"добавить место для вещей\"",
+    "positionReview": "PENDING_OWNER_REVIEW",
+    "note": "Adds places to the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
+  },
+  "basePlanSha256": "f9c7ee86fa5e819cc3cfb1e1415537ee38c952b80d2c3b611e2346d9525d171a",
+  "anchors": [
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-001",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        464
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-002",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        456
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-003",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        448
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-004",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        440
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-005",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        432
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-006",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        424
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-007",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        416
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-008",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        408
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-009",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        400
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-010",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        392
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-011",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        384
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-012",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        376
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-KEEPSAKE-STEP-013",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        368
+      ],
+      "kind": "waypoint"
+    },
+    {
+      "id": "RM-NAV-HS-004",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        536,
+        360
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-004"
+    }
+  ],
+  "edges": [
+    {
+      "from": "RM-NAV-HS-002",
+      "to": "RM-NAV-KEEPSAKE-STEP-001"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-001",
+      "to": "RM-NAV-KEEPSAKE-STEP-002"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-002",
+      "to": "RM-NAV-KEEPSAKE-STEP-003"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-003",
+      "to": "RM-NAV-KEEPSAKE-STEP-004"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-004",
+      "to": "RM-NAV-KEEPSAKE-STEP-005"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-005",
+      "to": "RM-NAV-KEEPSAKE-STEP-006"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-006",
+      "to": "RM-NAV-KEEPSAKE-STEP-007"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-007",
+      "to": "RM-NAV-KEEPSAKE-STEP-008"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-008",
+      "to": "RM-NAV-KEEPSAKE-STEP-009"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-009",
+      "to": "RM-NAV-KEEPSAKE-STEP-010"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-010",
+      "to": "RM-NAV-KEEPSAKE-STEP-011"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-011",
+      "to": "RM-NAV-KEEPSAKE-STEP-012"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-012",
+      "to": "RM-NAV-KEEPSAKE-STEP-013"
+    },
+    {
+      "from": "RM-NAV-KEEPSAKE-STEP-013",
+      "to": "RM-NAV-HS-004"
+    }
+  ],
+  "noGoPolygons": [
+    {
+      "id": "MAP-PLACE-01-CHILD-TRUNK",
+      "roomId": "RM-ROOM-BEDROOM",
+      "pointsPx": [
+        [
+          421,
+          210
+        ],
+        [
+          465,
+          210
+        ],
+        [
+          465,
+          238
+        ],
+        [
+          421,
+          238
+        ]
+      ],
+      "visualCue": "Trunk with childhood things"
+    }
+  ],
+  "props": [
+    {
+      "id": "PROP-CHILD-TRUNK",
+      "roomId": "RM-ROOM-BEDROOM",
+      "hotspotId": "RM-HS-004",
+      "clueId": "RM-CLUE-01-CHILDHOOD-OBJECT",
+      "worldRect": [
+        549,
+        334,
+        46,
+        33
+      ],
+      "closedTexture": "res://assets/raven/map/props/child_trunk_closed.svg",
+      "openTexture": "res://assets/raven/map/props/child_trunk_open.svg"
+    }
+  ]
+}

@@ -17,12 +17,23 @@ const COPY := {
 const COPY_SAVE_READ_FAILED := 21
 const COPY_SAVE_RECOVERED := 22
 const DISABLED_ACTION_ALPHA := 0.38
-const BACKDROP := "res://assets/raven/vn_backgrounds/road/dusk_mist.webp"
+const BACKDROP := "res://assets/raven/vn_backgrounds/entry/day_approachable.webp"
+const LOGO := "res://assets/raven/ui/brand/logo.svg"
+const CONTENT_WIDTH := 380.0
+const TAGLINE := {
+	"ru": "Визуальная новелла и «три в ряд»",
+	"be": "Візуальная навела і «тры ў рад»",
+	"en": "A visual novel with match-3 puzzles",
+}
 const CAMPAIGN_ROUTE_META := "raven_open_match3_campaign_from_main_menu"
 var store := Store.new()
 var prefs := Preferences.new()
 var audio_runtime: Variant
 var column: VBoxContainer
+var page: MarginContainer
+var logo: TextureRect
+var tagline: Label
+var medallions: HBoxContainer
 var message: Label
 var save_status: Label
 var save_report := {"status": "fresh", "detail": "not-loaded"}
@@ -46,31 +57,46 @@ func _ready() -> void:
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.texture = load(BACKDROP)
 	add_child(backdrop)
-	var shade := ColorRect.new()
-	shade.color = Color("#180f22c9")
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 24)
-	add_child(margin)
-	var center := CenterContainer.new()
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_child(center)
+	# UPDS menu: a light veil under the title that turns navy behind the buttons.
+	var veil := TextureRect.new()
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.42, 0.72, 1.0])
+	gradient.colors = PackedColorArray([Color("#fffdf8d9"), Color("#fffdf880"), Color("#1d254f99"), Color("#141a3cf0")])
+	var veil_texture := GradientTexture2D.new()
+	veil_texture.gradient = gradient
+	veil_texture.fill_to = Vector2(0.0, 1.0)
+	veil.texture = veil_texture
+	veil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(veil)
+	page = MarginContainer.new()
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(page)
 	column = VBoxContainer.new()
-	column.custom_minimum_size = Vector2(270, 0)
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 14)
-	center.add_child(column)
-	var heading := Label.new()
-	heading.text = "RAVEN MANOR"
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_size_override("font_size", 34)
-	heading.add_theme_color_override("font_color", Color("#f0d9a8"))
-	column.add_child(heading)
-	var rule := HSeparator.new()
-	column.add_child(rule)
+	page.add_child(column)
+	logo = TextureRect.new()
+	logo.name = "Logo"
+	logo.texture = load(LOGO)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	column.add_child(logo)
+	tagline = Label.new()
+	tagline.name = "Tagline"
+	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tagline.add_theme_color_override("font_color", Color("#29243d"))
+	column.add_child(tagline)
+	medallions = HBoxContainer.new()
+	medallions.name = "Medallions"
+	medallions.alignment = BoxContainer.ALIGNMENT_CENTER
+	medallions.add_theme_constant_override("separation", -6)
+	for character in ["evelyn", "ada", "rowan"]:
+		medallions.add_child(UI.portrait(character, 78.0))
+	column.add_child(medallions)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(spacer)
 	_add_action("NewGame", 0, _new_game)
 	continue_button = _add_action("Continue", 1, _continue_game)
 	_add_action("Match3Levels", 19, _open_match3_levels)
@@ -80,7 +106,7 @@ func _ready() -> void:
 	message = Label.new()
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	message.add_theme_color_override("font_color", Color("#e5c59b"))
+	message.add_theme_color_override("font_color", Color("#ffe6c2"))
 	column.add_child(message)
 	# UPDS main_menu.gd keeps a persistent save-status line below the actions.
 	save_status = Label.new()
@@ -88,14 +114,43 @@ func _ready() -> void:
 	save_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	save_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	save_status.add_theme_font_size_override("font_size", 13)
-	save_status.add_theme_color_override("font_color", Color("#c9a86a"))
+	save_status.add_theme_color_override("font_color", Color("#ffe6c2"))
 	save_status.visible = false
 	column.add_child(save_status)
 	confirm = ConfirmationDialog.new()
 	add_child(confirm)
 	confirm.confirmed.connect(_reset_and_start)
 	prefs.locale_changed.connect(func(_locale): _refresh())
+	resized.connect(_layout)
+	_layout()
 	_refresh()
+
+## Same three steps as the UPDS menu: phone, short phone and narrow phone.
+func _layout() -> void:
+	var narrow := size.x <= 340.0
+	var compact := size.y <= 760.0
+	var side := maxi(18 if narrow else 28, int((size.x - CONTENT_WIDTH) * 0.5))
+	for edge in ["left", "right"]:
+		page.add_theme_constant_override("margin_" + edge, side)
+	page.add_theme_constant_override("margin_top", 10 if compact else 34)
+	page.add_theme_constant_override("margin_bottom", 12 if compact else 28)
+	column.add_theme_constant_override("separation", 6 if compact else 9)
+	logo.custom_minimum_size.y = 84.0 if narrow else 140.0 if compact else 212.0
+	tagline.add_theme_font_size_override("font_size", 12 if narrow else 15)
+	for picture: TextureRect in medallions.get_children():
+		picture.custom_minimum_size = Vector2.ONE * (48.0 if narrow else 58.0 if compact else 78.0)
+	for button in action_buttons:
+		button.custom_minimum_size.y = 52.0
+
+
+func _action_style(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(9)
+	return style
+
 
 func _tr(index: int) -> String:
 	return COPY.get(prefs.locale, COPY["ru"])[index]
@@ -104,8 +159,16 @@ func _add_action(action_name: String, copy_index: int, callback: Callable) -> Bu
 	var button := Button.new()
 	button.name = action_name
 	button.text = _tr(copy_index)
-	button.custom_minimum_size.y = 52
-	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_font_size_override("font_size", 17)
+	# One rose primary action, cream for the rest.
+	var primary := action_name == "NewGame"
+	var fill := Color("#d96279") if primary else Color("#fffdf8")
+	var border := Color("#f3a5b3") if primary else Color("#d8ced7")
+	button.add_theme_stylebox_override("normal", _action_style(fill, border))
+	button.add_theme_stylebox_override("hover", _action_style(fill.lightened(0.12) if primary else Color("#ffeef0"), border))
+	button.add_theme_stylebox_override("pressed", _action_style(fill.darkened(0.12), border))
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+		button.add_theme_color_override(state, Color.WHITE if primary else Color("#29243d"))
 	button.pressed.connect(func() -> void: audio_runtime.play_effect("uiClick"))
 	button.pressed.connect(callback)
 	column.add_child(button)
@@ -132,6 +195,7 @@ func _save_is_unknown() -> bool:
 	return str(save_report.get("detail", "")) == "storage-read-failed" or str(save_report.get("status", "")) == "recovered-corrupt"
 
 func _refresh() -> void:
+	tagline.text = str(TAGLINE.get(prefs.locale, TAGLINE.ru))
 	for index in action_buttons.size():
 		action_buttons[index].text = _tr(action_copy_indices[index])
 	continue_button.disabled = not _has_progress()
@@ -230,7 +294,9 @@ func _show_settings() -> void:
 	settings_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	settings_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.get_parent().add_child(settings_container)
-	settings_container.add_child(settings_panel)
+	var card := PanelContainer.new()
+	settings_container.add_child(card)
+	card.add_child(settings_panel)
 	_settings_heading(_tr(2))
 	var language := OptionButton.new()
 	for item in [["Русский", "ru"], ["Беларуская", "be"], ["English", "en"]]:

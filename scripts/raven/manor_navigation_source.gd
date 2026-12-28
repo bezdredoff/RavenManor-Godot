@@ -14,6 +14,9 @@ const Preview = preload("res://addons/room_builder_routes/route_preview_source.g
 const RavenIds = preload("res://scripts/raven/raven_ids.gd")
 const WORLD_PLAN = preload("res://data/raven/manor_greybox_graph.json")
 const PRODUCTION_CANDIDATE = preload("res://data/raven/manor_production_candidate.v1.json")
+## Places added on top of the signed plan; see data/raven/manor_story_places.v1.json.
+const STORY_PLACES = preload("res://data/raven/manor_story_places.v1.json")
+const PRODUCTION_CANDIDATE_PATH := "res://data/raven/manor_production_candidate.v1.json"
 const ACCEPTANCE = preload("res://data/raven/manor_production_acceptance.v1.json")
 # Separate integration switch: editing candidate approval flags cannot select it.
 const PRODUCTION_ACTIVATION_ENABLED := true
@@ -51,7 +54,9 @@ static func _resolve_production(request: Dictionary) -> Dictionary:
 	if not request.has("worldPlan") and PRODUCTION_ACTIVATION_ENABLED:
 		if not _acceptance_receipt_matches():
 			return _unavailable(mode, "production-acceptance-receipt-missing", ["owner-rendered-geometry-review-required"])
-		selected = PRODUCTION_CANDIDATE.data
+		selected = with_story_places(PRODUCTION_CANDIDATE.data, STORY_PLACES.data)
+		if selected.is_empty():
+			return _unavailable(mode, "story-places-base-mismatch", ["story-places-need-rebase"])
 	var graph_data: Variant = request.get("worldPlan", selected)
 	if not graph_data is Dictionary:
 		return _invalid_request_result(mode, "world-plan-must-be-dictionary")
@@ -109,6 +114,22 @@ static func _resolve_production(request: Dictionary) -> Dictionary:
 		"edgeCount": plan.get("edges", []).size(),
 	}
 	return result
+
+
+## The signed plan stays byte-identical. Added places name the exact plan they
+## were measured on, and the merged result must pass the same physical checks.
+static func with_story_places(base: Dictionary, places: Dictionary) -> Dictionary:
+	if str(places.get("basePlanSha256", "")) != FileAccess.get_sha256(PRODUCTION_CANDIDATE_PATH):
+		return {}
+	var merged := base.duplicate(true)
+	merged.anchors.append_array(places.get("anchors", []).duplicate(true))
+	merged.edges.append_array(places.get("edges", []).duplicate(true))
+	merged.physicalConstraints.noGoPolygons.append_array(places.get("noGoPolygons", []).duplicate(true))
+	return merged
+
+
+static func story_props() -> Array:
+	return STORY_PLACES.data.get("props", [])
 
 
 ## QA: explicit opt-in, DRAFT_ONLY, image-pixel, TEST_ONLY handoffs. The saved

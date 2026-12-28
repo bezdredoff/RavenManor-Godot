@@ -16,7 +16,7 @@ Status impact: GAME-LOOP-01 evidence only; status, priority and approval are unc
 ## How it works now
 
 - `raven_slice_director.gd` lists `MAP_ACTION_STEPS`. In the normal game only the map completes them, after a confirmed physical arrival and one atomic save, through the existing `raven_hotspot_gameplay_bridge.gd` and reducer events. The Prototype Lab flow keeps its QA screen.
-- `RM-HS-003` uses its existing corridor anchor. The signed world plan has no `RM-HS-004` anchor, so `PRODUCTION_STORY_BINDINGS` in `raven_gameplay_host.gd` inspects the object from the approved bedroom work point `RM-HS-002`. The plan and its SHA receipt are untouched. If a dedicated anchor is approved later, remove that binding.
+- `RM-HS-003` uses its existing corridor anchor. `RM-HS-004` has its own place by the bedroom window: a trunk and 14 steps from the bedroom work point, in `data/raven/manor_story_places.v1.json` (see `GAME-UI-01-upds-style.md`). The signed world plan is unchanged.
 - `raven_player_map.gd::_layout_targets` keeps every target between the two HUD panels and apart from the others.
 - `raven_map_guidance.gd` holds the RU/BE/EN objective and card copy. `raven_map_notice.gd` draws the card. Cards appear after the save, so closing the game on one loses nothing.
 

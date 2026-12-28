@@ -15,6 +15,14 @@ const MotionScene = preload("res://scenes/match3_tile_motion_layer.tscn")
 const FrameVisuals = preload("res://scripts/match3/match3_frame_visuals.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
+# UPDS board surface: dark glass over the room, a thin grid and no colour behind
+# the items, so every item is told apart by its own silhouette and colour.
+const CELL_GAP := 3
+const CELL_FILL := Color("5a859940")
+const CELL_FILL_BLOCKED := Color("0b1530b0")
+const CELL_FILL_SELECTED := Color("fff2a866")
+const CELL_LINE := Color("dbe0be59")
+
 var game: RefCounted
 var skin: Dictionary = {}
 var board_area: Control
@@ -104,21 +112,11 @@ func _build() -> void:
 	board_area.size = extent
 	board_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(board_area)
-	var board_surface := TextureRect.new()
-	board_surface.name = "RavenBoardSurface"
-	board_surface.texture = load("res://assets/raven/match3/legacy_art/board-surface-v2.png")
-	board_surface.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	board_surface.stretch_mode = TextureRect.STRETCH_SCALE
-	board_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	board_surface.modulate = Color(1.0, 1.0, 1.0, 0.48)
-	board_area.add_child(board_surface)
-	board_surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
 	grid = GridContainer.new()
 	grid.name = "BoardGrid"
 	grid.columns = cols
-	grid.add_theme_constant_override("h_separation", 3)
-	grid.add_theme_constant_override("v_separation", 3)
+	grid.add_theme_constant_override("h_separation", CELL_GAP)
+	grid.add_theme_constant_override("v_separation", CELL_GAP)
 	grid.size = extent
 	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board_area.add_child(grid)
@@ -129,8 +127,10 @@ func _build() -> void:
 		cell.custom_minimum_size = Vector2(_cell_size, _cell_size)
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color("263044")
-		style.set_corner_radius_all(7)
+		style.bg_color = CELL_FILL
+		style.border_color = CELL_LINE
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(3)
 		cell.add_theme_stylebox_override("normal", style)
 		cell.add_theme_stylebox_override("hover", style)
 		cell.add_theme_stylebox_override("pressed", style)
@@ -160,13 +160,13 @@ func _build() -> void:
 		tile_image.visible = false
 		stack.add_child(tile_image)
 		tile_image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		tile_image.offset_left = 3
-		tile_image.offset_top = 3
-		tile_image.offset_right = -3
-		tile_image.offset_bottom = -3
+		tile_image.offset_left = 1
+		tile_image.offset_top = 1
+		tile_image.offset_right = -1
+		tile_image.offset_bottom = -1
 		# Drawn icons, anchored in fractions so they scale with the cell.
-		_add_tile_icon(stack, "BlockerIcon", Rect2(0.0, 0.0, 1.0, 1.0)).modulate.a = 0.62
-		_add_tile_icon(stack, "SpecialBadge", Rect2(0.46, 0.46, 0.52, 0.52))
+		_add_tile_icon(stack, "BlockerIcon", Rect2(0.0, 0.0, 1.0, 1.0)).modulate.a = 0.75
+		_add_tile_icon(stack, "SpecialBadge", Rect2(0.0, 0.0, 1.0, 1.0))
 		_add_tile_icon(stack, "DeliverBadge", Rect2(0.60, 0.58, 0.38, 0.38))
 		var blocker_badge := Label.new()
 		blocker_badge.name = "BlockerBadge"
@@ -345,8 +345,6 @@ func show_goal_rows(slot: Container) -> void:
 			icon.custom_minimum_size = Vector2(22, 22)
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			if texture == skin.get("blocker_icon"):
-				icon.modulate = Color("#214936")
 			row.add_child(icon)
 		var label := Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -823,7 +821,6 @@ func _paint_live() -> void:
 
 
 func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: Array) -> void:
-	var colors: Dictionary = skin.get("colors", {})
 	var tile_images: Dictionary = skin.get("tile_images", {})
 	var tile_names: Dictionary = skin.get("tile_names", {})
 	for i in cells.size():
@@ -852,10 +849,13 @@ func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: A
 		tile_image.visible = tile_image.texture != null
 		# Text is only the fallback for a skin without art for this item.
 		glyph.text = str(tile_names.get(item, item)).left(1).to_upper()
-		glyph.visible = not tile_image.visible
+		glyph.visible = tile_image.texture == null
 		var special_badge := stack.get_node("SpecialBadge") as TextureRect
 		special_badge.texture = skin.get("special_icons", {}).get(special) as Texture2D
 		special_badge.visible = not special.is_empty()
+		# As on the UPDS board, a special item replaces the tile picture.
+		if special_badge.texture != null:
+			tile_image.hide()
 		var deliver_badge := stack.get_node("DeliverBadge") as TextureRect
 		deliver_badge.texture = skin.get("deliver_icon") as Texture2D
 		deliver_badge.visible = not ingredient.is_empty()
@@ -876,10 +876,10 @@ func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: A
 			selectable = game._is_active(i) and (not tile.is_empty() or blocker_layers > 0)
 		cell.disabled = not selectable or str(game.state) != "playing"
 		var style := (cell.get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
-		style.bg_color = colors.get(tile, Color("344054"))
+		style.bg_color = CELL_FILL
 		cell.set_meta("deliver", not ingredient.is_empty())
 		if blocker_layers > 0:
-			style.bg_color = style.bg_color.darkened(0.35)
+			style.bg_color = CELL_FILL_BLOCKED
 			style.border_color = Color("d5aa79")
 			style.set_border_width_all(2)
 		cell.add_theme_stylebox_override("disabled", style)
@@ -902,8 +902,8 @@ func _paint_selection() -> void:
 		style.shadow_offset = Vector2.ZERO
 		if selected:
 			style.border_color = Color("f5e8c8")
-			style.set_border_width_all(5)
-			style.bg_color = style.bg_color.lightened(0.30)
+			style.set_border_width_all(4)
+			style.bg_color = CELL_FILL_SELECTED
 		elif hinted:
 			style.border_color = Color("7ddfd8")
 			style.set_border_width_all(3)
@@ -911,8 +911,8 @@ func _paint_selection() -> void:
 			style.shadow_size = 15
 		else:
 			var deliver: bool = cells[i].get_meta("deliver", false)
-			style.border_color = Color("d5aa79") if blocked else Color("f0c969") if deliver else Color.TRANSPARENT
-			style.set_border_width_all(2 if blocked else 3 if deliver else 0)
+			style.border_color = Color("d5aa79") if blocked else Color("f0c969") if deliver else CELL_LINE
+			style.set_border_width_all(2 if blocked else 3 if deliver else 1)
 		cells[i].add_theme_stylebox_override("normal", style)
 		cells[i].add_theme_stylebox_override("hover", style)
 		cells[i].add_theme_stylebox_override("pressed", style)

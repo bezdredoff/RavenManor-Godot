@@ -3,6 +3,7 @@ extends SceneTree
 ## in RU/BE/EN. The map is closed and reopened on every step, as Continue does,
 ## and each step must leave the player an action that moves the story on.
 const Map = preload("res://scripts/raven/raven_player_map.gd")
+const Source = preload("res://scripts/raven/manor_navigation_source.gd")
 const Host = preload("res://scripts/raven/raven_gameplay_host.gd")
 const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
@@ -28,8 +29,17 @@ func _run() -> void:
 		root.size = VIEWPORTS[locale]
 		root.content_scale_size = root.size
 		await _play_chapter(locale)
+	var stale: Dictionary = Source.STORY_PLACES.data.duplicate(true)
+	stale.basePlanSha256 = "0"
+	assert(Source.with_story_places(Source.PRODUCTION_CANDIDATE.data, stale).is_empty(), "Places measured on another plan must be refused")
+	var plan: Dictionary = Source.with_story_places(Source.PRODUCTION_CANDIDATE.data, Source.STORY_PLACES.data)
+	assert(Source.validate_calibrated_plan(plan).is_empty() and Source.PRODUCTION_CANDIDATE.data.anchors.size() == 119)
 	print("Chapter I map flow, Continue on every step and ending smoke passed")
 	quit()
+
+
+func _trunk() -> String:
+	return (map.get_node("StoryProps/PROP-CHILD-TRUNK") as Sprite2D).texture.resource_path
 
 
 func _play_chapter(locale: String) -> void:
@@ -92,7 +102,10 @@ func _play_chapter(locale: String) -> void:
 	_expect("clue", locale)
 	_enter_bedroom()
 	await _assert_targets_reachable()
+	assert(_trunk().ends_with("child_trunk_closed.svg"), "The trunk is shut until it is searched")
 	_tap("RM-HS-004", locale)
+	assert(map.host.navigation.controller.confirmed_anchor() == "RM-NAV-HS-004", "Evelyn walks to the trunk itself, not to the bedroom work point")
+	assert(_trunk().ends_with("child_trunk_open.svg"), "The searched trunk stays open")
 	assert(_saved().recordedClues == ["RM-CLUE-01-CHILDHOOD-OBJECT"])
 	assert(not is_instance_valid(map.overlay), "The night scene waits for the keepsake card")
 	_close_notice("RM-HS-004", locale)

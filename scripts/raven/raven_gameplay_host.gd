@@ -22,10 +22,6 @@ signal story_action_ready(result: Dictionary)
 signal save_refused(reason: String)
 
 const FOOT_TOLERANCE := 0.25
-## The approved world plan has no separate RM-HS-004 anchor. The childhood
-## object is inspected from the approved bedroom work point instead of adding
-## an unreviewed footpoint to the signed plan.
-const PRODUCTION_STORY_BINDINGS := {"RM-HS-004": "RM-HS-002"}
 
 var store: RefCounted
 var state: Dictionary = {}
@@ -99,7 +95,7 @@ func configure(request: Dictionary) -> Dictionary:
 		navigation = null
 		source = {}
 		return _error("map-harness:" + reason)
-	_story_bindings = request.get("qaStoryHotspots", {}).duplicate(true) if source.draftOnly else PRODUCTION_STORY_BINDINGS.duplicate()
+	_story_bindings = request.get("qaStoryHotspots", {}).duplicate(true) if source.draftOnly else {}
 	_transition_doors = request.get("qaTransitionDoors", {}).duplicate(true) if source.draftOnly else {}
 	_pending_story = ""
 	_pending_map_hotspot = ""

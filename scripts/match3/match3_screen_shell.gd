@@ -2,8 +2,17 @@ extends RefCounted
 ## UPDS-derived presentation adapter for Raven Match-3.
 ## Donor: UPDS-godot@3deed628 / match3_screen.gd blob 76b42df3.
 ## This creates only Control/layout nodes; Raven owns game/reward/save state.
+const UI = preload("res://scripts/raven/raven_ui.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
-const BACKDROP = preload("res://assets/raven/vn_backgrounds/hall/evening_dusty.webp")
+# The room being sorted stays visible and bright behind the board, as in UPDS.
+const ROOMS := "res://assets/raven/vn_backgrounds/%s.webp"
+const STORY_ROOMS := {
+	"RM-LVL-001": "bedroom/day_livable",
+	"RM-LVL-002": "bath_vignette/day_wet_unsafe",
+	"RM-LVL-003": "bath_vignette/day_wet_unsafe",
+}
+const OPTIONAL_ROOMS := ["hall/day_habitable", "kitchen/day_power_off", "library/day_usable",
+	"conservatory/day_partially_safe", "garden/day_unsafe_path", "bedroom/day_livable", "entry/day_approachable"]
 const ICON_BACK = preload("res://assets/raven/ui/icons/back.svg")
 const ICON_HELP = preload("res://assets/raven/ui/icons/help.svg")
 const ICON_SETTINGS = preload("res://assets/raven/ui/icons/settings.svg")
@@ -12,6 +21,13 @@ const COPY := {
 	"be": {"title": "Сартаванне рэчаў", "level": "УЗРОВЕНЬ", "goal": "МЭТА", "moves": "ХАДЫ", "back": "Назад", "settings": "Налады", "hint": "Падказка", "help": "Як гуляць"},
 	"en": {"title": "Sorting belongings", "level": "LEVEL", "goal": "GOAL", "moves": "MOVES", "back": "Back", "settings": "Settings", "hint": "Hint", "help": "How to play"}
 }
+
+
+static func room_for(level: Dictionary) -> String:
+	var room := str(STORY_ROOMS.get(str(level.get("id", "")), ""))
+	if room.is_empty():
+		room = OPTIONAL_ROOMS[int(level.get("campaignIndex", 0)) % OPTIONAL_ROOMS.size()]
+	return ROOMS % room
 
 
 static func available_board_width(frame_width: float) -> float:
@@ -67,16 +83,16 @@ static func build(host: Control, level: Dictionary, locale: String,
 
 	var backdrop := TextureRect.new()
 	backdrop.name = "UPDSMatch3Backdrop"
-	backdrop.texture = BACKDROP
+	backdrop.texture = load(room_for(level))
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	backdrop.modulate.a = 0.86
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.self_modulate = Color(1.25, 1.25, 1.25)
 	surface.add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var wash := ColorRect.new()
 	wash.name = "UPDSMatch3BackdropWash"
-	wash.color = Color("#1b1727ae")
+	wash.color = Color("#14204014")
 	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	surface.add_child(wash)
 	wash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -92,7 +108,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var header := PanelContainer.new()
 	header.name = "UPDSMatch3Header"
 	header.custom_minimum_size.y = 60
-	var header_style := _panel(Color("#6b3855f8"), Color("#f08a72"), 0, 7)
+	var header_style := _panel(Color("#102744f5"), Color("#d5b269"), 0, 7)
 	header_style.set_corner_radius_all(0)
 	header_style.border_width_bottom = 2
 	header_style.content_margin_left = 9
@@ -115,7 +131,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	# Story levels have no number, so they show the kind of work instead.
 	var short := "%s %02d" % [str(copy.level), int(level.campaignIndex) + 1] if level.has("campaignIndex") else str(copy.title)
 	_label(heading, "UPDSMatch3Level", short, 11, Color("#ffb36b"))
-	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 15, Color.WHITE)
+	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 15, Color.WHITE).add_theme_font_override("font", UI.TITLE_FONT)
 	var actions := HBoxContainer.new()
 	actions.name = "UPDSMatch3HeaderActions"
 	actions.add_theme_constant_override("separation", 5)
@@ -175,7 +191,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 
 	var board_card := PanelContainer.new()
 	board_card.name = "UPDSMatch3BoardFrame"
-	board_card.add_theme_stylebox_override("panel", _panel(Color("#0713289e"), Color("#f7ebc8"), 3, 3))
+	board_card.add_theme_stylebox_override("panel", _panel(Color("#071328b8"), Color("#f7ebc8"), 3, 3))
 	column.add_child(board_card)
 	var board_slot := VBoxContainer.new()
 	board_slot.name = "UPDSMatch3BoardSlot"
@@ -187,9 +203,19 @@ static func build(host: Control, level: Dictionary, locale: String,
 	bark_card.custom_minimum_size.y = 54
 	bark_card.add_theme_stylebox_override("panel", _panel(Color("#ede7d9ef"), Color("#f7ebc8"), 3, 8))
 	column.add_child(bark_card)
+	# UPDS lets a character comment on the board; here Evelyn sorts the house.
+	var bark_row := HBoxContainer.new()
+	bark_row.add_theme_constant_override("separation", 10)
+	bark_card.add_child(bark_row)
+	var speaker := UI.portrait("evelyn", 44.0)
+	speaker.name = "UPDSMatch3Speaker"
+	speaker.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bark_row.add_child(speaker)
 	var bark_slot := VBoxContainer.new()
+	bark_slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bark_slot.alignment = BoxContainer.ALIGNMENT_CENTER
 	bark_slot.name = "UPDSMatch3BarkContent"
-	bark_card.add_child(bark_slot)
+	bark_row.add_child(bark_slot)
 	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 12, Color("#29243d"))
 	fiction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var feedback_slot := VBoxContainer.new()
@@ -230,6 +256,7 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	board.separate_hud = true
 	board.feedback.reparent(slots.feedback_slot)
 	board.feedback.add_theme_color_override("font_color", Color("#214936"))
+	board.feedback.add_theme_font_size_override("font_size", 14)
 	board.help_button.reparent(slots.help_slot)
 	board.help_button.tooltip_text = str(slots.copy.help)
 	board.help_button.text = ""
@@ -243,9 +270,6 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	slots.motion_slot.hide()
 	board.show_goal_rows(slots.goal_slot)
 	board.retry_button.reparent(slots.retry_slot)
-	var surface := board.board_area.get_node_or_null("RavenBoardSurface") as TextureRect
-	if surface != null:
-		surface.modulate.a = 0.14
 	board._paint_live()
 	board.apply_available_width(available_board_width(host.size.x))
 	host.resized.connect(func() -> void:

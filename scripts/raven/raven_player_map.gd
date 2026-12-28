@@ -42,9 +42,10 @@ const HOTSPOT_NAMES := {
 const TARGET_BUTTON_SIZE := Vector2(136, 50)
 const TARGET_BUTTON_GAP := 6.0
 ## Buttons sit just below the target's floor point, so they do not hide Evelyn
-## when she stands there. The bathroom button is drawn over the bathroom itself.
+## when she stands there. The bathroom button is drawn over the bathroom itself,
+## and the keepsake button above its trunk.
 const TARGET_BUTTON_DROP := 12.0
-const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0}
+const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0, "RM-HS-004": -84.0}
 const SAVE_PROBLEM := 13
 const CHAPTER_COMPLETE_NOTICE := "chapter-complete"
 const ROOM_NAMES := {
@@ -57,6 +58,7 @@ var host
 var camera: Camera2D
 var background: Sprite2D
 var targets: Node2D
+var _props: Node2D
 var ui_layer: CanvasLayer
 var status: Label
 var objective: Label
@@ -290,7 +292,32 @@ func _resize_camera() -> void:
 	camera.zoom = Vector2.ONE * _zoom * clampf(viewport_width / 390.0, 1.0, 1.1)
 
 
+## Things the story put into the rooms. A searched one stays open, and that is
+## read from the saved clue, so the picture can never disagree with the save.
+func _refresh_props() -> void:
+	if not is_instance_valid(_props):
+		_props = Node2D.new()
+		_props.name = "StoryProps"
+		_props.z_index = 1
+		add_child(_props)
+	for child in _props.get_children():
+		_props.remove_child(child)
+		child.queue_free()
+	for prop: Dictionary in Source.story_props():
+		var searched: bool = host.state.get("recordedClues", []).has(str(prop.clueId))
+		var sprite := Sprite2D.new()
+		sprite.name = str(prop.id)
+		sprite.centered = false
+		sprite.texture = load(str(prop.openTexture if searched else prop.closedTexture))
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		var area: Array = prop.worldRect
+		sprite.position = Vector2(float(area[0]), float(area[1]))
+		sprite.scale = Vector2(float(area[2]), float(area[3])) / sprite.texture.get_size()
+		_props.add_child(sprite)
+
+
 func _rebuild_targets() -> void:
+	_refresh_props()
 	for child in targets.get_children():
 		child.queue_free()
 	if not _ready_for_input:
@@ -369,8 +396,8 @@ func _world_button(coords: Variant, caption: String, action: Callable, enabled: 
 
 func _target_style(state: String) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#4a2838") if state in ["hover", "pressed"] else Color(0.12, 0.08, 0.14, 0.9)
-	style.border_color = Color("#6d6070") if state == "disabled" else Color("#c9a86a")
+	style.bg_color = Color("#b8475f") if state in ["hover", "pressed"] else Color("#102744e6")
+	style.border_color = Color("#56627a") if state == "disabled" else Color("#e0b95f")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
 	style.content_margin_left = 10.0

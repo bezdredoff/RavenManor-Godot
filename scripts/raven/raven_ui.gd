@@ -3,7 +3,10 @@ extends RefCounted
 ## project theme (assets/raven/ui/raven_theme.tres).
 const DIALOG_WIDTH := 330.0
 const SCREEN_MARGIN := 40.0
-const WINDOW_COLOR := Color("#24172c")
+const WINDOW_COLOR := Color("#142b4b")
+# UPDS pairs a serif for titles and story text with a plain face for controls.
+const TITLE_FONT := preload("res://assets/raven/ui/fonts/title_font.tres")
+const STORY_FONT := preload("res://assets/raven/ui/fonts/NotoSerif-wdth-wght.ttf")
 const LAB_QUERY := "lab"
 
 
@@ -31,6 +34,18 @@ static func window_column(window: Window) -> VBoxContainer:
 	window.add_child(column)
 	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return column
+
+
+## The round character pictures used by the menu and the Match-3 comment card.
+static func portrait(character: String, size: float) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.texture = load("res://assets/raven/ui/portraits/%s.webp" % character)
+	picture.custom_minimum_size = Vector2(size, size)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return picture
 
 
 static func set_icon(button: Button, icon: Texture2D, width: int = 24) -> void:

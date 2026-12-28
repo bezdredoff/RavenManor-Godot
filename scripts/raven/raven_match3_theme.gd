@@ -1,27 +1,29 @@
 extends RefCounted
 ## Raven skin over the original UPDS match rules. Words live in raven_match3_copy.gd.
 ## Five special kinds come from UPDS Match3Game, not new Raven gameplay.
-const COLORS := {"raven": Color("40506b"), "key": Color("b8954d"), "rose": Color("884f62"), "candle": Color("d5c38b"), "book": Color("5d704d"), "cup": Color("e8dcc8"), "brooch": Color("a883bc"), "quill": Color("bc9b73")}
+## Colours of the clearing flash and of the letter fallback, close to each picture.
+const COLORS := {"raven": Color("5a55a0"), "key": Color("ffd95a"), "rose": Color("e8487a"), "candle": Color("fff6e0"), "book": Color("d9542b"), "cup": Color("3f6fd8"), "brooch": Color("8a44d8"), "quill": Color("25c2bd")}
 const Copy = preload("res://scripts/raven/raven_match3_copy.gd")
-# The Web font has no pictograms, so special items and cobwebs use drawn icons.
-const BLOCKER_ICON = preload("res://assets/raven/ui/icons/cobweb.svg")
+# ART-M3-01: Raven items drawn from scratch in the UPDS tile language: one bright
+# object per tile, dark outline, its own silhouette and colour. No UPDS art is copied.
+const BLOCKER_ICON = preload("res://assets/raven/match3/upds_style/cobweb.svg")
 const DELIVER_ICON = preload("res://assets/raven/ui/icons/deliver.svg")
 const SPECIAL_ICONS := {
-	"flash-row": preload("res://assets/raven/ui/icons/special_row.svg"),
-	"flash-column": preload("res://assets/raven/ui/icons/special_column.svg"),
-	"evidence": preload("res://assets/raven/ui/icons/special_area.svg"),
-	"lead": preload("res://assets/raven/ui/icons/special_cross.svg"),
-	"insight": preload("res://assets/raven/ui/icons/special_star.svg"),
+	"flash-row": preload("res://assets/raven/match3/upds_style/special_row.svg"),
+	"flash-column": preload("res://assets/raven/match3/upds_style/special_column.svg"),
+	"evidence": preload("res://assets/raven/match3/upds_style/special_area.svg"),
+	"lead": preload("res://assets/raven/match3/upds_style/special_cross.svg"),
+	"insight": preload("res://assets/raven/match3/upds_style/special_star.svg"),
 }
 const TILE_IMAGES := {
-	"candle": preload("res://assets/raven/match3/legacy_art/candle-v2.png"),
-	"key": preload("res://assets/raven/match3/legacy_art/key-v2.png"),
-	"rose": preload("res://assets/raven/match3/legacy_art/rose-v2.png"),
-	"brooch": preload("res://assets/raven/match3/legacy_art/crystal-v2.png"),
-	"raven": preload("res://assets/raven/match3/legacy_art/bat-v2.png"),
-	"book": preload("res://assets/raven/match3/legacy_art/scroll-v2.png"),
-	"cup": preload("res://assets/raven/match3/generated/cup-chatgpt-candidate-v1.png"),
-	"quill": preload("res://assets/raven/match3/generated/quill-chatgpt-candidate-v1.png")
+	"raven": preload("res://assets/raven/match3/upds_style/raven.svg"),
+	"key": preload("res://assets/raven/match3/upds_style/key.svg"),
+	"rose": preload("res://assets/raven/match3/upds_style/rose.svg"),
+	"candle": preload("res://assets/raven/match3/upds_style/candle.svg"),
+	"book": preload("res://assets/raven/match3/upds_style/book.svg"),
+	"cup": preload("res://assets/raven/match3/upds_style/cup.svg"),
+	"brooch": preload("res://assets/raven/match3/upds_style/brooch.svg"),
+	"quill": preload("res://assets/raven/match3/upds_style/quill.svg"),
 }
 
 ## Skin for one board. The level is used for its localized goal lines.
