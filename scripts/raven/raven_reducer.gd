@@ -3,6 +3,7 @@ extends RefCounted
 ## Pure Raven state transitions. UI, Match-3 and VN send commands; only this reducer mutates snapshots.
 const Ids = preload("res://scripts/raven/raven_ids.gd")
 const BoosterInventory = preload("res://scripts/raven/raven_booster_inventory.gd")
+const Snapshot = preload("res://scripts/raven/raven_snapshot.gd")
 
 
 static func apply(state: Dictionary, event: Dictionary, catalog: Dictionary = Ids.CATALOG.data) -> Dictionary:
@@ -38,6 +39,7 @@ static func apply(state: Dictionary, event: Dictionary, catalog: Dictionary = Id
 		return outcome
 	if outcome.get("duplicate", false):
 		return {"ok": true, "duplicate": true, "state": state}
+	Snapshot.match_story_doors(next)
 	next.appliedEventIds.append(event_id)
 	next.revision += 1
 	return {"ok": true, "duplicate": false, "state": next}

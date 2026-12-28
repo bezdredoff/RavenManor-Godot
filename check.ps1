@@ -167,4 +167,5 @@ Invoke-GodotCheck 'MAP-PROD-01 candidate' @('--headless', '--path', $projectPath
 
 Invoke-GodotCheck 'G2 production integration' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/game_loop_g2_production_integration_smoke.gd', '--quit-after', '1000') 'G2 production-contract integrated map, Evelyn, traversal, VN/Match-3, save/recovery and RU/BE/EN PASS'
 Invoke-GodotCheck 'Chapter I map flow' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/chapter_one_map_flow_smoke.gd', '--quit-after', '1000') 'Chapter I map flow, Continue on every step and ending smoke passed'
+Invoke-GodotCheck 'Living manor map' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/map_live_01_smoke.gd', '--quit-after', '2000') 'Raven living manor map smoke passed'
 Invoke-GodotCheck 'Player screens without stubs' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/player_screens_no_stubs_smoke.gd', '--quit-after', '4000') 'Raven player screens without developer stubs smoke passed'

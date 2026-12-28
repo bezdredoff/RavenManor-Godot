@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "raven-story-places",
   "provenance": {
-    "taskId": "MAP-PLACE-01",
-    "ownerRequest": "2026-12-28: \"добавить место для вещей\"",
+    "taskId": "MAP-PLACE-01, MAP-LIVE-01",
+    "ownerRequest": "2026-12-28: \"добавить место для вещей\"; \"нужно реализовать всю работу с картой поместья, перемещением по нему и открыванием дверей и взаимодействием с предметами\"",
     "positionReview": "PENDING_OWNER_REVIEW",
-    "note": "Adds places to the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
+    "note": "Adds places, rooms, doors and things to look at on top of the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
   },
   "basePlanSha256": "f9c7ee86fa5e819cc3cfb1e1415537ee38c952b80d2c3b611e2346d9525d171a",
   "anchors": [
@@ -135,6 +135,160 @@
       ],
       "kind": "interaction",
       "hotspotId": "RM-HS-004"
+    },
+    {
+      "id": "RM-NAV-LOOK-STAIRS",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        864,
+        792
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-STAIRS"
+    },
+    {
+      "id": "RM-NAV-LOOK-LIBRARY",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        756,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-LIBRARY"
+    },
+    {
+      "id": "RM-NAV-KITCHEN-NEAR",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        1192,
+        736
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-KITCHEN-NEAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-LOOK-KITCHEN-DOOR",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        1168,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-KITCHEN-DOOR"
+    },
+    {
+      "id": "RM-NAV-KITCHEN-FAR",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1192,
+        736
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-KITCHEN-FAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-KITCHEN-CENTER",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1240,
+        736
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-KITCHEN-CENTER-SAFE"
+    },
+    {
+      "id": "RM-NAV-LOOK-KITCHEN-NORTH",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1240,
+        664
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-KITCHEN-NORTH"
+    },
+    {
+      "id": "RM-NAV-LOOK-KITCHEN-TABLE",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1256,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-KITCHEN-TABLE"
+    },
+    {
+      "id": "RM-NAV-LOOK-GARDEN-DOOR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "position": [
+        968,
+        432
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-GARDEN-DOOR"
+    },
+    {
+      "id": "RM-NAV-LOOK-EAST-WING",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "position": [
+        1144,
+        464
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-EAST-WING"
+    },
+    {
+      "id": "RM-NAV-BATHROOM-NEAR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "position": [
+        744,
+        464
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-BATHROOM-NEAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-BATHROOM-FAR",
+      "roomId": "RM-ROOM-BATHROOM",
+      "position": [
+        744,
+        464
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-BATHROOM-FAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-BATHROOM-CENTER",
+      "roomId": "RM-ROOM-BATHROOM",
+      "position": [
+        744,
+        424
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-BATHROOM-CENTER-SAFE"
+    },
+    {
+      "id": "RM-NAV-LOOK-BATH",
+      "roomId": "RM-ROOM-BATHROOM",
+      "position": [
+        720,
+        408
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-BATH"
+    },
+    {
+      "id": "RM-NAV-LOOK-SINK",
+      "roomId": "RM-ROOM-BATHROOM",
+      "position": [
+        764,
+        408
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-SINK"
     }
   ],
   "edges": [
@@ -193,6 +347,26 @@
     {
       "from": "RM-NAV-KEEPSAKE-STEP-013",
       "to": "RM-NAV-HS-004"
+    },
+    {
+      "from": "RM-NAV-BATHROOM-NEAR",
+      "to": "RM-NAV-BATHROOM-FAR",
+      "doorId": "RM-DOOR-CORRIDOR-BATHROOM"
+    },
+    {
+      "from": "RM-NAV-BATHROOM-FAR",
+      "to": "RM-NAV-BATHROOM-NEAR",
+      "doorId": "RM-DOOR-CORRIDOR-BATHROOM"
+    },
+    {
+      "from": "RM-NAV-KITCHEN-NEAR",
+      "to": "RM-NAV-KITCHEN-FAR",
+      "doorId": "RM-DOOR-HALL-KITCHEN-EAST"
+    },
+    {
+      "from": "RM-NAV-KITCHEN-FAR",
+      "to": "RM-NAV-KITCHEN-NEAR",
+      "doorId": "RM-DOOR-HALL-KITCHEN-EAST"
     }
   ],
   "noGoPolygons": [
@@ -218,6 +392,75 @@
         ]
       ],
       "visualCue": "Trunk with childhood things"
+    },
+    {
+      "id": "MAP-LIVE-01-TUB",
+      "roomId": "RM-ROOM-BATHROOM",
+      "pointsPx": [
+        [
+          548,
+          196
+        ],
+        [
+          628,
+          196
+        ],
+        [
+          628,
+          260
+        ],
+        [
+          548,
+          260
+        ]
+      ],
+      "visualCue": "Bath tub"
+    },
+    {
+      "id": "MAP-LIVE-01-SINK",
+      "roomId": "RM-ROOM-BATHROOM",
+      "pointsPx": [
+        [
+          652,
+          220
+        ],
+        [
+          684,
+          220
+        ],
+        [
+          684,
+          282
+        ],
+        [
+          652,
+          282
+        ]
+      ],
+      "visualCue": "Wash stand"
+    },
+    {
+      "id": "MAP-LIVE-01-BATH-PLANT",
+      "roomId": "RM-ROOM-BATHROOM",
+      "pointsPx": [
+        [
+          652,
+          284
+        ],
+        [
+          684,
+          284
+        ],
+        [
+          684,
+          320
+        ],
+        [
+          652,
+          320
+        ]
+      ],
+      "visualCue": "Potted plant"
     }
   ],
   "props": [
@@ -234,6 +477,966 @@
       ],
       "closedTexture": "res://assets/raven/map/props/child_trunk_closed.svg",
       "openTexture": "res://assets/raven/map/props/child_trunk_open.svg"
+    },
+    {
+      "id": "PROP-DOOR-CRATES",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "until": "RM-FLAG-BEDROOM-ACCESS-CLEARED",
+      "worldRect": [
+        658,
+        474,
+        34,
+        50
+      ],
+      "texture": "res://assets/raven/map/props/door_crates.svg"
+    },
+    {
+      "id": "PROP-BED-COVER",
+      "roomId": "RM-ROOM-BEDROOM",
+      "until": "RM-REST-001",
+      "worldRect": [
+        364,
+        372,
+        138,
+        108
+      ],
+      "texture": "res://assets/raven/map/props/bed_cover.svg"
+    },
+    {
+      "id": "PROP-BEDROOM-BOXES",
+      "roomId": "RM-ROOM-BEDROOM",
+      "until": "RM-LVL-001",
+      "worldRect": [
+        566,
+        384,
+        58,
+        56
+      ],
+      "texture": "res://assets/raven/map/props/bedroom_boxes.svg"
+    },
+    {
+      "id": "PROP-BATH-LEAK",
+      "roomId": "RM-ROOM-BATHROOM",
+      "until": "RM-REST-002",
+      "worldRect": [
+        694,
+        390,
+        82,
+        54
+      ],
+      "texture": "res://assets/raven/map/props/bath_leak.svg"
+    }
+  ],
+  "paths": [
+    {
+      "from": "RM-NAV-09B-03-STEP-006",
+      "to": "RM-NAV-LOOK-STAIRS",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LOOK-STAIRS",
+      "to": "RM-NAV-LOOK-LIBRARY",
+      "through": [
+        [
+          756,
+          792
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-HS-001",
+      "to": "RM-NAV-LOOK-KITCHEN-DOOR",
+      "through": [
+        [
+          1168,
+          792
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-LOOK-KITCHEN-DOOR",
+      "to": "RM-NAV-KITCHEN-NEAR",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-KITCHEN-FAR",
+      "to": "RM-NAV-KITCHEN-CENTER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-KITCHEN-CENTER",
+      "to": "RM-NAV-LOOK-KITCHEN-NORTH",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-KITCHEN-CENTER",
+      "to": "RM-NAV-LOOK-KITCHEN-TABLE",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-CORRIDOR-CENTER",
+      "to": "RM-NAV-LOOK-GARDEN-DOOR",
+      "through": [
+        [
+          968,
+          504
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-CORRIDOR-CENTER",
+      "to": "RM-NAV-LOOK-EAST-WING",
+      "through": [
+        [
+          1128,
+          504
+        ],
+        [
+          1128,
+          464
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-08B-007-STEP-006",
+      "to": "RM-NAV-BATHROOM-NEAR",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-BATHROOM-FAR",
+      "to": "RM-NAV-BATHROOM-CENTER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-BATHROOM-CENTER",
+      "to": "RM-NAV-LOOK-BATH",
+      "through": [
+        [
+          720,
+          424
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-BATHROOM-CENTER",
+      "to": "RM-NAV-LOOK-SINK",
+      "through": [
+        [
+          764,
+          424
+        ]
+      ]
+    }
+  ],
+  "portalPairs": [
+    [
+      "RM-NAV-BATHROOM-NEAR",
+      "RM-NAV-BATHROOM-FAR"
+    ],
+    [
+      "RM-NAV-KITCHEN-NEAR",
+      "RM-NAV-KITCHEN-FAR"
+    ]
+  ],
+  "walkablePolygons": [
+    {
+      "id": "MAP-LIVE-01-HALL-KITCHEN-SILL",
+      "roomId": "RM-ROOM-HALL",
+      "pointsPx": [
+        [
+          1020,
+          584
+        ],
+        [
+          1068,
+          584
+        ],
+        [
+          1068,
+          680
+        ],
+        [
+          1020,
+          680
+        ]
+      ],
+      "visualCue": "Floor in front of the painted gold threshold"
+    },
+    {
+      "id": "MAP-LIVE-01-KITCHEN-SILL",
+      "roomId": "RM-ROOM-KITCHEN",
+      "pointsPx": [
+        [
+          1060,
+          584
+        ],
+        [
+          1148,
+          584
+        ],
+        [
+          1148,
+          632
+        ],
+        [
+          1060,
+          632
+        ]
+      ],
+      "visualCue": "Painted gold threshold and the tiles behind it"
+    },
+    {
+      "id": "MAP-LIVE-01-CORRIDOR-NORTH",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "pointsPx": [
+        [
+          700,
+          288
+        ],
+        [
+          1024,
+          288
+        ],
+        [
+          1024,
+          388
+        ],
+        [
+          700,
+          388
+        ]
+      ],
+      "visualCue": "Parquet and rug up to the north wall"
+    },
+    {
+      "id": "MAP-LIVE-01-BATH-SILL-CORRIDOR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "pointsPx": [
+        [
+          596,
+          330
+        ],
+        [
+          640,
+          330
+        ],
+        [
+          640,
+          390
+        ],
+        [
+          596,
+          390
+        ]
+      ],
+      "visualCue": "Painted gold threshold of the bathroom"
+    },
+    {
+      "id": "MAP-LIVE-01-BATH-SILL",
+      "roomId": "RM-ROOM-BATHROOM",
+      "pointsPx": [
+        [
+          596,
+          290
+        ],
+        [
+          640,
+          290
+        ],
+        [
+          640,
+          340
+        ],
+        [
+          596,
+          340
+        ]
+      ],
+      "visualCue": "Painted gold threshold of the bathroom"
+    },
+    {
+      "id": "MAP-LIVE-01-BATHROOM",
+      "roomId": "RM-ROOM-BATHROOM",
+      "pointsPx": [
+        [
+          566,
+          266
+        ],
+        [
+          650,
+          266
+        ],
+        [
+          650,
+          316
+        ],
+        [
+          566,
+          316
+        ]
+      ],
+      "visualCue": "Bathroom tiles south of the tub"
+    }
+  ],
+  "noGoReplacements": {
+    "QA-08B-BATH-WALL": [
+      {
+        "id": "MAP-LIVE-01-BATH-WALL-WEST",
+        "roomId": "RM-ROOM-CORRIDOR",
+        "pointsPx": [
+          [
+            535,
+            326
+          ],
+          [
+            600,
+            326
+          ],
+          [
+            600,
+            344
+          ],
+          [
+            535,
+            344
+          ]
+        ],
+        "visualCue": "Bathroom wall west of the doorway"
+      },
+      {
+        "id": "MAP-LIVE-01-BATH-WALL-EAST",
+        "roomId": "RM-ROOM-CORRIDOR",
+        "pointsPx": [
+          [
+            636,
+            326
+          ],
+          [
+            688,
+            326
+          ],
+          [
+            688,
+            344
+          ],
+          [
+            636,
+            344
+          ]
+        ],
+        "visualCue": "Bathroom wall east of the doorway"
+      }
+    ]
+  },
+  "roomVisualsFrom": {
+    "RM-ROOM-BATHROOM": "RM-ROOM-CORRIDOR",
+    "RM-ROOM-KITCHEN": "RM-ROOM-HALL"
+  },
+  "doors": [
+    {
+      "id": "DOOR-ART-HALL-CORRIDOR",
+      "doorId": "RM-DOOR-HALL-CORRIDOR",
+      "leaves": [
+        {
+          "hinge": [
+            934,
+            552
+          ],
+          "closed": [
+            1,
+            0
+          ],
+          "open": [
+            0,
+            -1
+          ]
+        },
+        {
+          "hinge": [
+            990,
+            552
+          ],
+          "closed": [
+            -1,
+            0
+          ],
+          "open": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "length": 28,
+      "height": 30,
+      "alwaysFront": true
+    },
+    {
+      "id": "DOOR-ART-BEDROOM",
+      "doorId": "RM-DOOR-CORRIDOR-BEDROOM",
+      "leaves": [
+        {
+          "hinge": [
+            658,
+            486
+          ],
+          "closed": [
+            0,
+            1
+          ],
+          "open": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "length": 34,
+      "height": 28,
+      "alwaysFront": false
+    },
+    {
+      "id": "DOOR-ART-BATHROOM",
+      "doorId": "RM-DOOR-CORRIDOR-BATHROOM",
+      "leaves": [
+        {
+          "hinge": [
+            728,
+            484
+          ],
+          "closed": [
+            1,
+            0
+          ],
+          "open": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "length": 35,
+      "height": 28,
+      "floorPatch": {
+        "source": [
+          640,
+          362,
+          36,
+          24
+        ],
+        "rect": [
+          727,
+          462,
+          36,
+          26
+        ]
+      },
+      "alwaysFront": false
+    },
+    {
+      "id": "DOOR-ART-KITCHEN",
+      "doorId": "RM-DOOR-HALL-KITCHEN-EAST",
+      "leaves": [
+        {
+          "hinge": [
+            1192,
+            712
+          ],
+          "closed": [
+            0,
+            1
+          ],
+          "open": [
+            1,
+            0
+          ]
+        }
+      ],
+      "length": 38,
+      "height": 28,
+      "alwaysFront": false
+    },
+    {
+      "id": "DOOR-ART-LIBRARY",
+      "doorId": "",
+      "leaves": [
+        {
+          "hinge": [
+            733,
+            712
+          ],
+          "closed": [
+            0,
+            1
+          ],
+          "open": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "length": 38,
+      "height": 28,
+      "alwaysFront": false
+    },
+    {
+      "id": "DOOR-ART-EAST-WING",
+      "doorId": "",
+      "leaves": [
+        {
+          "hinge": [
+            1180,
+            450
+          ],
+          "closed": [
+            0,
+            1
+          ],
+          "open": [
+            1,
+            0
+          ]
+        }
+      ],
+      "length": 30,
+      "height": 28,
+      "alwaysFront": false
+    },
+    {
+      "id": "DOOR-ART-GARDEN",
+      "doorId": "",
+      "leaves": [
+        {
+          "hinge": [
+            950,
+            400
+          ],
+          "closed": [
+            1,
+            0
+          ],
+          "open": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "length": 37,
+      "height": 28,
+      "alwaysFront": false
+    }
+  ],
+  "inspections": [
+    {
+      "id": "LOOK-FLOWERS",
+      "roomId": "RM-ROOM-HALL",
+      "stopHotspotId": "RM-HS-001",
+      "worldRect": [
+        922,
+        668,
+        80,
+        76
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Живые цветы",
+        "be": "Жывыя кветкі",
+        "en": "Fresh flowers"
+      },
+      "text": {
+        "ru": "Розы совсем свежие. Наверное, их поставила Ада.",
+        "be": "Ружы зусім свежыя. Напэўна, іх паставіла Ада.",
+        "en": "The roses are quite fresh. Ada must have put them here."
+      }
+    },
+    {
+      "id": "LOOK-STAIRS",
+      "roomId": "RM-ROOM-HALL",
+      "stopHotspotId": "MAP-STOP-STAIRS",
+      "worldRect": [
+        784,
+        598,
+        76,
+        150
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Парадная лестница",
+        "be": "Парадная лесвіца",
+        "en": "Grand staircase"
+      },
+      "text": {
+        "ru": "Наверху темно, а перила ещё никто не проверил. Пока туда лучше не подниматься.",
+        "be": "Наверсе цёмна, а парэнчы яшчэ ніхто не праверыў. Пакуль туды лепш не падымацца.",
+        "en": "It is dark upstairs, and nobody has checked the railing yet. Better not to climb for now."
+      }
+    },
+    {
+      "id": "LOOK-LIBRARY-DOOR",
+      "roomId": "RM-ROOM-HALL",
+      "stopHotspotId": "MAP-STOP-LIBRARY",
+      "worldRect": [
+        711,
+        704,
+        44,
+        52
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Дверь в библиотеку",
+        "be": "Дзверы ў бібліятэку",
+        "en": "Library door"
+      },
+      "text": {
+        "ru": "Ключ поворачивается, но дверь не идёт: с той стороны её подпирает что-то тяжёлое.",
+        "be": "Ключ паварочваецца, але дзверы не ідуць: з таго боку іх падпірае нешта цяжкае.",
+        "en": "The key turns, but the door will not move: something heavy leans against it from the other side."
+      }
+    },
+    {
+      "id": "LOOK-FRONT-DOOR",
+      "roomId": "RM-ROOM-HALL",
+      "stopHotspotId": "RM-NAV-HALL-SPAWN-SAFE",
+      "worldRect": [
+        924,
+        896,
+        76,
+        44
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Парадная дверь",
+        "be": "Парадныя дзверы",
+        "en": "Front door"
+      },
+      "text": {
+        "ru": "За порогом сад и дорога к воротам. Но в доме ещё много дел.",
+        "be": "За парогам сад і дарога да брамы. Але ў доме яшчэ шмат спраў.",
+        "en": "Beyond the threshold are the garden and the road to the gates. But there is still much to do in the house."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-DOOR",
+      "roomId": "RM-ROOM-HALL",
+      "stopHotspotId": "MAP-STOP-KITCHEN-DOOR",
+      "worldRect": [
+        1170,
+        704,
+        44,
+        52
+      ],
+      "requires": "",
+      "until": "RM-BEAT-01-05",
+      "title": {
+        "ru": "Дверь на кухню",
+        "be": "Дзверы на кухню",
+        "en": "Kitchen door"
+      },
+      "text": {
+        "ru": "Сначала нужно устроиться на ночь. Кухней можно заняться утром.",
+        "be": "Спачатку трэба ўладкавацца на ноч. Кухняй можна заняцца раніцай.",
+        "en": "First she needs a place to sleep. The kitchen can wait until morning."
+      }
+    },
+    {
+      "id": "LOOK-GARDEN-DOOR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "stopHotspotId": "MAP-STOP-GARDEN-DOOR",
+      "worldRect": [
+        942,
+        368,
+        54,
+        46
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Дверь в сад",
+        "be": "Дзверы ў сад",
+        "en": "Garden door"
+      },
+      "text": {
+        "ru": "Засов заржавел и не поддаётся. Снаружи слышно, как журчит фонтан.",
+        "be": "Засаўка заржавела і не паддаецца. Звонку чутно, як цурчыць фантан.",
+        "en": "The bolt is rusty and will not move. The fountain murmurs outside."
+      }
+    },
+    {
+      "id": "LOOK-EAST-WING",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "stopHotspotId": "MAP-STOP-EAST-WING",
+      "worldRect": [
+        1158,
+        438,
+        44,
+        50
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Восточное крыло",
+        "be": "Усходняе крыло",
+        "en": "East wing"
+      },
+      "text": {
+        "ru": "Замок не поддаётся ни одному ключу. В скважину видна мебель под чехлами.",
+        "be": "Замок не паддаецца ніводнаму ключу. У шчыліну відаць мэбля пад чахламі.",
+        "en": "No key fits the lock. Through the keyhole she can see furniture under dust sheets."
+      }
+    },
+    {
+      "id": "LOOK-BATHROOM-DOOR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "stopHotspotId": "RM-HS-003",
+      "worldRect": [
+        722,
+        446,
+        46,
+        44
+      ],
+      "requires": "",
+      "until": "RM-REST-002",
+      "title": {
+        "ru": "Дверь ванной",
+        "be": "Дзверы ваннай",
+        "en": "Bathroom door"
+      },
+      "text": {
+        "ru": "Ада просила не трогать ванную. Из-под двери тянет сыростью.",
+        "be": "Ада прасіла не чапаць ванную. З-пад дзвярэй цягне вільгаццю.",
+        "en": "Ada asked to leave the bathroom alone. Damp air comes from under the door."
+      }
+    },
+    {
+      "id": "LOOK-BED-COVERED",
+      "roomId": "RM-ROOM-BEDROOM",
+      "stopHotspotId": "RM-HS-002",
+      "worldRect": [
+        390,
+        398,
+        96,
+        64
+      ],
+      "requires": "",
+      "until": "RM-REST-001",
+      "title": {
+        "ru": "Кровать под чехлом",
+        "be": "Ложак пад чахлом",
+        "en": "Covered bed"
+      },
+      "text": {
+        "ru": "Чехол серый от пыли. Сначала нужно привести комнату в порядок.",
+        "be": "Чахол шэры ад пылу. Спачатку трэба прывесці пакой у парадак.",
+        "en": "The sheet is grey with dust. The room has to be put in order first."
+      }
+    },
+    {
+      "id": "LOOK-BED",
+      "roomId": "RM-ROOM-BEDROOM",
+      "stopHotspotId": "RM-HS-002",
+      "worldRect": [
+        390,
+        398,
+        96,
+        64
+      ],
+      "requires": "RM-REST-001",
+      "until": "",
+      "title": {
+        "ru": "Кровать",
+        "be": "Ложак",
+        "en": "Bed"
+      },
+      "text": {
+        "ru": "Чистое бельё и тёплое одеяло. Теперь здесь можно остаться на ночь.",
+        "be": "Чыстая бялізна і цёплая коўдра. Цяпер тут можна застацца на ноч.",
+        "en": "Clean linen and a warm blanket. She can stay the night here now."
+      }
+    },
+    {
+      "id": "LOOK-DESK",
+      "roomId": "RM-ROOM-BEDROOM",
+      "stopHotspotId": "RM-HS-004",
+      "worldRect": [
+        422,
+        334,
+        86,
+        44
+      ],
+      "requires": "RM-REST-001",
+      "until": "",
+      "title": {
+        "ru": "Письменный стол",
+        "be": "Пісьмовы стол",
+        "en": "Writing desk"
+      },
+      "text": {
+        "ru": "Лампа, чернильница и чистая бумага. Ящики пусты.",
+        "be": "Лямпа, чарніліца і чыстая папера. Шуфляды пустыя.",
+        "en": "A lamp, an inkwell and clean paper. The drawers are empty."
+      }
+    },
+    {
+      "id": "LOOK-WINDOW",
+      "roomId": "RM-ROOM-BEDROOM",
+      "stopHotspotId": "RM-HS-004",
+      "worldRect": [
+        524,
+        264,
+        60,
+        44
+      ],
+      "requires": "RM-REST-001",
+      "until": "",
+      "title": {
+        "ru": "Окно спальни",
+        "be": "Акно спальні",
+        "en": "Bedroom window"
+      },
+      "text": {
+        "ru": "За стеклом тёмный сад. Ветки едва касаются рамы.",
+        "be": "За шклом цёмны сад. Галіны ледзь кранаюцца рамы.",
+        "en": "A dark garden lies behind the glass. Branches barely touch the frame."
+      }
+    },
+    {
+      "id": "LOOK-TRUNK",
+      "roomId": "RM-ROOM-BEDROOM",
+      "stopHotspotId": "RM-HS-004",
+      "worldRect": [
+        548,
+        328,
+        48,
+        44
+      ],
+      "requires": "RM-CLUE-01-CHILDHOOD-OBJECT",
+      "until": "",
+      "title": {
+        "ru": "Сундук",
+        "be": "Куфар",
+        "en": "Trunk"
+      },
+      "text": {
+        "ru": "Сундук открыт. Детские вещи лежат аккуратной стопкой.",
+        "be": "Куфар адчынены. Дзіцячыя рэчы ляжаць акуратным стосам.",
+        "en": "The trunk is open. Childhood things lie in a neat pile."
+      }
+    },
+    {
+      "id": "LOOK-BATH",
+      "roomId": "RM-ROOM-BATHROOM",
+      "stopHotspotId": "MAP-STOP-BATH",
+      "worldRect": [
+        680,
+        332,
+        72,
+        50
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Ванна",
+        "be": "Ванна",
+        "en": "Bath tub"
+      },
+      "text": {
+        "ru": "Вода снова тёплая. Сантехник хорошо поработал.",
+        "be": "Вада зноў цёплая. Сантэхнік добра папрацаваў.",
+        "en": "The water is warm again. The plumber did good work."
+      }
+    },
+    {
+      "id": "LOOK-SINK",
+      "roomId": "RM-ROOM-BATHROOM",
+      "stopHotspotId": "MAP-STOP-SINK",
+      "worldRect": [
+        773,
+        354,
+        44,
+        54
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Умывальник",
+        "be": "Умывальнік",
+        "en": "Washbasin"
+      },
+      "text": {
+        "ru": "Кран больше не капает.",
+        "be": "Кран больш не капае.",
+        "en": "The tap no longer drips."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-TABLE",
+      "roomId": "RM-ROOM-KITCHEN",
+      "stopHotspotId": "MAP-STOP-KITCHEN-TABLE",
+      "worldRect": [
+        1300,
+        680,
+        126,
+        74
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Кухонный стол",
+        "be": "Кухонны стол",
+        "en": "Kitchen table"
+      },
+      "text": {
+        "ru": "Травы, глиняный кувшин и свеча. За этим столом поместилось бы много людей.",
+        "be": "Травы, гліняны збан і свечка. За гэтым сталом змясцілася б шмат людзей.",
+        "en": "Herbs, a clay jug and a candle. Many people would fit at this table."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-PANS",
+      "roomId": "RM-ROOM-KITCHEN",
+      "stopHotspotId": "MAP-STOP-KITCHEN-NORTH",
+      "worldRect": [
+        1320,
+        606,
+        126,
+        44
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Медная посуда",
+        "be": "Медны посуд",
+        "en": "Copper pans"
+      },
+      "text": {
+        "ru": "Кастрюли начищены до блеска, но готовить пока нельзя: газ отключён, а проводку ещё не проверили.",
+        "be": "Рондалі начышчаныя да бляску, але гатаваць пакуль нельга: газ адключаны, а праводку яшчэ не праверылі.",
+        "en": "The pans shine, but nobody can cook yet: the gas is off and the wiring has not been checked."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-BARRELS",
+      "roomId": "RM-ROOM-KITCHEN",
+      "stopHotspotId": "RM-NAV-KITCHEN-CENTER-SAFE",
+      "worldRect": [
+        1208,
+        766,
+        54,
+        46
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Бочонки",
+        "be": "Бочачкі",
+        "en": "Barrels"
+      },
+      "text": {
+        "ru": "Крышки подписаны мелом, но надписи почти стёрлись.",
+        "be": "Накрыўкі падпісаныя крэйдай, але надпісы амаль сцерліся.",
+        "en": "The lids are labelled in chalk, but the writing has almost worn off."
+      }
     }
   ]
 }

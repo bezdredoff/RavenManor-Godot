@@ -105,7 +105,7 @@ func _ready() -> void:
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new(); bg.color = Color("0d1118"); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
+	var bg := ColorRect.new(); bg.color = Color("0d1118", 0.8 if embedded_in_manor else 1.0); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	campaign_backdrop = TextureRect.new()
 	campaign_backdrop.name = "RavenCampaignBackdrop"
 	campaign_backdrop.texture = load("res://assets/raven/vn_backgrounds/hall/evening_dusty.webp")

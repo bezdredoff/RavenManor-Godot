@@ -5,6 +5,12 @@ const SCHEMA_VERSION := 1
 const GAME_ID := "raven-manor"
 const ReadHistory = preload("res://scripts/raven/raven_vn_read_history.gd")
 const BoosterInventory = preload("res://scripts/raven/raven_booster_inventory.gd")
+## Doors that a finished piece of the story opens. They follow from progress, so
+## a save made before these doors existed gets them without a migration.
+const STORY_DOORS := {
+	"RM-DOOR-CORRIDOR-BATHROOM": ["completedRestorations", "RM-REST-002"],
+	"RM-DOOR-HALL-KITCHEN-EAST": ["storyBeatsSeen", "RM-BEAT-01-05"],
+}
 
 
 static func fresh() -> Dictionary:
@@ -46,6 +52,7 @@ static func normalize(value: Variant, catalog: Dictionary) -> Variant:
 	result.recordedClues = _known_unique(value.get("recordedClues"), catalog.clues)
 	result.storyFlags = _known_unique(value.get("storyFlags"), catalog.storyFlags)
 	result.storyBeatsSeen = _known_unique(value.get("storyBeatsSeen"), catalog.storyBeats)
+	match_story_doors(result)
 	result.vnReadLines = ReadHistory.normalize(value.get("vnReadLines", []))
 	result.appliedEventIds = _unique_strings(value.get("appliedEventIds"))
 	result.boosterInventory = BoosterInventory.normalize(value.get("boosterInventory", {}))
@@ -92,6 +99,15 @@ static func normalize(value: Variant, catalog: Dictionary) -> Variant:
 			if catalog.hotspots.has(hotspot_id) and hotspot_states[hotspot_id] is String:
 				result.hotspotStates[hotspot_id] = hotspot_states[hotspot_id]
 	return result
+
+
+## Used on load and after every event, so a running game and its save agree.
+static func match_story_doors(state: Dictionary) -> void:
+	for door_id: String in STORY_DOORS:
+		if not state[STORY_DOORS[door_id][0]].has(STORY_DOORS[door_id][1]):
+			state.unlockedDoors.erase(door_id)
+		elif not state.unlockedDoors.has(door_id):
+			state.unlockedDoors.append(door_id)
 
 
 static func _known_unique(value: Variant, known: Variant) -> Array:

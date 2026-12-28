@@ -21,6 +21,7 @@ const ACCEPTANCE = preload("res://data/raven/manor_production_acceptance.v1.json
 # Separate integration switch: editing candidate approval flags cannot select it.
 const PRODUCTION_ACTIVATION_ENABLED := true
 
+const PATH_STEP := 8.0
 const SCHEMA_VERSION := 1
 const REQUEST_KIND := "raven-navigation-source-request"
 const RESULT_KIND := "raven-navigation-source"
@@ -124,12 +125,75 @@ static func with_story_places(base: Dictionary, places: Dictionary) -> Dictionar
 	var merged := base.duplicate(true)
 	merged.anchors.append_array(places.get("anchors", []).duplicate(true))
 	merged.edges.append_array(places.get("edges", []).duplicate(true))
-	merged.physicalConstraints.noGoPolygons.append_array(places.get("noGoPolygons", []).duplicate(true))
+	for path: Dictionary in places.get("paths", []):
+		_append_path(merged, path)
+	var physical: Dictionary = merged.physicalConstraints
+	# A doorway is cut by replacing one wall with its two halves.
+	var replacements: Dictionary = places.get("noGoReplacements", {})
+	physical.noGoPolygons = physical.noGoPolygons.filter(func(zone: Dictionary) -> bool:
+		return not replacements.has(zone.id))
+	for wall_id: String in replacements:
+		physical.noGoPolygons.append_array(replacements[wall_id].duplicate(true))
+	physical.noGoPolygons.append_array(places.get("noGoPolygons", []).duplicate(true))
+	physical.walkablePolygons.append_array(places.get("walkablePolygons", []).duplicate(true))
+	physical.portalPairs.append_array(places.get("portalPairs", []).duplicate(true))
+	# Every room is a part of the same painting.
+	var visuals: Dictionary = merged.provenance.roomArtCalibration.rooms
+	for room: String in places.get("roomVisualsFrom", {}):
+		visuals[room] = visuals[places.roomVisualsFrom[room]].duplicate(true)
 	return merged
+
+
+## Paths are stored by their corners. Evelyn can only stop at a waypoint, so the
+## legs get the same short step as in the signed plan.
+static func _append_path(plan: Dictionary, path: Dictionary) -> void:
+	var lookup := {}
+	for anchor: Dictionary in plan.anchors:
+		lookup[anchor.id] = anchor
+	var from: Dictionary = lookup[path.from]
+	var to: Dictionary = lookup[path.to]
+	var corners: Array = [from.position] + path.get("through", []) + [to.position]
+	var previous := str(path.from)
+	var serial := 0
+	for corner in range(1, corners.size()):
+		var start := _point(corners[corner - 1])
+		var end := _point(corners[corner])
+		var steps := ceili(start.distance_to(end) / PATH_STEP)
+		for step in range(1, steps + 1):
+			var id := str(path.to)
+			if corner < corners.size() - 1 or step < steps:
+				serial += 1
+				id = "%s-VIA-%s-%03d" % [path.to, str(path.from).trim_prefix("RM-NAV-"), serial]
+				var point := start.lerp(end, float(step) / steps)
+				plan.anchors.append({"id": id, "roomId": from.roomId, "position": [point.x, point.y], "kind": "waypoint"})
+			plan.edges.append({"from": previous, "to": id})
+			previous = id
 
 
 static func story_props() -> Array:
 	return STORY_PLACES.data.get("props", [])
+
+
+static func doors() -> Array:
+	return STORY_PLACES.data.get("doors", [])
+
+
+static func inspections() -> Array:
+	return STORY_PLACES.data.get("inspections", [])
+
+
+## Whether a thing is present for this save: "requires" has happened and "until"
+## has not. Both name one stable progress id.
+static func present_in(item: Dictionary, state: Dictionary) -> bool:
+	return (str(item.get("requires", "")).is_empty() or _has_happened(str(item.requires), state)) \
+		and (str(item.get("until", "")).is_empty() or not _has_happened(str(item.until), state))
+
+
+static func _has_happened(id: String, state: Dictionary) -> bool:
+	for key in ["storyFlags", "firstClearLevels", "completedRestorations", "storyBeatsSeen", "recordedClues"]:
+		if state.get(key, []).has(id):
+			return true
+	return false
 
 
 ## QA: explicit opt-in, DRAFT_ONLY, image-pixel, TEST_ONLY handoffs. The saved
@@ -448,7 +512,7 @@ static func validate_calibrated_plan(plan: Dictionary) -> String:
 			return "portal-handoff-jump"
 		if lookup[pair[0]].get("checkpointAllowed", true) or lookup[pair[1]].get("checkpointAllowed", true):
 			return "portal-checkpoint-forbidden"
-	if constraints.get("portalPairs", []).size() != 2:
+	if constraints.get("portalPairs", []).size() < 2:
 		return "missing-hc-cb-portals"
 	for room in calibration.get("rooms", {}):
 		var visual: Dictionary = calibration.rooms[room]

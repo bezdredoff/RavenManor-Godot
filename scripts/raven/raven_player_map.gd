@@ -14,6 +14,8 @@ const SettingsDialog = preload("res://scripts/raven/raven_settings_dialog.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
 const UI = preload("res://scripts/raven/raven_ui.gd")
+const Doors = preload("res://scripts/raven/raven_map_doors.gd")
+const ICON_LOOK = preload("res://assets/raven/ui/icons/look.svg")
 const ICON_ARROW = preload("res://assets/raven/ui/icons/arrow.svg")
 const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
 
@@ -22,15 +24,18 @@ const LABELS := {
 	"ru": ["Поместье", "Пауза", "Продолжить", "Остановиться", "Настройки", "Меню", "Сцена",
 		"Карта сейчас не открывается. Вернитесь в меню и попробуйте ещё раз.", "Эвелин остановилась",
 		"Сейчас туда не пройти.", "Холл", "Коридор", "Спальня",
-		"Не удалось прочитать или записать сохранение. Вернитесь в меню и попробуйте ещё раз."],
+		"Не удалось прочитать или записать сохранение. Вернитесь в меню и попробуйте ещё раз.",
+		"Ванная", "Кухня", "Идти"],
 	"be": ["Маёнтак", "Паўза", "Працягнуць", "Спыніцца", "Налады", "Меню", "Сцэна",
 		"Мапа зараз не адкрываецца. Вярніцеся ў меню і паспрабуйце яшчэ раз.", "Эвелін спынілася",
 		"Зараз туды не прайсці.", "Хол", "Калідор", "Спальня",
-		"Не ўдалося прачытаць або запісаць захаванне. Вярніцеся ў меню і паспрабуйце яшчэ раз."],
+		"Не ўдалося прачытаць або запісаць захаванне. Вярніцеся ў меню і паспрабуйце яшчэ раз.",
+		"Ванная", "Кухня", "Ісці"],
 	"en": ["Manor", "Pause", "Resume", "Stop", "Settings", "Menu", "Scene",
 		"The map cannot be opened right now. Return to the menu and try again.", "Evelyn has stopped",
 		"She cannot go there right now.", "Hall", "Corridor", "Bedroom",
-		"The save could not be read or written. Return to the menu and try again."],
+		"The save could not be read or written. Return to the menu and try again.",
+		"Bathroom", "Kitchen", "Go"],
 }
 const HOTSPOT_NAMES := {
 	"RM-HS-005": {"ru": "Дверь спальни", "be": "Дзверы спальні", "en": "Bedroom access"},
@@ -52,7 +57,19 @@ const ROOM_NAMES := {
 	"RM-ROOM-HALL": 10,
 	"RM-ROOM-CORRIDOR": 11,
 	"RM-ROOM-BEDROOM": 12,
+	"RM-ROOM-BATHROOM": 14,
+	"RM-ROOM-KITCHEN": 15,
 }
+## Where the story continues when the current step is a walk.
+const STEP_HOTSPOTS := {"access": "RM-HS-005", "restore1": "RM-HS-002",
+	"restore2": "RM-HS-003", "clue": "RM-HS-004"}
+const HOTSPOT_ROOMS := {"RM-HS-005": "RM-ROOM-CORRIDOR", "RM-HS-002": "RM-ROOM-BEDROOM",
+	"RM-HS-003": "RM-ROOM-CORRIDOR", "RM-HS-004": "RM-ROOM-BEDROOM"}
+const LOOK_SIZE := 44.0
+const HUD_WIDTH := 640.0
+## Evelyn is this close to a doorway when its leaf starts to move.
+const DOOR_REACH := 78.0
+const DRAG_THRESHOLD := 10.0
 
 var host
 var camera: Camera2D
@@ -84,6 +101,14 @@ var _hud_top: Control
 var _hud_bottom: Control
 var _door_art: Node2D
 var _door_foreground: Node2D
+var _doors: Node2D
+var _looks: Node2D
+var _go_button: Button
+## Legs still ahead on a walk through several rooms, then the last action.
+var _legs: Array[Callable] = []
+var _pan := Vector2.ZERO
+var _press := Vector2.INF
+var _dragging := false
 
 
 func _ready() -> void:
@@ -101,6 +126,17 @@ func _ready() -> void:
 	if host == null:
 		host = Host.new()
 	add_child(host)
+	_doors = Node2D.new()
+	_doors.name = "Doors"
+	add_child(_doors)
+	for spec: Dictionary in Source.doors():
+		var door := Doors.new()
+		door.setup(spec)
+		_doors.add_child(door)
+	_looks = Node2D.new()
+	_looks.name = "Looks"
+	_looks.z_index = 13
+	add_child(_looks)
 	targets = Node2D.new()
 	targets.z_index = 14 # Above the z 12 door foreground, which must not cover buttons.
 	add_child(targets)
@@ -108,6 +144,7 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 	get_viewport().size_changed.connect(_resize_camera)
+	get_viewport().size_changed.connect(_fit_hud)
 	ui_layer = CanvasLayer.new()
 	add_child(ui_layer)
 	_build_hud()
@@ -153,8 +190,17 @@ func _build_hud() -> void:
 	top.offset_right = -8.0
 	surface.add_child(top)
 	_hud_top = top
+	var top_row := HBoxContainer.new()
+	top.add_child(top_row)
 	var top_column := VBoxContainer.new()
-	top.add_child(top_column)
+	top_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top_row.add_child(top_column)
+	_go_button = Button.new()
+	_go_button.name = "MapGoToObjective"
+	_go_button.custom_minimum_size = Vector2(76, 48)
+	_go_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_go_button.pressed.connect(_go_to_objective)
+	top_row.add_child(_go_button)
 	heading = Label.new()
 	heading.add_theme_font_override("font", UI.TITLE_FONT)
 	heading.add_theme_color_override("font_color", Color("#f3dca2"))
@@ -193,6 +239,7 @@ func _build_hud() -> void:
 	cancel_button = _hud_button(controls, _copy(3), _cancel)
 	settings_button = _hud_button(controls, _copy(4), _show_settings)
 	menu_button = _hud_button(controls, _copy(5), _request_menu)
+	_fit_hud()
 	_refresh_controls()
 	settings = SettingsDialog.new()
 	settings.setup(prefs, audio_runtime)
@@ -200,6 +247,16 @@ func _build_hud() -> void:
 	settings.visibility_changed.connect(func() -> void:
 		_refresh_controls())
 	ui_layer.add_child(settings)
+
+
+## On a wide window the panels stay a readable width instead of covering the map.
+func _fit_hud() -> void:
+	if _hud_top == null or _hud_bottom == null:
+		return
+	var side := maxf(8.0, (get_viewport_rect().size.x - HUD_WIDTH) * 0.5)
+	for panel: Control in [_hud_top, _hud_bottom]:
+		panel.offset_left = side
+		panel.offset_right = -side
 
 
 func _hud_button(parent: Control, caption: String, action: Callable) -> Button:
@@ -285,6 +342,8 @@ func _refresh_ui_copy() -> void:
 func _refresh_objective() -> void:
 	objective.text = Guidance.objective(host.current_activity(), str(prefs.locale))
 	objective.visible = not objective.text.is_empty()
+	_go_button.text = _copy(16)
+	_refresh_controls()
 
 
 func _resize_camera() -> void:
@@ -306,11 +365,13 @@ func _refresh_props() -> void:
 		_props.remove_child(child)
 		child.queue_free()
 	for prop: Dictionary in Source.story_props():
-		var searched: bool = host.state.get("recordedClues", []).has(str(prop.clueId))
+		if not Source.present_in(prop, host.state):
+			continue
+		var searched: bool = host.state.get("recordedClues", []).has(str(prop.get("clueId", "")))
 		var sprite := Sprite2D.new()
 		sprite.name = str(prop.id)
 		sprite.centered = false
-		sprite.texture = load(str(prop.openTexture if searched else prop.closedTexture))
+		sprite.texture = load(str(prop.texture if prop.has("texture") else prop.openTexture if searched else prop.closedTexture))
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		var area: Array = prop.worldRect
 		sprite.position = Vector2(float(area[0]), float(area[1]))
@@ -324,6 +385,8 @@ func _rebuild_targets() -> void:
 		child.queue_free()
 	if not _ready_for_input:
 		return
+	_rebuild_looks()
+	_refresh_doors(false)
 	var room_data: Dictionary = {}
 	for candidate in host.source.get("contract", {}).get("rooms", []):
 		if str(candidate.get("id", "")) == _room_id:
@@ -345,6 +408,9 @@ func _rebuild_targets() -> void:
 		var approach := str(transition.get("approachAnchorId", ""))
 		var door_id := str(transition.get("doorId", ""))
 		var unlocked: bool = host.state.get("unlockedDoors", []).has(door_id)
+		# A shut door with a story point or something to read needs no second button.
+		if not unlocked and (door_id != "RM-DOOR-CORRIDOR-BEDROOM" or Bridge.story_available(host.state, "RM-HS-005")):
+			continue
 		var room_label := _room_name(str(transition.get("destinationRoomId", "")))
 		for anchor in room_data.get("graph", {}).get("anchors", []):
 			if str(anchor.get("id", "")) == approach:
@@ -433,27 +499,106 @@ func _layout_targets() -> void:
 
 
 func _request_story(hotspot_id: String) -> void:
-	if not _can_request():
-		return
-	_accept_request(host.request_story_hotspot(hotspot_id))
+	_start(func() -> Dictionary: return host.request_story_hotspot(hotspot_id))
 
 
 func _request_door(transition_id: String) -> void:
-	if not _can_request():
+	_start(func() -> Dictionary: return host.request_transition(transition_id))
+
+
+func _request_look(item: Dictionary) -> void:
+	# The card opens only after Evelyn has reached the thing.
+	_start(func() -> Dictionary: return host.request_stop(str(item.stopHotspotId)),
+		[_show_look.bind(item)])
+
+
+func _show_look(item: Dictionary) -> void:
+	var locale := str(prefs.locale)
+	_open_notice([item.title.get(locale, item.title.ru), item.text.get(locale, item.text.ru)], ["close"])
+
+
+## A tap while Evelyn walks changes the goal: she finishes the current step and
+## turns. A tap during the few steps out of a doorway waits for its end.
+func _start(request: Callable, then: Array[Callable] = []) -> void:
+	if not _can_choose():
 		return
-	_accept_request(host.request_transition(transition_id))
+	_legs = then
+	if not _moving:
+		_accept_request(request.call())
+		return
+	_legs = [_accept_request_from.bind(request)]
+	_legs.append_array(then)
+	if not host.leaving_doorway():
+		host.cancel()
+
+
+func _accept_request_from(request: Callable) -> void:
+	_accept_request(request.call())
+
+
+## Lead Evelyn to the next story point through every open door on the way.
+func _go_to_objective() -> void:
+	if not _can_choose() or _moving:
+		return
+	var step := str(host.current_activity().get("id", ""))
+	var hotspot := str(STEP_HOTSPOTS.get(step, ""))
+	var goal := "RM-ROOM-BEDROOM" if step == "travel-bedroom" else str(HOTSPOT_ROOMS.get(hotspot, ""))
+	if goal.is_empty():
+		return
+	var requests: Array[Callable] = []
+	for transition_id: String in _route_through_doors(_room_id, goal):
+		requests.append(func() -> Dictionary: return host.request_transition(transition_id))
+	if not hotspot.is_empty():
+		requests.append(func() -> Dictionary: return host.request_story_hotspot(hotspot))
+	if requests.is_empty():
+		return
+	var then: Array[Callable] = []
+	for index in range(1, requests.size()):
+		then.append(_accept_request_from.bind(requests[index]))
+	_start(requests[0], then)
+
+
+func _route_through_doors(from: String, goal: String) -> Array:
+	var routes := {from: []}
+	var queue := [from]
+	while not queue.is_empty():
+		var room: String = queue.pop_front()
+		if room == goal:
+			return routes[room]
+		for transition: Dictionary in host.source.contract.transitions:
+			var next := str(transition.destinationRoomId)
+			if str(transition.sourceRoomId) == room and not routes.has(next) \
+					and host.state.get("unlockedDoors", []).has(str(transition.doorId)):
+				routes[next] = routes[room] + [str(transition.id)]
+				queue.append(next)
+	return []
+
+
+## Continue a longer walk, or do what Evelyn came for.
+func _next_leg() -> bool:
+	if _legs.is_empty() or _moving or _exit_requested or is_instance_valid(overlay) or is_instance_valid(notice):
+		return false
+	var leg: Callable = _legs.pop_front()
+	leg.call()
+	return true
 
 
 func _can_request() -> bool:
-	return _ready_for_input and not _moving and not _paused and not _exit_requested \
+	return not _moving and _can_choose()
+
+
+func _can_choose() -> bool:
+	return _ready_for_input and not _dragging and not _paused and not _exit_requested \
 		and not is_instance_valid(overlay) and not is_instance_valid(notice) and not settings.visible
 
 
 func _accept_request(result: Dictionary) -> void:
 	if not bool(result.get("ok", false)):
+		_legs.clear()
 		_report_problem(str(result.get("error", "rejected")))
 		return
 	_moving = true
+	_pan = Vector2.ZERO
 	_refresh_controls()
 	_set_status(_copy(0))
 
@@ -462,12 +607,15 @@ func _process(delta: float) -> void:
 	if not _ready_for_input or host.navigation == null:
 		return
 	if is_instance_valid(host.navigation.actor):
-		camera.position = host.navigation.actor.position
+		camera.position = _camera_focus()
 		_layout_targets()
+		_layout_looks()
+		_refresh_doors(true)
 	if _moving and not _paused:
 		var result: Dictionary = host.advance(delta)
 		if not bool(result.get("ok", false)):
 			_moving = false
+			_legs.clear()
 			_report_problem(str(result.get("error", "movement-rejected")))
 		else:
 			match str(result.get("status", "")):
@@ -481,6 +629,7 @@ func _process(delta: float) -> void:
 						_report_problem(str(crossing.get("error", "handoff-rejected")))
 				"action-committed":
 					_moving = false
+					_legs.clear()
 					_rebuild_targets()
 					_refresh_objective()
 					_show_notice(str(result.get("hotspotId", "")))
@@ -491,8 +640,16 @@ func _process(delta: float) -> void:
 				"arrived", "idle", "cancelled":
 					_moving = false
 					_maybe_open_presentation()
+					if is_instance_valid(overlay):
+						_legs.clear()
+					_next_leg()
 		_refresh_controls()
-	if is_instance_valid(overlay):
+	# A wide window shows the dimmed house on both sides of a scene or a level.
+	var covered := is_instance_valid(overlay)
+	for item in [_hud_top, _hud_bottom, targets, _looks]:
+		if item.visible == covered:
+			item.visible = not covered
+	if covered:
 		var active_step: Variant = overlay.get("step")
 		if active_step is Dictionary:
 			var step_id := str(active_step.get("id", ""))
@@ -527,7 +684,12 @@ func _show_notice(id: String) -> void:
 	var copy: Array = Guidance.notice(id, str(prefs.locale))
 	if copy.is_empty() or is_instance_valid(notice) or not _ready_for_input:
 		return
-	var actions: Array = ["stay", "menu"] if id == CHAPTER_COMPLETE_NOTICE else ["continue"]
+	_open_notice(copy, ["stay", "menu"] if id == CHAPTER_COMPLETE_NOTICE else ["continue"])
+
+
+func _open_notice(copy: Array, actions: Array) -> void:
+	if is_instance_valid(notice) or not _ready_for_input:
+		return
 	notice = Notice.new()
 	notice.name = "RavenMapNotice"
 	ui_layer.add_child(notice)
@@ -574,6 +736,7 @@ func _resume_presentation() -> void:
 func _cancel() -> void:
 	if not _ready_for_input:
 		return
+	_legs.clear()
 	if _paused:
 		_toggle_pause()
 	var answer: Dictionary = host.cancel()
@@ -619,6 +782,8 @@ func _hold(reason: String) -> void:
 	_ready_for_input = false
 	_moving = false
 	push_warning("Manor map stopped: " + reason)
+	_hud_top.show()
+	_hud_bottom.show()
 	_set_status(_copy(SAVE_PROBLEM if reason.contains("save") else 7))
 	_refresh_controls()
 	if is_instance_valid(pause_button):
@@ -645,8 +810,120 @@ func _refresh_controls() -> void:
 	cancel_button.visible = _moving
 	settings_button.visible = not _moving
 	menu_button.visible = not _moving
+	if host != null and _ready_for_input:
+		var step := str(host.current_activity().get("id", ""))
+		_go_button.visible = not _moving and (STEP_HOTSPOTS.has(step) or step == "travel-bedroom")
+	else:
+		_go_button.visible = false
 
 
 func _request_runtime(hotspot_id: String) -> void:
-	if _can_request():
-		_accept_request(host.request_runtime_hotspot(hotspot_id))
+	_start(func() -> Dictionary: return host.request_runtime_hotspot(hotspot_id))
+
+
+## A leaf opens while Evelyn walks past or through its doorway and then shuts.
+func _refresh_doors(animate: bool) -> void:
+	var feet: Vector2 = host.navigation.actor.position
+	var unlocked: Array = host.state.get("unlockedDoors", [])
+	for door in _doors.get_children():
+		var near: bool = _moving and unlocked.has(door.door_id()) and feet.distance_to(door.center()) < DOOR_REACH
+		if door.set_open(near, animate) and animate:
+			audio_runtime.play_effect("dossier")
+
+
+## Things to look at: the picture itself is the button, with a small lens on it.
+func _rebuild_looks() -> void:
+	for child in _looks.get_children():
+		_looks.remove_child(child)
+		child.queue_free()
+	for item: Dictionary in Source.inspections():
+		if str(item.roomId) != _room_id or not Source.present_in(item, host.state):
+			continue
+		# The bathroom door leads the story on while its step is active.
+		if str(item.id) == "LOOK-BATHROOM-DOOR" and Bridge.story_available(host.state, "RM-HS-003"):
+			continue
+		var area := Rect2(float(item.worldRect[0]), float(item.worldRect[1]), float(item.worldRect[2]), float(item.worldRect[3]))
+		var size := area.size.max(Vector2(LOOK_SIZE, LOOK_SIZE))
+		var button := Button.new()
+		button.name = str(item.id)
+		button.position = area.get_center() - size * 0.5
+		button.size = size
+		button.tooltip_text = str(item.title.get(str(prefs.locale), item.title.ru))
+		button.mouse_filter = Control.MOUSE_FILTER_PASS
+		for state in ["normal", "hover", "pressed", "focus"]:
+			button.add_theme_stylebox_override(state, _look_style(state))
+		button.pressed.connect(_request_look.bind(item))
+		var lens := Panel.new()
+		lens.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lens.size = Vector2(26, 26)
+		lens.position = (size - lens.size) * 0.5
+		var disc := StyleBoxFlat.new()
+		disc.bg_color = Color("#1c1026d9")
+		disc.border_color = Color("#c9a86a")
+		disc.set_border_width_all(1)
+		disc.set_corner_radius_all(13)
+		lens.add_theme_stylebox_override("panel", disc)
+		var icon := TextureRect.new()
+		icon.texture = ICON_LOOK
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.position = Vector2(6, 6)
+		icon.size = Vector2(14, 14)
+		icon.modulate = Color("#f3dca2")
+		lens.add_child(icon)
+		button.add_child(lens)
+		_looks.add_child(button)
+
+
+func _look_style(state: String) -> StyleBox:
+	if state == "normal":
+		return StyleBoxEmpty.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.95, 0.8, 0.45, 0.16 if state != "pressed" else 0.3)
+	style.border_color = Color("#f0d9a8")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	return style
+
+
+## A named button must stay tappable where it lies over a thing to look at.
+func _layout_looks() -> void:
+	var taken: Array[Rect2] = []
+	for button in targets.get_children():
+		if not button.is_queued_for_deletion():
+			taken.append(Rect2(button.position, TARGET_BUTTON_SIZE))
+	for look in _looks.get_children():
+		var lens := Rect2(look.position + look.size * 0.5 - Vector2(13, 13), Vector2(26, 26))
+		look.visible = not taken.any(func(rect: Rect2) -> bool: return rect.intersects(lens))
+
+
+## The view follows Evelyn. While she stands, a drag looks around the house.
+func _camera_focus() -> Vector2:
+	var feet: Vector2 = host.navigation.actor.position
+	if _pan == Vector2.ZERO:
+		return feet
+	var half := get_viewport_rect().size / camera.zoom * 0.5
+	var low := Vector2(camera.limit_left, camera.limit_top) + half
+	var high := (Vector2(camera.limit_right, camera.limit_bottom) - half).max(low)
+	# Without this the hand would first have to undo a drag beyond the edge.
+	_pan = (feet + _pan).clamp(low, high) - feet.clamp(low, high)
+	return feet.clamp(low, high) + _pan
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			var on_map: bool = event.position.y > _hud_top.get_global_rect().end.y \
+				and event.position.y < _hud_bottom.get_global_rect().position.y
+			_press = event.position if on_map and _can_request() else Vector2.INF
+		else:
+			_press = Vector2.INF
+			# The button under the hand sees this release after us. It must still
+			# find the drag active, or the drag would end with a tap on it.
+			set_deferred("_dragging", false)
+	elif event is InputEventMouseMotion and _press != Vector2.INF:
+		if not _dragging and event.position.distance_to(_press) > DRAG_THRESHOLD:
+			_dragging = true
+		if _dragging:
+			_pan -= event.relative / camera.zoom

@@ -179,7 +179,7 @@ func _run() -> void:
 		assert(actor_on_screen.y < float(root.size.y) - 164.0, "Evelyn feet must remain above the portrait HUD")
 		assert(map.camera.limit_left == 128 and map.camera.limit_bottom == 1069)
 		assert(map.host.source.mode == "production" and not map.host.source.draftOnly)
-		assert(map.host.source.contract.transitions.size() == 4)
+		assert(map.host.source.contract.transitions.size() == 8, "Two signed doors and two story doors, both ways")
 		var before_tea: Dictionary = map.host.store.load_campaign()
 		assert(map.host.request_runtime_hotspot("RM-HS-TEA-TABLE").get("error") == "runtime-story-gate-closed")
 		assert(map.host.request_runtime_hotspot("RM-HS-001").get("error") == "unknown-runtime-hotspot")
