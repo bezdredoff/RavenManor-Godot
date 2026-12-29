@@ -1936,12 +1936,7 @@
         1026,
         764
       ],
-      "portrait": "res://assets/raven/characters/ada/base_warm.webp",
-      "face": [
-        544,
-        205,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/ada_offer_tray.png"
     },
     {
       "id": "PERSON-ROWAN-ENTRY",
@@ -1956,12 +1951,7 @@
         1016,
         876
       ],
-      "portrait": "res://assets/raven/characters/rowan/point_route.webp",
-      "face": [
-        526,
-        190,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/rowan_toolbox.png"
     },
     {
       "id": "PERSON-ADA-LEDGER",
@@ -1976,12 +1966,7 @@
         1302,
         664
       ],
-      "portrait": "res://assets/raven/characters/ada/base_dry_amused.webp",
-      "face": [
-        544,
-        205,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/ada_keys.png"
     },
     {
       "id": "PERSON-ADA-MEAL",
@@ -1996,12 +1981,7 @@
         1302,
         664
       ],
-      "portrait": "res://assets/raven/characters/ada/base_dry_amused.webp",
-      "face": [
-        544,
-        205,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/ada_teacup.png"
     },
     {
       "id": "PERSON-LUCAS-DOOR",
@@ -2013,15 +1993,10 @@
         "RM-HS-LIBRARY-DOOR"
       ],
       "position": [
-        800,
-        768
+        848,
+        770
       ],
-      "portrait": "res://assets/raven/characters/lucas/base_neutral.webp",
-      "face": [
-        532,
-        180,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/lucas_closed_folder.png"
     },
     {
       "id": "PERSON-LUCAS-LIBRARY",
@@ -2034,15 +2009,10 @@
         "RM-HS-LUCAS"
       ],
       "position": [
-        620,
+        602,
         696
       ],
-      "portrait": "res://assets/raven/characters/lucas/explain.webp",
-      "face": [
-        532,
-        180,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/lucas_explain.png"
     },
     {
       "id": "PERSON-ADA-LIBRARY",
@@ -2057,12 +2027,7 @@
         620,
         696
       ],
-      "portrait": "res://assets/raven/characters/ada/base_warm.webp",
-      "face": [
-        544,
-        205,
-        150
-      ]
+      "figure": "res://assets/raven/chibi/cast/ada_base_neutral.png"
     }
   ]
 }

@@ -26,7 +26,7 @@ The lines, voices, backgrounds and portraits are the ones already in the catalog
   only the scene that is next can open. `npc_tap` and `object_tap` gates pass only with the value that the
   bound point supplies after a confirmed arrival; `kitchen_power_safe` is the finished restoration RM-REST-003.
 - The host forgets a scene once it is seen. Before, a second production scene in one visit was refused.
-- Whoever waits for Evelyn is shown as the accepted portrait in a ring (`raven_map_people.gd`). There are no
+- Whoever waits for Evelyn is shown as a portrait in a ring (`raven_map_people.gd`; full-height figures since `GFX-07-07-cast-figures.md`). There are no
   walking sprites for Ada and Rowan, and drawing them is a separate art task.
 - Points, props and people are in `manor_story_places.v1.json`. The signed plan and door art are untouched.
 - The four scenes are `runtime_approved` and their routes approved in this branch. The narrative document asks

@@ -19480,6 +19480,141 @@
       "sourceCommit": "1d357100590ce49d18db95db09a802a8ad1855fc",
       "sourcePath": "assets/raven/match3/gothic/cobweb.webp",
       "reuseReason": "GAME-UI-01: new ornament drawn as vector shapes with a lighting filter and rendered once; first added by PR 299, so sourceCommit is only its base. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-BASE-NEUTRAL",
+      "image": "assets/raven/chibi/cast/ada_base_neutral.png",
+      "sha256": "851b62219d162ec3ba9dcc8b57f428cf0440dd3f50f489fff1d39adb278141d5",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/ada/base_neutral.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-KEYS",
+      "image": "assets/raven/chibi/cast/ada_keys.png",
+      "sha256": "c2c4a8a367da6b53c6bedaad365fda7cd7316603b8f179b956d14532ddb8b354",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/ada/keys.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-LANTERN",
+      "image": "assets/raven/chibi/cast/ada_lantern.png",
+      "sha256": "0e81a3938ec4e007275c7a4a4e1b0b0955e80e7757f26abb1ba851957fdeb2b1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/ada/lantern.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-LETTERS-BUNDLE",
+      "image": "assets/raven/chibi/cast/ada_letters_bundle.png",
+      "sha256": "3dd732a507655800bf3e725c3545e554402e0fbae86d47214e7b961b5c5f0c01",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/ada/letters_bundle.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-OFFER-TRAY",
+      "image": "assets/raven/chibi/cast/ada_offer_tray.png",
+      "sha256": "4075fac89c920a58163cc5208af60f86a0cfcec370739af4daba075af916d45c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/ada/offer_tray.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-TEACUP",
+      "image": "assets/raven/chibi/cast/ada_teacup.png",
+      "sha256": "0ed2393dcbd348ca78fc49916ed9de13cead51a7c5b003bd2e82310ba00719e7",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/ada/teacup.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-BASE-NEUTRAL",
+      "image": "assets/raven/chibi/cast/lucas_base_neutral.png",
+      "sha256": "b20e09d67fc21c24489003bbfb5ea8c4a7c9b153d2b6b44080060d4144011d08",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/lucas/base_neutral.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-CLOSED-FOLDER",
+      "image": "assets/raven/chibi/cast/lucas_closed_folder.png",
+      "sha256": "1c26bd7d86996651a5436e7d6e98046f87584633e08ee4dc59f4c241f01c99e3",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/lucas/closed_folder.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-EXPLAIN",
+      "image": "assets/raven/chibi/cast/lucas_explain.png",
+      "sha256": "7836ba2effb0ff6c150808c153347f84d89a3226721300d9908bf7c02f5fc785",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/lucas/explain.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-FOLDER-PRESENT",
+      "image": "assets/raven/chibi/cast/lucas_folder_present.png",
+      "sha256": "912fe477796c3e8e9c1f5afaf2d9c1bd04aa1a3ab96691781129a5c55cb192c1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/lucas/folder_present.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-BASE-NEUTRAL",
+      "image": "assets/raven/chibi/cast/rowan_base_neutral.png",
+      "sha256": "6fc3802465c03b35c6b26f752e2c53a3efe81f5bd3e0ecd76c5c7bc91ec445d5",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/rowan/base_neutral.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-CHILDHOOD-BOX",
+      "image": "assets/raven/chibi/cast/rowan_childhood_box.png",
+      "sha256": "bd4d2f5c034f45c026eb3343e54c522b07f01a73c583e762c07ee986444cb0b1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/rowan/childhood_box.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-GARDEN-GLOVES",
+      "image": "assets/raven/chibi/cast/rowan_garden_gloves.png",
+      "sha256": "654849ff30385678e30f454d08034c04393aa65b49ceb8323af70200379a4d0c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/rowan/garden_gloves.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-THERMOS-MUG",
+      "image": "assets/raven/chibi/cast/rowan_thermos_mug.png",
+      "sha256": "fc1d582c6fd6d5b423705dc47055b7ceb769d34754088dca90515c0e69f7285a",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/rowan/thermos_mug.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-TOOLBOX",
+      "image": "assets/raven/chibi/cast/rowan_toolbox.png",
+      "sha256": "4f783f2b4782bd3d4cfa3743bc59d0972e688b37038de1416923a92feb837df5",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "assets/raven/characters/rowan/toolbox.webp",
+      "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
     }
   ]
 }
