@@ -23,11 +23,12 @@ Status impact: Evidence only; status, priority and approval are unchanged.
 - `onoe_visual.gd` loads the sheets only when it draws them, because Evelyn reuses its direction helper.
 
 ## Decisions that are hard to change after the first publication
-- `package/unique_name` is `com.bezdredoff.ravenmanor`. It is a proposal: change it before the first upload, never after.
+- `package/unique_name` is `com.bezdredoff.ravenmanor`, approved by the owner on 2026-12-29. Never change it after the first upload.
 - `config/version` is `0.9.0`, `version/code` is 1. Every later upload needs a larger `version/code`.
 
 ## How to build
 - GitHub: Actions, "Windows and Android test builds", Run workflow. Files are kept for 14 days.
+- For now builds are only installed directly; Google Play is on hold by the owner's decision.
 - Files are signed with a throwaway key. A store needs the owner's own key; it must never be committed.
 - Keep the root painting `a_detailed_top_down_...png` in every package: the map doors use it.
 
