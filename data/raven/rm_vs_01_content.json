@@ -361,6 +361,50 @@
       ]
     },
     {
+      "id": "RM-LVL-009",
+      "title": "Разложить архив",
+      "fiction": "Библиотека вечером: снять паутину с ящиков и собрать перья, чтобы разложить бумаги по местам.",
+      "workKind": "sorting_cleaning",
+      "seed": 4602,
+      "rows": 8,
+      "columns": 7,
+      "moves": 24,
+      "tiles": [
+        "key",
+        "quill",
+        "book",
+        "brooch",
+        "raven"
+      ],
+      "tileSetFiction": "бумаги и вещи из архива; сбор = разбор по ящикам",
+      "objectives": [
+        {
+          "kind": "collect",
+          "tile": "quill",
+          "target": 15,
+          "label": "Перья"
+        },
+        {
+          "kind": "clearBlockers",
+          "target": 10,
+          "label": "Паутина"
+        }
+      ],
+      "boardHoles": [3, 21, 27, 28, 34, 52],
+      "blockers": [
+        {"index": 8, "layers": 1},
+        {"index": 12, "layers": 1},
+        {"index": 15, "layers": 2},
+        {"index": 19, "layers": 2},
+        {"index": 24, "layers": 1},
+        {"index": 29, "layers": 1},
+        {"index": 33, "layers": 1},
+        {"index": 38, "layers": 2},
+        {"index": 43, "layers": 1},
+        {"index": 47, "layers": 1}
+      ]
+    },
+    {
       "id": "RM-LVL-101",
       "title": "Подготовка имущества 01",
       "fiction": "Осмотр и подготовка вещей в поместье. Эта работа не заменяет ремонт специалиста.",

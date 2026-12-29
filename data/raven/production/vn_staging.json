@@ -857,14 +857,14 @@
           "characterId": "RM-CHAR-LUCAS",
           "slot": "left",
           "pose": "folder_present",
-          "emotion": "reserved_worry",
+          "emotion": "neutral",
           "micro": "lucas_page_align"
         },
         {
           "characterId": "RM-CHAR-EVELYN",
           "slot": "right",
           "pose": "decide",
-          "emotion": "determined",
+          "emotion": "neutral",
           "micro": "evelyn_firm_exhale"
         }
       ],
@@ -882,14 +882,14 @@
           "characterId": "RM-CHAR-EVELYN",
           "slot": "left",
           "pose": "decide",
-          "emotion": "determined",
+          "emotion": "neutral",
           "micro": "evelyn_firm_exhale"
         },
         {
           "characterId": "RM-CHAR-ROWAN",
           "slot": "center",
           "pose": "point_route",
-          "emotion": "focused",
+          "emotion": "neutral",
           "micro": "rowan_weight_shift"
         },
         {
@@ -919,6 +919,10 @@
         }
       ],
       "visibleCount": 1,
+      "offscreen": [
+        "RM-CHAR-ADA",
+        "RM-CHAR-UNKNOWN-VOICE"
+      ],
       "layout": "portrait_first",
       "note": "Ada/unknown voice offscreen; no portrait"
     },
@@ -932,7 +936,7 @@
           "characterId": "RM-CHAR-LUCAS",
           "slot": "left",
           "pose": "folder_present",
-          "emotion": "professional",
+          "emotion": "neutral",
           "micro": "lucas_page_align"
         },
         {

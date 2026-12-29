@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "raven-story-places",
   "provenance": {
-    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03, CHAPTER-04, CHAPTER-05",
+    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03, CHAPTER-04, CHAPTER-05, CHAPTER-06",
     "ownerRequest": "2026-12-28: \"добавить место для вещей\"; \"нужно реализовать всю работу с картой поместья, перемещением по нему и открыванием дверей и взаимодействием с предметами\"",
     "positionReview": "PENDING_OWNER_REVIEW",
     "note": "Adds places, rooms, doors and things to look at on top of the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
@@ -625,6 +625,66 @@
       ],
       "kind": "interaction",
       "hotspotId": "RM-HS-LIBRARY-NIGHT"
+    },
+    {
+      "id": "RM-NAV-ESTATE-PAPERS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        648,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-ESTATE-PAPERS"
+    },
+    {
+      "id": "RM-NAV-ARCHIVE-CABINET",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        676,
+        718
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-ARCHIVE-CABINET"
+    },
+    {
+      "id": "RM-NAV-UNTOUCHED-CUP",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        604,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-UNTOUCHED-CUP"
+    },
+    {
+      "id": "RM-NAV-ESTATE-PLAN",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        996,
+        782
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-ESTATE-PLAN"
+    },
+    {
+      "id": "RM-NAV-RESTORATION-PLAN",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        1004,
+        782
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-RESTORATION-PLAN"
+    },
+    {
+      "id": "RM-NAV-DIARY",
+      "roomId": "RM-ROOM-BEDROOM",
+      "position": [
+        527,
+        376
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-DIARY"
     }
   ],
   "edges": [
@@ -1176,6 +1236,70 @@
         67
       ],
       "texture": "res://assets/raven/map/props/fallen_tree.svg"
+    },
+    {
+      "id": "PROP-ESTATE-PAPERS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-REST-005",
+      "until": "RM-REST-006",
+      "worldRect": [
+        546,
+        764,
+        34,
+        20
+      ],
+      "texture": "res://assets/raven/map/props/estate_papers.svg"
+    },
+    {
+      "id": "PROP-ESTATE-PLAN",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-REST-006",
+      "until": "RM-BEAT-06-03",
+      "worldRect": [
+        940,
+        722,
+        42,
+        24
+      ],
+      "texture": "res://assets/raven/map/props/estate_plan.svg"
+    },
+    {
+      "id": "PROP-DIARY",
+      "roomId": "RM-ROOM-BEDROOM",
+      "requires": "RM-CLUE-06-RESTORATION-PLAN",
+      "light": 110,
+      "worldRect": [
+        458,
+        340,
+        26,
+        18
+      ],
+      "texture": "res://assets/raven/map/props/diary.svg"
+    },
+    {
+      "id": "PROP-UNTOUCHED-CUP",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-06-03",
+      "light": 110,
+      "worldRect": [
+        624,
+        607,
+        17,
+        13
+      ],
+      "texture": "res://assets/raven/map/props/tea_cup.svg"
+    },
+    {
+      "id": "PROP-TEA-AT-THE-DOOR",
+      "roomId": "RM-ROOM-BEDROOM",
+      "requires": "RM-BEAT-06-03",
+      "worldRect": [
+        634,
+        488,
+        16,
+        12
+      ],
+      "texture": "res://assets/raven/map/props/tea_cup.svg"
     }
   ],
   "paths": [
@@ -1469,6 +1593,36 @@
     {
       "from": "RM-NAV-LIBRARY-WINDOW",
       "to": "RM-NAV-WINDOW-FRAME",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LIBRARY-CENTER",
+      "to": "RM-NAV-ESTATE-PAPERS",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LIBRARY-CENTER",
+      "to": "RM-NAV-ARCHIVE-CABINET",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LUCAS",
+      "to": "RM-NAV-UNTOUCHED-CUP",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-HALL-TEA",
+      "to": "RM-NAV-ESTATE-PLAN",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-ESTATE-PLAN",
+      "to": "RM-NAV-RESTORATION-PLAN",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-HS-004",
+      "to": "RM-NAV-DIARY",
       "through": []
     }
   ],
@@ -3198,6 +3352,52 @@
         806
       ],
       "figure": "res://assets/raven/chibi/cast/ada_offer_tray.png"
+    },
+    {
+      "id": "PERSON-LUCAS-PAPERS",
+      "characterId": "RM-CHAR-LUCAS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-REST-005",
+      "until": "RM-BEAT-06-01",
+      "hotspots": [
+        "RM-HS-ESTATE-PAPERS"
+      ],
+      "position": [
+        602,
+        696
+      ],
+      "figure": "res://assets/raven/chibi/cast/lucas_folder_present.png",
+      "light": 130
+    },
+    {
+      "id": "PERSON-ROWAN-PLAN",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-REST-006",
+      "until": "RM-BEAT-06-02",
+      "hotspots": [
+        "RM-HS-ESTATE-PLAN"
+      ],
+      "position": [
+        892,
+        744
+      ],
+      "figure": "res://assets/raven/chibi/cast/rowan_base_neutral.png"
+    },
+    {
+      "id": "PERSON-ADA-PLAN",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-REST-006",
+      "until": "RM-BEAT-06-02",
+      "hotspots": [
+        "RM-HS-ESTATE-PLAN"
+      ],
+      "position": [
+        1036,
+        744
+      ],
+      "figure": "res://assets/raven/chibi/cast/ada_keys.png"
     }
   ]
 }

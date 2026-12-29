@@ -35,6 +35,9 @@
     "RM-LVL-008": {
       "reward": 2
     },
+    "RM-LVL-009": {
+      "reward": 2
+    },
     "RM-LVL-101": {
       "reward": 0
     },
@@ -162,6 +165,19 @@
         {"kind": "shuffle", "amount": 1}
       ]
     },
+    "RM-REST-006": {
+      "roomId": "RM-ROOM-ARCHIVE",
+      "cost": 2,
+      "requiresLevels": [
+        "RM-LVL-009"
+      ],
+      "requiresRestorations": [],
+      "requiresFlags": [],
+      "boosterRewards": [
+        {"kind": "hammer", "amount": 1},
+        {"kind": "shuffle", "amount": 1}
+      ]
+    },
     "RM-REST-005": {
       "roomId": "RM-ROOM-ARCHIVE",
       "cost": 4,
@@ -231,13 +247,20 @@
     "RM-HS-OLD-LETTERS",
     "RM-HS-LIBRARY-NIGHT",
     "RM-HS-HALL-MORNING",
-    "RM-HS-WINDOW-FRAME"
+    "RM-HS-WINDOW-FRAME",
+    "RM-HS-ESTATE-PAPERS",
+    "RM-HS-ARCHIVE-CABINET",
+    "RM-HS-ESTATE-PLAN",
+    "RM-HS-RESTORATION-PLAN",
+    "RM-HS-DIARY",
+    "RM-HS-UNTOUCHED-CUP"
   ],
   "clues": [
     "RM-CLUE-01-CHILDHOOD-OBJECT",
     "RM-CLUE-03-UNSENT-POSTCARDS",
     "RM-CLUE-04-CHILD-MAP",
-    "RM-CLUE-05-OLD-CORRESPONDENCE"
+    "RM-CLUE-05-OLD-CORRESPONDENCE",
+    "RM-CLUE-06-RESTORATION-PLAN"
   ],
   "storyFlags": [
     "RM-FLAG-BEDROOM-ACCESS-CLEARED",
@@ -270,7 +293,11 @@
     "RM-BEAT-05-01",
     "RM-BEAT-05-02",
     "RM-BEAT-05-03",
-    "RM-BEAT-05-04"
+    "RM-BEAT-05-04",
+    "RM-BEAT-06-01",
+    "RM-BEAT-06-02",
+    "RM-BEAT-06-03",
+    "RM-BEAT-06-POST"
   ],
   "doorAliases": {
     "RM-DOOR-HALL-BEDROOM": "RM-DOOR-CORRIDOR-BEDROOM"

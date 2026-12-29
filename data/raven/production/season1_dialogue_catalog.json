@@ -265,7 +265,7 @@
         "en": "6.1. Papers on the Table"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-06-02",
@@ -275,7 +275,7 @@
         "en": "6.2. Keys That Don't Fit Every Door"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-06-03",
@@ -285,7 +285,7 @@
         "en": "6.3. So You Don't Forget the Way Back"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-06-POST",
@@ -295,7 +295,7 @@
         "en": "After the Credits"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "optional"
+      "status": "runtime_approved"
     }
   ],
   "entries": [

@@ -9,7 +9,8 @@ const KITCHEN_DOOR := "RM-DOOR-HALL-KITCHEN-EAST"
 const SCENES := {"tea": "RM-BEAT-02-01", "rowan": "RM-BEAT-02-02", "ledger": "RM-BEAT-02-03", "lunch": "RM-BEAT-02-04",
 	"library": "RM-BEAT-03-01", "album": "RM-BEAT-03-02", "lucas": "RM-BEAT-03-03", "drawer": "RM-BEAT-03-04",
 	"garden": "RM-BEAT-04-01", "conservatory": "RM-BEAT-04-02", "box": "RM-BEAT-04-03", "evening": "RM-BEAT-04-04",
-	"storm": "RM-BEAT-05-01", "wet-letters": "RM-BEAT-05-02", "other-story": "RM-BEAT-05-03", "storm-morning": "RM-BEAT-05-04"}
+	"storm": "RM-BEAT-05-01", "wet-letters": "RM-BEAT-05-02", "other-story": "RM-BEAT-05-03", "storm-morning": "RM-BEAT-05-04",
+	"papers": "RM-BEAT-06-01", "house-keys": "RM-BEAT-06-02", "diary": "RM-BEAT-06-03", "after-credits": "RM-BEAT-06-POST"}
 
 
 func _run() -> void:

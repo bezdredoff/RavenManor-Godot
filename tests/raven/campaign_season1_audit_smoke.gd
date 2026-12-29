@@ -42,11 +42,12 @@ const EXPECTED_EXECUTABLE := [
 	"RM-BEAT-00-01", "RM-BEAT-00-02", "RM-BEAT-00-03", "RM-BEAT-01-01",
 	"RM-BEAT-01-02", "RM-BEAT-01-03", "RM-BEAT-01-04", "RM-BEAT-01-05",
 ]
-## Chapters II to V run through the production dispatcher, at its own map points.
+## Chapters II to VI run through the production dispatcher, at its own map points.
 const EXPECTED_SELECTABLE := ["RM-BEAT-02-01", "RM-BEAT-02-02", "RM-BEAT-02-03", "RM-BEAT-02-04",
 	"RM-BEAT-03-01", "RM-BEAT-03-02", "RM-BEAT-03-03", "RM-BEAT-03-04",
 	"RM-BEAT-04-01", "RM-BEAT-04-02", "RM-BEAT-04-03", "RM-BEAT-04-04",
-	"RM-BEAT-05-01", "RM-BEAT-05-02", "RM-BEAT-05-03", "RM-BEAT-05-04"]
+	"RM-BEAT-05-01", "RM-BEAT-05-02", "RM-BEAT-05-03", "RM-BEAT-05-04",
+	"RM-BEAT-06-01", "RM-BEAT-06-02", "RM-BEAT-06-03", "RM-BEAT-06-POST"]
 const EXPECTED_STEPS := [
 	"letter", "road", "gates", "arrival", "access", "level1", "restore1",
 	"bedroom", "level2", "trace", "level3", "restore2", "clue", "night", "complete",
@@ -294,7 +295,7 @@ func _play_current_path() -> void:
 	assert(Director.next_step(Store.new(adapter).load_campaign()).get("id") == "done",
 		"Saved campaign did not resume as completed")
 	# Unregistered story beats cannot be persisted even if a reducer call accepted them.
-	for beat_id in ["RM-BEAT-06-01", "RM-BEAT-06-POST"]:
+	for beat_id in ["RM-BEAT-07-01", "RM-BEAT-06-04"]:
 		assert(not Foundation.data.storyBeats.has(beat_id), beat_id + " unexpectedly registered")
 		var rejected: Dictionary = Reducer.apply(game.state,
 			{"eventId": "audit-unregistered-" + beat_id, "type": "story_beat_seen", "storyBeatId": beat_id})
@@ -424,7 +425,9 @@ func _line_contract_problems(scene: Dictionary) -> Array[String]:
 		if line_id.is_empty() or line_ids.has(line_id):
 			problems.append("line_id_invalid:" + line_id)
 		line_ids[line_id] = true
-		if not cast_ids.has(speaker):
+		# A voice from outside the room is named by the staging and shows nobody.
+		var offscreen: bool = not cast_ids.has(speaker) and speaker in shot.get("offscreen", [])
+		if not cast_ids.has(speaker) and not offscreen:
 			problems.append("speaker_not_on_stage:%s:%s" % [line_id, speaker])
 		var localized: Variant = line.get("localized", {})
 		if not localized is Dictionary:
@@ -446,9 +449,9 @@ func _line_contract_problems(scene: Dictionary) -> Array[String]:
 			problems.append("cue_scene_or_speaker_mismatch:" + line_id)
 		if cue.get("manualReview") != false:
 			problems.append("cue_needs_manual_review:" + line_id)
-		if cue.get("portraitVisible") != true:
+		if cue.get("portraitVisible") != not offscreen:
 			problems.append("cue_portrait_hidden:" + line_id)
-		if not _portrait_ok(speaker, str(cue.get("poseId", "")), str(cue.get("emotionId", ""))):
+		if not offscreen and not _portrait_ok(speaker, str(cue.get("poseId", "")), str(cue.get("emotionId", ""))):
 			problems.append("cue_portrait_missing:" + line_id)
 	return problems
 
