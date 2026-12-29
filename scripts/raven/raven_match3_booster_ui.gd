@@ -40,7 +40,7 @@ static func render_bar(parent: VBoxContainer, state: Dictionary, locale: String,
 static func render_target_hint(parent: VBoxContainer, locale: String) -> void:
 	var label := Label.new()
 	label.text = text("target", locale)
-	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_font_size_override("font_size", 16)
 	label.add_theme_color_override("font_color", Color("d4ccbe"))
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size = Vector2(0, 54)

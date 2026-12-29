@@ -150,22 +150,17 @@ func _build() -> void:
 	nameplate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nameplate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nameplate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var name_style := StyleBoxFlat.new()
-	name_style.bg_color = Color("5a1a30")
-	name_style.border_color = Color("d3aa62")
-	name_style.set_border_width_all(1)
-	name_style.set_corner_radius_all(4)
-	nameplate.add_theme_stylebox_override("normal", name_style)
+	nameplate.add_theme_stylebox_override("normal", UI.panel(UI.BURGUNDY, Color("#e3bd6a")))
 	dialogue_panel.add_child(nameplate)
 
-	dialogue = _label(20, Color("2b1a26"))
+	dialogue = _label(20, UI.INK)
 	dialogue.add_theme_font_override("font", UI.STORY_FONT)
 	dialogue.name = "VNDialogue"
 	dialogue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialogue.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	dialogue_panel.add_child(dialogue)
 
-	progress = _label(12, Color("665044"))
+	progress = _label(14, Color("665044"))
 	progress.name = "VNLineProgress"
 	# Centred, so the counter stays clear of the corner ornament.
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -176,13 +171,14 @@ func _build() -> void:
 	var strip := StyleBoxFlat.new()
 	strip.bg_color = Color("1c1026")
 	strip.border_color = Color("b08a50")
-	strip.border_width_top = 2
+	strip.border_width_top = 1
 	controls_panel.add_theme_stylebox_override("panel", strip)
 	add_child(controls_panel)
 
 	next_button = Button.new()
 	next_button.name = "VNNext"
 	next_button.text = "Далее ›"
+	UI.make_primary(next_button)
 	next_button.custom_minimum_size = Vector2(0, 44)
 	next_button.pressed.connect(_advance_from_input)
 	controls_panel.add_child(next_button)
