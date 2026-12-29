@@ -10,30 +10,6 @@
       "approvalRef": "VN-RUNTIME-01-owner-reviewed-Hall-Tea-PR-merge",
       "cues": [
         {
-          "id": "fx-0001",
-          "targetType": "actor",
-          "targetId": "RM-CHAR-EVELYN",
-          "effect": "breathe",
-          "phase": "idle",
-          "loop": true,
-          "startMs": 0,
-          "durationMs": 1600,
-          "repeat": 5,
-          "intensity": 0.35
-        },
-        {
-          "id": "fx-0002",
-          "targetType": "actor",
-          "targetId": "RM-CHAR-ADA",
-          "effect": "breathe",
-          "phase": "idle",
-          "loop": true,
-          "startMs": 0,
-          "durationMs": 1600,
-          "repeat": 5,
-          "intensity": 0.35
-        },
-        {
           "id": "fx-0003",
           "targetType": "actor",
           "targetId": "RM-CHAR-EVELYN",

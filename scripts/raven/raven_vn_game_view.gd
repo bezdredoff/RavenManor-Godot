@@ -4,6 +4,7 @@ extends Control
 const Backgrounds = preload("res://scripts/raven/raven_vn_backgrounds.gd")
 const Characters = preload("res://scripts/raven/raven_vn_characters.gd")
 const PortraitLayout = preload("res://scripts/raven/raven_vn_portrait_layout.gd")
+const PortraitRig = preload("res://scripts/raven/raven_vn_portrait_rig.gd")
 const FxRuntime = preload("res://scripts/raven/raven_vn_fx_runtime.gd")
 const Copy = preload("res://scripts/raven/raven_production_localization.gd")
 const Paging = preload("res://scripts/shared/upds/dialogue_paging.gd")
@@ -231,6 +232,9 @@ func configure_reviewed_fx(beat_id: String, line_ids: Array, bundle: Dictionary)
 func set_fx_accessibility(reduced_motion: bool, skipping: bool = false) -> void:
 	_fx_reduced_motion = reduced_motion
 	_fx_skipping = skipping
+	for actor in actors:
+		if actor["node"] is PortraitRig:
+			actor["node"].set_reduced_motion(reduced_motion)
 	if reduced_motion or skipping:
 		_reset_fx_visuals()
 
@@ -249,7 +253,8 @@ func _process(delta: float) -> void:
 func _reset_fx_visuals() -> void:
 	if background == null:
 		return
-	_layout()
+	background.position = Vector2.ZERO
+	_layout_actors()
 	background.scale = Vector2.ONE
 	background.modulate = Color.WHITE
 	for actor in actors:
@@ -314,6 +319,7 @@ func show_beat(beat_id: String, speaker: String, line_text: String, line_progres
 		on_next: Callable, explicit_line_id: String = "", locale: String = "ru") -> void:
 	if scene_id != beat_id:
 		_fx.reset_clocks()
+		_clear_actors()
 	scene_id = beat_id
 	_advance_callback = on_next
 	_display_locale = Copy.normalize_locale(locale)
@@ -341,35 +347,71 @@ func show_beat(beat_id: String, speaker: String, line_text: String, line_progres
 		_apply_fx_samples(_fx.step(0.0, _fx_skipping, _fx_reduced_motion))
 
 
-func _fill_actors(beat_id: String, line_id: String = "") -> void:
+func _clear_actors() -> void:
 	for child in actor_layer.get_children():
 		actor_layer.remove_child(child)
 		child.queue_free()
 	actors.clear()
+
+
+## A character that stays on stage keeps its node from line to line, so breathing
+## does not start again and a new pose does not jump in.
+func _fill_actors(beat_id: String, line_id: String = "") -> void:
+	var previous := {}
+	for actor in actors:
+		if actor["node"] is PortraitRig:
+			previous[actor["characterId"]] = actor["node"]
+		else:
+			actor["node"].queue_free()
+	actors.clear()
+	var moved := {}
 	for cast: Dictionary in Characters.cast_for_scene(beat_id, line_id):
 		var character_id := str(cast.get("characterId", ""))
 		var slot := str(cast.get("slot", "center"))
+		var x := float(cast.get("x", PortraitLayout.slot_x(slot)))
 		var resolved: Dictionary = Characters.for_actor(cast)
 		var art: Texture2D = Characters.texture_for_entry(resolved.get("entry", {}))
 		var visual: Control
-		if art != null:
-			var sprite := TextureRect.new()
-			sprite.texture = art
-			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-			sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			visual = sprite
+		if art != null and previous.has(character_id):
+			visual = previous[character_id]
+			previous.erase(character_id)
+			moved[visual] = visual.get_rect().get_center()
+			visual.change_pose(art)
+		elif art != null:
+			visual = PortraitRig.new()
+			actor_layer.add_child(visual)
+			visual.set_reduced_motion(_fx_reduced_motion)
+			visual.enter(art, signf(snappedf(x - 0.5, 0.1)))
 		else:
 			var marker := _label(12, Color("f3daba"))
 			marker.text = "%s\nART PENDING" % character_id.trim_prefix("RM-CHAR-")
 			marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			marker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			visual = marker
-		visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		actor_layer.add_child(visual)
+			actor_layer.add_child(visual)
+		# Later in the cast is nearer to the reader.
+		actor_layer.move_child(visual, -1)
 		actors.append({"node": visual, "slot": slot, "pilot": art != null,
 			"characterId": character_id, "asset": resolved.get("entry", {}), "exact": resolved.get("exact", false),
-			"x": cast.get("x", PortraitLayout.slot_x(slot)), "y": cast.get("y", 0.5)})
+			"x": x, "y": cast.get("y", 0.5)})
+	for gone: Control in previous.values():
+		gone.leave()
+	_layout_actors()
+	for visual: Control in moved:
+		visual.move_from(moved[visual] - visual.get_rect().get_center())
+
+
+func _layout_actors() -> void:
+	var canvas := Vector2(maxf(1.0, size.x), maxf(1.0, size.y))
+	for item: Dictionary in actors:
+		var visual := item["node"] as Control
+		var slot := str(item["slot"])
+		if bool(item["pilot"]):
+			visual.size = PortraitLayout.actor_size(canvas, actors.size())
+			visual.position = PortraitLayout.position_for(canvas, actors.size(), Vector2(float(item["x"]), float(item["y"])))
+		else:
+			visual.size = Vector2(canvas.x * 0.29, 58)
+			visual.position = Vector2(canvas.x * (0.02 if slot == "left" else 0.68 if slot == "right" else 0.35), canvas.y * 0.48)
 
 
 func _layout() -> void:
@@ -381,15 +423,7 @@ func _layout() -> void:
 	background.size = Vector2(w, h)
 	(get_node("VNReadabilityShade") as ColorRect).size = Vector2(w, h)
 	actor_layer.size = Vector2(w, h)
-	for item: Dictionary in actors:
-		var visual := item["node"] as Control
-		var slot := str(item["slot"])
-		if bool(item["pilot"]):
-			visual.size = PortraitLayout.actor_size(Vector2(w, h), actors.size())
-			visual.position = PortraitLayout.position_for(Vector2(w, h), actors.size(), Vector2(float(item["x"]), float(item["y"])))
-		else:
-			visual.size = Vector2(w * 0.29, 58)
-			visual.position = Vector2(w * (0.02 if slot == "left" else 0.68 if slot == "right" else 0.35), h * 0.48)
+	_layout_actors()
 	missing_background.position = Vector2(w * 0.05, h * 0.28)
 	missing_background.size = Vector2(w * 0.90, 70)
 	var insets := safe_insets

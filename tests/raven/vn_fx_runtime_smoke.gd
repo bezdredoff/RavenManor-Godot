@@ -39,11 +39,17 @@ func _run() -> void:
 	var first: String = str(ids[0])
 	var second: String = str(ids[1])
 	var live: Dictionary = FxCatalog.reviewed_for_scene("RM-BEAT-02-01")
-	assert(not live.is_empty() and live["cues"].size() == 4,
+	assert(not live.is_empty() and live["cues"].size() == 2,
 		"Live Hall Tea FX must be a minimal, explicit, reviewed resource")
 	assert(FxCatalog.reviewed_for_scene("RM-BEAT-00-01").is_empty(),
 		"Never animate unrelated story scenes from local Studio drafts")
-	assert(live["cues"][0]["loop"] == true)
+	for cue: Dictionary in live["cues"]:
+		assert(cue["effect"] != "breathe", "Breathing belongs to raven_vn_portrait_rig.gd")
+	# The runtime still supports the looped breath that Studio can author.
+	for actor_id in ["RM-CHAR-ADA", "RM-CHAR-EVELYN"]:
+		live["cues"].push_front({"id": "fx-000" + ("2" if actor_id.ends_with("ADA") else "1"),
+			"targetType": "actor", "targetId": actor_id, "effect": "breathe", "phase": "idle",
+			"loop": true, "startMs": 0, "durationMs": 1600, "repeat": 5, "intensity": 0.35})
 	var live_runtime := FX.new()
 	var load_error: String = live_runtime.configure("RM-BEAT-02-01", ids,
 		["RM-CHAR-EVELYN", "RM-CHAR-ADA"], live)
