@@ -22,6 +22,7 @@ signal story_action_ready(result: Dictionary)
 signal save_refused(reason: String)
 
 const FOOT_TOLERANCE := 0.25
+const MAX_SEGMENTS_PER_FRAME := 64
 
 var store: RefCounted
 var state: Dictionary = {}
@@ -44,6 +45,8 @@ var _runtime_scene_from_cursor := false
 var _presentation: Control
 var _paused := false
 var _held := false
+## The save was already read in this drawn frame.
+var _state_is_fresh := false
 
 
 func _init(storage_adapter: RefCounted = null, isolated_qa_storage: bool = false) -> void:
@@ -288,6 +291,28 @@ func advance(delta: float = 0.05) -> Dictionary:
 	return result
 
 
+## Walk for one drawn frame. A route has a segment every few pixels, so one frame
+## may finish several; each of them still goes through advance() and its checks.
+func walk(delta: float) -> Dictionary:
+	var left := delta
+	var result: Dictionary = {}
+	_state_is_fresh = false
+	for _segment in MAX_SEGMENTS_PER_FRAME:
+		result = advance(left)
+		_state_is_fresh = true
+		if not bool(result.get("ok", false)):
+			break
+		var status := str(result.get("status", ""))
+		if status == "continue":
+			left = navigation.actor.unspent
+			# The next segment starts now even with no time left, so that Evelyn
+			# never stands for a frame in the middle of a walk.
+		elif status != "segment_started" or left <= 0.0:
+			break
+	_state_is_fresh = false
+	return result
+
+
 func drive(max_steps: int = 4000, delta: float = 0.05) -> Dictionary:
 	var result: Dictionary = {}
 	for _i in range(max_steps):
@@ -510,6 +535,8 @@ func reload_session() -> Dictionary:
 
 
 func _load_state() -> Dictionary:
+	if _state_is_fresh:
+		return {"ok": true}
 	var loaded: Dictionary = store.load_campaign()
 	var report: Dictionary = store.last_load_report
 	if str(report.get("detail", "")) == "storage-read-failed" or str(report.get("status", "")) == "recovered-corrupt":

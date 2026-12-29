@@ -7,6 +7,10 @@ const Ids = preload("res://scripts/raven/raven_ids.gd")
 const CONTRACT = preload("res://data/save_contract.json")
 
 var storage: RefCounted
+## The map reads the save on every drawn frame of a walk. The same text gives the
+## same campaign, so only a changed text is parsed and checked again.
+var _known_raw := ""
+var _known_state: Dictionary = {}
 var last_load_report := {"status": "fresh", "detail": "not-loaded"}
 
 
@@ -22,6 +26,9 @@ func load_campaign() -> Dictionary:
 	if raw == null or raw == "":
 		last_load_report = {"status": "fresh", "detail": "no-save"}
 		return Snapshot.fresh()
+	if raw == _known_raw:
+		last_load_report = {"status": "loaded", "detail": "schema-%d" % Snapshot.SCHEMA_VERSION}
+		return _known_state.duplicate(true)
 	var parsed: Variant = JSON.parse_string(raw)
 	var normalized: Variant = Snapshot.normalize(parsed, Ids.CATALOG.data)
 	if normalized == null:
@@ -29,6 +36,8 @@ func load_campaign() -> Dictionary:
 		last_load_report = {"status": "recovered-corrupt", "detail": "invalid-or-unsupported-save"}
 		return Snapshot.fresh()
 	last_load_report = {"status": "loaded", "detail": "schema-%d" % Snapshot.SCHEMA_VERSION}
+	_known_raw = str(raw)
+	_known_state = normalized.duplicate(true)
 	return normalized
 
 

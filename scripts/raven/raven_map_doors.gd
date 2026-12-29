@@ -6,7 +6,7 @@ extends Node2D
 ## board standing on the floor line and raised by its height.
 const THICKNESS := 7.0
 const OPEN_ANGLE := deg_to_rad(80.0)
-const SWING_SECONDS := 0.28
+const SWING_SECONDS := 0.45
 const OUTLINE := Color("#24130d")
 const SIDE := Color("#5c2f1a")
 const FACE := Color("#86492a")

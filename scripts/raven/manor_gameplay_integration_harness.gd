@@ -12,6 +12,10 @@ const Mover = preload("res://scripts/raven/onoe_segment_mover.gd") # Stable move
 const EvelynScene = preload("res://scenes/raven/actors/evelyn_walker.tscn")
 const Controller = preload("res://scripts/raven/manor_room_transition_controller.gd")
 
+## A calm indoor walk: about two full cycles, four steps, a second.
+const WALK_SPEED := 88.0
+const WALK_STRIDE := 0.72
+
 signal room_changed(proposal: Dictionary)
 signal checkpoint_proposed(proposal: Dictionary)
 
@@ -25,6 +29,7 @@ var _active_token := 0
 var _active_to := ""
 var _reported_room := ""
 var _camera_room := ""
+var _route_left := 0.0
 
 
 ## Add this harness to the scene tree before calling configure so Evelyn's
@@ -57,8 +62,9 @@ func configure(source: Dictionary, snapshot: Dictionary = {}) -> bool:
 		return _fail("evelyn-actor-unavailable")
 	actor.sprite_height = float(source.get("visuals", {}).get(initial_room, {}).get("actorHeight", 62.0))
 	actor.z_index = 8
-	actor.move_speed = 160.0
+	actor.move_speed = WALK_SPEED
 	add_child(actor)
+	actor.visual().set("stride_heights", WALK_STRIDE)
 	# The gameplay caller drives advance(delta); do not double-advance via _process.
 	actor.set_process(false)
 	actor.position = controller.anchor_position(initial_anchor)
@@ -72,13 +78,24 @@ func configure(source: Dictionary, snapshot: Dictionary = {}) -> bool:
 func request_hotspot(hotspot_id: String) -> Dictionary:
 	if not _configured:
 		return _fail_dict("harness-not-configured")
-	return controller.request_room_hotspot(hotspot_id, actor)
+	return _measured(controller.request_room_hotspot(hotspot_id, actor))
 
 
 func request_transition(transition_id: String) -> Dictionary:
 	if not _configured:
 		return _fail_dict("harness-not-configured")
-	return controller.request_transition(transition_id, actor)
+	return _measured(controller.request_transition(transition_id, actor))
+
+
+## Pixels still ahead on the current route, so the walk can slow down in time.
+func route_left() -> float:
+	return _route_left
+
+
+func _measured(outcome: Dictionary) -> Dictionary:
+	if bool(outcome.get("ok", false)):
+		_route_left = controller.pending_route_length(actor)
+	return outcome
 
 
 ## There is no free tap-to-move. Even a valid authored coordinate is rejected;
@@ -98,7 +115,9 @@ func advance(delta: float = 0.05) -> Dictionary:
 	if not _configured:
 		return _fail_dict("harness-not-configured")
 	if actor.has_active_segment():
+		var before := actor.position
 		actor.advance(delta)
+		_route_left = maxf(0.0, _route_left - before.distance_to(actor.position))
 		if actor.has_active_segment():
 			return {"ok": true, "status": "moving"}
 		var token := _active_token

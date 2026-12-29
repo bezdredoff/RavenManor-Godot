@@ -22,6 +22,9 @@ func _spawn(memory: RefCounted, locale: String) -> Control:
 	var slice := Slice.new()
 	slice.store = Store.new(memory)
 	root.add_child(slice)
+	# Paging is judged on a phone: a wider window shows the same line on one page.
+	slice.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	slice.size = Vector2(390, 844)
 	await process_frame
 	# Vertical slice takes the audio runtime's preferences; swap in an isolated
 	# file so the player's real language setting is never touched.

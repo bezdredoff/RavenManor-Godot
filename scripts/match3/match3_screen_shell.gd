@@ -49,6 +49,13 @@ static func _panel(fill: Color, border: Color, border_px: int = 0, padding: int 
 	return style
 
 
+static func _spacer(column: Container) -> void:
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(spacer)
+
+
 static func _label(parent: Node, name: String, value: String, size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.name = name
@@ -161,6 +168,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var column := VBoxContainer.new()
 	column.name = "UPDSMatch3Content"
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 8)
 	scroll.add_child(column)
 
@@ -191,6 +199,8 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var moves_title := _label(moves_slot, "UPDSMovesHeading", str(copy.moves), 10, INK)
 	moves_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+	# Free height on a long phone goes evenly around the board.
+	_spacer(column)
 	var board_card := PanelContainer.new()
 	board_card.name = "UPDSMatch3BoardFrame"
 	board_card.add_theme_stylebox_override("panel", _panel(Color("#140b1cd0"), Color("#c9a86a"), 2, 4))
@@ -199,6 +209,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	board_slot.name = "UPDSMatch3BoardSlot"
 	board_slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_card.add_child(board_slot)
+	_spacer(column)
 
 	var bark_card := PanelContainer.new()
 	bark_card.name = "UPDSMatch3Bark"
@@ -229,21 +240,25 @@ static func build(host: Control, level: Dictionary, locale: String,
 	booster_slot.add_theme_constant_override("separation", 4)
 	column.add_child(booster_slot)
 
+	# As in UPDS, the hint sits beside the speaker and leaves the height to the board.
 	var hint_slot := VBoxContainer.new()
 	hint_slot.name = "UPDSMatch3Hint"
-	column.add_child(hint_slot)
+	hint_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bark_row.add_child(hint_slot)
 	var motion_slot := VBoxContainer.new()
 	motion_slot.name = "UPDSMatch3Motion"
 	column.add_child(motion_slot)
 	var retry_slot := VBoxContainer.new()
 	retry_slot.name = "UPDSMatch3Retry"
-	column.add_child(retry_slot)
+	bark_row.add_child(retry_slot)
+	retry_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return {
 		"surface": surface, "board_slot": board_slot, "goal_slot": goal_slot,
 		"moves_slot": moves_slot, "feedback_slot": feedback_slot,
 		"booster_slot": booster_slot, "hint_slot": hint_slot,
 		"motion_slot": motion_slot, "retry_slot": retry_slot,
-		"help_slot": help_slot, "copy": copy
+		"help_slot": help_slot, "copy": copy, "column": column, "scroll": scroll,
+		"board_card": board_card, "remark": fiction, "speaker": speaker
 	}
 
 
@@ -256,6 +271,7 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 24, INK)
 	board.moves_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	board.separate_hud = true
+	board.sized_by_shell = true
 	board.feedback.reparent(slots.feedback_slot)
 	board.feedback.add_theme_color_override("font_color", INK)
 	board.feedback.add_theme_font_size_override("font_size", 14)
@@ -267,6 +283,10 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	board.hint_button.reparent(slots.hint_slot)
 	board.hint_button.tooltip_text = board.hint_button.text
 	board.hint_button.text = str(slots.copy.hint)
+	board.remark_label = slots.remark
+	board.remark_portrait = slots.speaker
+	# The same words now appear over the board, where the player is looking.
+	slots.feedback_slot.hide()
 	# Reduced motion already lives in Settings, where it is saved.
 	board.motion_button.reparent(slots.motion_slot)
 	slots.motion_slot.hide()
@@ -274,7 +294,16 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	board.retry_button.reparent(slots.retry_slot)
 	board._paint_live()
 	board.apply_available_width(available_board_width(host.size.x))
-	host.resized.connect(func() -> void:
+	var fit := func() -> void:
 		if is_instance_valid(board) and board.is_inside_tree():
-			board.apply_available_width(available_board_width(host.size.x))
-	)
+			fit_board(board, slots, host.size.x)
+	host.resized.connect(fit)
+	# Wrapped goal lines and the booster bar change what is left for the board.
+	slots.column.minimum_size_changed.connect(fit, CONNECT_DEFERRED)
+	fit.call_deferred()
+
+
+## Take the whole width, unless the rows would then push the hint off the screen.
+static func fit_board(board: Variant, slots: Dictionary, frame_width: float) -> void:
+	var others: float = slots.column.get_combined_minimum_size().y - board.board_area.custom_minimum_size.y
+	board.apply_available_width(available_board_width(frame_width), slots.scroll.size.y - others)

@@ -68,7 +68,13 @@ const HOTSPOT_ROOMS := {"RM-HS-005": "RM-ROOM-CORRIDOR", "RM-HS-002": "RM-ROOM-B
 const LOOK_SIZE := 44.0
 const HUD_WIDTH := 640.0
 ## Evelyn is this close to a doorway when its leaf starts to move.
-const DOOR_REACH := 78.0
+const DOOR_REACH := 64.0
+## Evelyn gathers speed over a few steps and slows down before her stop.
+const PACE_START := 0.4
+const PACE_SECONDS := 0.35
+const SLOW_DOWN_PX := 18.0
+## How quickly the camera catches up with her, per second.
+const CAMERA_FOLLOW := 7.0
 const DRAG_THRESHOLD := 10.0
 
 var host
@@ -107,6 +113,8 @@ var _go_button: Button
 ## Legs still ahead on a walk through several rooms, then the last action.
 var _legs: Array[Callable] = []
 var _pan := Vector2.ZERO
+var _pace := PACE_START
+var _camera_ready := false
 var _press := Vector2.INF
 var _dragging := false
 
@@ -606,13 +614,8 @@ func _accept_request(result: Dictionary) -> void:
 func _process(delta: float) -> void:
 	if not _ready_for_input or host.navigation == null:
 		return
-	if is_instance_valid(host.navigation.actor):
-		camera.position = _camera_focus()
-		_layout_targets()
-		_layout_looks()
-		_refresh_doors(true)
 	if _moving and not _paused:
-		var result: Dictionary = host.advance(delta)
+		var result: Dictionary = host.walk(delta * _walking_pace(delta))
 		if not bool(result.get("ok", false)):
 			_moving = false
 			_legs.clear()
@@ -644,6 +647,13 @@ func _process(delta: float) -> void:
 						_legs.clear()
 					_next_leg()
 		_refresh_controls()
+	if not _moving:
+		_pace = PACE_START
+	if is_instance_valid(host.navigation.actor):
+		_follow(delta)
+		_layout_targets()
+		_layout_looks()
+		_refresh_doors(true)
 	# A wide window shows the dimmed house on both sides of a scene or a level.
 	var covered := is_instance_valid(overlay)
 	for item in [_hud_top, _hud_bottom, targets, _looks]:
@@ -899,13 +909,30 @@ func _layout_looks() -> void:
 
 
 ## The view follows Evelyn. While she stands, a drag looks around the house.
+func _walking_pace(delta: float) -> float:
+	_pace = move_toward(_pace, 1.0, delta * (1.0 - PACE_START) / PACE_SECONDS)
+	if _legs.is_empty():
+		return minf(_pace, lerpf(PACE_START, 1.0, clampf(host.navigation.route_left() / SLOW_DOWN_PX, 0.0, 1.0)))
+	return _pace
+
+
+## The view glides after Evelyn. A hand on the map moves it at once.
+func _follow(delta: float) -> void:
+	var goal := _camera_focus()
+	if _dragging or not _camera_ready or bool(prefs.accessibility.reducedMotion):
+		camera.position = goal
+	else:
+		camera.position = camera.position.lerp(goal, 1.0 - exp(-CAMERA_FOLLOW * delta))
+	_camera_ready = true
+
+
 func _camera_focus() -> Vector2:
 	var feet: Vector2 = host.navigation.actor.position
-	if _pan == Vector2.ZERO:
-		return feet
 	var half := get_viewport_rect().size / camera.zoom * 0.5
 	var low := Vector2(camera.limit_left, camera.limit_top) + half
 	var high := (Vector2(camera.limit_right, camera.limit_bottom) - half).max(low)
+	if _pan == Vector2.ZERO:
+		return feet.clamp(low, high)
 	# Without this the hand would first have to undo a drag beyond the edge.
 	_pan = (feet + _pan).clamp(low, high) - feet.clamp(low, high)
 	return feet.clamp(low, high) + _pan

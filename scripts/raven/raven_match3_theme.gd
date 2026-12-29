@@ -47,5 +47,6 @@ static func for_level(level: Dictionary = {}, locale: String = "ru") -> Dictiona
 		"blocker_icon": BLOCKER_ICON,
 		"deliver_icon": DELIVER_ICON,
 		"goals": goals,
+		"remarks": Copy.REMARKS.get(locale, Copy.REMARKS.ru).duplicate(true),
 	})
 	return skin

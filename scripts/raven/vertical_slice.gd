@@ -347,19 +347,18 @@ func _render_vn() -> void:
 
 
 func _layout_vn_frame() -> void:
-	# UPDS PhoneFrame max 430×932, centred on desktop; use existing Raven stretch.
-	var frame_size := Vector2(minf(size.x, 430.0), minf(size.y, 932.0))
-	vn_frame.position = (size - frame_size) * 0.5
-	vn_frame.size = frame_size
+	# UPDS PhoneFrame: portrait first, centred on desktop.
+	var frame := MobileLayout.portrait_frame(size)
+	vn_frame.position = frame.position
+	vn_frame.size = frame.size
 
 
 func _layout_match3_frame() -> void:
 	if match3_frame == null:
 		return
-	# Source UPDS PhoneFrame is portrait-first, centred on desktop.
-	var frame_size := Vector2(minf(size.x, 430.0), minf(size.y, 932.0))
-	match3_frame.position = (size - frame_size) * 0.5
-	match3_frame.size = frame_size
+	var frame := MobileLayout.portrait_frame(size)
+	match3_frame.position = frame.position
+	match3_frame.size = frame.size
 
 
 func _open_vn_settings() -> void:
@@ -442,6 +441,12 @@ func _render_match3() -> void:
 	board_view.level_won.connect(_complete_level)
 	board_view.target_cell_selected.connect(_on_booster_target_selected)
 	board_view.set_target_selection_mode(active_booster == "hammer")
+	# The bar appears with the first booster the story gives, not as two zeros.
+	slots.booster_slot.visible = not state.get("completedRestorations", []).is_empty()
+	# Only a level that was just opened deals its items; a redraw does not.
+	if match_game.move_history.is_empty() and not match_game.has_meta("dealt"):
+		board_view.call_deferred("play_entrance")
+	match_game.set_meta("dealt", true)
 	if active_booster == "hammer":
 		BoosterUI.render_target_hint(slots.booster_slot, str(preferences.locale))
 
