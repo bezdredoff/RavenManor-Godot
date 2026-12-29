@@ -106,10 +106,42 @@ const OBJECTIVES := {
 		"ru": "Вечер, по стеклу стучит дождь. Роуэн ещё в оранжерее.",
 		"be": "Вечар, па шкле стукае дождж. Роўэн яшчэ ў аранжарэі.",
 		"en": "Evening, and rain taps on the glass. Rowan is still in the conservatory."},
-	"chapter-four-end": {
-		"ru": "Четвёртая глава завершена. Продолжение следует.",
-		"be": "Чацвёртая глава завершана. Працяг будзе.",
-		"en": "Chapter four is complete. To be continued."},
+	"storm": {
+		"ru": "Началась буря. Ада с фонарём ждёт в холле.",
+		"be": "Пачалася бура. Ада з ліхтаром чакае ў холе.",
+		"en": "The storm is here. Ada is waiting in the hall with a lantern."},
+	"travel-level7": {
+		"ru": "Проверьте, что можно сделать в холле, пока бушует буря.",
+		"be": "Праверце, што можна зрабіць у холе, пакуль бушуе бура.",
+		"en": "See what can be done in the hall while the storm lasts."},
+	"wet-letters": {
+		"ru": "В библиотеке потекло окно, у стены папки с письмами. Скорее туда.",
+		"be": "У бібліятэцы пацякло акно, каля сцяны папкі з лістамі. Хутчэй туды.",
+		"en": "The library window is leaking, and there are folders of letters beside it. Hurry."},
+	"travel-level8": {
+		"ru": "В библиотеке нужно подготовить место для мокрых бумаг.",
+		"be": "У бібліятэцы трэба падрыхтаваць месца для мокрых папер.",
+		"en": "The wet papers in the library need a place to dry."},
+	"old-letters": {
+		"ru": "Ада оставила на столе связку старых писем. Прочитайте их.",
+		"be": "Ада пакінула на стале звязак старых лістоў. Прачытайце іх.",
+		"en": "Ada left a bundle of old letters on the desk. Read them."},
+	"other-story": {
+		"ru": "В письмах совсем не то, что помнит Эвелин. Поговорите с Адой.",
+		"be": "У лістах зусім не тое, што памятае Эвелін. Пагаварыце з Адай.",
+		"en": "The letters do not match what Evelyn remembers. Talk to Ada."},
+	"storm-morning": {
+		"ru": "Утро, буря стихла. В холле хлопнула входная дверь.",
+		"be": "Раніца, бура сціхла. У холе бразнулі ўваходныя дзверы.",
+		"en": "Morning, and the storm has passed. The front door has just banged in the hall."},
+	"window-frame": {
+		"ru": "Пришёл столяр. Покажите ему окно в библиотеке.",
+		"be": "Прыйшоў сталяр. Пакажыце яму акно ў бібліятэцы.",
+		"en": "The carpenter is here. Show them the library window."},
+	"chapter-five-end": {
+		"ru": "Пятая глава завершена. Продолжение следует.",
+		"be": "Пятая глава завершана. Працяг будзе.",
+		"en": "Chapter five is complete. To be continued."},
 }
 const RESUME_OBJECTIVE := {
 	"ru": "История ждёт. Нажмите «Сцена», чтобы продолжить.",
@@ -159,10 +191,22 @@ const NOTICES := {
 		"ru": ["Детская карта", "Библиотека, сад и проход в старую служебную часть. На обороте: «Чтобы не забыть дорогу». Туда пока нельзя, перекрытия опасны."],
 		"be": ["Дзіцячая карта", "Бібліятэка, сад і праход у старую службовую частку. На адвароце: «Каб не забыць дарогу». Туды пакуль нельга, перакрыцці небяспечныя."],
 		"en": ["A child's map", "The library, the garden and a passage to the old service wing. On the back: \"So I won't forget the way.\" It is closed for now, the floors are unsafe."]},
+	"RM-HS-OLD-LETTERS": {
+		"ru": ["Старая переписка", "Письма о моём отъезде. Подписей нет, и всё в них не так, как я помню. Надо спросить Аду."],
+		"be": ["Старая перапіска", "Лісты пра мой ад’езд. Подпісаў няма, і ўсё ў іх не так, як я памятаю. Трэба спытаць Аду."],
+		"en": ["Old correspondence", "Letters about the time I left. They are not signed, and nothing in them is the way I remember it. I should ask Ada."]},
+	"RM-HS-WINDOW-FRAME": {
+		"ru": ["Окно в библиотеке", "Столяр поставил новую раму и заменил стекло. Письма высохли и вернулись в папки."],
+		"be": ["Акно ў бібліятэцы", "Сталяр паставіў новую раму і замяніў шкло. Лісты высахлі і вярнуліся ў папкі."],
+		"en": ["Library window", "The carpenter has fitted a new frame and new glass. The letters are dry and back in their folders."]},
 	"chapter-four-complete": {
 		"ru": ["Конец четвёртой главы", "Оранжерея снова под целым стеклом, а в старой коробке нашлась детская карта дома. Ночью обещают бурю. Прогресс сохранён."],
 		"be": ["Канец чацвёртай главы", "Аранжарэя зноў пад цэлым шклом, а ў старой скрынцы знайшлася дзіцячая карта дома. Уначы абяцаюць буру. Прагрэс захаваны."],
 		"en": ["End of chapter four", "The conservatory is under whole glass again, and an old box held a child's map of the house. A storm is forecast tonight. Your progress is saved."]},
+	"chapter-five-complete": {
+		"ru": ["Конец пятой главы", "Дом пережил бурю, письма спасены. Об отъезде Эвелин они рассказывают иначе, чем она помнит. Кто их писал, пока неизвестно. Прогресс сохранён."],
+		"be": ["Канец пятай главы", "Дом перажыў буру, лісты ўратаваныя. Пра ад’езд Эвелін яны расказваюць інакш, чым яна памятае. Хто іх пісаў, пакуль невядома. Прагрэс захаваны."],
+		"en": ["End of chapter five", "The house has come through the storm and the letters are safe. They tell the story of Evelyn leaving differently from the way she remembers it. Who wrote them is still unknown. Your progress is saved."]},
 }
 const NOTICE_ACTIONS := {
 	"continue": {"ru": "Дальше", "be": "Далей", "en": "Continue"},

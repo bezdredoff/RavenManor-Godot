@@ -89,3 +89,5 @@ Update 2026-12-29 (`CHAPTER-02-kitchen.md`): RM-BEAT-02-01..02-04 are production
 Update 2026-12-29 (`CHAPTER-03-library.md`): RM-BEAT-03-01..03-04 as well: 8 legacy, 8 selectable, 12 blocked.
 
 Update 2026-12-29 (`CHAPTER-04-garden.md`): RM-BEAT-04-01..04-04 as well: 8 legacy, 12 selectable, 8 blocked.
+
+Update 2026-12-29 (`CHAPTER-05-storm.md`): RM-BEAT-05-01..05-04 as well: 8 legacy, 16 selectable, 4 blocked. The gate kind `time_phase` now follows the story.

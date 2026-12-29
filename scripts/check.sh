@@ -144,6 +144,7 @@ run_check 'Chapter I map flow' 'Chapter I map flow, Continue on every step and e
 run_check 'Chapter II map flow' 'Chapter II map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_two_map_flow_smoke.gd --quit-after 1000
 run_check 'Chapter III map flow' 'Chapter III map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_three_map_flow_smoke.gd --quit-after 1000
 run_check 'Chapter IV map flow' 'Chapter IV map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_four_map_flow_smoke.gd --quit-after 1000
+run_check 'Chapter V map flow' 'Chapter V map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_five_map_flow_smoke.gd --quit-after 1000
 run_check 'Living manor map' 'Raven living manor map smoke passed' --script res://tests/raven/map_live_01_smoke.gd --quit-after 2000
 run_check 'Even walking pace' 'Raven even walking pace smoke passed' --script res://tests/raven/walk_pace_smoke.gd --quit-after 2500
 run_check 'Match-3 phone board and motion' 'Raven Match-3 phone board, tile motion and celebration smoke passed' --script res://tests/raven/match3_juice_smoke.gd --quit-after 4000

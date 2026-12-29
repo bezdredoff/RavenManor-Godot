@@ -274,6 +274,93 @@
       ]
     },
     {
+      "id": "RM-LVL-007",
+      "title": "Подготовиться к буре",
+      "fiction": "Подготовка холла к буре: снять паутину с фонарей и собрать свечи, чтобы в доме был свет.",
+      "workKind": "sorting_cleaning",
+      "seed": 4505,
+      "rows": 8,
+      "columns": 7,
+      "moves": 24,
+      "tiles": [
+        "candle",
+        "key",
+        "cup",
+        "rose",
+        "brooch"
+      ],
+      "tileSetFiction": "свечи и вещи из холла; сбор = подготовка к ночи",
+      "objectives": [
+        {
+          "kind": "collect",
+          "tile": "candle",
+          "target": 19,
+          "label": "Свечи"
+        },
+        {
+          "kind": "clearBlockers",
+          "target": 9,
+          "label": "Паутина"
+        }
+      ],
+      "boardHoles": [0, 6, 49, 55],
+      "blockers": [
+        {"index": 15, "layers": 1},
+        {"index": 19, "layers": 1},
+        {"index": 23, "layers": 2},
+        {"index": 24, "layers": 2},
+        {"index": 25, "layers": 2},
+        {"index": 30, "layers": 1},
+        {"index": 32, "layers": 1},
+        {"index": 37, "layers": 1},
+        {"index": 39, "layers": 1}
+      ]
+    },
+    {
+      "id": "RM-LVL-008",
+      "title": "Спасти архив",
+      "fiction": "Архив у мокрого окна: снять паутину с сухих полок и собрать свитки, чтобы разложить их для сушки.",
+      "workKind": "sorting_cleaning",
+      "seed": 4504,
+      "rows": 8,
+      "columns": 7,
+      "moves": 24,
+      "tiles": [
+        "candle",
+        "key",
+        "quill",
+        "cup",
+        "book"
+      ],
+      "tileSetFiction": "бумаги от мокрого окна; сбор = подготовка к сушке",
+      "objectives": [
+        {
+          "kind": "collect",
+          "tile": "book",
+          "target": 15,
+          "label": "Свитки"
+        },
+        {
+          "kind": "clearBlockers",
+          "target": 10,
+          "label": "Паутина"
+        }
+      ],
+      "boardHoles": [21, 27, 28, 34],
+      "blockers": [
+        {"index": 9, "layers": 1},
+        {"index": 11, "layers": 1},
+        {"index": 16, "layers": 1},
+        {"index": 18, "layers": 1},
+        {"index": 24, "layers": 2},
+        {"index": 31, "layers": 2},
+        {"index": 37, "layers": 1},
+        {"index": 39, "layers": 1},
+        {"index": 44, "layers": 1},
+        {"index": 46, "layers": 1}
+      ]
+    },
+    {
       "id": "RM-LVL-101",
       "title": "Подготовка имущества 01",
       "fiction": "Осмотр и подготовка вещей в поместье. Эта работа не заменяет ремонт специалиста.",

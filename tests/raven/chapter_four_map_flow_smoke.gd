@@ -13,7 +13,7 @@ func _run() -> void:
 		root.size = VIEWPORTS[locale]
 		root.content_scale_size = root.size
 		await _play_chapter(locale)
-	await _play_with_go_button("garden", "chapter-four-end")
+	await _play_with_go_button("garden", "storm")
 	print("Chapter IV map flow, Continue on every step and ending smoke passed")
 	quit()
 
@@ -98,15 +98,15 @@ func _play_chapter(locale: String) -> void:
 	await _assert_targets_reachable()
 	_tap("RM-HS-CONSERVATORY-EVENING", locale)
 	_finish_scene("evening", locale)
-	_expect("chapter-four-end", locale)
+	_expect("storm", locale)
 	_close_notice("chapter-four-complete", locale, "stay")
-	assert(not map._go_button.visible and _people().is_empty())
+	assert(map._go_button.visible and _people().is_empty())
 	_travel(GLASS_DOOR, GARDEN)
 	assert(_prop("PROP-CONSERVATORY-INSIDE") == null)
 	_travel(GARDEN_DOOR, "RM-ROOM-CORRIDOR")
 
 	await _reopen(locale)
-	_expect("chapter-four-end", locale)
+	_expect("storm", locale)
 	assert(not is_instance_valid(map.notice) and not is_instance_valid(map.overlay))
 	map.queue_free()
 	await process_frame

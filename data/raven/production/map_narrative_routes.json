@@ -314,8 +314,8 @@
       "gate": {
         "kind": "time_phase",
         "ref": "storm_night",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "hall",
       "whenReached": "play_once_then_unlock_next_state",
@@ -329,8 +329,8 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-WET-DOCUMENTS",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library_window",
       "whenReached": "play_once_then_unlock_next_state",
@@ -344,8 +344,8 @@
       "gate": {
         "kind": "clue_recorded",
         "ref": "old_correspondence_read",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library",
       "whenReached": "play_once_then_unlock_next_state",
@@ -359,8 +359,8 @@
       "gate": {
         "kind": "time_phase",
         "ref": "storm_morning",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "hall",
       "whenReached": "play_once_then_unlock_next_state",

@@ -782,7 +782,7 @@
           "characterId": "RM-CHAR-ADA",
           "slot": "right",
           "pose": "apron_reach",
-          "emotion": "regretful",
+          "emotion": "neutral",
           "micro": "ada_apron_reach"
         }
       ],
@@ -799,7 +799,7 @@
         {
           "characterId": "RM-CHAR-EVELYN",
           "slot": "left",
-          "pose": "investigate",
+          "pose": "relaxed",
           "emotion": "worried",
           "micro": "evelyn_note_glance"
         },
@@ -831,7 +831,7 @@
         {
           "characterId": "RM-CHAR-ROWAN",
           "slot": "center",
-          "pose": "rest_tool",
+          "pose": "work_ready",
           "emotion": "friendly",
           "micro": "rowan_tool_lower"
         },
@@ -839,7 +839,7 @@
           "characterId": "RM-CHAR-ADA",
           "slot": "right",
           "pose": "offer_tray",
-          "emotion": "dry_amused",
+          "emotion": "neutral",
           "micro": "ada_precise_straighten"
         }
       ],

@@ -20,6 +20,10 @@ const ARRIVAL_FOOT_TOLERANCE := 0.25
 ## A route gate may name the finished work of a specialist. The work itself is a
 ## restoration that only the reducer completes.
 const SPECIALIST_RESULTS := {"kitchen_power_safe": "RM-REST-003", "conservatory_glass_safe": "RM-REST-008"}
+## The routes name a time of day and a letter; the save knows them as this scene
+## and this clue.
+const TIME_PHASES := {"storm_night": "RM-BEAT-04-04", "storm_morning": "RM-BEAT-05-03"}
+const CLUE_NAMES := {"old_correspondence_read": "RM-CLUE-05-OLD-CORRESPONDENCE"}
 
 ## Legacy vertical_slice invokes next_scene() after the RM-VS-01 director.
 ## Physically triggered scenes MUST NOT auto-start without verified arrival.
@@ -194,13 +198,16 @@ static func _gate_satisfied(gate: Dictionary, state: Dictionary,
 		"restoration_done":
 			return foundation.get("restorations", {}).has(ref) and state.get("completedRestorations", []).has(ref)
 		"clue_recorded":
+			ref = CLUE_NAMES.get(ref, ref)
 			return foundation.get("clues", {}).has(ref) and state.get("recordedClues", []).has(ref)
 		"npc_tap", "object_tap", "door_tap":
 			# Only the bound map point supplies this, never a tap on its own.
 			return touched.get("kind", "") == kind and touched.get("ref", "") == ref
+		"time_phase":
+			return state["storyBeatsSeen"].has(TIME_PHASES.get(ref, ref + "?"))
 		"specialist_result":
 			return state.get("completedRestorations", []).has(SPECIALIST_RESULTS.get(ref, ref + "?"))
-	return false  # No choice, script, time or arbitrary branch in D2C.
+	return false  # No choice, script, real clock or arbitrary branch in D2C.
 
 
 static func _strict_integral_ordinal(value: Variant) -> int:

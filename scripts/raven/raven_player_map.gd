@@ -8,6 +8,7 @@ const Source = preload("res://scripts/raven/manor_navigation_source.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
 const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const People = preload("res://scripts/raven/raven_map_people.gd")
+const Storm = preload("res://scripts/raven/raven_map_storm.gd")
 const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
 const Notice = preload("res://scripts/raven/raven_map_notice.gd")
 const Bridge = preload("res://scripts/raven/raven_hotspot_gameplay_bridge.gd")
@@ -61,6 +62,12 @@ const HOTSPOT_NAMES := {
 	"RM-HS-CONSERVATORY-BENCH": {"ru": "Коробка", "be": "Скрынка", "en": "Old box"},
 	"RM-HS-CHILD-MAP": {"ru": "Детская карта", "be": "Дзіцячая карта", "en": "Child's map"},
 	"RM-HS-CONSERVATORY-EVENING": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
+	"RM-HS-HALL-STORM": {"ru": "Ада", "be": "Ада", "en": "Ada"},
+	"RM-HS-LIBRARY-WINDOW": {"ru": "Мокрые письма", "be": "Мокрыя лісты", "en": "Wet letters"},
+	"RM-HS-OLD-LETTERS": {"ru": "Старые письма", "be": "Старыя лісты", "en": "Old letters"},
+	"RM-HS-LIBRARY-NIGHT": {"ru": "Ада", "be": "Ада", "en": "Ada"},
+	"RM-HS-HALL-MORNING": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
+	"RM-HS-WINDOW-FRAME": {"ru": "Столяр", "be": "Сталяр", "en": "Carpenter"},
 }
 const TARGET_BUTTON_SIZE := Vector2(136, 50)
 const TARGET_BUTTON_GAP := 6.0
@@ -135,6 +142,10 @@ var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
 var _people: Node2D
+## Only during the night of the storm.
+var _storm: Node2D
+## Lanterns in sight: x, y and radius.
+var _lamps: Array[Vector3] = []
 var _go_button: Button
 ## Legs still ahead on a walk through several rooms, then the last action.
 var _legs: Array[Callable] = []
@@ -439,8 +450,31 @@ func _refresh_props() -> void:
 		_props.add_child(sprite)
 
 
+## The night is read from the saved scenes, like everything else on the map.
+func _refresh_storm() -> void:
+	_lamps.clear()
+	if not Later.is_storm_night(host.state):
+		if is_instance_valid(_storm):
+			_storm.queue_free()
+			_storm = null
+		return
+	for item: Dictionary in Source.story_props() + Source.people():
+		if item.has("light") and Source.present_in(item, host.state):
+			var at := Vector2(float(item.position[0]), float(item.position[1]) - 30.0) if item.has("position") \
+				else Rect2(float(item.worldRect[0]), float(item.worldRect[1]), float(item.worldRect[2]), float(item.worldRect[3])).get_center()
+			_lamps.append(Vector3(at.x, at.y, float(item.light)))
+	if not is_instance_valid(_storm):
+		_storm = Storm.new()
+		_storm.setup(background.position, background.texture.get_size() * background.scale)
+		# Over the people and the shut doors, under everything one can tap.
+		_storm.z_index = 13
+		add_child(_storm)
+		move_child(_storm, _doors.get_index() + 1)
+
+
 func _rebuild_targets() -> void:
 	_refresh_props()
+	_refresh_storm()
 	for child in targets.get_children():
 		child.queue_free()
 	if not _ready_for_input:
@@ -716,6 +750,8 @@ func _process(delta: float) -> void:
 		_cover_with_landing(delta)
 		for figure in _people.get_children():
 			figure.stand_with(host.navigation.actor.position, delta, bool(prefs.accessibility.reducedMotion))
+		if is_instance_valid(_storm):
+			_storm.light(host.navigation.actor.position, _lamps, delta, bool(prefs.accessibility.reducedMotion))
 		_layout_targets()
 		_layout_looks()
 		_refresh_doors(true)
@@ -780,6 +816,9 @@ func _close_notice(action: String) -> void:
 	notice = null
 	if action == "menu":
 		_request_menu()
+	elif action == "continue" and Later.next_step(host.state).get("kind", "") == "done":
+		# The last thing in the story was a piece of work, not a scene.
+		_show_notice(str(Later.CHAPTER_CARDS.get(str(Later.next_step(host.state).id), "")))
 	else:
 		_maybe_open_presentation()
 
