@@ -30,6 +30,9 @@ committed pixels. The production bible forbids simply shrinking a portrait, beca
 torso and the legs are shorter, about four heads in all like Evelyn. Faces, clothes and hair stay the accepted
 ones. They share Evelyn's 256x512 frame and foot point. The portraits themselves are unchanged.
 
+Rowan's portrait tilts the head to one side, which looked broken on the small figure (owner's remark, 2026-12-29),
+so the script turns it upright and centres it over the shoulders. The portrait in the scenes keeps its tilt.
+
 Limits: one front view each and no walk clip, so nobody but Evelyn walks. A hand-drawn set may replace the
 files later without code changes.
 

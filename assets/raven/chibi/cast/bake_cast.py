@@ -20,13 +20,13 @@ PIVOT = (128, 480)
 WIDTH = 0.64
 TORSO, LEGS = 0.60, 0.47
 # Per person, in portrait pixels: head outline below the ears, neck point,
-# how far the collar is tucked up, collar row, hip row, and the figure's height in the frame (Evelyn is 448).
+# how far the head is turned clockwise and moved, how far the collar is tucked up, collar row, hip row, and the figure's height in the frame (Evelyn is 448).
 CAST = {
     "ada": {"jaw": [(330, 0), (330, 300), (420, 300), (500, 326), (590, 326), (665, 300), (760, 300), (760, 0)],
             "neck": (546, 330), "lift": 12, "body": 338, "hip": 800, "height": 448,
             "poses": ["base_neutral", "offer_tray", "teacup", "keys", "lantern", "letters_bundle"]},
-    "rowan": {"jaw": [(260, 0), (260, 230), (450, 240), (478, 286), (530, 300), (560, 298), (600, 262), (640, 226), (800, 220), (800, 0)],
-              "neck": (548, 306), "lift": 34, "body": 290, "hip": 860, "height": 470,
+    "rowan": {"jaw": [(260, 0), (260, 230), (450, 240), (478, 286), (530, 300), (560, 298), (596, 258), (618, 224), (800, 214), (800, 0)],
+              "neck": (548, 306), "turn": 9, "shift": (18, 0), "lift": 27, "body": 290, "hip": 860, "height": 470,
               "poses": ["base_neutral", "toolbox", "thermos_mug", "childhood_box", "garden_gloves"]},
     "lucas": {"jaw": [(300, 0), (300, 215), (484, 215), (502, 246), (526, 276), (545, 280), (570, 280), (605, 240), (640, 212), (800, 212), (800, 0)],
               "neck": (556, 296), "lift": 30, "body": 282, "hip": 860, "height": 468,
@@ -52,6 +52,15 @@ def over(canvas, layer, left, top):
     y1, x1 = min(canvas.shape[0], top + h), min(canvas.shape[1], left + w)
     part = layer[y0 - top:y1 - top, x0 - left:x1 - left]
     canvas[y0:y1, x0:x1] = part + canvas[y0:y1, x0:x1] * (1 - part[..., 3:])
+
+
+def turned(head, spec):
+    """Straighten a head that the portrait tilts; at map size a tilt looks broken."""
+    if "turn" not in spec:
+        return head
+    channels = [Image.fromarray(head[..., i]).rotate(
+        -spec["turn"], Image.BICUBIC, center=spec["neck"], translate=spec["shift"]) for i in range(4)]
+    return np.clip(np.stack([np.asarray(c) for c in channels], -1), 0, 1)
 
 
 def bake(person, pose):
@@ -80,7 +89,7 @@ def bake(person, pose):
         skip = round((start - a) * scale)
         over(canvas, whole[skip:skip + rows], left, row)
         row += rows
-    over(canvas, head, 0, 0)
+    over(canvas, turned(head, spec), 0, 0)
     top_row = int(np.nonzero(canvas[..., 3].max(1) > 0.5)[0][0])
     scale = spec["height"] / (row - top_row)
     small = resized(canvas, round(width * scale), round(height * scale))

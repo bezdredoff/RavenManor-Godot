@@ -19574,7 +19574,7 @@
     {
       "id": "RM-MAP-CAST-ROWAN-BASE-NEUTRAL",
       "image": "assets/raven/chibi/cast/rowan_base_neutral.png",
-      "sha256": "c8643dd6d329a9bf1a4e47700589464485ae640e1562542666800ec368961e37",
+      "sha256": "6fc3802465c03b35c6b26f752e2c53a3efe81f5bd3e0ecd76c5c7bc91ec445d5",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "assets/raven/characters/rowan/base_neutral.webp",
@@ -19583,7 +19583,7 @@
     {
       "id": "RM-MAP-CAST-ROWAN-CHILDHOOD-BOX",
       "image": "assets/raven/chibi/cast/rowan_childhood_box.png",
-      "sha256": "319b5e24e6cb882273551f562b0a7c192ba664578704dae2b5059175668192a2",
+      "sha256": "bd4d2f5c034f45c026eb3343e54c522b07f01a73c583e762c07ee986444cb0b1",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "assets/raven/characters/rowan/childhood_box.webp",
@@ -19592,7 +19592,7 @@
     {
       "id": "RM-MAP-CAST-ROWAN-GARDEN-GLOVES",
       "image": "assets/raven/chibi/cast/rowan_garden_gloves.png",
-      "sha256": "eed9ba6d85761160b014f7feb139ad1c25a9397efb1c4ecf37c0acf2a6c52ca7",
+      "sha256": "654849ff30385678e30f454d08034c04393aa65b49ceb8323af70200379a4d0c",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "assets/raven/characters/rowan/garden_gloves.webp",
@@ -19601,7 +19601,7 @@
     {
       "id": "RM-MAP-CAST-ROWAN-THERMOS-MUG",
       "image": "assets/raven/chibi/cast/rowan_thermos_mug.png",
-      "sha256": "8c046b395291af84fe646e0589e1841fabf496f3ed840e85e518d862cdd3afe3",
+      "sha256": "fc1d582c6fd6d5b423705dc47055b7ceb769d34754088dca90515c0e69f7285a",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "assets/raven/characters/rowan/thermos_mug.webp",
@@ -19610,7 +19610,7 @@
     {
       "id": "RM-MAP-CAST-ROWAN-TOOLBOX",
       "image": "assets/raven/chibi/cast/rowan_toolbox.png",
-      "sha256": "7053fd33e4d049e018385573a2309054a40365f91fd2ba38c3a1deeda1a9cc6a",
+      "sha256": "4f783f2b4782bd3d4cfa3743bc59d0972e688b37038de1416923a92feb837df5",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "assets/raven/characters/rowan/toolbox.webp",
