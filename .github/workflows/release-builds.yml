@@ -166,7 +166,7 @@ jobs:
     name: start on Android
     needs: export
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
@@ -178,13 +178,17 @@ jobs:
         run: |
           set -euo pipefail
           sudo chmod 666 /dev/kvm
+          # avdmanager and the emulator otherwise look in different folders.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          trap 'cat "$RUNNER_TEMP/emulator.log" || true' ERR
           image="system-images;android-34;google_apis;x86_64"
           tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           (yes || true) | "$tools/sdkmanager" --install emulator platform-tools "$image" > /dev/null
           (echo no || true) | "$tools/avdmanager" create avd -n phone -k "$image" -d pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim \
             -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          timeout 120 "$ANDROID_HOME/platform-tools/adb" wait-for-device
           timeout 300 bash -c "until [ \"\$('$ANDROID_HOME/platform-tools/adb' shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
       - name: Start the game, press Back and take pictures
         run: |
