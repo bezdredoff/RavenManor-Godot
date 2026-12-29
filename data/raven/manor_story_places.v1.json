@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "raven-story-places",
   "provenance": {
-    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03",
+    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03, CHAPTER-04",
     "ownerRequest": "2026-12-28: \"добавить место для вещей\"; \"нужно реализовать всю работу с картой поместья, перемещением по нему и открыванием дверей и взаимодействием с предметами\"",
     "positionReview": "PENDING_OWNER_REVIEW",
     "note": "Adds places, rooms, doors and things to look at on top of the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
@@ -431,6 +431,140 @@
       ],
       "kind": "interaction",
       "hotspotId": "RM-HS-LIBRARY-DRAWER"
+    },
+    {
+      "id": "RM-NAV-GARDEN-NEAR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "position": [
+        968,
+        392
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-GARDEN-NEAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-GARDEN-FAR",
+      "roomId": "RM-ROOM-GARDEN",
+      "position": [
+        968,
+        392
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-GARDEN-FAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-GARDEN-CENTER",
+      "roomId": "RM-ROOM-GARDEN",
+      "position": [
+        968,
+        344
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-GARDEN-CENTER-SAFE"
+    },
+    {
+      "id": "RM-NAV-LOOK-FOUNTAIN",
+      "roomId": "RM-ROOM-GARDEN",
+      "position": [
+        968,
+        312
+      ],
+      "kind": "interaction",
+      "hotspotId": "MAP-STOP-FOUNTAIN"
+    },
+    {
+      "id": "RM-NAV-GARDEN-ROWAN",
+      "roomId": "RM-ROOM-GARDEN",
+      "position": [
+        1240,
+        280
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-GARDEN-ROWAN"
+    },
+    {
+      "id": "RM-NAV-GLAZIER",
+      "roomId": "RM-ROOM-GARDEN",
+      "position": [
+        1304,
+        280
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-CONSERVATORY-GLASS"
+    },
+    {
+      "id": "RM-NAV-CONSERVATORY-NEAR",
+      "roomId": "RM-ROOM-GARDEN",
+      "position": [
+        1368,
+        272
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-CONSERVATORY-NEAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-CONSERVATORY-FAR",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "position": [
+        1368,
+        272
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-CONSERVATORY-FAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-CONSERVATORY-CENTER",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "position": [
+        1432,
+        272
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-CONSERVATORY-CENTER-SAFE"
+    },
+    {
+      "id": "RM-NAV-CONSERVATORY-ROWAN",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "position": [
+        1488,
+        272
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-CONSERVATORY"
+    },
+    {
+      "id": "RM-NAV-CONSERVATORY-EVENING",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "position": [
+        1560,
+        280
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-CONSERVATORY-EVENING"
+    },
+    {
+      "id": "RM-NAV-CONSERVATORY-BENCH",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "position": [
+        1592,
+        272
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-CONSERVATORY-BENCH"
+    },
+    {
+      "id": "RM-NAV-CHILD-MAP",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "position": [
+        1608,
+        272
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-CHILD-MAP"
     }
   ],
   "edges": [
@@ -519,6 +653,26 @@
       "from": "RM-NAV-LIBRARY-FAR",
       "to": "RM-NAV-LIBRARY-NEAR",
       "doorId": "RM-DOOR-HALL-ARCHIVE"
+    },
+    {
+      "from": "RM-NAV-GARDEN-NEAR",
+      "to": "RM-NAV-GARDEN-FAR",
+      "doorId": "RM-DOOR-CORRIDOR-GARDEN"
+    },
+    {
+      "from": "RM-NAV-GARDEN-FAR",
+      "to": "RM-NAV-GARDEN-NEAR",
+      "doorId": "RM-DOOR-CORRIDOR-GARDEN"
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-NEAR",
+      "to": "RM-NAV-CONSERVATORY-FAR",
+      "doorId": "RM-DOOR-GARDEN-CONSERVATORY"
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-FAR",
+      "to": "RM-NAV-CONSERVATORY-NEAR",
+      "doorId": "RM-DOOR-GARDEN-CONSERVATORY"
     }
   ],
   "noGoPolygons": [
@@ -613,6 +767,29 @@
         ]
       ],
       "visualCue": "Potted plant"
+    },
+    {
+      "id": "CHAPTER-04-BENCH",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "pointsPx": [
+        [
+          1428,
+          86
+        ],
+        [
+          1488,
+          86
+        ],
+        [
+          1488,
+          116
+        ],
+        [
+          1428,
+          116
+        ]
+      ],
+      "visualCue": "Bench"
     }
   ],
   "props": [
@@ -762,6 +939,91 @@
         24
       ],
       "texture": "res://assets/raven/map/props/postcards.svg"
+    },
+    {
+      "id": "PROP-GARDEN-PATH",
+      "roomId": "RM-ROOM-GARDEN",
+      "worldRect": [
+        1134,
+        298,
+        90,
+        30
+      ],
+      "texture": "res://assets/raven/map/props/garden_path.png"
+    },
+    {
+      "id": "PROP-CONSERVATORY-BROKEN",
+      "roomId": "RM-ROOM-GARDEN",
+      "until": "RM-REST-008",
+      "worldRect": [
+        1504,
+        186,
+        164,
+        130
+      ],
+      "texture": "res://assets/raven/map/props/conservatory_broken.svg"
+    },
+    {
+      "id": "PROP-GARDEN-BARRIER",
+      "roomId": "RM-ROOM-GARDEN",
+      "until": "RM-REST-008",
+      "worldRect": [
+        1324,
+        238,
+        34,
+        58
+      ],
+      "texture": "res://assets/raven/map/props/garden_barrier.svg"
+    },
+    {
+      "id": "PROP-CONSERVATORY-INSIDE",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "inside": true,
+      "worldRect": [
+        1358,
+        128,
+        360,
+        200
+      ],
+      "texture": "res://assets/raven/map/props/conservatory_inside.png"
+    },
+    {
+      "id": "PROP-CONSERVATORY-BENCH",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "inside": true,
+      "worldRect": [
+        1552,
+        210,
+        68,
+        34
+      ],
+      "texture": "res://assets/raven/map/props/conservatory_bench.svg"
+    },
+    {
+      "id": "PROP-TREASURE-BOX",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "inside": true,
+      "worldRect": [
+        1572,
+        230,
+        28,
+        18
+      ],
+      "texture": "res://assets/raven/map/props/treasure_box.svg"
+    },
+    {
+      "id": "PROP-CHILD-MAP",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "inside": true,
+      "requires": "RM-BEAT-04-03",
+      "until": "RM-CLUE-04-CHILD-MAP",
+      "worldRect": [
+        1572,
+        214,
+        34,
+        24
+      ],
+      "texture": "res://assets/raven/map/props/child_map.svg"
     }
   ],
   "paths": [
@@ -943,6 +1205,75 @@
           736
         ]
       ]
+    },
+    {
+      "from": "RM-NAV-LOOK-GARDEN-DOOR",
+      "to": "RM-NAV-GARDEN-NEAR",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-GARDEN-FAR",
+      "to": "RM-NAV-GARDEN-CENTER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-GARDEN-CENTER",
+      "to": "RM-NAV-LOOK-FOUNTAIN",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LOOK-FOUNTAIN",
+      "to": "RM-NAV-GARDEN-ROWAN",
+      "through": [
+        [
+          1176,
+          312
+        ],
+        [
+          1208,
+          288
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-GARDEN-ROWAN",
+      "to": "RM-NAV-GLAZIER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-GLAZIER",
+      "to": "RM-NAV-CONSERVATORY-NEAR",
+      "through": [
+        [
+          1336,
+          272
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-FAR",
+      "to": "RM-NAV-CONSERVATORY-CENTER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-CENTER",
+      "to": "RM-NAV-CONSERVATORY-ROWAN",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-ROWAN",
+      "to": "RM-NAV-CONSERVATORY-EVENING",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-EVENING",
+      "to": "RM-NAV-CONSERVATORY-BENCH",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-CONSERVATORY-BENCH",
+      "to": "RM-NAV-CHILD-MAP",
+      "through": []
     }
   ],
   "portalPairs": [
@@ -957,6 +1288,14 @@
     [
       "RM-NAV-LIBRARY-NEAR",
       "RM-NAV-LIBRARY-FAR"
+    ],
+    [
+      "RM-NAV-GARDEN-NEAR",
+      "RM-NAV-GARDEN-FAR"
+    ],
+    [
+      "RM-NAV-CONSERVATORY-NEAR",
+      "RM-NAV-CONSERVATORY-FAR"
     ]
   ],
   "walkablePolygons": [
@@ -1143,6 +1482,195 @@
         ]
       ],
       "visualCue": "Painted gold threshold and the parquet behind it"
+    },
+    {
+      "id": "CHAPTER-04-GARDEN-SILL-CORRIDOR",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "pointsPx": [
+        [
+          816,
+          240
+        ],
+        [
+          866,
+          240
+        ],
+        [
+          866,
+          312
+        ],
+        [
+          816,
+          312
+        ]
+      ],
+      "visualCue": "Painted gold threshold of the garden door"
+    },
+    {
+      "id": "CHAPTER-04-GARDEN-SILL",
+      "roomId": "RM-ROOM-GARDEN",
+      "pointsPx": [
+        [
+          816,
+          240
+        ],
+        [
+          866,
+          240
+        ],
+        [
+          866,
+          300
+        ],
+        [
+          816,
+          300
+        ]
+      ],
+      "visualCue": "Painted gold threshold and the flagstones behind it"
+    },
+    {
+      "id": "CHAPTER-04-GARDEN-PATH",
+      "roomId": "RM-ROOM-GARDEN",
+      "pointsPx": [
+        [
+          816,
+          150
+        ],
+        [
+          866,
+          150
+        ],
+        [
+          866,
+          250
+        ],
+        [
+          816,
+          250
+        ]
+      ],
+      "visualCue": "Flagstones between the door and the fountain"
+    },
+    {
+      "id": "CHAPTER-04-GARDEN-LINK",
+      "roomId": "RM-ROOM-GARDEN",
+      "pointsPx": [
+        [
+          816,
+          166
+        ],
+        [
+          1040,
+          166
+        ],
+        [
+          1062,
+          130
+        ],
+        [
+          1240,
+          120
+        ],
+        [
+          1240,
+          166
+        ],
+        [
+          1112,
+          170
+        ],
+        [
+          1078,
+          186
+        ],
+        [
+          1070,
+          204
+        ],
+        [
+          816,
+          204
+        ]
+      ],
+      "visualCue": "Flagstones to the conservatory; the short middle piece is added by compose_garden.py"
+    },
+    {
+      "id": "CHAPTER-04-CONSERVATORY-STEPS",
+      "roomId": "RM-ROOM-GARDEN",
+      "pointsPx": [
+        [
+          1190,
+          120
+        ],
+        [
+          1270,
+          120
+        ],
+        [
+          1270,
+          168
+        ],
+        [
+          1190,
+          168
+        ]
+      ],
+      "visualCue": "Steps at the side of the conservatory"
+    },
+    {
+      "id": "CHAPTER-04-CONSERVATORY-SILL",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "pointsPx": [
+        [
+          1236,
+          122
+        ],
+        [
+          1312,
+          122
+        ],
+        [
+          1312,
+          168
+        ],
+        [
+          1236,
+          168
+        ]
+      ],
+      "visualCue": "Doorway of the conservatory"
+    },
+    {
+      "id": "CHAPTER-04-CONSERVATORY-FLOOR",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "pointsPx": [
+        [
+          1284,
+          122
+        ],
+        [
+          1540,
+          122
+        ],
+        [
+          1540,
+          186
+        ],
+        [
+          1408,
+          186
+        ],
+        [
+          1408,
+          170
+        ],
+        [
+          1284,
+          170
+        ]
+      ],
+      "visualCue": "Tiles south of the bench"
     }
   ],
   "noGoReplacements": {
@@ -1198,7 +1726,9 @@
   "roomVisualsFrom": {
     "RM-ROOM-BATHROOM": "RM-ROOM-CORRIDOR",
     "RM-ROOM-KITCHEN": "RM-ROOM-HALL",
-    "RM-ROOM-ARCHIVE": "RM-ROOM-HALL"
+    "RM-ROOM-ARCHIVE": "RM-ROOM-HALL",
+    "RM-ROOM-GARDEN": "RM-ROOM-CORRIDOR",
+    "RM-ROOM-CONSERVATORY": "RM-ROOM-CORRIDOR"
   },
   "doors": [
     {
@@ -1369,7 +1899,7 @@
     },
     {
       "id": "DOOR-ART-GARDEN",
-      "doorId": "",
+      "doorId": "RM-DOOR-CORRIDOR-GARDEN",
       "leaves": [
         {
           "hinge": [
@@ -1518,7 +2048,7 @@
         46
       ],
       "requires": "",
-      "until": "",
+      "until": "RM-BEAT-03-04",
       "title": {
         "ru": "Дверь в сад",
         "be": "Дзверы ў сад",
@@ -1920,6 +2450,121 @@
         "be": "Паштоўкі для мяне. Але іх так і не адправілі.",
         "en": "Postcards addressed to me. But never sent."
       }
+    },
+    {
+      "id": "LOOK-FOUNTAIN",
+      "roomId": "RM-ROOM-GARDEN",
+      "stopHotspotId": "MAP-STOP-FOUNTAIN",
+      "worldRect": [
+        916,
+        150,
+        104,
+        104
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Фонтан",
+        "be": "Фантан",
+        "en": "Fountain"
+      },
+      "text": {
+        "ru": "Вода всё ещё журчит. Статую не чистили много лет.",
+        "be": "Вада ўсё яшчэ цурчыць. Статую не чысцілі шмат гадоў.",
+        "en": "The water still murmurs. Nobody has cleaned the statue for years."
+      }
+    },
+    {
+      "id": "LOOK-GARDEN-ROSES",
+      "roomId": "RM-ROOM-GARDEN",
+      "stopHotspotId": "RM-HS-GARDEN-ROWAN",
+      "worldRect": [
+        1196,
+        204,
+        60,
+        52
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Розы",
+        "be": "Ружы",
+        "en": "Roses"
+      },
+      "text": {
+        "ru": "Кто-то подрезал их этой осенью. Аккуратно, без спешки.",
+        "be": "Нехта падрэзаў іх гэтай восенню. Акуратна, без спешкі.",
+        "en": "Someone pruned them this autumn. Carefully, without hurry."
+      }
+    },
+    {
+      "id": "LOOK-CONSERVATORY-ROOF",
+      "roomId": "RM-ROOM-GARDEN",
+      "stopHotspotId": "RM-HS-GARDEN-ROWAN",
+      "worldRect": [
+        1540,
+        180,
+        60,
+        60
+      ],
+      "requires": "",
+      "until": "RM-REST-008",
+      "title": {
+        "ru": "Крыша оранжереи",
+        "be": "Дах аранжарэі",
+        "en": "Conservatory roof"
+      },
+      "text": {
+        "ru": "Часть стёкол выбита. Под такой крышей лучше не стоять.",
+        "be": "Частка шкла выбітая. Пад такім дахам лепш не стаяць.",
+        "en": "Some of the panes are gone. Better not to stand under that roof."
+      }
+    },
+    {
+      "id": "LOOK-CONSERVATORY-FLOWERS",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "stopHotspotId": "RM-HS-CONSERVATORY",
+      "worldRect": [
+        1456,
+        166,
+        72,
+        42
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Цветы под стеклом",
+        "be": "Кветкі пад шклом",
+        "en": "Flowers under glass"
+      },
+      "text": {
+        "ru": "Роуэн перенёс сюда всё, что пережило зимы без отопления.",
+        "be": "Роўэн перанёс сюды ўсё, што перажыло зімы без ацяплення.",
+        "en": "Rowan moved everything here that survived the unheated winters."
+      }
+    },
+    {
+      "id": "LOOK-CONSERVATORY-BENCH",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "stopHotspotId": "RM-HS-CONSERVATORY-BENCH",
+      "worldRect": [
+        1556,
+        200,
+        60,
+        48
+      ],
+      "requires": "RM-CLUE-04-CHILD-MAP",
+      "until": "",
+      "title": {
+        "ru": "Скамья",
+        "be": "Лава",
+        "en": "Bench"
+      },
+      "text": {
+        "ru": "Камень, лента и королевская пуговица. Коробка снова на своём месте.",
+        "be": "Камень, стужка і каралеўскі гузік. Скрынка зноў на сваім месцы.",
+        "en": "A stone, a ribbon and a royal button. The box is back in its place."
+      }
     }
   ],
   "people": [
@@ -2028,6 +2673,66 @@
         696
       ],
       "figure": "res://assets/raven/chibi/cast/ada_base_neutral.png"
+    },
+    {
+      "id": "PERSON-ROWAN-GARDEN",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-GARDEN",
+      "requires": "RM-BEAT-03-04",
+      "until": "RM-REST-008",
+      "hotspots": [
+        "RM-HS-GARDEN-ROWAN"
+      ],
+      "position": [
+        1282,
+        262
+      ],
+      "figure": "res://assets/raven/chibi/cast/rowan_toolbox.png"
+    },
+    {
+      "id": "PERSON-ROWAN-CONSERVATORY",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "requires": "RM-REST-008",
+      "until": "RM-BEAT-04-02",
+      "hotspots": [
+        "RM-HS-CONSERVATORY"
+      ],
+      "position": [
+        1528,
+        258
+      ],
+      "figure": "res://assets/raven/chibi/cast/rowan_garden_gloves.png"
+    },
+    {
+      "id": "PERSON-ROWAN-BOX",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "requires": "RM-BEAT-04-02",
+      "until": "RM-CLUE-04-CHILD-MAP",
+      "hotspots": [
+        "RM-HS-CONSERVATORY-BENCH"
+      ],
+      "position": [
+        1528,
+        258
+      ],
+      "figure": "res://assets/raven/chibi/cast/rowan_childhood_box.png"
+    },
+    {
+      "id": "PERSON-ROWAN-EVENING",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "requires": "RM-CLUE-04-CHILD-MAP",
+      "until": "RM-BEAT-04-04",
+      "hotspots": [
+        "RM-HS-CONSERVATORY-EVENING"
+      ],
+      "position": [
+        1528,
+        258
+      ],
+      "figure": "res://assets/raven/chibi/cast/rowan_thermos_mug.png"
     }
   ]
 }

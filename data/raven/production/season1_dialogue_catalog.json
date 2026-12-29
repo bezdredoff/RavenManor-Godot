@@ -185,7 +185,7 @@
         "en": "4.1. Stay Off That Path"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-04-02",
@@ -195,7 +195,7 @@
         "en": "4.2. Under the Glass Roof"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-04-03",
@@ -205,7 +205,7 @@
         "en": "4.3. A Collection of Impossible Treasures"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-04-04",
@@ -215,7 +215,7 @@
         "en": "4.4. After the Rain"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-05-01",

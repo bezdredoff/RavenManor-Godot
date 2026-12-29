@@ -78,10 +78,38 @@ const OBJECTIVES := {
 		"ru": "Утро. Проверьте ящик письменного стола.",
 		"be": "Раніца. Праверце шуфляду пісьмовага стала.",
 		"en": "Morning. Check the drawer of the writing desk."},
-	"chapter-three-end": {
-		"ru": "Третья глава завершена. Продолжение следует.",
-		"be": "Трэцяя глава завершана. Працяг будзе.",
-		"en": "Chapter three is complete. To be continued."},
+	"garden": {
+		"ru": "Роуэн чинит ограждение в саду. Дверь в сад в коридоре.",
+		"be": "Роўэн рамантуе агароджу ў садзе. Дзверы ў сад у калідоры.",
+		"en": "Rowan is mending the fence in the garden. The garden door is in the corridor."},
+	"travel-level6": {
+		"ru": "Подход к оранжерее зарос. Выйдите в сад и расчистите его.",
+		"be": "Падыход да аранжарэі зарос. Выйдзіце ў сад і расчысціце яго.",
+		"en": "The way to the conservatory is overgrown. Go out and clear it."},
+	"glazier": {
+		"ru": "Пришёл стекольщик. Покажите ему оранжерею.",
+		"be": "Прыйшоў шкляр. Пакажыце яму аранжарэю.",
+		"en": "The glazier is here. Show them the conservatory."},
+	"conservatory": {
+		"ru": "Стёкла закреплены. Роуэн ждёт в оранжерее.",
+		"be": "Шкло замацавана. Роўэн чакае ў аранжарэі.",
+		"en": "The glass is secure. Rowan is waiting in the conservatory."},
+	"box": {
+		"ru": "Под скамьёй в оранжерее стоит старая коробка. Загляните в неё.",
+		"be": "Пад лавай у аранжарэі стаіць старая скрынка. Зазірніце ў яе.",
+		"en": "There is an old box under the conservatory bench. Look inside."},
+	"child-map": {
+		"ru": "На скамье осталась детская карта дома. Рассмотрите её.",
+		"be": "На лаве засталася дзіцячая карта дома. Разгледзьце яе.",
+		"en": "The child's map of the house is still on the bench. Look at it."},
+	"evening": {
+		"ru": "Вечер, по стеклу стучит дождь. Роуэн ещё в оранжерее.",
+		"be": "Вечар, па шкле стукае дождж. Роўэн яшчэ ў аранжарэі.",
+		"en": "Evening, and rain taps on the glass. Rowan is still in the conservatory."},
+	"chapter-four-end": {
+		"ru": "Четвёртая глава завершена. Продолжение следует.",
+		"be": "Чацвёртая глава завершана. Працяг будзе.",
+		"en": "Chapter four is complete. To be continued."},
 }
 const RESUME_OBJECTIVE := {
 	"ru": "История ждёт. Нажмите «Сцена», чтобы продолжить.",
@@ -123,6 +151,18 @@ const NOTICES := {
 		"ru": ["Конец третьей главы", "Библиотека снова открыта. В ней нашлись открытки и письмо без подписи, но кто их писал, пока неизвестно. Может быть, помнит Роуэн. Прогресс сохранён."],
 		"be": ["Канец трэцяй главы", "Бібліятэка зноў адкрытая. У ёй знайшліся паштоўкі і ліст без подпісу, але хто іх пісаў, пакуль невядома. Можа, памятае Роўэн. Прагрэс захаваны."],
 		"en": ["End of chapter three", "The library is open again. It held postcards and an unsigned letter, but who wrote them is still unknown. Rowan may remember. Your progress is saved."]},
+	"RM-HS-CONSERVATORY-GLASS": {
+		"ru": ["Оранжерея", "Стекольщик заменил битые стёкла и закрепил рамы. Внутрь можно войти."],
+		"be": ["Аранжарэя", "Шкляр замяніў бітае шкло і замацаваў рамы. Унутр можна ўвайсці."],
+		"en": ["Conservatory", "The glazier has replaced the broken panes and secured the frames. It is safe to go in."]},
+	"RM-HS-CHILD-MAP": {
+		"ru": ["Детская карта", "Библиотека, сад и проход в старую служебную часть. На обороте: «Чтобы не забыть дорогу». Туда пока нельзя, перекрытия опасны."],
+		"be": ["Дзіцячая карта", "Бібліятэка, сад і праход у старую службовую частку. На адвароце: «Каб не забыць дарогу». Туды пакуль нельга, перакрыцці небяспечныя."],
+		"en": ["A child's map", "The library, the garden and a passage to the old service wing. On the back: \"So I won't forget the way.\" It is closed for now, the floors are unsafe."]},
+	"chapter-four-complete": {
+		"ru": ["Конец четвёртой главы", "Оранжерея снова под целым стеклом, а в старой коробке нашлась детская карта дома. Ночью обещают бурю. Прогресс сохранён."],
+		"be": ["Канец чацвёртай главы", "Аранжарэя зноў пад цэлым шклом, а ў старой скрынцы знайшлася дзіцячая карта дома. Уначы абяцаюць буру. Прагрэс захаваны."],
+		"en": ["End of chapter four", "The conservatory is under whole glass again, and an old box held a child's map of the house. A storm is forecast tonight. Your progress is saved."]},
 }
 const NOTICE_ACTIONS := {
 	"continue": {"ru": "Дальше", "be": "Далей", "en": "Continue"},

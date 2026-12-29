@@ -232,6 +232,48 @@
       ]
     },
     {
+      "id": "RM-LVL-006",
+      "title": "Дорожка к оранжерее",
+      "fiction": "Расчистка подхода к оранжерее: снять паутину, собрать розы и освободить место для стекольщика.",
+      "workKind": "sorting_cleaning",
+      "seed": 4410,
+      "rows": 8,
+      "columns": 7,
+      "moves": 24,
+      "tiles": [
+        "candle",
+        "key",
+        "rose",
+        "cup",
+        "raven"
+      ],
+      "tileSetFiction": "вещи и ветки с садовой дорожки; сбор = расчистка",
+      "objectives": [
+        {
+          "kind": "collect",
+          "tile": "rose",
+          "target": 14,
+          "label": "Розы"
+        },
+        {
+          "kind": "clearBlockers",
+          "target": 8,
+          "label": "Паутина"
+        }
+      ],
+      "boardHoles": [0, 1, 5, 6, 7, 13, 42, 48, 49, 50, 54, 55],
+      "blockers": [
+        {"index": 16, "layers": 1},
+        {"index": 18, "layers": 1},
+        {"index": 22, "layers": 1},
+        {"index": 26, "layers": 1},
+        {"index": 29, "layers": 1},
+        {"index": 33, "layers": 1},
+        {"index": 37, "layers": 1},
+        {"index": 39, "layers": 1}
+      ]
+    },
+    {
       "id": "RM-LVL-101",
       "title": "Подготовка имущества 01",
       "fiction": "Осмотр и подготовка вещей в поместье. Эта работа не заменяет ремонт специалиста.",

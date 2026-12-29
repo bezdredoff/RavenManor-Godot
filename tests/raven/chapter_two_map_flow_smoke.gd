@@ -7,7 +7,8 @@ const Dispatch = preload("res://scripts/raven/raven_vn_runtime_dispatch.gd")
 
 const KITCHEN_DOOR := "RM-DOOR-HALL-KITCHEN-EAST"
 const SCENES := {"tea": "RM-BEAT-02-01", "rowan": "RM-BEAT-02-02", "ledger": "RM-BEAT-02-03", "lunch": "RM-BEAT-02-04",
-	"library": "RM-BEAT-03-01", "album": "RM-BEAT-03-02", "lucas": "RM-BEAT-03-03", "drawer": "RM-BEAT-03-04"}
+	"library": "RM-BEAT-03-01", "album": "RM-BEAT-03-02", "lucas": "RM-BEAT-03-03", "drawer": "RM-BEAT-03-04",
+	"garden": "RM-BEAT-04-01", "conservatory": "RM-BEAT-04-02", "box": "RM-BEAT-04-03", "evening": "RM-BEAT-04-04"}
 
 
 func _run() -> void:
@@ -205,7 +206,8 @@ func _finish_scene(step_id: String, locale: String) -> void:
 		map.overlay._advance_vn()
 	map._process(0.0)
 	assert(_saved().storyBeatsSeen.count(SCENES[step_id]) == 1 and _saved().vnCursor.is_empty())
-	assert(not is_instance_valid(map.overlay), "%s returns to the map (%s)" % [step_id, locale])
+	# A level in the same room follows at once; everything else is a walk.
+	assert(not is_instance_valid(map.overlay) or map.overlay.step.kind == "match3", "%s returns to the map (%s)" % [step_id, locale])
 
 
 func _enter_kitchen() -> void:

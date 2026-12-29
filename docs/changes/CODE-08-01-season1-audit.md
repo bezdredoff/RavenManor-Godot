@@ -87,3 +87,5 @@ Status impact: CODE-08-01 stays `ready` with `implementationState` `partial`; no
 Update 2026-12-29 (`CHAPTER-02-kitchen.md`): RM-BEAT-02-01..02-04 are production-selectable at their own map points. The audit now reads 28 scenes: 8 legacy, 4 selectable, 16 blocked.
 
 Update 2026-12-29 (`CHAPTER-03-library.md`): RM-BEAT-03-01..03-04 as well: 8 legacy, 8 selectable, 12 blocked.
+
+Update 2026-12-29 (`CHAPTER-04-garden.md`): RM-BEAT-04-01..04-04 as well: 8 legacy, 12 selectable, 8 blocked.

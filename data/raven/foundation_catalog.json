@@ -6,7 +6,9 @@
     "RM-ROOM-BEDROOM",
     "RM-ROOM-BATHROOM",
     "RM-ROOM-KITCHEN",
-    "RM-ROOM-ARCHIVE"
+    "RM-ROOM-ARCHIVE",
+    "RM-ROOM-GARDEN",
+    "RM-ROOM-CONSERVATORY"
   ],
   "levels": {
     "RM-LVL-001": {
@@ -22,6 +24,9 @@
       "reward": 2
     },
     "RM-LVL-005": {
+      "reward": 2
+    },
+    "RM-LVL-006": {
       "reward": 2
     },
     "RM-LVL-101": {
@@ -150,6 +155,21 @@
         {"kind": "hammer", "amount": 1},
         {"kind": "shuffle", "amount": 1}
       ]
+    },
+    "RM-REST-008": {
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "cost": 2,
+      "requiresLevels": [
+        "RM-LVL-006"
+      ],
+      "requiresRestorations": [],
+      "requiresFlags": [
+        "service.glazier_available"
+      ],
+      "boosterRewards": [
+        {"kind": "hammer", "amount": 1},
+        {"kind": "shuffle", "amount": 1}
+      ]
     }
   },
   "doors": [
@@ -157,7 +177,9 @@
     "RM-DOOR-CORRIDOR-BEDROOM",
     "RM-DOOR-CORRIDOR-BATHROOM",
     "RM-DOOR-HALL-KITCHEN-EAST",
-    "RM-DOOR-HALL-ARCHIVE"
+    "RM-DOOR-HALL-ARCHIVE",
+    "RM-DOOR-CORRIDOR-GARDEN",
+    "RM-DOOR-GARDEN-CONSERVATORY"
   ],
   "hotspots": [
     "RM-HS-001",
@@ -175,17 +197,25 @@
     "RM-HS-ALBUM",
     "RM-HS-POSTCARDS",
     "RM-HS-LUCAS",
-    "RM-HS-LIBRARY-DRAWER"
+    "RM-HS-LIBRARY-DRAWER",
+    "RM-HS-GARDEN-ROWAN",
+    "RM-HS-CONSERVATORY-GLASS",
+    "RM-HS-CONSERVATORY",
+    "RM-HS-CONSERVATORY-BENCH",
+    "RM-HS-CHILD-MAP",
+    "RM-HS-CONSERVATORY-EVENING"
   ],
   "clues": [
     "RM-CLUE-01-CHILDHOOD-OBJECT",
-    "RM-CLUE-03-UNSENT-POSTCARDS"
+    "RM-CLUE-03-UNSENT-POSTCARDS",
+    "RM-CLUE-04-CHILD-MAP"
   ],
   "storyFlags": [
     "RM-FLAG-BEDROOM-ACCESS-CLEARED",
     "service.plumber_available",
     "service.electrician_available",
-    "service.carpenter_available"
+    "service.carpenter_available",
+    "service.glazier_available"
   ],
   "storyBeats": [
     "RM-BEAT-00-01",
@@ -203,7 +233,11 @@
     "RM-BEAT-03-01",
     "RM-BEAT-03-02",
     "RM-BEAT-03-03",
-    "RM-BEAT-03-04"
+    "RM-BEAT-03-04",
+    "RM-BEAT-04-01",
+    "RM-BEAT-04-02",
+    "RM-BEAT-04-03",
+    "RM-BEAT-04-04"
   ],
   "doorAliases": {
     "RM-DOOR-HALL-BEDROOM": "RM-DOOR-CORRIDOR-BEDROOM"

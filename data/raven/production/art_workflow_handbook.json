@@ -19615,6 +19615,24 @@
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "assets/raven/characters/rowan/toolbox.webp",
       "reuseReason": "GFX-07-07: map figure baked by bake_cast.py from the accepted portrait with rebuilt proportions; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-GARDEN-PATH",
+      "image": "assets/raven/map/props/garden_path.png",
+      "sha256": "8aa72e6d63b1203a37d90474a020534bf77dc02fea2dafc0d66a0134b03dd032",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "a_detailed_top_down_isometric_game_map_illustratio.png",
+      "reuseReason": "CHAPTER-04: composed by compose_garden.py from pieces of the approved manor painting plus drawn lines; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CONSERVATORY-INSIDE",
+      "image": "assets/raven/map/props/conservatory_inside.png",
+      "sha256": "1705dcb18b6a9412767d1d0b8ae1b41dbe849d2302ead0b944e4c2dc35cc9a98",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
+      "sourcePath": "a_detailed_top_down_isometric_game_map_illustratio.png",
+      "reuseReason": "CHAPTER-04: composed by compose_garden.py from pieces of the approved manor painting plus drawn lines; no generation. Pending owner review."
     }
   ]
 }

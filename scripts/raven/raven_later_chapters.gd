@@ -32,14 +32,28 @@ const STEPS := [
 		"target": "library", "room": "RM-ROOM-ARCHIVE", "touch": {"kind": "npc_tap", "ref": "RM-CHAR-LUCAS"}},
 	{"id": "drawer", "kind": "scene", "scene": "RM-BEAT-03-04", "hotspot": "RM-HS-LIBRARY-DRAWER",
 		"target": "library_drawer", "room": "RM-ROOM-ARCHIVE", "touch": {"kind": "object_tap", "ref": "PROP-LIBRARY-DESK"}},
+	{"id": "garden", "kind": "scene", "scene": "RM-BEAT-04-01", "hotspot": "RM-HS-GARDEN-ROWAN",
+		"target": "garden_fence", "room": "RM-ROOM-GARDEN", "touch": {"kind": "npc_tap", "ref": "RM-CHAR-ROWAN"}},
+	{"id": "level6", "kind": "match3", "level": "RM-LVL-006", "room": "RM-ROOM-GARDEN"},
+	{"id": "glazier", "kind": "work", "restoration": "RM-REST-008", "hotspot": "RM-HS-CONSERVATORY-GLASS",
+		"room": "RM-ROOM-GARDEN"},
+	{"id": "conservatory", "kind": "scene", "scene": "RM-BEAT-04-02", "hotspot": "RM-HS-CONSERVATORY",
+		"target": "conservatory", "room": "RM-ROOM-CONSERVATORY"},
+	{"id": "box", "kind": "scene", "scene": "RM-BEAT-04-03", "hotspot": "RM-HS-CONSERVATORY-BENCH",
+		"target": "conservatory_bench", "room": "RM-ROOM-CONSERVATORY",
+		"touch": {"kind": "object_tap", "ref": "PROP-CONSERVATORY-BENCH"}},
+	{"id": "child-map", "kind": "work", "clue": "RM-CLUE-04-CHILD-MAP", "hotspot": "RM-HS-CHILD-MAP",
+		"room": "RM-ROOM-CONSERVATORY"},
+	{"id": "evening", "kind": "scene", "scene": "RM-BEAT-04-04", "hotspot": "RM-HS-CONSERVATORY-EVENING",
+		"target": "conservatory_evening", "room": "RM-ROOM-CONSERVATORY"},
 ]
-const END := {"id": "chapter-three-end", "kind": "done"}
+const END := {"id": "chapter-four-end", "kind": "done"}
 ## A step is finished when what it names is in the save.
 const SAVED_IN := {"scene": "storyBeatsSeen", "level": "firstClearLevels",
 	"restoration": "completedRestorations", "clue": "recordedClues"}
 ## The card of a finished chapter, by the step that follows its last scene.
 const CHAPTER_CARDS := {"tea": "chapter-complete", "library": "chapter-two-complete",
-	"chapter-three-end": "chapter-three-complete"}
+	"garden": "chapter-three-complete", "chapter-four-end": "chapter-four-complete"}
 
 
 ## Empty until chapter one is finished.
@@ -81,4 +95,10 @@ static func events_for(step_id: String) -> Array[Dictionary]:
 			{"type": "hotspot_state", "hotspotId": "RM-HS-LIBRARY-SHELF", "state": "restored"}]
 		"postcards": return [
 			{"type": "clue_recorded", "clueId": "RM-CLUE-03-UNSENT-POSTCARDS"}]
+		"glazier": return [
+			{"type": "story_flag_set", "flagId": "service.glazier_available"},
+			{"type": "restoration_purchase", "restorationId": "RM-REST-008"},
+			{"type": "hotspot_state", "hotspotId": "RM-HS-CONSERVATORY-GLASS", "state": "restored"}]
+		"child-map": return [
+			{"type": "clue_recorded", "clueId": "RM-CLUE-04-CHILD-MAP"}]
 	return []
