@@ -150,13 +150,22 @@ func _check_rooms() -> void:
 	_cross(BATH_DOOR)
 	_cross("RM-DOOR-CORRIDOR-BEDROOM")
 	_look_at_everything()
-	await _open("chapter-three-end")
+	await _open("garden")
+	_cross("RM-DOOR-HALL-CORRIDOR")
+	_cross("RM-DOOR-CORRIDOR-GARDEN")
+	_look_at_everything()
+	await _open("chapter-four-end")
 	assert(not map._go_button.visible)
 	_cross(KITCHEN_DOOR)
 	_look_at_everything()
 	_cross(KITCHEN_DOOR)
 	_cross("RM-DOOR-HALL-ARCHIVE")
 	_look_at_everything()
+	_cross("RM-DOOR-HALL-ARCHIVE")
+	_cross("RM-DOOR-HALL-CORRIDOR")
+	for door: String in ["RM-DOOR-CORRIDOR-GARDEN", "RM-DOOR-GARDEN-CONSERVATORY"]:
+		_cross(door)
+		_look_at_everything()
 
 
 func _look_at_everything() -> void:

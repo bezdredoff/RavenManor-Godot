@@ -254,8 +254,8 @@
       "gate": {
         "kind": "npc_tap",
         "ref": "RM-CHAR-ROWAN",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "garden_fence",
       "whenReached": "play_once_then_unlock_next_state",
@@ -269,8 +269,8 @@
       "gate": {
         "kind": "specialist_result",
         "ref": "conservatory_glass_safe",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "conservatory",
       "whenReached": "play_once_then_unlock_next_state",
@@ -284,8 +284,8 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-CONSERVATORY-BENCH",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "conservatory_bench",
       "whenReached": "play_once_then_unlock_next_state",
@@ -299,8 +299,8 @@
       "gate": {
         "kind": "scene_complete",
         "ref": "RM-BEAT-04-03",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "conservatory_evening",
       "whenReached": "play_once_then_unlock_next_state",

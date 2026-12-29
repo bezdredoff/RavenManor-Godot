@@ -19,7 +19,7 @@ const ARRIVAL_FOOT_TOLERANCE := 0.25
 
 ## A route gate may name the finished work of a specialist. The work itself is a
 ## restoration that only the reducer completes.
-const SPECIALIST_RESULTS := {"kitchen_power_safe": "RM-REST-003"}
+const SPECIALIST_RESULTS := {"kitchen_power_safe": "RM-REST-003", "conservatory_glass_safe": "RM-REST-008"}
 
 ## Legacy vertical_slice invokes next_scene() after the RM-VS-01 director.
 ## Physically triggered scenes MUST NOT auto-start without verified arrival.

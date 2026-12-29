@@ -11,6 +11,8 @@ const STORY_DOORS := {
 	"RM-DOOR-CORRIDOR-BATHROOM": ["completedRestorations", "RM-REST-002"],
 	"RM-DOOR-HALL-KITCHEN-EAST": ["storyBeatsSeen", "RM-BEAT-01-05"],
 	"RM-DOOR-HALL-ARCHIVE": ["storyBeatsSeen", "RM-BEAT-03-01"],
+	"RM-DOOR-CORRIDOR-GARDEN": ["storyBeatsSeen", "RM-BEAT-03-04"],
+	"RM-DOOR-GARDEN-CONSERVATORY": ["completedRestorations", "RM-REST-008"],
 }
 
 

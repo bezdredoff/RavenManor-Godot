@@ -657,7 +657,7 @@
           "characterId": "RM-CHAR-ROWAN",
           "slot": "right",
           "pose": "rest_tool",
-          "emotion": "focused",
+          "emotion": "neutral",
           "micro": "rowan_tool_lower"
         }
       ],
@@ -707,7 +707,7 @@
           "characterId": "RM-CHAR-ROWAN",
           "slot": "right",
           "pose": "point_route",
-          "emotion": "focused",
+          "emotion": "neutral",
           "micro": "rowan_weight_shift"
         }
       ],

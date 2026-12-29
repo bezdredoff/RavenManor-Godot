@@ -27,17 +27,17 @@ const LABELS := {
 		"Карта сейчас не открывается. Вернитесь в меню и попробуйте ещё раз.", "Эвелин остановилась",
 		"Сейчас туда не пройти.", "Холл", "Коридор", "Спальня",
 		"Не удалось прочитать или записать сохранение. Вернитесь в меню и попробуйте ещё раз.",
-		"Ванная", "Кухня", "Идти", "Библиотека"],
+		"Ванная", "Кухня", "Идти", "Библиотека", "Сад", "Оранжерея"],
 	"be": ["Маёнтак", "Паўза", "Працягнуць", "Спыніцца", "Налады", "Меню", "Сцэна",
 		"Мапа зараз не адкрываецца. Вярніцеся ў меню і паспрабуйце яшчэ раз.", "Эвелін спынілася",
 		"Зараз туды не прайсці.", "Хол", "Калідор", "Спальня",
 		"Не ўдалося прачытаць або запісаць захаванне. Вярніцеся ў меню і паспрабуйце яшчэ раз.",
-		"Ванная", "Кухня", "Ісці", "Бібліятэка"],
+		"Ванная", "Кухня", "Ісці", "Бібліятэка", "Сад", "Аранжарэя"],
 	"en": ["Manor", "Pause", "Resume", "Stop", "Settings", "Menu", "Scene",
 		"The map cannot be opened right now. Return to the menu and try again.", "Evelyn has stopped",
 		"She cannot go there right now.", "Hall", "Corridor", "Bedroom",
 		"The save could not be read or written. Return to the menu and try again.",
-		"Bathroom", "Kitchen", "Go", "Library"],
+		"Bathroom", "Kitchen", "Go", "Library", "Garden", "Conservatory"],
 }
 const HOTSPOT_NAMES := {
 	"RM-HS-005": {"ru": "Дверь спальни", "be": "Дзверы спальні", "en": "Bedroom access"},
@@ -55,6 +55,12 @@ const HOTSPOT_NAMES := {
 	"RM-HS-POSTCARDS": {"ru": "Открытки", "be": "Паштоўкі", "en": "Postcards"},
 	"RM-HS-LUCAS": {"ru": "Лукас", "be": "Лукас", "en": "Lucas"},
 	"RM-HS-LIBRARY-DRAWER": {"ru": "Ящик стола", "be": "Шуфляда стала", "en": "Desk drawer"},
+	"RM-HS-GARDEN-ROWAN": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
+	"RM-HS-CONSERVATORY-GLASS": {"ru": "Стекольщик", "be": "Шкляр", "en": "Glazier"},
+	"RM-HS-CONSERVATORY": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
+	"RM-HS-CONSERVATORY-BENCH": {"ru": "Коробка", "be": "Скрынка", "en": "Old box"},
+	"RM-HS-CHILD-MAP": {"ru": "Детская карта", "be": "Дзіцячая карта", "en": "Child's map"},
+	"RM-HS-CONSERVATORY-EVENING": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
 }
 const TARGET_BUTTON_SIZE := Vector2(136, 50)
 const TARGET_BUTTON_GAP := 6.0
@@ -64,6 +70,7 @@ const TARGET_BUTTON_GAP := 6.0
 const TARGET_BUTTON_DROP := 12.0
 const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0, "RM-HS-004": -84.0}
 const SAVE_PROBLEM := 13
+const TREETOPS := 220.0
 const ROOM_NAMES := {
 	"RM-ROOM-HALL": 10,
 	"RM-ROOM-CORRIDOR": 11,
@@ -71,6 +78,8 @@ const ROOM_NAMES := {
 	"RM-ROOM-BATHROOM": 14,
 	"RM-ROOM-KITCHEN": 15,
 	"RM-ROOM-ARCHIVE": 17,
+	"RM-ROOM-GARDEN": 18,
+	"RM-ROOM-CONSERVATORY": 19,
 }
 ## Where the story continues when the current step is a walk.
 const STEP_HOTSPOTS := {"access": "RM-HS-005", "restore1": "RM-HS-002",
@@ -95,6 +104,7 @@ const DRAG_THRESHOLD := 10.0
 var host
 var camera: Camera2D
 var background: Sprite2D
+var _treetops: Sprite2D
 var targets: Node2D
 var _props: Node2D
 var ui_layer: CanvasLayer
@@ -329,6 +339,7 @@ func _refresh_room() -> bool:
 	background.texture = texture
 	background.position = Vector2(float(bounds[0]), float(bounds[1]))
 	background.scale = Vector2(float(bounds[2]), float(bounds[3])) / texture.get_size()
+	_grow_treetops(texture)
 	_zoom = clampf(float(visual.get("cameraZoom", 1.0)), 0.1, 4.0)
 	if str(visual.get("artLayer", "")) in ["hc-cb-v3", "hc-cb-v4"]:
 		# V4 preserves the same renderer/layer contract with owner-corrected door art.
@@ -350,6 +361,25 @@ func _refresh_room() -> bool:
 	_rebuild_targets()
 	_resize_camera()
 	return true
+
+
+## The garden lies at the very top of the painting, under the card with the
+## objective. The view may go up by the height of that card, and the strip it
+## uncovers behind the card is the mirrored upper edge of the same painting.
+func _grow_treetops(texture: Texture2D) -> void:
+	if not is_instance_valid(_treetops):
+		_treetops = Sprite2D.new()
+		_treetops.name = "Treetops"
+		_treetops.centered = false
+		_treetops.flip_v = true
+		_treetops.region_enabled = true
+		_treetops.modulate = Color(0.45, 0.45, 0.5)
+		_treetops.z_index = -10
+		add_child(_treetops)
+	_treetops.texture = texture
+	_treetops.region_rect = Rect2(0.0, 0.0, texture.get_size().x, TREETOPS)
+	_treetops.scale = background.scale
+	_treetops.position = background.position - Vector2(0.0, TREETOPS * background.scale.y)
 
 
 func _refresh_ui_copy() -> void:
@@ -393,6 +423,9 @@ func _refresh_props() -> void:
 		child.queue_free()
 	for prop: Dictionary in Source.story_props():
 		if not Source.present_in(prop, host.state):
+			continue
+		# The conservatory has a painted roof; it opens only around Evelyn.
+		if prop.get("inside", false) and str(prop.roomId) != _room_id:
 			continue
 		var searched: bool = host.state.get("recordedClues", []).has(str(prop.get("clueId", "")))
 		var sprite := Sprite2D.new()
@@ -978,6 +1011,7 @@ func _cover_with_landing(delta: float) -> void:
 
 ## The view glides after Evelyn. A hand on the map moves it at once.
 func _follow(delta: float) -> void:
+	camera.limit_top = int(background.position.y - minf(_hud_top.get_global_rect().end.y / camera.zoom.y, TREETOPS))
 	var goal := _camera_focus()
 	if _dragging or not _camera_ready or bool(prefs.accessibility.reducedMotion):
 		camera.position = goal
