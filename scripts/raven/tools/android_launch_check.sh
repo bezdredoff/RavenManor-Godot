@@ -14,7 +14,7 @@ finish() {
   adb logcat -d > "$OUT/logcat.txt" || true
   if [ "$code" -ne 0 ]; then
     adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mDisplayRotation' || true
-    grep -iE 'godot|raven|AndroidRuntime|DEBUG  |emuglConfig|OpenGLRenderer' "$OUT/logcat.txt" | grep -v app_time_stats | head -150 || true
+    grep -iE 'godot|raven|AndroidRuntime|DEBUG  ' "$OUT/logcat.txt" | grep -v app_time_stats | head -150 || true
   fi
 }
 trap finish EXIT
@@ -46,8 +46,6 @@ for attempt in $(seq 1 12); do
   running || fail "The game did not stay open after the start"
   shot 1-menu
   if python3 "$HERE/compare_shots.py" "$OUT/1-menu.png"; then break; fi
-  # Halfway, stand the phone upright: this tells a turned phone from a blank game.
-  if [ "$attempt" -eq 6 ]; then echo "Phone upright now"; adb shell settings put system user_rotation 0; fi
 done
 echo "Waited for the menu: $((attempt * 10)) s"
 size="$(python3 -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$OUT/1-menu.png")"
@@ -69,7 +67,7 @@ sleep 4
 running || fail "Back closed the game in the middle of play"
 shot 4-pause
 python3 "$HERE/compare_shots.py" "$OUT/4-pause.png" "$OUT/3-first-scene.png"
-if adb logcat -d | grep -E 'SCRIPT ERROR|Parse Error|FATAL EXCEPTION|Fatal signal' | grep -v 'GoogleApi'; then
+if adb logcat -d | grep -E 'SCRIPT ERROR|ShaderGLES3|Parse Error|FATAL EXCEPTION|Fatal signal' | grep -v 'GoogleApi'; then
   fail "Errors in the device log"
 fi
 echo "PASS on Android: started upright, Back did not close the game"
