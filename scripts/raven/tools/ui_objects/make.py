@@ -1,4 +1,4 @@
-"""Models and renders the twelve interface objects (hammer, lantern, ...).
+"""Models and renders the ten interface objects (hammer, lantern, ...).
 
 Needs the Blender module (`pip install bpy`). Then:
   python make.py OUT_DIR 512 hammer lantern ...   renders raw pictures
@@ -108,12 +108,6 @@ def lens():
         ball((0,0,.2),.52,P('lens',(.35,.55,.75),.05,trans=.75,ior=1.2,coat=1),(1,.16,1))
         flat([(-.33,0),(-.27,.17),(-.13,.3),(-.17,.33),(-.33,.21),(-.40,.02)],.004,P('hl',(1,1,1),.4,emit=1.0),(0,-.12,.2),bev=.01)
     group(h,(0,rad(-40),rad(-10)),(.08,0,.02),1.05)
-def candle(lit=True):
-    lathe([(0,-1.05),(.62,-1.05),(.70,-.96),(.64,-.92),(.3,-.92),(.24,-.8),(.27,-.72),(0,-.72)],lib.IRON); tor((.72,0,-.86),.13,.035,lib.IRON,(rad(90),0,0))
-    lathe([(0,-.8),(.23,-.8),(.225,.1),(.24,.2),(.21,.26),(.12,.22),(0,.22)],lib.WAX if lit else P('cold',(.36,.29,.36),.6))
-    tube([(.2,-.09,.22),(.235,-.09,.0),(.225,-.09,-.25,1.35),(.225,-.09,-.3,.2)],.05,lib.WAX if lit else P('cold',(.36,.29,.36),.6)); cyl((0,0,.28),.018,.14,lib.IRON,bev=0)
-    if lit: flame((0,0,.36),1.35)
-def candle_off(): candle(False)
-A=dict(hammer=hammer,lantern=lantern,shuffle=shuffle,settings=settings,levels=levels,home=home,book=book,help=help_,back=back,lens=lens,candle=candle,candle_off=candle_off)
+A=dict(hammer=hammer,lantern=lantern,shuffle=shuffle,settings=settings,levels=levels,home=home,book=book,help=help_,back=back,lens=lens)
 out=os.path.abspath(sys.argv[1]); size=int(sys.argv[2])
 for n in sys.argv[3:]: lib.reset(size,28 if size<300 else 80); lib.mats(); A[n](); lib.render(out,n)
