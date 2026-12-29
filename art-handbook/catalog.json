@@ -19356,6 +19356,24 @@
       "reuseReason": "GAME-UI-01: composition of existing Evelyn art, assets/raven/vn_backgrounds/entry/dusk_approachable.webp, the painted key and a drawn gilt frame; no generation. Pending owner review."
     },
     {
+      "id": "RM-UI-APP-ICON-ANDROID-FOREGROUND",
+      "image": "assets/raven/ui/brand/app_icon_android_foreground.png",
+      "sha256": "acae1aea68a4dd2c5eca090104355a9cfc5bb3abef147dd56fa6560f65eb6780",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/ui/brand/app_icon.png",
+      "reuseReason": "CODE-10-01: the middle of the app icon without its frame, for the round and square Android launcher shapes; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-APP-ICON-ANDROID-BACKGROUND",
+      "image": "assets/raven/ui/brand/app_icon_android_background.png",
+      "sha256": "108d513fac15875b9d4292d4ceff7cc5d20f1bb1189c4edad7574ca8fcdd8bf2",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/ui/brand/app_icon.png",
+      "reuseReason": "CODE-10-01: a blurred copy of the app icon that shows only at the edge, for the round and square Android launcher shapes; no generation. Pending owner review."
+    },
+    {
       "id": "RM-M3-GOTHIC-RAVEN",
       "image": "assets/raven/match3/gothic/raven.webp",
       "sha256": "f3790f91f33a91ede3a06cadffa88a3680289e0104e21321f82fb2f9d2eb9f16",
