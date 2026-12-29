@@ -288,7 +288,7 @@ func _check_match3(device: Vector2) -> void:
 		"Match-3 must own the screen at %s" % device)
 	var board: Control = slice.find_child("RavenMatch3Board", true, false)
 	assert(board != null, "Match-3 board is missing at %s" % device)
-	assert(board.cells.size() >= 36, "Match-3 board lost tiles at %s: %d" % [device, board.cells.size()])
+	assert(board.cells.size() >= 48, "Match-3 board lost tiles at %s: %d" % [device, board.cells.size()])
 	var usable: float = Shell.available_board_width(device.x)
 	assert(board.board_area.size.x <= usable + 1.0,
 		"Match-3 board %.0f px must fit the %.0f px contract at %s" % [board.board_area.size.x, usable, device])
@@ -336,18 +336,22 @@ func _check_qa_preview(device: Vector2) -> void:
 	assert(not has_meta("raven_direct_preview_level"), "One-shot QA level request must be consumed")
 	var board: Control = preview.board_view
 	assert(board != null and board.name == "QA_UPDSMatch3Board", "QA preview must host the real UPDS board")
-	assert(board.cells.size() == 36, "QA board must keep all 36 tiles, got %d" % board.cells.size())
+	assert(board.cells.size() == 48, "QA board must keep all 48 tiles, got %d" % board.cells.size())
 	assert(preview.body.custom_minimum_size.x == 0.0, "QA preview must not force a fixed content width")
 	var scroll: ScrollContainer = preview.body.get_parent() as ScrollContainer
 	assert(scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "QA preview must not rely on horizontal scrolling")
 	var clipped := 0
 	for cell in board.cells:
+		# This developer page may scroll down to the last rows, never sideways.
+		if (cell as Control).get_global_rect().get_center().y > device.y:
+			scroll.ensure_control_visible(cell as Control)
+			await process_frame
 		_centre_inside(cell as Control, device, "QA tile")
 		var rect := (cell as Control).get_global_rect()
 		if rect.position.x < 0.0 or rect.end.x > device.x + 0.5:
 			clipped += 1
-	assert(clipped <= 6,
-		"QA board must not clip more than one tile column at %s, clipped %d of 36 tiles" % [device, clipped])
+	assert(clipped <= 8,
+		"QA board must not clip more than one tile column at %s, clipped %d of 48 tiles" % [device, clipped])
 	for control: Control in [board.hint_button, board.help_button, board.motion_button]:
 		_tappable(control, "QA %s" % control.name)
 	await _scroll_to_bottom(scroll)
@@ -430,5 +434,5 @@ func _check_routes() -> void:
 	assert(current_scene != null and current_scene.scene_file_path == PREVIEW, "QA shortcut must open the content preview")
 	var preview: Control = current_scene
 	assert(preview.current_kind == "match3" and preview.current_id == "RM-LVL-001", "QA shortcut must open RM-LVL-001")
-	assert(preview.board_view != null and preview.board_view.cells.size() == 36, "QA shortcut must expose the real board")
+	assert(preview.board_view != null and preview.board_view.cells.size() == 48, "QA shortcut must expose the real board")
 	await _drop_current_scene()

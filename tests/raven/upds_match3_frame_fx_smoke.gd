@@ -14,14 +14,14 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var segment := {"index": 27, "segmentTop": 3, "segmentBottom": 5, "rows": 2, "spawn": false}
-	var clip: Rect2 = FrameVisuals.clip_for_motion(segment, 6, 6, Vector2(50, 50), 3.0)
+	var clip: Rect2 = FrameVisuals.clip_for_motion(segment, 6, 8, Vector2(50, 50), 3.0)
 	assert(clip.position == Vector2(159, 159))
 	assert(clip.size == Vector2(50, 156))
 	assert(clip.position.y > 2 * 53.0, "Clip must exclude blocker row")
-	assert(clip.end.y <= 6.0 * 53.0, "Clip must not spill off board")
-	assert(FrameVisuals.clip_for_motion({"index": -1}, 6, 6, Vector2(50, 50), 3.0) == Rect2())
-	assert(FrameVisuals.clip_for_motion({"index": 6, "segmentTop": 2, "segmentBottom": 4}, 6, 6, Vector2(50, 50), 3.0) == Rect2(), "Motion outside authored segment must be rejected")
-	assert(FrameVisuals.cleared_indices({"cleared": [7, 8, 7, -1, 100]}, 36) == [7, 8])
+	assert(clip.end.y <= 8.0 * 53.0, "Clip must not spill off board")
+	assert(FrameVisuals.clip_for_motion({"index": -1}, 6, 8, Vector2(50, 50), 3.0) == Rect2())
+	assert(FrameVisuals.clip_for_motion({"index": 6, "segmentTop": 2, "segmentBottom": 4}, 6, 8, Vector2(50, 50), 3.0) == Rect2(), "Motion outside authored segment must be rejected")
+	assert(FrameVisuals.cleared_indices({"cleared": [7, 8, 7, -1, 100]}, 48) == [7, 8])
 	assert(FrameVisuals.impact_color("flash-row", "special") != FrameVisuals.impact_color("insight", "special"))
 	assert(FrameVisuals.phase_feedback({"phase": "clear", "cascade": 3}, {"chain": "Комбо"}) == "Комбо ×3")
 	assert(FrameVisuals.phase_feedback({"phase": "reshuffle"}, {"reshuffle": "Мешаем"}) == "Мешаем")

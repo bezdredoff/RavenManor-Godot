@@ -27,7 +27,7 @@ func _run() -> void:
 	assert(RavenTheme.for_level().tile_images.cup is Texture2D, "Cup image must load as a Godot texture")
 	assert(RavenTheme.for_level().tile_images.has("quill"), "Quill candidate must be connected to the Raven tile theme")
 	assert(RavenTheme.for_level().tile_images.quill is Texture2D, "Quill image must load as a Godot texture")
-	assert(board.cells.size() == 36)
+	assert(board.cells.size() == 48)
 	assert(board.board_area.get_node("UPDSBoardShape") != null)
 	assert(board.board_area.get_node("UPDSTileMotion") != null)
 	assert(board.objective.text.contains("16"))

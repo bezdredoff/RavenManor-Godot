@@ -42,7 +42,9 @@ func _run() -> void:
 			assert(opened[3].column.get_combined_minimum_size().y <= scroll.size.y + 1.0,
 				"Level %d must fit %s without scrolling" % [level_index, size])
 			if level_index == 0:
-				assert(board.board_area.size.x >= size.x * 0.88, "Board %s is too small on %s" % [board.board_area.size, size])
+				assert(board.board_area.size.x >= size.x * 0.85, "Board %s is too small on %s" % [board.board_area.size, size])
+				assert(board.cells.size() == 48 and board.board_area.size.y >= size.y * 0.55,
+					"The field must not look empty on %s: %s" % [size, board.board_area.size])
 			opened[0].queue_free()
 			await process_frame
 
@@ -51,6 +53,20 @@ func _run() -> void:
 	var board: Control = opened[2]
 	board.play_entrance()
 	assert(board._entering and not board.input_locked, "The entrance must not hold the player")
+
+	# A story level must not end with its first move, whichever move that is.
+	for story_index in 3:
+		var level: Dictionary = Content.data.levels[story_index]
+		var columns := int(level.columns)
+		var probe := Game.new(level)
+		for index in probe.tiles.size():
+			for other in [index + 1, index + columns]:
+				if other >= probe.tiles.size() or (other == index + 1 and other % columns == 0) \
+						or not probe._swap_creates_match(index, other):
+					continue
+				var trial := Game.new(level)
+				trial.attempt_swap(index, other)
+				assert(trial.state == "playing", "%s is won by one move %d-%d" % [level.id, index, other])
 
 	# The held item follows the finger; its neighbour gives way.
 	var hint: Dictionary = game.get_hint_move()

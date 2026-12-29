@@ -81,8 +81,8 @@
       "title": "Разобрать спальню",
       "fiction": "Сортировка и уборка: освободить комнату, отделить нужные вещи от мусора и подготовить спальню к восстановлению.",
       "workKind": "sorting_cleaning",
-      "seed": 4101,
-      "rows": 6,
+      "seed": 4115,
+      "rows": 8,
       "columns": 6,
       "moves": 16,
       "tiles": [
@@ -96,7 +96,7 @@
       "objective": {
         "kind": "collect",
         "tile": "key",
-        "target": 6,
+        "target": 8,
         "label": "Нужные вещи"
       }
     },
@@ -106,7 +106,7 @@
       "fiction": "Осмотр и расчистка ванной: найти следы повреждений и понять, к чему должен получить доступ специалист.",
       "workKind": "inspection_clearing",
       "seed": 4102,
-      "rows": 6,
+      "rows": 8,
       "columns": 6,
       "moves": 17,
       "tiles": [
@@ -120,7 +120,7 @@
       "objective": {
         "kind": "collect",
         "tile": "rose",
-        "target": 7,
+        "target": 9,
         "label": "Следы повреждений"
       }
     },
@@ -130,7 +130,7 @@
       "fiction": "Подготовка работы для сантехника: расчистить доступ к трубам и собрать пригодные детали и материалы.",
       "workKind": "specialist_preparation",
       "seed": 4103,
-      "rows": 6,
+      "rows": 8,
       "columns": 6,
       "moves": 18,
       "tiles": [
@@ -144,7 +144,7 @@
       "objective": {
         "kind": "collect",
         "tile": "candle",
-        "target": 8,
+        "target": 11,
         "label": "Подготовленные детали"
       }
     },

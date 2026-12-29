@@ -29,10 +29,10 @@ func _run() -> void:
 		var usable := Layout.content_width(viewport_width)
 		board.apply_available_width(usable)
 		await process_frame
-		var dims := Layout.board_extent(board._cell_size, 6, 6)
+		var dims := Layout.board_extent(board._cell_size, 6, 8)
 		assert(dims.x <= usable, "Board must not force horizontal scrolling")
 		assert(is_equal_approx(board.board_area.custom_minimum_size.x, dims.x))
-		assert(board.cells.size() == 36)
+		assert(board.cells.size() == 48)
 		assert(board.hint_button.custom_minimum_size.y >= 44)
 		assert(board.help_button.custom_minimum_size.y >= 44)
 		assert(board.motion_button.custom_minimum_size.y >= 44)
