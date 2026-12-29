@@ -17,6 +17,10 @@ Match-3 field too small, and the level lacked the polish of the latest UPDS.
   speed at the start and slows down before the stop.
 - The four drawn poses are unchanged. The previous pose fades over the new one and the body rises between
   steps. `frames.json` and the sheet are untouched.
+- The walk sheet is drawn through mipmaps, so her hair and face no longer flicker at map size.
+- In front of the stairs the door layer cut off her head, although she stood nearer than the wall. It now
+  fades while her feet are south of the landing. The signed layer file is unchanged.
+- A map button fades while she passes behind it.
 - The camera glides after her. The save is still read on every frame of a walk, but the same text is not
   parsed and validated again.
 

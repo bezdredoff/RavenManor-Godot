@@ -75,6 +75,9 @@ const PACE_SECONDS := 0.35
 const SLOW_DOWN_PX := 18.0
 ## How quickly the camera catches up with her, per second.
 const CAMERA_FOLLOW := 7.0
+const LANDING_FADE := 0.25
+## The floor line of the raised landing, in pixels of the door layer.
+const LANDING_FRONT := 480.0
 const DRAG_THRESHOLD := 10.0
 
 var host
@@ -490,6 +493,8 @@ func _layout_targets() -> void:
 	var bottom_right: Vector2 = to_world * Vector2(get_viewport_rect().size.x - 8.0,
 		_hud_bottom.get_global_rect().position.y - 8.0)
 	var last := bottom_right - TARGET_BUTTON_SIZE
+	var feet: Vector2 = host.navigation.actor.position
+	var body := Rect2(feet - Vector2(14, 62), Vector2(28, 64))
 	var placed: Array[Rect2] = []
 	for button in targets.get_children():
 		if button.is_queued_for_deletion() or not button.has_meta("home"):
@@ -504,6 +509,9 @@ func _layout_targets() -> void:
 					rect.position.y = other.position.y + direction * (TARGET_BUTTON_SIZE.y + TARGET_BUTTON_GAP)
 		placed.append(rect)
 		button.position = rect.position
+		# A button must not hide Evelyn while she passes behind it.
+		var in_the_way: bool = _moving and rect.intersects(body)
+		button.modulate.a = move_toward(button.modulate.a, 0.25 if in_the_way else 0.95, 0.06)
 
 
 func _request_story(hotspot_id: String) -> void:
@@ -651,6 +659,7 @@ func _process(delta: float) -> void:
 		_pace = PACE_START
 	if is_instance_valid(host.navigation.actor):
 		_follow(delta)
+		_cover_with_landing(delta)
 		_layout_targets()
 		_layout_looks()
 		_refresh_doors(true)
@@ -914,6 +923,17 @@ func _walking_pace(delta: float) -> float:
 	if _legs.is_empty():
 		return minf(_pace, lerpf(PACE_START, 1.0, clampf(host.navigation.route_left() / SLOW_DOWN_PX, 0.0, 1.0)))
 	return _pace
+
+
+## Evelyn walks under the landing on her way to the corridor. In front of it she
+## must be whole; without this the wall cut off her head there. The painting
+## below shows the same wall, so nothing but Evelyn changes when the layer fades.
+func _cover_with_landing(delta: float) -> void:
+	if not is_instance_valid(_door_foreground):
+		return
+	var feet: float = host.navigation.actor.position.y - _door_foreground.position.y
+	_door_foreground.modulate.a = move_toward(_door_foreground.modulate.a,
+		0.0 if feet > LANDING_FRONT else 1.0, delta / LANDING_FADE)
 
 
 ## The view glides after Evelyn. A hand on the map moves it at once.

@@ -25,7 +25,7 @@ func _ready() -> void:
 	_meta = JSON.parse_string(FileAccess.get_file_as_string(META_PATH))
 	_sprite = AnimatedSprite2D.new()
 	_sprite.name = "AnimatedSprite2D"
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for row in range(3):
@@ -42,7 +42,7 @@ func _ready() -> void:
 	add_child(_sprite)
 	_fading = AnimatedSprite2D.new()
 	_fading.name = "FadingPose"
-	_fading.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_fading.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_fading.sprite_frames = frames
 	_fading.visible = false
 	add_child(_fading)
