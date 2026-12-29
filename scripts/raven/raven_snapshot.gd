@@ -10,6 +10,7 @@ const BoosterInventory = preload("res://scripts/raven/raven_booster_inventory.gd
 const STORY_DOORS := {
 	"RM-DOOR-CORRIDOR-BATHROOM": ["completedRestorations", "RM-REST-002"],
 	"RM-DOOR-HALL-KITCHEN-EAST": ["storyBeatsSeen", "RM-BEAT-01-05"],
+	"RM-DOOR-HALL-ARCHIVE": ["storyBeatsSeen", "RM-BEAT-03-01"],
 }
 
 

@@ -336,7 +336,7 @@
         "be": "3.1. Бібліятэка",
         "en": "3.1. The Library"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 12,
       "lineCount": 7,
       "localeLineCounts": {
@@ -394,20 +394,15 @@
       "gate": {
         "kind": "door_tap",
         "ref": "RM-DOOR-HALL-ARCHIVE",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative door-tap event/snapshot predicate in dispatcher. Requires validated physical Hall→Archive door interaction and authoritative door state/arrival token, not merely unlockedDoor."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "Confirmed physical arrival at RM-HS-LIBRARY-DOOR in the hall; raven_later_chapters.gd binds that point to RM-DOOR-HALL-ARCHIVE. The finished scene opens the door."
       },
       "interactionTarget": "library",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:door_tap",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-03-02",
@@ -417,7 +412,7 @@
         "be": "3.2. Сляды чужога почырку",
         "en": "3.2. Traces of Another Hand"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 13,
       "lineCount": 13,
       "localeLineCounts": {
@@ -481,20 +476,15 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-FAMILY-ALBUM",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative object-tap event/snapshot predicate in dispatcher. Agent B/map interaction owner must define completed physical prop interaction token/state, validated by route/hotspot authority."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "Confirmed physical arrival at RM-HS-ALBUM, bound to PROP-FAMILY-ALBUM, after the desk is cleared and the shelf is secured."
       },
       "interactionTarget": "library_desk",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:object_tap",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-03-03",
@@ -504,7 +494,7 @@
         "be": "3.3. Размова пра памяць",
         "en": "3.3. Talking About Memory"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 14,
       "lineCount": 10,
       "localeLineCounts": {
@@ -558,20 +548,15 @@
       "gate": {
         "kind": "npc_tap",
         "ref": "RM-CHAR-LUCAS",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative NPC-tap event/snapshot predicate in dispatcher. Agent B/map interaction owner must define arrived NPC interaction token/state with single-use semantics; never infer tap from NPC presence."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "Confirmed physical arrival at RM-HS-LUCAS, bound to RM-CHAR-LUCAS, after the postcards are recorded."
       },
       "interactionTarget": "library",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:npc_tap",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-03-04",
@@ -581,7 +566,7 @@
         "be": "3.4. Другі ліст",
         "en": "3.4. The Second Letter"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 15,
       "lineCount": 9,
       "localeLineCounts": {
@@ -634,20 +619,15 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-LIBRARY-DESK",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative object-tap event/snapshot predicate in dispatcher. Agent B/map interaction owner must define completed physical prop interaction token/state, validated by route/hotspot authority."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "Confirmed physical arrival at RM-HS-LIBRARY-DRAWER, bound to PROP-LIBRARY-DESK."
       },
       "interactionTarget": "library_drawer",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:object_tap",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     }
   ]
 }

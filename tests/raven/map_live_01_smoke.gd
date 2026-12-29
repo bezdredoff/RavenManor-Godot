@@ -150,9 +150,12 @@ func _check_rooms() -> void:
 	_cross(BATH_DOOR)
 	_cross("RM-DOOR-CORRIDOR-BEDROOM")
 	_look_at_everything()
-	await _open("chapter-two-end")
+	await _open("chapter-three-end")
 	assert(not map._go_button.visible)
 	_cross(KITCHEN_DOOR)
+	_look_at_everything()
+	_cross(KITCHEN_DOOR)
+	_cross("RM-DOOR-HALL-ARCHIVE")
 	_look_at_everything()
 
 

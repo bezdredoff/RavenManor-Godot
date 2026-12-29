@@ -85,3 +85,5 @@ Owner QA: not performed. Manual checks needed to close CODE-08-01 on a real devi
 Status impact: CODE-08-01 stays `ready` with `implementationState` `partial`; no status, priority, QA or approval field is changed by this PR. Only audit evidence is appended to the campaign-core shard. No merge, no acceptance, no device claim.
 
 Update 2026-12-29 (`CHAPTER-02-kitchen.md`): RM-BEAT-02-01..02-04 are production-selectable at their own map points. The audit now reads 28 scenes: 8 legacy, 4 selectable, 16 blocked.
+
+Update 2026-12-29 (`CHAPTER-03-library.md`): RM-BEAT-03-01..03-04 as well: 8 legacy, 8 selectable, 12 blocked.

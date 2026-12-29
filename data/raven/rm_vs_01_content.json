@@ -190,6 +190,48 @@
       ]
     },
     {
+      "id": "RM-LVL-005",
+      "title": "Стол в библиотеке",
+      "fiction": "Уборка библиотеки: снять паутину, собрать свитки и освободить стол для альбома и бумаг.",
+      "workKind": "sorting_cleaning",
+      "seed": 4312,
+      "rows": 8,
+      "columns": 7,
+      "moves": 24,
+      "tiles": [
+        "candle",
+        "key",
+        "quill",
+        "brooch",
+        "book"
+      ],
+      "tileSetFiction": "книги и бумаги со стола в библиотеке; сбор = разбор",
+      "objectives": [
+        {
+          "kind": "collect",
+          "tile": "book",
+          "target": 14,
+          "label": "Свитки"
+        },
+        {
+          "kind": "clearBlockers",
+          "target": 9,
+          "label": "Паутина"
+        }
+      ],
+      "blockers": [
+        {"index": 15, "layers": 1},
+        {"index": 16, "layers": 1},
+        {"index": 18, "layers": 1},
+        {"index": 19, "layers": 1},
+        {"index": 29, "layers": 1},
+        {"index": 33, "layers": 1},
+        {"index": 37, "layers": 1},
+        {"index": 38, "layers": 1},
+        {"index": 39, "layers": 1}
+      ]
+    },
+    {
       "id": "RM-LVL-101",
       "title": "Подготовка имущества 01",
       "fiction": "Осмотр и подготовка вещей в поместье. Эта работа не заменяет ремонт специалиста.",

@@ -2,7 +2,7 @@
 
 **Task:** VN-GATES-01, bounded follow-up to registered `VN-RUNTIME-01` (vn-runtime, P1). **Baseline:** `main@32a8d98d2fd3e75bf7613b8391f5ea7a769abd5a`, after merged #291, 2026-11-17. **State:** implementation-ready contract ONLY; no runtime activation, new save authority, portrait approval, or production promotion. Agent B owns current Hall Tea integration; Agent A owns canonical portrait substitutions. Product owner approves any resulting art/map/story promotion.
 
-**Update 2026-12-29:** chapter II is implemented, see `docs/changes/CHAPTER-02-kitchen.md`. The text below describes the 2026-11-17 baseline and stays the contract for chapter III.
+**Update 2026-12-29:** chapters II and III are implemented, see `docs/changes/CHAPTER-02-kitchen.md` and `CHAPTER-03-library.md`. The text below describes the 2026-11-17 baseline.
 
 ## 1. Authoritative sources and current negative baseline
 

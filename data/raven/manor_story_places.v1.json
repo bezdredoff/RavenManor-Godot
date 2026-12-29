@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "raven-story-places",
   "provenance": {
-    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02",
+    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03",
     "ownerRequest": "2026-12-28: \"добавить место для вещей\"; \"нужно реализовать всю работу с картой поместья, перемещением по нему и открыванием дверей и взаимодействием с предметами\"",
     "positionReview": "PENDING_OWNER_REVIEW",
     "note": "Adds places, rooms, doors and things to look at on top of the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
@@ -339,6 +339,98 @@
       ],
       "kind": "interaction",
       "hotspotId": "RM-HS-KITCHEN-MEAL"
+    },
+    {
+      "id": "RM-NAV-LIBRARY-DOOR",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        756,
+        748
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LIBRARY-DOOR"
+    },
+    {
+      "id": "RM-NAV-LIBRARY-NEAR",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        732,
+        736
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-LIBRARY-NEAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-LIBRARY-FAR",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        732,
+        736
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-LIBRARY-FAR-DOOR",
+      "checkpointAllowed": false
+    },
+    {
+      "id": "RM-NAV-LIBRARY-CENTER",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        676,
+        736
+      ],
+      "kind": "safe",
+      "hotspotId": "RM-NAV-LIBRARY-CENTER-SAFE"
+    },
+    {
+      "id": "RM-NAV-LUCAS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        636,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LUCAS"
+    },
+    {
+      "id": "RM-NAV-ALBUM",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        584,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-ALBUM"
+    },
+    {
+      "id": "RM-NAV-POSTCARDS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        560,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-POSTCARDS"
+    },
+    {
+      "id": "RM-NAV-LIBRARY-SHELF",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        446,
+        724
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LIBRARY-SHELF"
+    },
+    {
+      "id": "RM-NAV-LIBRARY-DRAWER",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        668,
+        784
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LIBRARY-DRAWER"
     }
   ],
   "edges": [
@@ -417,6 +509,16 @@
       "from": "RM-NAV-KITCHEN-FAR",
       "to": "RM-NAV-KITCHEN-NEAR",
       "doorId": "RM-DOOR-HALL-KITCHEN-EAST"
+    },
+    {
+      "from": "RM-NAV-LIBRARY-NEAR",
+      "to": "RM-NAV-LIBRARY-FAR",
+      "doorId": "RM-DOOR-HALL-ARCHIVE"
+    },
+    {
+      "from": "RM-NAV-LIBRARY-FAR",
+      "to": "RM-NAV-LIBRARY-NEAR",
+      "doorId": "RM-DOOR-HALL-ARCHIVE"
     }
   ],
   "noGoPolygons": [
@@ -623,6 +725,43 @@
         22
       ],
       "texture": "res://assets/raven/map/props/fuse_box_on.svg"
+    },
+    {
+      "id": "PROP-LIBRARY-PAPERS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "until": "RM-LVL-005",
+      "worldRect": [
+        534,
+        744,
+        104,
+        46
+      ],
+      "texture": "res://assets/raven/map/props/library_papers.svg"
+    },
+    {
+      "id": "PROP-LIBRARY-SHELF-LOOSE",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "until": "RM-REST-004",
+      "worldRect": [
+        422,
+        656,
+        42,
+        54
+      ],
+      "texture": "res://assets/raven/map/props/shelf_loose.svg"
+    },
+    {
+      "id": "PROP-POSTCARDS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-03-02",
+      "until": "RM-CLUE-03-UNSENT-POSTCARDS",
+      "worldRect": [
+        544,
+        764,
+        34,
+        24
+      ],
+      "texture": "res://assets/raven/map/props/postcards.svg"
     }
   ],
   "paths": [
@@ -754,6 +893,56 @@
       "from": "RM-NAV-LOOK-KITCHEN-TABLE",
       "to": "RM-NAV-KITCHEN-MEAL",
       "through": []
+    },
+    {
+      "from": "RM-NAV-LOOK-LIBRARY",
+      "to": "RM-NAV-LIBRARY-DOOR",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LOOK-LIBRARY",
+      "to": "RM-NAV-LIBRARY-NEAR",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LIBRARY-FAR",
+      "to": "RM-NAV-LIBRARY-CENTER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LIBRARY-CENTER",
+      "to": "RM-NAV-LUCAS",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LUCAS",
+      "to": "RM-NAV-ALBUM",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-ALBUM",
+      "to": "RM-NAV-POSTCARDS",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-POSTCARDS",
+      "to": "RM-NAV-LIBRARY-SHELF",
+      "through": [
+        [
+          494,
+          724
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-LIBRARY-CENTER",
+      "to": "RM-NAV-LIBRARY-DRAWER",
+      "through": [
+        [
+          668,
+          736
+        ]
+      ]
     }
   ],
   "portalPairs": [
@@ -764,6 +953,10 @@
     [
       "RM-NAV-KITCHEN-NEAR",
       "RM-NAV-KITCHEN-FAR"
+    ],
+    [
+      "RM-NAV-LIBRARY-NEAR",
+      "RM-NAV-LIBRARY-FAR"
     ]
   ],
   "walkablePolygons": [
@@ -904,6 +1097,52 @@
         ]
       ],
       "visualCue": "Bathroom tiles south of the tub"
+    },
+    {
+      "id": "CHAPTER-03-LIBRARY-SILL-HALL",
+      "roomId": "RM-ROOM-HALL",
+      "pointsPx": [
+        [
+          598,
+          584
+        ],
+        [
+          640,
+          584
+        ],
+        [
+          640,
+          632
+        ],
+        [
+          598,
+          632
+        ]
+      ],
+      "visualCue": "Painted gold threshold of the library"
+    },
+    {
+      "id": "CHAPTER-03-LIBRARY-SILL",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "pointsPx": [
+        [
+          560,
+          584
+        ],
+        [
+          612,
+          584
+        ],
+        [
+          612,
+          632
+        ],
+        [
+          560,
+          632
+        ]
+      ],
+      "visualCue": "Painted gold threshold and the parquet behind it"
     }
   ],
   "noGoReplacements": {
@@ -958,7 +1197,8 @@
   },
   "roomVisualsFrom": {
     "RM-ROOM-BATHROOM": "RM-ROOM-CORRIDOR",
-    "RM-ROOM-KITCHEN": "RM-ROOM-HALL"
+    "RM-ROOM-KITCHEN": "RM-ROOM-HALL",
+    "RM-ROOM-ARCHIVE": "RM-ROOM-HALL"
   },
   "doors": [
     {
@@ -1083,7 +1323,7 @@
     },
     {
       "id": "DOOR-ART-LIBRARY",
-      "doorId": "",
+      "doorId": "RM-DOOR-HALL-ARCHIVE",
       "leaves": [
         {
           "hinge": [
@@ -1209,7 +1449,7 @@
         52
       ],
       "requires": "",
-      "until": "",
+      "until": "RM-BEAT-03-01",
       "title": {
         "ru": "Дверь в библиотеку",
         "be": "Дзверы ў бібліятэку",
@@ -1588,6 +1828,98 @@
         "be": "Накрыўкі падпісаныя крэйдай, але надпісы амаль сцерліся.",
         "en": "The lids are labelled in chalk, but the writing has almost worn off."
       }
+    },
+    {
+      "id": "LOOK-LIBRARY-GLOBE",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "stopHotspotId": "RM-HS-LIBRARY-SHELF",
+      "worldRect": [
+        456,
+        742,
+        52,
+        56
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Глобус",
+        "be": "Глобус",
+        "en": "Globe"
+      },
+      "text": {
+        "ru": "Половина стран называется иначе. Крутится со скрипом.",
+        "be": "Палова краін называецца інакш. Круціцца са скрыпам.",
+        "en": "Half the countries have other names now. It creaks when it turns."
+      }
+    },
+    {
+      "id": "LOOK-LIBRARY-ARMCHAIR",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "stopHotspotId": "RM-HS-LUCAS",
+      "worldRect": [
+        512,
+        632,
+        76,
+        76
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Кресло",
+        "be": "Крэсла",
+        "en": "Armchair"
+      },
+      "text": {
+        "ru": "Сиденье продавлено. Здесь подолгу читали.",
+        "be": "Сядзенне праседжана. Тут падоўгу чыталі.",
+        "en": "The seat is worn down. Someone used to read here for hours."
+      }
+    },
+    {
+      "id": "LOOK-LIBRARY-BOOKS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "stopHotspotId": "RM-HS-LIBRARY-SHELF",
+      "worldRect": [
+        404,
+        600,
+        46,
+        60
+      ],
+      "requires": "RM-REST-004",
+      "until": "",
+      "title": {
+        "ru": "Закреплённая полка",
+        "be": "Замацаваная паліца",
+        "en": "Secured shelf"
+      },
+      "text": {
+        "ru": "Полка больше не шатается. Книги стоят не по алфавиту.",
+        "be": "Паліца больш не хістаецца. Кнігі стаяць не па алфавіце.",
+        "en": "The shelf no longer sways. The books are not in alphabetical order."
+      }
+    },
+    {
+      "id": "LOOK-LIBRARY-POSTCARDS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "stopHotspotId": "RM-HS-ALBUM",
+      "worldRect": [
+        560,
+        752,
+        80,
+        56
+      ],
+      "requires": "RM-CLUE-03-UNSENT-POSTCARDS",
+      "until": "",
+      "title": {
+        "ru": "Стол с открытками",
+        "be": "Стол з паштоўкамі",
+        "en": "Desk with the postcards"
+      },
+      "text": {
+        "ru": "Открытки для меня. Но их так и не отправили.",
+        "be": "Паштоўкі для мяне. Але іх так і не адправілі.",
+        "en": "Postcards addressed to me. But never sent."
+      }
     }
   ],
   "people": [
@@ -1665,6 +1997,67 @@
         664
       ],
       "portrait": "res://assets/raven/characters/ada/base_dry_amused.webp",
+      "face": [
+        544,
+        205,
+        150
+      ]
+    },
+    {
+      "id": "PERSON-LUCAS-DOOR",
+      "characterId": "RM-CHAR-LUCAS",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-02-04",
+      "until": "RM-BEAT-03-01",
+      "hotspots": [
+        "RM-HS-LIBRARY-DOOR"
+      ],
+      "position": [
+        800,
+        768
+      ],
+      "portrait": "res://assets/raven/characters/lucas/base_neutral.webp",
+      "face": [
+        532,
+        180,
+        150
+      ]
+    },
+    {
+      "id": "PERSON-LUCAS-LIBRARY",
+      "characterId": "RM-CHAR-LUCAS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-REST-004",
+      "until": "RM-BEAT-03-03",
+      "hotspots": [
+        "RM-HS-ALBUM",
+        "RM-HS-LUCAS"
+      ],
+      "position": [
+        620,
+        696
+      ],
+      "portrait": "res://assets/raven/characters/lucas/explain.webp",
+      "face": [
+        532,
+        180,
+        150
+      ]
+    },
+    {
+      "id": "PERSON-ADA-LIBRARY",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-03-03",
+      "until": "RM-BEAT-03-04",
+      "hotspots": [
+        "RM-HS-LIBRARY-DRAWER"
+      ],
+      "position": [
+        620,
+        696
+      ],
+      "portrait": "res://assets/raven/characters/ada/base_warm.webp",
       "face": [
         544,
         205,

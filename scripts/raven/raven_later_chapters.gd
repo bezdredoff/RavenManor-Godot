@@ -4,7 +4,7 @@ extends RefCounted
 ##
 ## "scene": Evelyn walks to a person or a thing and the scene opens there.
 ## "match3": the level opens once she is in its room.
-## "work": a specialist or a repair at a map point, saved as reducer events.
+## "work": a repair or a find at a map point, saved as reducer events.
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
 
 const STEPS := [
@@ -19,10 +19,27 @@ const STEPS := [
 		"room": "RM-ROOM-KITCHEN"},
 	{"id": "lunch", "kind": "scene", "scene": "RM-BEAT-02-04", "hotspot": "RM-HS-KITCHEN-MEAL",
 		"target": "kitchen", "room": "RM-ROOM-KITCHEN"},
+	{"id": "library", "kind": "scene", "scene": "RM-BEAT-03-01", "hotspot": "RM-HS-LIBRARY-DOOR",
+		"target": "library", "room": "RM-ROOM-HALL", "touch": {"kind": "door_tap", "ref": "RM-DOOR-HALL-ARCHIVE"}},
+	{"id": "level5", "kind": "match3", "level": "RM-LVL-005", "room": "RM-ROOM-ARCHIVE"},
+	{"id": "shelf", "kind": "work", "restoration": "RM-REST-004", "hotspot": "RM-HS-LIBRARY-SHELF",
+		"room": "RM-ROOM-ARCHIVE"},
+	{"id": "album", "kind": "scene", "scene": "RM-BEAT-03-02", "hotspot": "RM-HS-ALBUM",
+		"target": "library_desk", "room": "RM-ROOM-ARCHIVE", "touch": {"kind": "object_tap", "ref": "PROP-FAMILY-ALBUM"}},
+	{"id": "postcards", "kind": "work", "clue": "RM-CLUE-03-UNSENT-POSTCARDS", "hotspot": "RM-HS-POSTCARDS",
+		"room": "RM-ROOM-ARCHIVE"},
+	{"id": "lucas", "kind": "scene", "scene": "RM-BEAT-03-03", "hotspot": "RM-HS-LUCAS",
+		"target": "library", "room": "RM-ROOM-ARCHIVE", "touch": {"kind": "npc_tap", "ref": "RM-CHAR-LUCAS"}},
+	{"id": "drawer", "kind": "scene", "scene": "RM-BEAT-03-04", "hotspot": "RM-HS-LIBRARY-DRAWER",
+		"target": "library_drawer", "room": "RM-ROOM-ARCHIVE", "touch": {"kind": "object_tap", "ref": "PROP-LIBRARY-DESK"}},
 ]
-const END := {"id": "chapter-two-end", "kind": "done"}
-const FIELDS := {"scene": ["scene", "storyBeatsSeen"], "match3": ["level", "firstClearLevels"],
-	"work": ["restoration", "completedRestorations"]}
+const END := {"id": "chapter-three-end", "kind": "done"}
+## A step is finished when what it names is in the save.
+const SAVED_IN := {"scene": "storyBeatsSeen", "level": "firstClearLevels",
+	"restoration": "completedRestorations", "clue": "recordedClues"}
+## The card of a finished chapter, by the step that follows its last scene.
+const CHAPTER_CARDS := {"tea": "chapter-complete", "library": "chapter-two-complete",
+	"chapter-three-end": "chapter-three-complete"}
 
 
 ## Empty until chapter one is finished.
@@ -30,9 +47,9 @@ static func next_step(state: Dictionary) -> Dictionary:
 	if Director.next_step(state).get("kind", "") != "done":
 		return {}
 	for step: Dictionary in STEPS:
-		var field: Array = FIELDS[step.kind]
-		if not state[field[1]].has(step[field[0]]):
-			return step
+		for key: String in SAVED_IN:
+			if step.has(key) and not state[SAVED_IN[key]].has(step[key]):
+				return step
 	return END
 
 
@@ -53,9 +70,15 @@ static func activity(state: Dictionary, room_id: String) -> Dictionary:
 
 
 static func events_for(step_id: String) -> Array[Dictionary]:
-	if step_id == "electrician":
-		return [
+	match step_id:
+		"electrician": return [
 			{"type": "story_flag_set", "flagId": "service.electrician_available"},
 			{"type": "restoration_purchase", "restorationId": "RM-REST-003"},
 			{"type": "hotspot_state", "hotspotId": "RM-HS-KITCHEN-SAFETY", "state": "restored"}]
+		"shelf": return [
+			{"type": "story_flag_set", "flagId": "service.carpenter_available"},
+			{"type": "restoration_purchase", "restorationId": "RM-REST-004"},
+			{"type": "hotspot_state", "hotspotId": "RM-HS-LIBRARY-SHELF", "state": "restored"}]
+		"postcards": return [
+			{"type": "clue_recorded", "clueId": "RM-CLUE-03-UNSENT-POSTCARDS"}]
 	return []

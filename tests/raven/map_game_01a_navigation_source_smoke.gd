@@ -120,11 +120,11 @@ func _test_missing_and_invalid_production_geometry(base_plan: Dictionary) -> voi
 	assert(not no_visual.movementEnabled)
 	var unsupported := base_plan.duplicate(true)
 	unsupported.anchors.append({
-		"id": "RM-NAV-ARCHIVE-START", "roomId": "RM-ROOM-ARCHIVE",
+		"id": "RM-NAV-CONSERVATORY-START", "roomId": "RM-ROOM-CONSERVATORY",
 		"position": [400, 400], "kind": "safe"})
 	var unsupported_room := Source.resolve(_production_request(Snapshot.fresh(), unsupported))
 	assert(unsupported_room.status == "invalid_route")
-	assert(unsupported_room.blockers.has("unsupported-save-catalog-room:RM-ROOM-ARCHIVE"))
+	assert(unsupported_room.blockers.has("unsupported-save-catalog-room:RM-ROOM-CONSERVATORY"))
 	var invalid_edge := base_plan.duplicate(true)
 	for anchor in invalid_edge.anchors:
 		if str(anchor.id) == "RM-NAV-CORRIDOR-ENTRY":

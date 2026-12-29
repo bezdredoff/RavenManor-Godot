@@ -142,6 +142,7 @@ run_check 'MAP-PROD-01 candidate' 'MAP-PROD-01 candidate: Evelyn, 4 HC/CB direct
 run_check 'G2 production integration' 'G2 production-contract integrated map, Evelyn, traversal, VN/Match-3, save/recovery and RU/BE/EN PASS' --script res://tests/raven/game_loop_g2_production_integration_smoke.gd --quit-after 1000
 run_check 'Chapter I map flow' 'Chapter I map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_one_map_flow_smoke.gd --quit-after 1000
 run_check 'Chapter II map flow' 'Chapter II map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_two_map_flow_smoke.gd --quit-after 1000
+run_check 'Chapter III map flow' 'Chapter III map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_three_map_flow_smoke.gd --quit-after 1000
 run_check 'Living manor map' 'Raven living manor map smoke passed' --script res://tests/raven/map_live_01_smoke.gd --quit-after 2000
 run_check 'Even walking pace' 'Raven even walking pace smoke passed' --script res://tests/raven/walk_pace_smoke.gd --quit-after 2500
 run_check 'Match-3 phone board and motion' 'Raven Match-3 phone board, tile motion and celebration smoke passed' --script res://tests/raven/match3_juice_smoke.gd --quit-after 4000

@@ -195,7 +195,7 @@ static func _gate_satisfied(gate: Dictionary, state: Dictionary,
 			return foundation.get("restorations", {}).has(ref) and state.get("completedRestorations", []).has(ref)
 		"clue_recorded":
 			return foundation.get("clues", {}).has(ref) and state.get("recordedClues", []).has(ref)
-		"npc_tap", "object_tap":
+		"npc_tap", "object_tap", "door_tap":
 			# Only the bound map point supplies this, never a tap on its own.
 			return touched.get("kind", "") == kind and touched.get("ref", "") == ref
 		"specialist_result":

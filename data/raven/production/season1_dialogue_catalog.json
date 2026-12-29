@@ -145,7 +145,7 @@
         "en": "3.1. The Library"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-03-02",
@@ -155,7 +155,7 @@
         "en": "3.2. Traces of Another Hand"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-03-03",
@@ -165,7 +165,7 @@
         "en": "3.3. Talking About Memory"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-03-04",
@@ -175,7 +175,7 @@
         "en": "3.4. The Second Letter"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-04-01",

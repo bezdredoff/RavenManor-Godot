@@ -27,17 +27,17 @@ const LABELS := {
 		"Карта сейчас не открывается. Вернитесь в меню и попробуйте ещё раз.", "Эвелин остановилась",
 		"Сейчас туда не пройти.", "Холл", "Коридор", "Спальня",
 		"Не удалось прочитать или записать сохранение. Вернитесь в меню и попробуйте ещё раз.",
-		"Ванная", "Кухня", "Идти"],
+		"Ванная", "Кухня", "Идти", "Библиотека"],
 	"be": ["Маёнтак", "Паўза", "Працягнуць", "Спыніцца", "Налады", "Меню", "Сцэна",
 		"Мапа зараз не адкрываецца. Вярніцеся ў меню і паспрабуйце яшчэ раз.", "Эвелін спынілася",
 		"Зараз туды не прайсці.", "Хол", "Калідор", "Спальня",
 		"Не ўдалося прачытаць або запісаць захаванне. Вярніцеся ў меню і паспрабуйце яшчэ раз.",
-		"Ванная", "Кухня", "Ісці"],
+		"Ванная", "Кухня", "Ісці", "Бібліятэка"],
 	"en": ["Manor", "Pause", "Resume", "Stop", "Settings", "Menu", "Scene",
 		"The map cannot be opened right now. Return to the menu and try again.", "Evelyn has stopped",
 		"She cannot go there right now.", "Hall", "Corridor", "Bedroom",
 		"The save could not be read or written. Return to the menu and try again.",
-		"Bathroom", "Kitchen", "Go"],
+		"Bathroom", "Kitchen", "Go", "Library"],
 }
 const HOTSPOT_NAMES := {
 	"RM-HS-005": {"ru": "Дверь спальни", "be": "Дзверы спальні", "en": "Bedroom access"},
@@ -49,6 +49,12 @@ const HOTSPOT_NAMES := {
 	"RM-HS-LEDGER": {"ru": "Книга на столе", "be": "Кніга на стале", "en": "Book on the table"},
 	"RM-HS-KITCHEN-SAFETY": {"ru": "Электрик", "be": "Электрык", "en": "Electrician"},
 	"RM-HS-KITCHEN-MEAL": {"ru": "Обед с Адой", "be": "Абед з Адай", "en": "Meal with Ada"},
+	"RM-HS-LIBRARY-DOOR": {"ru": "Библиотека", "be": "Бібліятэка", "en": "Library"},
+	"RM-HS-LIBRARY-SHELF": {"ru": "Столяр", "be": "Сталяр", "en": "Carpenter"},
+	"RM-HS-ALBUM": {"ru": "Альбом", "be": "Альбом", "en": "Album"},
+	"RM-HS-POSTCARDS": {"ru": "Открытки", "be": "Паштоўкі", "en": "Postcards"},
+	"RM-HS-LUCAS": {"ru": "Лукас", "be": "Лукас", "en": "Lucas"},
+	"RM-HS-LIBRARY-DRAWER": {"ru": "Ящик стола", "be": "Шуфляда стала", "en": "Desk drawer"},
 }
 const TARGET_BUTTON_SIZE := Vector2(136, 50)
 const TARGET_BUTTON_GAP := 6.0
@@ -58,14 +64,13 @@ const TARGET_BUTTON_GAP := 6.0
 const TARGET_BUTTON_DROP := 12.0
 const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0, "RM-HS-004": -84.0}
 const SAVE_PROBLEM := 13
-const CHAPTER_COMPLETE_NOTICE := "chapter-complete"
-const CHAPTER_TWO_NOTICE := "chapter-two-complete"
 const ROOM_NAMES := {
 	"RM-ROOM-HALL": 10,
 	"RM-ROOM-CORRIDOR": 11,
 	"RM-ROOM-BEDROOM": 12,
 	"RM-ROOM-BATHROOM": 14,
 	"RM-ROOM-KITCHEN": 15,
+	"RM-ROOM-ARCHIVE": 17,
 }
 ## Where the story continues when the current step is a walk.
 const STEP_HOTSPOTS := {"access": "RM-HS-005", "restore1": "RM-HS-002",
@@ -691,14 +696,9 @@ func _process(delta: float) -> void:
 			match str(active_step.get("kind", "")):
 				"vn", "vn_production", "match3":
 					pass
-				"done":
-					_close_presentation(false)
-					_show_notice(CHAPTER_TWO_NOTICE)
 				_:
 					_close_presentation(false)
-					# The first walk of chapter two follows the last scene of one.
-					if str(active_step.get("id", "")) == Later.STEPS[0].id:
-						_show_notice(CHAPTER_COMPLETE_NOTICE)
+					_show_notice(str(Later.CHAPTER_CARDS.get(str(active_step.get("id", "")), "")))
 	if _exit_requested and not _moving and not host.navigation.actor.has_active_segment():
 		get_tree().change_scene_to_file(MENU)
 
@@ -725,7 +725,7 @@ func _show_notice(id: String) -> void:
 	var copy: Array = Guidance.notice(id, str(prefs.locale))
 	if copy.is_empty() or is_instance_valid(notice) or not _ready_for_input:
 		return
-	_open_notice(copy, ["stay", "menu"] if id in [CHAPTER_COMPLETE_NOTICE, CHAPTER_TWO_NOTICE] else ["continue"])
+	_open_notice(copy, ["stay", "menu"] if id in Later.CHAPTER_CARDS.values() else ["continue"])
 
 
 func _open_notice(copy: Array, actions: Array) -> void:
