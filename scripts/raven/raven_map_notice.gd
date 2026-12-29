@@ -23,21 +23,16 @@ func setup(title: String, text: String, actions: Array) -> void:
 	var card := PanelContainer.new()
 	card.name = "MapNoticeCard"
 	card.custom_minimum_size.x = minf(CARD_WIDTH, get_viewport_rect().size.x - SIDE_MARGIN * 2.0)
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("#eee0c6")
-	paper.border_color = Color("#8d6a43")
-	paper.set_border_width_all(2)
-	paper.set_corner_radius_all(10)
-	paper.set_content_margin_all(18)
-	card.add_theme_stylebox_override("panel", paper)
+	card.add_theme_stylebox_override("panel", UI.ornate_frame("parchment", 28.0))
 	center.add_child(card)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 14)
 	card.add_child(column)
-	var heading := _label("MapNoticeTitle", title, 25, Color("#5b2333"))
+	var heading := _label("MapNoticeTitle", title, 25, UI.INK_TITLE)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_override("font", UI.TITLE_FONT)
 	column.add_child(heading)
-	var message := _label("MapNoticeText", text, 19, Color("#33262e"))
+	var message := _label("MapNoticeText", text, 19, UI.INK)
 	message.add_theme_font_override("font", UI.STORY_FONT)
 	column.add_child(message)
 	for entry: Array in actions:
@@ -48,6 +43,7 @@ func setup(title: String, text: String, actions: Array) -> void:
 		button.pressed.connect(func() -> void: action_selected.emit(str(entry[0])))
 		column.add_child(button)
 		if column.get_child_count() == 3:
+			UI.make_primary(button)
 			button.grab_focus.call_deferred()
 
 

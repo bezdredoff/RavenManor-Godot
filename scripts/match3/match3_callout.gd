@@ -2,7 +2,7 @@ extends CenterContainer
 ## A short word over the board: a chain, a special match, a refused move, the end
 ## of the level. Adapted from UPDS _show_match_feedback, in the manor's colours.
 
-const TITLE_FONT = preload("res://assets/raven/ui/fonts/Cormorant-Bold.ttf")
+const TITLE_FONT = preload("res://assets/raven/ui/fonts/title_font.tres")
 const FILLS := {"chain": Color("#7a1f38f2"), "special": Color("#4b2a6bf2"), "reject": Color("#2a1722f2"),
 	"win": Color("#8a5a1cf5"), "loss": Color("#2a1722f5")}
 const LARGE := ["chain", "special", "win"]
@@ -34,7 +34,7 @@ func show_text(text: String, kind: String, seconds: float, still: bool) -> void:
 	style.bg_color = FILLS.get(kind, FILLS.chain)
 	style.border_color = Color("#d8b873")
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
+	style.set_corner_radius_all(8)
 	style.shadow_color = Color("#0a0510aa")
 	style.shadow_size = 12
 	style.content_margin_left = 20

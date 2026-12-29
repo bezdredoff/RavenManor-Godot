@@ -40,8 +40,8 @@ func _draw() -> void:
 					# opaque shape fill makes irregular boards look like a blue card.
 					draw_rect(Rect2(position, Vector2(width, cell_height)), fill_color, true)
 		return
-	var line_width := minf(cell_width, cell_height) * 0.065
-	var outline_color := Color("#f3e4bc")
+	var line_width := minf(cell_width, cell_height) * 0.03
+	var outline_color := Color("#c9a86a")
 	for row in rows:
 		for column in columns:
 			var index := row * columns + column

@@ -2,7 +2,7 @@ extends RefCounted
 ## Raven skin over the original UPDS match rules. Words live in raven_match3_copy.gd.
 ## Five special kinds come from UPDS Match3Game, not new Raven gameplay.
 ## Colours of the clearing flash and of the letter fallback, close to each picture.
-const COLORS := {"raven": Color("8a68b8"), "key": Color("c9973f"), "rose": Color("b01c3a"), "candle": Color("f3dca2"), "book": Color("c4a36a"), "cup": Color("efe2c6"), "brooch": Color("3f62e8"), "quill": Color("3fae9b")}
+const COLORS := {"raven": Color("8a68b8"), "key": Color("c9973f"), "rose": Color("b01c3a"), "candle": Color("f3dca2"), "book": Color("c4a36a"), "cup": Color("efe2c6"), "brooch": Color("4a62b8"), "quill": Color("5a9c90")}
 const Copy = preload("res://scripts/raven/raven_match3_copy.gd")
 # ART-M3-01: the painted gothic items of Raven Manor, enlarged and brightened
 # with a rim so they read on the dark board without coloured squares. Special
@@ -23,8 +23,8 @@ const TILE_IMAGES := {
 	"candle": preload("res://assets/raven/match3/gothic/candle.webp"),
 	"book": preload("res://assets/raven/match3/gothic/book.webp"),
 	"cup": preload("res://assets/raven/match3/gothic/cup.webp"),
-	"brooch": preload("res://assets/raven/match3/gothic/brooch.webp"),
-	"quill": preload("res://assets/raven/match3/gothic/quill.webp"),
+	"brooch": preload("res://assets/raven/match3/gothic/brooch_dusk.webp"),
+	"quill": preload("res://assets/raven/match3/gothic/quill_dusk.webp"),
 }
 
 ## Skin for one board. The level is used for its localized goal lines.

@@ -924,8 +924,8 @@
         46,
         33
       ],
-      "closedTexture": "res://assets/raven/map/props/child_trunk_closed.svg",
-      "openTexture": "res://assets/raven/map/props/child_trunk_open.svg"
+      "closedTexture": "res://assets/raven/map/props/painted/child_trunk_closed.png",
+      "openTexture": "res://assets/raven/map/props/painted/child_trunk_open.png"
     },
     {
       "id": "PROP-DOOR-CRATES",
@@ -937,7 +937,7 @@
         34,
         50
       ],
-      "texture": "res://assets/raven/map/props/door_crates.svg"
+      "texture": "res://assets/raven/map/props/painted/door_crates.png"
     },
     {
       "id": "PROP-BED-COVER",
@@ -949,7 +949,7 @@
         138,
         108
       ],
-      "texture": "res://assets/raven/map/props/bed_cover.svg"
+      "texture": "res://assets/raven/map/props/painted/bed_cover.png"
     },
     {
       "id": "PROP-BEDROOM-BOXES",
@@ -961,7 +961,7 @@
         58,
         56
       ],
-      "texture": "res://assets/raven/map/props/bedroom_boxes.svg"
+      "texture": "res://assets/raven/map/props/painted/bedroom_boxes.png"
     },
     {
       "id": "PROP-BATH-LEAK",
@@ -973,7 +973,7 @@
         82,
         54
       ],
-      "texture": "res://assets/raven/map/props/bath_leak.svg"
+      "texture": "res://assets/raven/map/props/painted/bath_leak.png"
     },
     {
       "id": "PROP-KITCHEN-BOXES",
@@ -985,7 +985,7 @@
         66,
         54
       ],
-      "texture": "res://assets/raven/map/props/kitchen_boxes.svg"
+      "texture": "res://assets/raven/map/props/painted/kitchen_boxes.png"
     },
     {
       "id": "PROP-HOUSEHOLD-LEDGER",
@@ -997,7 +997,7 @@
         34,
         24
       ],
-      "texture": "res://assets/raven/map/props/household_ledger.svg"
+      "texture": "res://assets/raven/map/props/painted/household_ledger.png"
     },
     {
       "id": "PROP-FUSE-BOX",
@@ -1009,7 +1009,7 @@
         18,
         22
       ],
-      "texture": "res://assets/raven/map/props/fuse_box_off.svg"
+      "texture": "res://assets/raven/map/props/painted/fuse_box_off.png"
     },
     {
       "id": "PROP-FUSE-BOX-ON",
@@ -1021,7 +1021,7 @@
         18,
         22
       ],
-      "texture": "res://assets/raven/map/props/fuse_box_on.svg"
+      "texture": "res://assets/raven/map/props/painted/fuse_box_on.png"
     },
     {
       "id": "PROP-LIBRARY-PAPERS",
@@ -1033,7 +1033,7 @@
         104,
         46
       ],
-      "texture": "res://assets/raven/map/props/library_papers.svg"
+      "texture": "res://assets/raven/map/props/painted/library_papers.png"
     },
     {
       "id": "PROP-LIBRARY-SHELF-LOOSE",
@@ -1045,7 +1045,7 @@
         42,
         54
       ],
-      "texture": "res://assets/raven/map/props/shelf_loose.svg"
+      "texture": "res://assets/raven/map/props/painted/shelf_loose.png"
     },
     {
       "id": "PROP-POSTCARDS",
@@ -1058,7 +1058,7 @@
         34,
         24
       ],
-      "texture": "res://assets/raven/map/props/postcards.svg"
+      "texture": "res://assets/raven/map/props/painted/postcards.png"
     },
     {
       "id": "PROP-GARDEN-PATH",
@@ -1081,7 +1081,7 @@
         164,
         130
       ],
-      "texture": "res://assets/raven/map/props/conservatory_broken.svg"
+      "texture": "res://assets/raven/map/props/painted/conservatory_broken.png"
     },
     {
       "id": "PROP-GARDEN-BARRIER",
@@ -1093,7 +1093,7 @@
         34,
         58
       ],
-      "texture": "res://assets/raven/map/props/garden_barrier.svg"
+      "texture": "res://assets/raven/map/props/painted/garden_barrier.png"
     },
     {
       "id": "PROP-CONSERVATORY-INSIDE",
@@ -1117,7 +1117,7 @@
         68,
         34
       ],
-      "texture": "res://assets/raven/map/props/conservatory_bench.svg"
+      "texture": "res://assets/raven/map/props/painted/conservatory_bench.png"
     },
     {
       "id": "PROP-TREASURE-BOX",
@@ -1129,7 +1129,7 @@
         28,
         18
       ],
-      "texture": "res://assets/raven/map/props/treasure_box.svg"
+      "texture": "res://assets/raven/map/props/painted/treasure_box.png"
     },
     {
       "id": "PROP-CHILD-MAP",
@@ -1143,7 +1143,7 @@
         34,
         24
       ],
-      "texture": "res://assets/raven/map/props/child_map.svg"
+      "texture": "res://assets/raven/map/props/painted/child_map.png"
     },
     {
       "id": "PROP-WET-WINDOW",
@@ -1156,7 +1156,7 @@
         68,
         59
       ],
-      "texture": "res://assets/raven/map/props/wet_window.svg"
+      "texture": "res://assets/raven/map/props/painted/wet_window.png"
     },
     {
       "id": "PROP-WET-DOCUMENTS",
@@ -1169,7 +1169,7 @@
         34,
         22
       ],
-      "texture": "res://assets/raven/map/props/wet_documents.svg"
+      "texture": "res://assets/raven/map/props/painted/wet_documents.png"
     },
     {
       "id": "PROP-LETTER-LINE",
@@ -1182,7 +1182,7 @@
         155,
         34
       ],
-      "texture": "res://assets/raven/map/props/letter_line.svg"
+      "texture": "res://assets/raven/map/props/painted/letter_line.png"
     },
     {
       "id": "PROP-OLD-LETTERS",
@@ -1195,7 +1195,7 @@
         26,
         18
       ],
-      "texture": "res://assets/raven/map/props/old_letters.svg"
+      "texture": "res://assets/raven/map/props/painted/old_letters.png"
     },
     {
       "id": "PROP-LANTERN-HALL",
@@ -1209,7 +1209,7 @@
         16,
         27
       ],
-      "texture": "res://assets/raven/map/props/storm_lantern.svg"
+      "texture": "res://assets/raven/map/props/painted/storm_lantern.png"
     },
     {
       "id": "PROP-LANTERN-LIBRARY",
@@ -1223,7 +1223,7 @@
         16,
         27
       ],
-      "texture": "res://assets/raven/map/props/storm_lantern.svg"
+      "texture": "res://assets/raven/map/props/painted/storm_lantern.png"
     },
     {
       "id": "PROP-FALLEN-TREE",
@@ -1235,7 +1235,7 @@
         110,
         67
       ],
-      "texture": "res://assets/raven/map/props/fallen_tree.svg"
+      "texture": "res://assets/raven/map/props/painted/fallen_tree.png"
     },
     {
       "id": "PROP-ESTATE-PAPERS",
@@ -1248,7 +1248,7 @@
         34,
         20
       ],
-      "texture": "res://assets/raven/map/props/estate_papers.svg"
+      "texture": "res://assets/raven/map/props/painted/estate_papers.png"
     },
     {
       "id": "PROP-ESTATE-PLAN",
@@ -1261,7 +1261,7 @@
         42,
         24
       ],
-      "texture": "res://assets/raven/map/props/estate_plan.svg"
+      "texture": "res://assets/raven/map/props/painted/estate_plan.png"
     },
     {
       "id": "PROP-DIARY",
@@ -1274,7 +1274,7 @@
         26,
         18
       ],
-      "texture": "res://assets/raven/map/props/diary.svg"
+      "texture": "res://assets/raven/map/props/painted/diary.png"
     },
     {
       "id": "PROP-UNTOUCHED-CUP",
@@ -1287,7 +1287,7 @@
         17,
         13
       ],
-      "texture": "res://assets/raven/map/props/tea_cup.svg"
+      "texture": "res://assets/raven/map/props/painted/tea_cup.png"
     },
     {
       "id": "PROP-TEA-AT-THE-DOOR",
@@ -1299,7 +1299,7 @@
         16,
         12
       ],
-      "texture": "res://assets/raven/map/props/tea_cup.svg"
+      "texture": "res://assets/raven/map/props/painted/tea_cup.png"
     }
   ],
   "paths": [

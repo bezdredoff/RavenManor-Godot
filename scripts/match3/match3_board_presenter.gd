@@ -337,10 +337,10 @@ func _build() -> void:
 	help_panel.name = "Match3HelpPanel"
 	help_panel.visible = false
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("2b2634")
-	panel_style.border_color = Color("a88b66")
+	panel_style.bg_color = Color("1c1026")
+	panel_style.border_color = Color("b08a50")
 	panel_style.set_border_width_all(1)
-	panel_style.set_corner_radius_all(7)
+	panel_style.set_corner_radius_all(8)
 	panel_style.set_content_margin_all(12)
 	help_panel.add_theme_stylebox_override("panel", panel_style)
 	add_child(help_panel)
@@ -355,7 +355,7 @@ func _build() -> void:
 		paragraph.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		paragraph.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		paragraph.add_theme_color_override("font_color", Color("e9ddca"))
-		paragraph.add_theme_font_size_override("font_size", 16 if key == "help_title" else 13)
+		paragraph.add_theme_font_size_override("font_size", 20 if key == "help_title" else 16)
 		help_content.add_child(paragraph)
 	var close_button := Button.new()
 	close_button.text = str(skin.get("help_close", "Закрыть"))
@@ -405,8 +405,8 @@ func show_goal_rows(slot: Container) -> void:
 		var label := Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_color_override("font_color", Color("#4a1a2c"))
-		label.add_theme_font_size_override("font_size", 13)
+		label.add_theme_color_override("font_color", Color("#33202c"))
+		label.add_theme_font_size_override("font_size", 15)
 		row.add_child(label)
 		goal_labels.append(label)
 
@@ -1359,7 +1359,7 @@ func _write_goal(index: int) -> void:
 	var target := int(game.level_data.objectives[index].get("target", 0))
 	goal_labels[index].text = "%s %d/%d" % [str(skin.goals[index].text), mini(target, _goal_values[index]), target]
 	var done := _goal_values[index] >= target
-	goal_labels[index].add_theme_color_override("font_color", Color("#2f6b45") if done else Color("#4a1a2c"))
+	goal_labels[index].add_theme_color_override("font_color", Color("#2f6b45") if done else Color("#33202c"))
 
 
 ## `tile` is an item id, or empty for a removed web.

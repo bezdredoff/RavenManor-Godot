@@ -70,7 +70,7 @@ func setup(source_preferences: RefCounted, runtime: Variant) -> void:
 	haptics_capability.name = "RavenHapticsCapability"
 	haptics_capability.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(haptics_capability)
-	haptics_capability.add_theme_font_size_override("font_size", 12)
+	haptics_capability.add_theme_font_size_override("font_size", 15)
 	reduced_motion = _toggle_row("motion", "RavenSettingsReducedMotion")
 	reduced_motion.toggled.connect(func(value: bool) -> void: _update_accessibility({"reducedMotion": value}))
 	var previews := VBoxContainer.new()
