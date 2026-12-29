@@ -37,6 +37,36 @@ const OPTIONAL_LEVEL := {
 	"be": ["Падрыхтоўка маёмасці", "Агляд і падрыхтоўка рэчаў у маёнтку."],
 	"en": ["Preparing the estate", "Looking over and preparing things around the manor."],
 }
+## What Evelyn says about a move. Her own dry voice, one or two short sentences.
+const REMARKS := {
+	"ru": {
+		"chain": ["Одно потянуло за собой другое. Тем лучше.", "Дальше дело пошло само."],
+		"special": ["Так гораздо быстрее.", "Вот теперь стало свободнее."],
+		"blocker": ["Этой паутине лет больше, чем мне.", "Ещё один угол чист."],
+		"delivered": ["Вот это стоит сохранить."],
+		"low": ["Ходов почти не осталось. Спешить нельзя."],
+		"lost": ["Не сошлось. Начну с другого угла."],
+		"won": ["Готово. Здесь снова можно дышать."],
+	},
+	"be": {
+		"chain": ["Адно пацягнула за сабой другое. Тым лепш.", "Далей справа пайшла сама."],
+		"special": ["Так значна хутчэй.", "Вось цяпер стала вальней."],
+		"blocker": ["Гэтаму павуцінню больш гадоў, чым мне.", "Яшчэ адзін кут чысты."],
+		"delivered": ["Вось гэта варта захаваць."],
+		"low": ["Хадоў амаль не засталося. Спяшацца нельга."],
+		"lost": ["Не сышлося. Пачну з іншага кута."],
+		"won": ["Гатова. Тут зноў можна дыхаць."],
+	},
+	"en": {
+		"chain": ["One thing pulled the next along. All the better.", "The rest took care of itself."],
+		"special": ["Much faster this way.", "Now there is room to move."],
+		"blocker": ["This cobweb is older than I am.", "One more corner is clean."],
+		"delivered": ["This one is worth keeping."],
+		"low": ["Hardly any moves left. No rushing now."],
+		"lost": ["It did not work out. I will start from another corner."],
+		"won": ["Done. The room can breathe again."],
+	},
+}
 const BOARD := {
 	"ru": {
 		"moves": "Ходы:",

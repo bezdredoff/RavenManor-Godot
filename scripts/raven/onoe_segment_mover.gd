@@ -12,6 +12,10 @@ signal segment_started(from_anchor_id: String, to_anchor_id: String)
 @export_range(0.0, 10.0, 0.1) var start_tolerance: float = 0.75
 @export_range(24.0, 300.0, 1.0) var sprite_height: float = 104.0
 
+## Seconds of the last advance() that were left after the feet arrived. A route
+## is made of short segments; without this every one of them lost part of a frame.
+var unspent := 0.0
+
 var _visual
 var _active := false
 var _paused := false
@@ -91,6 +95,7 @@ func _process(delta: float) -> void:
 
 func advance(delta: float) -> void:
 	# Also used by headless deterministic tests; only one movement implementation.
+	unspent = 0.0
 	if not _active or _paused or not is_finite(delta) or delta <= 0.0:
 		return
 	if not is_finite(move_speed) or move_speed <= 0.0:
@@ -99,8 +104,10 @@ func advance(delta: float) -> void:
 	var remaining := _to_point - position
 	if remaining.length_squared() > 0.00000001:
 		_visual.face(remaining)
+	unspent = maxf(0.0, delta - remaining.length() / move_speed)
 	position = position.move_toward(_to_point, move_speed * delta)
 	if position.distance_to(_to_point) > 0.00001:
+		unspent = 0.0
 		return
 	# Emit only AFTER feet physically reached the authorized target.
 	position = _to_point

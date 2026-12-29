@@ -110,7 +110,7 @@ run_check 'UPDS M3 visual primitives' 'Raven Manor UPDS Match-3 visual primitive
 run_check 'Match-3 viewport pointer and modal' 'Raven Match-3 viewport pointer and modal smoke passed' --script res://tests/raven/match3_viewport_input_smoke.gd --quit-after 240
 run_check 'UPDS Match3 interactive board' 'Raven Manor UPDS interactive Match-3 board smoke passed' --script res://tests/raven/upds_match3_interactive_board_smoke.gd --quit-after 120
 run_check 'UPDS M3 help, blockers and retry' 'Raven Manor UPDS Match-3 help, objectives, special/blocker and retry smoke passed' --script res://tests/raven/upds_match3_presentation_states_smoke.gd --quit-after 120
-run_check 'UPDS Match3 frame FX / blocker segments' 'Raven Manor UPDS special-impact and blocker-segment settle smoke passed' --script res://tests/raven/upds_match3_frame_fx_smoke.gd --quit-after 120
+run_check 'UPDS Match3 frame FX / blocker segments' 'Raven Manor UPDS special-impact and blocker-segment settle smoke passed' --script res://tests/raven/upds_match3_frame_fx_smoke.gd --quit-after 4000
 run_check 'CODE-02D mobile HUD and safe-area' 'Raven Manor CODE-02D mobile HUD layout and safe-area smoke passed' --script res://tests/raven/upds_match3_mobile_hud_smoke.gd --quit-after 120
 run_check 'Match3 direct QA Content Preview' 'Raven Manor Match-3 QA shortcut and UPDS Content Preview parity smoke passed.' --script res://tests/raven/content_preview_match3_qa_smoke.gd --quit-after 120
 run_check 'Device matrix reachability' 'Raven Manor device matrix 320/390/430 reachability smoke passed' --script res://tests/raven/device_matrix_reachability_smoke.gd --quit-after 240
@@ -142,4 +142,6 @@ run_check 'MAP-PROD-01 candidate' 'MAP-PROD-01 candidate: Evelyn, 4 HC/CB direct
 run_check 'G2 production integration' 'G2 production-contract integrated map, Evelyn, traversal, VN/Match-3, save/recovery and RU/BE/EN PASS' --script res://tests/raven/game_loop_g2_production_integration_smoke.gd --quit-after 1000
 run_check 'Chapter I map flow' 'Chapter I map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_one_map_flow_smoke.gd --quit-after 1000
 run_check 'Living manor map' 'Raven living manor map smoke passed' --script res://tests/raven/map_live_01_smoke.gd --quit-after 2000
+run_check 'Even walking pace' 'Raven even walking pace smoke passed' --script res://tests/raven/walk_pace_smoke.gd --quit-after 2500
+run_check 'Match-3 phone board and motion' 'Raven Match-3 phone board, tile motion and celebration smoke passed' --script res://tests/raven/match3_juice_smoke.gd --quit-after 4000
 run_check 'Player screens without stubs' 'Raven player screens without developer stubs smoke passed' --script res://tests/raven/player_screens_no_stubs_smoke.gd --quit-after 4000

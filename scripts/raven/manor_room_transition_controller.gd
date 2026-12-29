@@ -283,6 +283,24 @@ func next_segment(actor) -> Dictionary:
 	return result
 
 
+## Length of the authored route from the feet to the requested stop.
+func pending_route_length(actor) -> float:
+	if _session == null or not is_instance_valid(actor):
+		return 0.0
+	var goal: String = _graph.interaction_anchor(_session.pending_hotspot())
+	var from: String = _session.in_flight_anchor()
+	if from.is_empty():
+		from = _session.current_anchor()
+	if goal.is_empty():
+		return 0.0
+	var length := 0.0
+	var at: Vector2 = actor.position
+	for id: String in _graph.route(from, goal):
+		length += at.distance_to(_graph.position(id))
+		at = _graph.position(id)
+	return length
+
+
 func report_dispatch_failure(token: int) -> void:
 	if token == _active_token and token != 0:
 		_safe_hold = true

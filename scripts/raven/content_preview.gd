@@ -49,7 +49,7 @@ func _build_shell() -> void:
 	var title := _label("RAVEN CONTENT PREVIEW", 18, Color("eadbbf"))
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(title)
-	root.add_child(_paragraph("QA: тот же Match-3 интерфейс, что в RM-VS-01. Прогресс и Raven-save не изменяются."))
+	root.add_child(_paragraph("QA: без записи в Raven-save."))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -119,7 +119,7 @@ func _render_level() -> void:
 	board_view.level_won.connect(_level_won_in_preview)
 	level_status = _paragraph("Режим QA: свайпы, спецфишки, цели и результат. Без записи в Raven-save.")
 	body.add_child(level_status)
-	_add_button(body, "ПЕРЕЗАПУСТИТЬ %s (только QA)" % level.id, _open_level.bind(str(level.id)))
+	_add_button(body, "ПЕРЕЗАПУСТИТЬ (QA)", _open_level.bind(str(level.id)))
 
 
 func _level_won_in_preview() -> void:

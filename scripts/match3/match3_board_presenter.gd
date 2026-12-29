@@ -12,6 +12,9 @@ signal audio_cue(cue: String)
 const Drag = preload("res://scripts/match3/match3_drag_model.gd")
 const Shape = preload("res://scripts/match3/match3_board_shape.gd")
 const MotionScene = preload("res://scenes/match3_tile_motion_layer.tscn")
+const BoardFx = preload("res://scripts/match3/match3_board_fx.gd")
+const Callout = preload("res://scripts/match3/match3_callout.gd")
+const CssMotion = preload("res://scripts/ui/css_motion.gd")
 const FrameVisuals = preload("res://scripts/match3/match3_frame_visuals.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
@@ -23,17 +26,43 @@ const CELL_FILL_BLOCKED := Color("120a1ab8")
 const CELL_FILL_SELECTED := Color("e3bd6a66")
 const CELL_LINE := Color("c9a86a4d")
 
+# Timing and curves of UPDS match3_screen.gd (UPDS-godot@3deed62, blob 76b42df3).
+const SWAP_SECONDS := 0.15
+const CLEAR_SECONDS := 0.28
+const SETTLE_SECONDS := 0.32
+const RESHUFFLE_SECONDS := 0.46
+const HOLD_SECONDS := 0.42
+const SELECT_SECONDS := 0.12
+const ENTER_SECONDS := 0.38
+const EASE_MOVE := [0.22, 0.72, 0.22, 1.0]
+const EASE_CLEAR := [0.2, 0.72, 0.18, 1.0]
+const EASE_SOFT := [0.25, 0.1, 0.25, 1.0]
+## A held item follows the finger almost to the next cell, and that cell yields.
+const DRAG_REACH := 0.94
+const DRAG_YIELD := 0.18
+const LOW_MOVES := 5
+const SPENT_TINT := Color(0.55, 0.5, 0.6)
+const REMARK_SECONDS := 3.6
+
 var game: RefCounted
 var skin: Dictionary = {}
 var board_area: Control
 var grid: GridContainer
 var motion_layer: Control
 var impact_layer: Control
+var fx: Control
+var callout: Control
+## Set by the full screen shell: Evelyn's line, her portrait and the goal icons.
+var remark_label: Label
+var remark_portrait: Control
+var goal_icons: Array[Control] = []
 var outline: Control
 var feedback: Label
 var objective: Label
 var moves_label: Label
 var separate_hud := false
+## The full screen shell decides the size, because it also knows the free height.
+var sized_by_shell := false
 var goal_labels: Array[Label] = []
 var hint_button: Button
 var help_button: Button
@@ -56,6 +85,20 @@ var _last_touch_ms := -10000
 var _cell_size := 48.0
 var _layout_width := -1.0
 var _completed := false
+var _box_styles: Dictionary = {}
+var _shown_tiles: Array = []
+var _shown_specials: Array = []
+var _shown_blockers: Array = []
+var _shown_ingredients: Array = []
+var _goal_values: Array[int] = []
+var _stack_tweens: Dictionary = {}
+var _cell_tweens: Dictionary = {}
+var _drag_target := -1
+var _alive_time := 0.0
+var _entering := false
+var _low_moves_said := false
+var _fiction := ""
+var _remark_serial := 0
 var target_selection_mode := false
 
 
@@ -99,17 +142,23 @@ func _build() -> void:
 	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective.add_theme_color_override("font_color", Color("f0dfbd"))
 	add_child(objective)
-	var center := CenterContainer.new()
+	# A container would demand the board's width from the page, and the page could
+	# then never tell a board that has grown too wide to shrink again.
+	var center := Control.new()
+	center.name = "BoardRow"
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(center)
 	var cols := int(game.level_data.columns)
 	var rows := int(game.level_data.rows)
-	_cell_size = MobileLayout.tile_size(350.0, cols)
+	_cell_size = MobileLayout.tile_size(260.0, cols)
 	var extent := MobileLayout.board_extent(_cell_size, cols, rows)
 	board_area = Control.new()
 	board_area.name = "UPDSBoardArea"
 	board_area.custom_minimum_size = extent
 	board_area.size = extent
+	center.custom_minimum_size.y = extent.y
+	center.resized.connect(_center_board)
 	board_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(board_area)
 	grid = GridContainer.new()
@@ -126,14 +175,6 @@ func _build() -> void:
 		cell.focus_mode = Control.FOCUS_NONE
 		cell.custom_minimum_size = Vector2(_cell_size, _cell_size)
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
-		var style := StyleBoxFlat.new()
-		style.bg_color = CELL_FILL
-		style.border_color = CELL_LINE
-		style.set_border_width_all(1)
-		style.set_corner_radius_all(3)
-		cell.add_theme_stylebox_override("normal", style)
-		cell.add_theme_stylebox_override("hover", style)
-		cell.add_theme_stylebox_override("pressed", style)
 		grid.add_child(cell)
 		# Follow UPDS Match3Screen: bind input to each actual tile Control,
 		# not only the scene-wide _input handler (unreliable over ScrollContainer).
@@ -224,6 +265,16 @@ func _build() -> void:
 	impact_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board_area.add_child(impact_layer)
 	impact_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fx = BoardFx.new()
+	fx.name = "BoardFx"
+	fx.z_index = 30
+	board_area.add_child(fx)
+	fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	callout = Callout.new()
+	callout.name = "BoardCallout"
+	callout.z_index = 40
+	board_area.add_child(callout)
+	callout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	feedback = Label.new()
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	feedback.add_theme_color_override("font_color", Color("c0dab7"))
@@ -349,6 +400,8 @@ func show_goal_rows(slot: Container) -> void:
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			row.add_child(icon)
+			if row.get_child_count() == 1:
+				goal_icons.append(icon)
 		var label := Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -361,25 +414,29 @@ func show_goal_rows(slot: Container) -> void:
 func _on_board_resized() -> void:
 	# Deferred resize notifications can arrive after a board is detached during
 	# level completion or a scene change. The viewport is no longer available.
-	if not is_inside_tree():
+	if sized_by_shell or not is_inside_tree():
 		return
 	var viewport := get_viewport()
 	if viewport == null:
 		return
 	# The VBox/ScrollContainer determines the true available content width.
 	# One deferred reflow avoids reacting to intermediate zero-width layout.
-	var width := size.x
-	if width < 100.0:
-		width = MobileLayout.content_width(viewport.get_visible_rect().size.x)
+	# A page may be wider than the window because of its other texts.
+	var visible_width := MobileLayout.content_width(viewport.get_visible_rect().size.x)
+	var width := size.x if size.x >= 100.0 else visible_width
+	width = minf(width, visible_width)
 	apply_available_width(width)
 
 
-func apply_available_width(available_width: float) -> void:
+## A height keeps the whole level on one screen; 0 means the page may scroll.
+func apply_available_width(available_width: float, available_height: float = 0.0) -> void:
 	if game == null or board_area == null:
 		return
 	var columns := int(game.level_data.columns)
 	var rows := int(game.level_data.rows)
 	var next_size := MobileLayout.tile_size(available_width, columns)
+	if available_height > 0.0:
+		next_size = MobileLayout.fit_height(next_size, available_height, rows)
 	if is_equal_approx(next_size, _cell_size) and is_equal_approx(_layout_width, available_width):
 		return
 	_layout_width = available_width
@@ -387,14 +444,24 @@ func apply_available_width(available_width: float) -> void:
 	var next_extent := MobileLayout.board_extent(next_size, columns, rows)
 	board_area.custom_minimum_size = next_extent
 	board_area.size = next_extent
+	(board_area.get_parent() as Control).custom_minimum_size.y = next_extent.y
+	_center_board()
 	grid.size = next_extent
 	outline.size = next_extent
 	for cell in cells:
 		cell.custom_minimum_size = Vector2(next_size, next_size)
 		var glyph := cell.get_node("TileStack/Glyph") as Label
-		glyph.add_theme_font_size_override("font_size", clampi(int(next_size * 0.44), 12, 21))
+		glyph.add_theme_font_size_override("font_size", clampi(int(next_size * 0.44), 12, 30))
+		cell.pivot_offset = Vector2.ONE * next_size * 0.5
+		(cell.get_node("TileStack") as Control).pivot_offset = cell.pivot_offset
+		# A counter may never cover the web it counts.
+		(cell.get_node("TileStack/BlockerBadge") as Label).add_theme_font_size_override("font_size", clampi(int(next_size * 0.3), 13, 22))
 	# Full-rect child layers follow board_area automatically; avoid rebuilding
 	# nodes or reseeding the UPDS game when rotating / resizing the viewport.
+
+
+func _center_board() -> void:
+	board_area.position.x = floorf(((board_area.get_parent() as Control).size.x - board_area.size.x) * 0.5)
 
 
 func toggle_help() -> void:
@@ -454,6 +521,7 @@ func _on_cell_gui_input(event: InputEvent, index: int) -> void:
 		_gesture_start = position
 		_gesture_kind = kind
 		_gesture_touch = event.index if event is InputEventScreenTouch else -1
+		_lift(index)
 		accept_event()
 	elif not is_press and _gesture_index >= 0 and _gesture_kind == kind and (kind != "touch" or event.index == _gesture_touch):
 		if event is InputEventScreenTouch and event.canceled:
@@ -464,6 +532,7 @@ func _on_cell_gui_input(event: InputEvent, index: int) -> void:
 
 
 func _cancel_gesture() -> void:
+	_drop_back(_gesture_index)
 	_gesture_index = -1
 	_gesture_kind = ""
 	_gesture_touch = -1
@@ -476,6 +545,7 @@ func _finish_gesture(position: Vector2) -> void:
 	if start < 0:
 		return
 	if target_selection_mode:
+		_drop_back(start)
 		_gesture_index = -1
 		_gesture_kind = ""
 		_gesture_touch = -1
@@ -491,6 +561,7 @@ func _finish_gesture(position: Vector2) -> void:
 		selected_index = -1
 		_commit_swap(start, target)
 	else:
+		_drop_back(start)
 		tap_cell(start)
 
 
@@ -506,6 +577,7 @@ func set_reduced_motion(enabled: bool) -> void:
 	if reduced_motion and is_instance_valid(motion_layer):
 		motion_layer.call("cancel_motions")
 		_clear_impacts()
+		fx.clear()
 	motion_button.text = str(skin.get("motion_off" if reduced_motion else "motion_on", "Анимация"))
 
 
@@ -537,6 +609,10 @@ func retry_level() -> void:
 	audio_cue.emit("uiClick")
 	motion_layer.call("cancel_motions")
 	_clear_impacts()
+	fx.clear()
+	callout.dismiss()
+	grid.modulate = Color.WHITE
+	_low_moves_said = false
 	game.reset()
 	_completed = false
 	selected_index = -1
@@ -544,7 +620,9 @@ func retry_level() -> void:
 	_gesture_index = -1
 	_gesture_kind = ""
 	feedback.text = str(skin.get("retry_message", "Новая попытка"))
+	_restore_fiction()
 	_paint_live()
+	play_entrance()
 
 
 func _refresh_controls() -> void:
@@ -598,6 +676,7 @@ func _input(event: InputEvent) -> void:
 		# before the real touch event. Let the finger take ownership of that
 		# gesture, then suppress the trailing mouse stream below.
 		if is_press and _gesture_kind == "mouse":
+			_drop_back(_gesture_index)
 			_gesture_index = -1
 			_gesture_kind = ""
 	elif Time.get_ticks_msec() - _last_touch_ms < 650:
@@ -613,15 +692,11 @@ func _input(event: InputEvent) -> void:
 		_gesture_start = position
 		_gesture_kind = kind
 		_gesture_touch = touch_index
+		_lift(index)
 		get_viewport().set_input_as_handled()
 	elif _gesture_index >= 0 and kind == _gesture_kind and (kind != "touch" or touch_index == _gesture_touch):
 		if is_move:
-			var target := Drag.preview_target(_gesture_index, position - _gesture_start, _cell_size, int(game.level_data.columns), int(game.level_data.rows), Callable(game, "_is_active"))
-			highlighted.clear()
-			highlighted.append(_gesture_index)
-			if target >= 0:
-				highlighted.append(target)
-			_paint_selection()
+			_drag_to(position - _gesture_start)
 		elif is_release:
 			if event is InputEventScreenTouch and event.canceled:
 				_cancel_gesture()
@@ -680,6 +755,7 @@ func show_hint() -> void:
 	highlighted.clear()
 	if hint.is_empty():
 		feedback.text = str(skin.get("no_hint", "Нет доступных ходов"))
+		_say(feedback.text, "reject")
 	else:
 		highlighted.append(int(hint.first))
 		highlighted.append(int(hint.second))
@@ -711,7 +787,7 @@ func _show_clear_impacts(frame: Dictionary) -> void:
 		flash.size = cells[index].size
 		flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		flash.color = FrameVisuals.impact_color(special, feedback_kind)
-		flash.modulate.a = 0.44 if not special.is_empty() else 0.65
+		flash.modulate.a = 0.30 if not special.is_empty() else 0.16
 		impact_layer.add_child(flash)
 		if not special.is_empty():
 			var icon := TextureRect.new()
@@ -722,7 +798,7 @@ func _show_clear_impacts(frame: Dictionary) -> void:
 			flash.add_child(icon)
 			icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		var fade := create_tween()
-		fade.tween_property(flash, "modulate:a", 0.0, 0.18)
+		fade.tween_property(flash, "modulate:a", 0.0, CLEAR_SECONDS)
 		fade.tween_callback(flash.queue_free)
 
 
@@ -730,65 +806,54 @@ func _play_result(result: Dictionary, first: int, second: int) -> void:
 	input_locked = true
 	highlighted.clear()
 	selected_index = -1
+	_end_entrance()
 	if not bool(result.get("valid", false)):
-		var reason := str(result.get("reason", ""))
-		var key := "invalid_blocked" if reason == "blocked" else "invalid_adjacent" if reason == "not-adjacent" else "invalid"
-		feedback.text = str(skin.get(key, "Этот ход не даёт комбинацию"))
-		_paint_selection()
-		input_locked = false
-		_refresh_controls()
-		audio_cue.emit("invalidSwap")
-		board_feedback.emit(feedback.text)
+		await _play_rejected(result, first, second)
 		return
 	var primary_feedback := str(result.get("primaryFeedback", "match"))
-	audio_cue.emit("special" if primary_feedback == "special" else "match")
 	feedback.text = str(skin.get("matched", "Комбинация!"))
-	if not reduced_motion:
+	if reduced_motion:
+		audio_cue.emit("special" if primary_feedback == "special" else "match")
+	else:
+		if is_instance_valid(moves_label) and moves_label.text != str(game.moves_left):
+			moves_label.text = str(game.moves_left)
+			_bump(moves_label)
 		for raw in result.get("frames", []):
 			var frame: Dictionary = raw
-			var phase := str(frame.get("phase", ""))
-			_paint_frame(frame)
 			var message := FrameVisuals.phase_feedback(frame, skin)
 			if not message.is_empty():
 				feedback.text = message
-			if phase == "swap":
-				await get_tree().create_timer(0.12).timeout
-			elif phase == "clear":
-				_show_clear_impacts(frame)
-				for idx in frame.get("cleared", []):
-					var cell_index := int(idx)
-					if cell_index >= 0 and cell_index < stacks.size():
-						stacks[cell_index].modulate.a = 0.35
-				await get_tree().create_timer(0.10).timeout
-			elif phase == "settle":
-				_clear_impacts()
-				await get_tree().process_frame
-				for raw_motion in frame.get("motions", []):
-					var motion: Dictionary = raw_motion
-					var index := int(motion.get("index", -1))
-					if index >= 0 and index < stacks.size():
-						var bounded := motion.duplicate()
-						bounded["clipRect"] = FrameVisuals.clip_for_motion(
-							motion, int(game.level_data.columns), int(game.level_data.rows),
-							stacks[index].size, 3.0)
-						motion_layer.call("animate_tile", stacks[index], bounded, 0.22)
-				await get_tree().create_timer(0.23).timeout
-				motion_layer.call("cancel_motions")
-			elif phase == "reshuffle":
-				await get_tree().create_timer(0.1).timeout
+			match str(frame.get("phase", "")):
+				"swap":
+					if first != second:
+						await _slide_pair(first, second, _between(first, second))
+					_paint_frame(frame)
+				"clear":
+					await _play_clear(frame, first, second)
+				"settle":
+					await _play_settle(frame)
+				"reshuffle":
+					await _play_reshuffle(frame)
 	_clear_impacts()
 	_paint_live()
-	if int(result.get("cascades", 0)) >= 2:
-		feedback.text = "%s ×%d" % [str(skin.get("chain", "Цепочка")), int(result.cascades)]
-		audio_cue.emit("cascade")
+	var cascades := int(result.get("cascades", 0))
+	if cascades >= 2:
+		feedback.text = "%s ×%d" % [str(skin.get("chain", "Цепочка")), cascades]
+		if reduced_motion:
+			audio_cue.emit("cascade")
+	_remark_on(result)
 	if bool(result.get("won", false)) and not _completed:
 		_completed = true
 		feedback.text = str(skin.get("won", "Подготовка завершена"))
 		audio_cue.emit("win")
+		_say(feedback.text, "win", true)
+		if not reduced_motion:
+			await _celebrate()
 		level_won.emit()
 	elif bool(result.get("lost", false)):
 		feedback.text = str(skin.get("lost", "Попробуйте ещё раз"))
 		audio_cue.emit("lose")
+		_show_loss()
 		# Do not reset the board until the player explicitly requests a retry.
 		# Only the Raven reducer owns first-clear rewards, never this UI.
 	input_locked = false
@@ -796,11 +861,121 @@ func _play_result(result: Dictionary, first: int, second: int) -> void:
 	board_feedback.emit(feedback.text)
 
 
+## The items try the move, the board refuses and sends them back.
+func _play_rejected(result: Dictionary, first: int, second: int) -> void:
+	var reason := str(result.get("reason", ""))
+	var key := "invalid_blocked" if reason == "blocked" else "invalid_adjacent" if reason == "not-adjacent" else "invalid"
+	feedback.text = str(skin.get(key, "Этот ход не даёт комбинацию"))
+	_paint_selection()
+	audio_cue.emit("invalidSwap")
+	board_feedback.emit(feedback.text)
+	if reduced_motion or not _on_board(first) or not _on_board(second):
+		_drop_back(first)
+	else:
+		if reason == "no-match":
+			await _slide_pair(first, second, _between(first, second))
+		_say(feedback.text.get_slice(". ", 0), "reject")
+		_shake_pair([first, second])
+		await _slide_pair(first, second, Vector2.ZERO)
+		_rest(first)
+		_rest(second)
+	input_locked = false
+	_refresh_controls()
+
+
+func _play_clear(frame: Dictionary, first: int, second: int) -> void:
+	var cascade := int(frame.get("cascade", 1))
+	var kind := str(frame.get("feedback", "match"))
+	# The hammer frame already lacks the struck item, so its picture stays.
+	if kind != "booster":
+		_paint_frame(frame)
+	var cleared := FrameVisuals.cleared_indices(frame, cells.size())
+	var sources: Array[int] = []
+	for index in cleared:
+		if not FrameVisuals.special_at(frame, index).is_empty():
+			sources.append(index)
+	audio_cue.emit("special" if not sources.is_empty() else "cascade" if cascade >= 2 else "match")
+	if cascade >= 2:
+		_say("%s ×%d" % [str(skin.get("chain", "Цепочка")), cascade], "chain")
+	elif not sources.is_empty() or kind == "special":
+		_say(str(skin.get("special_impact", "Особая комбинация!")), "special")
+	if not sources.is_empty():
+		_show_clear_impacts(frame)
+		_light_specials(frame, sources)
+		_shake_board(minf(3.0 + sources.size() * 1.5, 8.0))
+	var origin := _center(sources[0] if not sources.is_empty() else second if cascade == 1 and _on_board(second) \
+		else cleared[int(cleared.size() / 2.0)] if not cleared.is_empty() else maxi(first, 0))
+	if kind == "booster" and _on_board(first):
+		fx.ring(_center(first), _cell_size * 2.2, BoardFx.GOLD)
+		fx.burst(_center(first), _cell_size, BoardFx.GOLD, 14)
+		_shake_board(5.0)
+	var longest := 0.0
+	for index in cleared:
+		# The clearing runs outwards from the move instead of blinking at once.
+		var delay := minf(_center(index).distance_to(origin) / _cell_size * 0.022, 0.12)
+		longest = maxf(longest, delay)
+		_pop(index, delay, sources.has(index))
+		_send_to_goal(str(_shown_tiles[index]), index, delay)
+	await _pause(CLEAR_SECONDS + longest)
+
+
+func _play_settle(frame: Dictionary) -> void:
+	var old_blockers := _shown_blockers
+	var old_ingredients := _shown_ingredients
+	var old_specials := _shown_specials
+	_clear_impacts()
+	_paint_frame(frame)
+	for index in cells.size():
+		if int(old_blockers[index]) > int(_shown_blockers[index]):
+			fx.burst(_center(index), _cell_size, Color("e9e2f4"), 12)
+			fx.ring(_center(index), _cell_size * 1.5, Color("cfc4e2", 0.7))
+			_send_to_goal("", index, 0.0)
+	_send_delivered(old_ingredients)
+	var fallen: Array[int] = []
+	await get_tree().process_frame
+	for raw_motion in frame.get("motions", []):
+		var motion: Dictionary = raw_motion.duplicate()
+		var index := int(motion.get("index", -1))
+		if not _on_board(index):
+			continue
+		motion["clipRect"] = FrameVisuals.clip_for_motion(motion, int(game.level_data.columns),
+			int(game.level_data.rows), stacks[index].size, float(CELL_GAP))
+		fallen.append(index)
+		motion_layer.call("animate_tile", stacks[index], motion, SETTLE_SECONDS)
+	# A new special item grows out of the place where the match was made.
+	for index in cells.size():
+		if not str(_shown_specials[index]).is_empty() and str(old_specials[index]).is_empty() and not fallen.has(index):
+			_be_born(index)
+	if not fallen.is_empty():
+		await _pause(SETTLE_SECONDS)
+	motion_layer.call("cancel_motions")
+	for index in fallen:
+		_land(index)
+
+
+func _play_reshuffle(frame: Dictionary) -> void:
+	_paint_frame(frame)
+	_say(str(skin.get("reshuffle", "Поле перемешано")), "special")
+	for index in cells.size():
+		var stack := stacks[index]
+		stack.scale = Vector2.ONE * 0.82
+		stack.rotation_degrees = -4.0
+		stack.modulate.a = 0.45
+		var tween := _stack_tween(index)
+		_ease(tween.tween_property(stack, "scale", Vector2.ONE * 1.04, RESHUFFLE_SECONDS * 0.65), EASE_SOFT)
+		_ease(tween.parallel().tween_property(stack, "rotation_degrees", 2.0, RESHUFFLE_SECONDS * 0.65), EASE_SOFT)
+		_ease(tween.parallel().tween_property(stack, "modulate:a", 1.0, RESHUFFLE_SECONDS * 0.65), EASE_SOFT)
+		_ease(tween.tween_property(stack, "scale", Vector2.ONE, RESHUFFLE_SECONDS * 0.35), EASE_SOFT)
+		_ease(tween.parallel().tween_property(stack, "rotation_degrees", 0.0, RESHUFFLE_SECONDS * 0.35), EASE_SOFT)
+	await _pause(RESHUFFLE_SECONDS)
+
+
 func _paint_frame(frame: Dictionary) -> void:
 	_paint_board(frame.get("tiles", game.tiles), frame.get("specials", game.specials), frame.get("blockers", game.blocker_layers), frame.get("ingredients", game.ingredients))
 
 
 func _paint_live() -> void:
+	_goal_values.clear()
 	_paint_board(game.tiles, game.specials, game.blocker_layers, game.ingredients)
 	var descriptions: Array[String] = []
 	var objectives: Array = game.level_data.get("objectives", [])
@@ -810,8 +985,8 @@ func _paint_live() -> void:
 		var target := int(entry.get("target", 0))
 		var value := int(game.objective_value(index))
 		descriptions.append("%s %d/%d" % [label, mini(target, value), target])
-		if index < goal_labels.size():
-			goal_labels[index].text = "%s %d/%d" % [str(skin.goals[index].text), mini(target, value), target]
+		_goal_values.append(value)
+		_write_goal(index)
 	if separate_hud and is_instance_valid(moves_label):
 		objective.text = "  ·  ".join(descriptions)
 		moves_label.text = str(game.moves_left)
@@ -824,13 +999,16 @@ func _paint_live() -> void:
 
 
 func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: Array) -> void:
+	_shown_tiles = tiles.duplicate()
+	_shown_specials = specials.duplicate()
+	_shown_blockers = blockers.duplicate()
+	_shown_ingredients = ingredients.duplicate()
 	var tile_images: Dictionary = skin.get("tile_images", {})
 	var tile_names: Dictionary = skin.get("tile_names", {})
 	for i in cells.size():
 		var cell := cells[i]
 		var stack := stacks[i]
-		stack.modulate = Color.WHITE
-		stack.visible = true
+		_rest(i)
 		# A hole must keep its place: GridContainer skips hidden children, and
 		# that would shift every later tile. JSON holes are floats, so ask the
 		# game instead of searching the raw array for an int.
@@ -878,48 +1056,472 @@ func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: A
 		if target_selection_mode:
 			selectable = game._is_active(i) and (not tile.is_empty() or blocker_layers > 0)
 		cell.disabled = not selectable or str(game.state) != "playing"
-		var style := (cell.get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
-		style.bg_color = CELL_FILL
 		cell.set_meta("deliver", not ingredient.is_empty())
-		if blocker_layers > 0:
-			style.bg_color = CELL_FILL_BLOCKED
-			style.border_color = Color("d5aa79")
-			style.set_border_width_all(2)
-		cell.add_theme_stylebox_override("disabled", style)
-		cell.add_theme_stylebox_override("normal", style)
-		cell.add_theme_stylebox_override("hover", style)
-		cell.add_theme_stylebox_override("pressed", style)
+	_paint_selection()
 
 
 func _paint_selection() -> void:
 	for i in cells.size():
-		var style := (cells[i].get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
 		var selected := i == selected_index
 		var hinted := highlighted.has(i)
-		var blocked := int(game.blocker_layers[i]) > 0
 		# UPDS parity (donor match3_screen.gd _render_board): selection is a
-		# gold lift, while the hint and live drag preview use a distinct teal
-		# glow plus inner ring so the two hinted tiles are unmistakable.
-		style.shadow_color = Color(0, 0, 0, 0)
-		style.shadow_size = 0
-		style.shadow_offset = Vector2.ZERO
-		if selected:
+		# gold lift, while the hint uses a distinct teal glow plus inner ring so
+		# the two hinted tiles are unmistakable.
+		var look := "selected" if selected else "hinted" if hinted \
+			else "blocked" if i < _shown_blockers.size() and int(_shown_blockers[i]) > 0 \
+			else "deliver" if cells[i].get_meta("deliver", false) else "rest"
+		if cells[i].get_meta("look", "") != look:
+			var before := str(cells[i].get_meta("look", ""))
+			cells[i].set_meta("look", look)
+			for state in ["normal", "hover", "pressed", "disabled"]:
+				cells[i].add_theme_stylebox_override(state, _box(look))
+			if selected or before in ["selected", "hinted"]:
+				_press_cell(i, selected)
+		var ring := cells[i].get_node_or_null("HintRing") as Panel
+		if ring != null:
+			ring.visible = hinted
+
+
+# --- Motion of single items ---------------------------------------------
+
+func _on_board(index: int) -> bool:
+	return index >= 0 and index < cells.size()
+
+
+func _center(index: int) -> Vector2:
+	var columns := int(game.level_data.columns)
+	return Vector2(index % columns + 0.5, int(index / float(columns)) + 0.5) * (_cell_size + CELL_GAP) - Vector2.ONE * CELL_GAP * 0.5
+
+
+func _between(first: int, second: int) -> Vector2:
+	return _center(second) - _center(first) if _on_board(first) and _on_board(second) else Vector2.ZERO
+
+
+## Bound to this node, so it never resumes after the board has gone.
+func _pause(seconds: float) -> void:
+	var tween := create_tween()
+	tween.tween_interval(seconds)
+	await tween.finished
+
+
+func _ease(step: PropertyTweener, curve: Array) -> PropertyTweener:
+	return step.set_custom_interpolator(func(t: float) -> float:
+		return CssMotion.cubic_bezier(t, curve[0], curve[1], curve[2], curve[3]))
+
+
+func _stack_tween(index: int) -> Tween:
+	return _new_tween(_stack_tweens, index)
+
+
+func _new_tween(owned: Dictionary, index: int) -> Tween:
+	var old: Variant = owned.get(index)
+	if old is Tween and old.is_valid():
+		old.kill()
+	var tween := create_tween()
+	owned[index] = tween
+	return tween
+
+
+func _shift(stack: Control, by: Vector2) -> void:
+	stack.offset_left = by.x
+	stack.offset_right = by.x
+	stack.offset_top = by.y
+	stack.offset_bottom = by.y
+
+
+## Put one item back into its cell, whatever motion it was in.
+func _rest(index: int) -> void:
+	if not _on_board(index):
+		return
+	var running: Variant = _stack_tweens.get(index)
+	if running is Tween and running.is_valid():
+		running.kill()
+	_stack_tweens.erase(index)
+	var stack := stacks[index]
+	_shift(stack, Vector2.ZERO)
+	stack.scale = Vector2.ONE
+	stack.rotation = 0.0
+	stack.modulate = Color.WHITE
+	stack.visible = true
+	cells[index].z_index = 0
+
+
+func _slide(tween: Tween, stack: Control, to: Vector2, seconds: float) -> void:
+	for side in [["offset_left", to.x], ["offset_right", to.x], ["offset_top", to.y], ["offset_bottom", to.y]]:
+		_ease(tween.parallel().tween_property(stack, side[0], side[1], seconds), EASE_MOVE)
+	_ease(tween.parallel().tween_property(stack, "scale", Vector2.ONE, seconds), EASE_MOVE)
+	tween.parallel().tween_property(stack, "modulate", Color.WHITE, seconds)
+
+
+## Move two neighbours from wherever the finger left them.
+func _slide_pair(first: int, second: int, offset: Vector2) -> void:
+	_drag_target = -1
+	if not _on_board(first) or not _on_board(second):
+		return
+	cells[first].z_index = 9
+	cells[second].z_index = 8
+	_slide(_stack_tween(first), stacks[first], offset, SWAP_SECONDS)
+	_slide(_stack_tween(second), stacks[second], -offset, SWAP_SECONDS)
+	await _pause(SWAP_SECONDS)
+
+
+func _shake_pair(indices: Array) -> void:
+	for index: int in indices:
+		var tween := _new_tween(_cell_tweens, index)
+		var home := _center(index).x - _cell_size * 0.5
+		for by in [-5.0, 5.0, -3.0, 0.0]:
+			_ease(tween.tween_property(cells[index], "position:x", home + by, 0.055), EASE_SOFT)
+
+
+## The item under the finger comes up a little before it moves.
+func _lift(index: int) -> void:
+	_end_entrance()
+	if not highlighted.is_empty():
+		highlighted.clear()
+		_paint_selection()
+	_rest(index)
+	cells[index].z_index = 9
+	stacks[index].modulate = Color(1.12, 1.12, 1.12)
+	if reduced_motion:
+		stacks[index].scale = Vector2.ONE * 1.06
+	else:
+		_ease(_stack_tween(index).tween_property(stacks[index], "scale", Vector2.ONE * 1.08, 0.09), EASE_MOVE)
+
+
+func _drag_to(delta: Vector2) -> void:
+	var direction := Drag.direction(delta)
+	var target := Drag.preview_target(_gesture_index, delta, _cell_size, int(game.level_data.columns),
+		int(game.level_data.rows), Callable(game, "_is_active"))
+	if _drag_target >= 0 and _drag_target != target:
+		_drop_back(_drag_target)
+	_drag_target = target
+	var travel := Vector2(delta.x, 0) if direction in ["left", "right"] else Vector2(0, delta.y) if not direction.is_empty() else Vector2.ZERO
+	# Towards the edge of the board there is nowhere to go: it only strains.
+	travel = travel.limit_length(_cell_size * (DRAG_REACH if target >= 0 else 0.12))
+	_shift(stacks[_gesture_index], travel)
+	if target >= 0:
+		cells[target].z_index = 8
+		_shift(stacks[target], (-travel * DRAG_YIELD).limit_length(_cell_size * DRAG_YIELD))
+		stacks[target].scale = Vector2.ONE * 0.97
+
+
+func _drop_back(index: int) -> void:
+	var held: Array[int] = [index]
+	if _drag_target >= 0 and _drag_target != index:
+		held.append(_drag_target)
+	_drag_target = -1
+	for item in held:
+		if not _on_board(item):
+			continue
+		if reduced_motion or not is_inside_tree():
+			_rest(item)
+			continue
+		var tween := _stack_tween(item)
+		_slide(tween, stacks[item], Vector2.ZERO, SWAP_SECONDS)
+		tween.tween_callback(func() -> void: cells[item].z_index = 0)
+
+
+func _press_cell(index: int, down: bool) -> void:
+	var size_to := Vector2.ONE * (0.9 if down else 1.0)
+	var light := Color(1.18, 1.18, 1.18) if down else Color.WHITE
+	if reduced_motion or not is_inside_tree():
+		cells[index].scale = size_to
+		cells[index].modulate = light
+		return
+	var tween := _new_tween(_cell_tweens, index)
+	_ease(tween.tween_property(cells[index], "scale", size_to, SELECT_SECONDS), EASE_SOFT)
+	_ease(tween.parallel().tween_property(cells[index], "modulate", light, SELECT_SECONDS), EASE_SOFT)
+
+
+func _pop(index: int, delay: float, is_source: bool) -> void:
+	var stack := stacks[index]
+	var color: Color = skin.get("colors", {}).get(str(_shown_tiles[index]), BoardFx.GOLD)
+	fx.flash(_center(index), _cell_size * 1.7, Color(color.lerp(BoardFx.GOLD, 0.5), 0.75), CLEAR_SECONDS, delay)
+	var tween := _stack_tween(index)
+	tween.tween_interval(maxf(delay, 0.001))
+	_ease(tween.tween_property(stack, "scale", Vector2.ONE * (1.24 if is_source else 1.12), CLEAR_SECONDS * 0.44), EASE_CLEAR)
+	_ease(tween.parallel().tween_property(stack, "modulate", Color(1.55, 1.55, 1.55), CLEAR_SECONDS * 0.44), EASE_CLEAR)
+	tween.tween_callback(func() -> void: fx.burst(_center(index), _cell_size, color, 9 if is_source else 6))
+	_ease(tween.tween_property(stack, "scale", Vector2.ONE * 0.18, CLEAR_SECONDS * 0.56), EASE_CLEAR)
+	_ease(tween.parallel().tween_property(stack, "modulate", Color(1.8, 1.8, 1.8, 0.0), CLEAR_SECONDS * 0.56), EASE_CLEAR)
+
+
+func _land(index: int) -> void:
+	var stack := stacks[index]
+	stack.scale = Vector2(1.07, 0.93)
+	_ease(_stack_tween(index).tween_property(stack, "scale", Vector2.ONE, 0.16), EASE_MOVE)
+
+
+func _be_born(index: int) -> void:
+	var stack := stacks[index]
+	stack.scale = Vector2.ONE * 0.4
+	stack.modulate = Color(1.7, 1.7, 1.7)
+	var tween := _stack_tween(index)
+	_ease(tween.tween_property(stack, "scale", Vector2.ONE * 1.22, 0.18), EASE_MOVE)
+	_ease(tween.tween_property(stack, "scale", Vector2.ONE, 0.16), EASE_SOFT)
+	tween.parallel().tween_property(stack, "modulate", Color.WHITE, 0.16)
+	fx.ring(_center(index), _cell_size * 2.0, BoardFx.GOLD)
+
+
+## Items come down into the empty board, row after row.
+func play_entrance() -> void:
+	if reduced_motion or str(game.state) != "playing" or not is_inside_tree():
+		return
+	var columns := int(game.level_data.columns)
+	var rows := int(game.level_data.rows)
+	_entering = true
+	for index in cells.size():
+		var stack := stacks[index]
+		var row := int(index / float(columns))
+		_shift(stack, Vector2(0, -_cell_size * 1.6))
+		stack.modulate.a = 0.0
+		var tween := _stack_tween(index)
+		tween.tween_interval((rows - 1 - row) * 0.045 + (index % columns) * 0.018 + 0.001)
+		_ease(tween.tween_property(stack, "offset_top", 0.0, ENTER_SECONDS), EASE_MOVE)
+		_ease(tween.parallel().tween_property(stack, "offset_bottom", 0.0, ENTER_SECONDS), EASE_MOVE)
+		tween.parallel().tween_property(stack, "modulate:a", 1.0, ENTER_SECONDS * 0.6)
+		_ease(tween.tween_property(stack, "scale", Vector2(1.05, 0.95), 0.06), EASE_SOFT)
+		_ease(tween.tween_property(stack, "scale", Vector2.ONE, 0.12), EASE_SOFT)
+
+
+## A player who already knows the move need not wait for the entrance.
+func _end_entrance() -> void:
+	if not _entering:
+		return
+	_entering = false
+	for index in cells.size():
+		_rest(index)
+
+
+func _celebrate() -> void:
+	await _pause(0.12)
+	var middle := board_area.size * 0.5
+	fx.ring(middle, board_area.size.length() * 1.1, BoardFx.GOLD, 0.8)
+	for index in cells.size():
+		if not game._is_active(index):
+			continue
+		var delay := _center(index).distance_to(middle) / _cell_size * 0.07
+		var tween := _stack_tween(index)
+		tween.tween_interval(delay + 0.001)
+		if index % 3 == 0:
+			tween.tween_callback(func() -> void: fx.burst(_center(index), _cell_size, BoardFx.GOLD, 5))
+		_ease(tween.tween_property(stacks[index], "scale", Vector2.ONE * 1.18, 0.14), EASE_MOVE)
+		tween.parallel().tween_property(stacks[index], "modulate", Color(1.35, 1.3, 1.15), 0.14)
+		_ease(tween.tween_property(stacks[index], "scale", Vector2.ONE, 0.22), EASE_SOFT)
+		tween.parallel().tween_property(stacks[index], "modulate", Color.WHITE, 0.22)
+	await _pause(1.15)
+
+
+func _show_loss() -> void:
+	_say(str(skin.get("lost", "")), "loss", true)
+	if reduced_motion:
+		grid.modulate = SPENT_TINT
+	else:
+		create_tween().tween_property(grid, "modulate", SPENT_TINT, 0.35)
+
+
+func _shake_board(strength: float) -> void:
+	var tween := _new_tween(_cell_tweens, -1)
+	for by in [Vector2(1, -0.6), Vector2(-0.8, 0.7), Vector2(0.5, 0.4), Vector2.ZERO]:
+		tween.tween_property(grid, "position", by * strength, 0.045)
+
+
+func _light_specials(frame: Dictionary, sources: Array[int]) -> void:
+	var extent := board_area.size
+	for index in sources:
+		var at := _center(index)
+		var kind := FrameVisuals.special_at(frame, index)
+		var color := FrameVisuals.impact_color(kind, "special")
+		var row := [Vector2(extent.x * 0.5, at.y), Vector2(extent.x, _cell_size * 1.15)]
+		var column := [Vector2(at.x, extent.y * 0.5), Vector2(_cell_size * 1.15, extent.y)]
+		match kind:
+			"flash-row":
+				fx.beam(row[0], row[1], color)
+			"flash-column":
+				fx.beam(column[0], column[1], color)
+			"evidence":
+				fx.ring(at, _cell_size * 4.6, color)
+				fx.flash(at, _cell_size * 4.0, color, 0.36)
+			"lead":
+				fx.beam(at, Vector2(_cell_size * 4.6, _cell_size), color)
+				fx.beam(at, Vector2(_cell_size, _cell_size * 4.6), color)
+			_:
+				fx.ring(at, extent.length() * 1.2, color, 0.6)
+				fx.ring(at, extent.length() * 0.8, BoardFx.GOLD, 0.6, 0.08)
+		fx.burst(at, _cell_size * 1.3, color, 14)
+
+
+# --- Goals, moves and Evelyn's remarks -----------------------------------
+
+func _write_goal(index: int) -> void:
+	if index >= goal_labels.size() or index >= _goal_values.size():
+		return
+	var target := int(game.level_data.objectives[index].get("target", 0))
+	goal_labels[index].text = "%s %d/%d" % [str(skin.goals[index].text), mini(target, _goal_values[index]), target]
+	var done := _goal_values[index] >= target
+	goal_labels[index].add_theme_color_override("font_color", Color("#2f6b45") if done else Color("#4a1a2c"))
+
+
+## `tile` is an item id, or empty for a removed web.
+func _send_to_goal(tile: String, index: int, delay: float) -> void:
+	var objectives: Array = game.level_data.get("objectives", [])
+	for goal in mini(objectives.size(), goal_icons.size()):
+		var entry: Dictionary = objectives[goal]
+		var kind := str(entry.get("kind", ""))
+		var wanted: bool = kind == "clearBlockers" if tile.is_empty() else \
+			tile == str(entry.get("tile", "")) if kind == "collect" else \
+			tile == str(entry.get("ingredient", "")) or entry.get("ingredients", []).has(tile)
+		if not wanted or _goal_values[goal] >= int(entry.get("target", 0)):
+			continue
+		var icon := goal_icons[goal]
+		var to: Vector2 = fx.get_global_transform().affine_inverse() * icon.get_global_rect().get_center()
+		var texture := skin.get("blocker_icon") as Texture2D if tile.is_empty() else skin.get("tile_images", {}).get(tile) as Texture2D
+		if texture != null:
+			fx.fly(texture, _center(index), to, _cell_size * 0.9, delay, _goal_reached.bind(goal))
+
+
+func _goal_reached(goal: int) -> void:
+	if goal >= _goal_values.size():
+		return
+	# The game already counted the move; the label only catches up with it.
+	_goal_values[goal] = mini(_goal_values[goal] + 1, int(game.objective_value(goal)))
+	_write_goal(goal)
+	_bump(goal_icons[goal])
+
+
+func _send_delivered(before: Array) -> void:
+	var gone: Array = before.filter(func(item: Variant) -> bool: return not str(item).is_empty())
+	for item in _shown_ingredients:
+		if not str(item).is_empty():
+			gone.erase(item)
+	for item in gone:
+		var from := before.rfind(item)
+		fx.ring(_center(from), _cell_size * 2.0, BoardFx.GOLD)
+		_send_to_goal(str(item), from, 0.0)
+
+
+func _bump(node: Control) -> void:
+	if reduced_motion or not node.is_inside_tree():
+		return
+	node.pivot_offset = node.size * 0.5
+	var tween := node.create_tween()
+	_ease(tween.tween_property(node, "scale", Vector2.ONE * 1.28, 0.08), EASE_MOVE)
+	_ease(tween.tween_property(node, "scale", Vector2.ONE, 0.18), EASE_SOFT)
+
+
+func _say(text: String, kind: String, stays: bool = false) -> void:
+	if separate_hud and not text.is_empty():
+		# A word about a running move keeps clear of the items it talks about.
+		callout.offset_bottom = -(board_area.size.y - _cell_size) if kind in ["chain", "special", "reject"] else 0.0
+		callout.show_text(text, kind, 0.0 if stays else HOLD_SECONDS + 0.35, reduced_motion)
+
+
+## Evelyn comments on the move, as the characters do in UPDS, then her line
+## returns to what this level is about.
+func _remark_on(result: Dictionary) -> void:
+	var key := ""
+	if bool(result.get("won", false)):
+		key = "won"
+	elif bool(result.get("lost", false)):
+		key = "lost"
+	elif int(game.moves_left) <= LOW_MOVES and not _low_moves_said:
+		_low_moves_said = true
+		key = "low"
+	elif int(result.get("ingredientsDropped", 0)) > 0:
+		key = "delivered"
+	elif int(result.get("cascades", 0)) >= 3:
+		key = "chain"
+	elif int(result.get("specialsCreated", 0)) > 0 or str(result.get("primaryFeedback", "")) == "special":
+		key = "special"
+	elif int(result.get("blockersCleared", 0)) > 0:
+		key = "blocker"
+	var lines: Array = skin.get("remarks", {}).get(key, [])
+	if lines.is_empty() or not is_instance_valid(remark_label):
+		return
+	if _fiction.is_empty():
+		_fiction = remark_label.text
+	_change_remark(str(lines[int(game.moves_left) % lines.size()]))
+	if is_instance_valid(remark_portrait):
+		_bump(remark_portrait)
+	if key in ["won", "lost"] or not is_inside_tree():
+		return
+	var serial := _remark_serial
+	var tween := create_tween()
+	tween.tween_interval(REMARK_SECONDS)
+	tween.tween_callback(func() -> void:
+		if serial == _remark_serial:
+			_restore_fiction())
+
+
+func _restore_fiction() -> void:
+	if is_instance_valid(remark_label) and not _fiction.is_empty() and remark_label.text != _fiction:
+		_change_remark(_fiction)
+
+
+func _change_remark(line: String) -> void:
+	_remark_serial += 1
+	remark_label.text = line
+	if reduced_motion or not remark_label.is_inside_tree():
+		return
+	remark_label.modulate.a = 0.0
+	remark_label.create_tween().tween_property(remark_label, "modulate:a", 1.0, 0.18)
+
+
+## Quiet life of the resting board: hinted items beckon, special items glimmer
+## and the item to bring down sways.
+func _process(delta: float) -> void:
+	if game == null or reduced_motion or _shown_specials.size() != cells.size():
+		return
+	_alive_time += delta
+	var beat := 0.5 - 0.5 * cos(_alive_time * TAU / 0.82)
+	var slow := 0.5 - 0.5 * cos(_alive_time * TAU / 1.8)
+	for index in highlighted:
+		if index != selected_index:
+			cells[index].scale = Vector2.ONE * lerpf(1.0, 0.91, beat)
+			cells[index].modulate = Color.WHITE.lerp(Color(1.18, 1.18, 1.18), beat)
+	for index in cells.size():
+		if not str(_shown_specials[index]).is_empty():
+			var badge := stacks[index].get_node("SpecialBadge") as TextureRect
+			badge.pivot_offset = badge.size * 0.5
+			badge.scale = Vector2.ONE * lerpf(1.0, 1.06, slow)
+			badge.modulate = Color.WHITE.lerp(Color(1.22, 1.18, 1.1), slow)
+		elif not str(_shown_ingredients[index]).is_empty():
+			var image := stacks[index].get_node("TileImage") as TextureRect
+			image.offset_top = 1.0 - 4.0 * slow
+			image.offset_bottom = -1.0 - 4.0 * slow
+			image.set_meta("swayed", true)
+		elif stacks[index].get_node("TileImage").has_meta("swayed"):
+			var image := stacks[index].get_node("TileImage") as TextureRect
+			image.offset_top = 1.0
+			image.offset_bottom = -1.0
+			image.remove_meta("swayed")
+
+
+## One shared box for each look, so painting the board allocates nothing.
+func _box(look: String) -> StyleBoxFlat:
+	if _box_styles.has(look):
+		return _box_styles[look]
+	var style := StyleBoxFlat.new()
+	style.set_corner_radius_all(4)
+	style.bg_color = CELL_FILL
+	style.border_color = CELL_LINE
+	style.set_border_width_all(1)
+	match look:
+		"selected":
+			style.bg_color = CELL_FILL_SELECTED
 			style.border_color = Color("f5e8c8")
 			style.set_border_width_all(4)
-			style.bg_color = CELL_FILL_SELECTED
-		elif hinted:
+		"hinted":
 			style.border_color = Color("7ddfd8")
 			style.set_border_width_all(3)
 			style.shadow_color = Color("7ddfd8")
 			style.shadow_size = 15
-		else:
-			var deliver: bool = cells[i].get_meta("deliver", false)
-			style.border_color = Color("d5aa79") if blocked else Color("f0c969") if deliver else CELL_LINE
-			style.set_border_width_all(2 if blocked else 3 if deliver else 1)
-		cells[i].add_theme_stylebox_override("normal", style)
-		cells[i].add_theme_stylebox_override("hover", style)
-		cells[i].add_theme_stylebox_override("pressed", style)
-		cells[i].add_theme_stylebox_override("disabled", style)
-		var ring := cells[i].get_node_or_null("HintRing") as Panel
-		if ring != null:
-			ring.visible = hinted
+		"blocked":
+			style.bg_color = CELL_FILL_BLOCKED
+			style.border_color = Color("d5aa79")
+			style.set_border_width_all(2)
+		"deliver":
+			style.border_color = Color("f0c969")
+			style.set_border_width_all(3)
+	_box_styles[look] = style
+	return style
