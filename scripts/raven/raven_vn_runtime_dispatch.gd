@@ -203,6 +203,8 @@ static func _gate_satisfied(gate: Dictionary, state: Dictionary,
 		"npc_tap", "object_tap", "door_tap":
 			# Only the bound map point supplies this, never a tap on its own.
 			return touched.get("kind", "") == kind and touched.get("ref", "") == ref
+		"optional_postcredits":
+			return ref == "season_completed" and state["storyBeatsSeen"].has("RM-BEAT-06-03")
 		"time_phase":
 			return state["storyBeatsSeen"].has(TIME_PHASES.get(ref, ref + "?"))
 		"specialist_result":
@@ -266,8 +268,10 @@ static func build_config(beat_id: String, locale: String, scene: Dictionary, ent
 			return {}
 		line_ids[line_id] = true
 		var speaker: String = str(line.get("speakerId", ""))
-		if not actor_map.has(speaker):
-			return {}  # No unapproved narrator or speaking offscreen cast.
+		# A voice from outside the room must be announced by the staging.
+		var offscreen: bool = speaker in shot.get("offscreen", []) and not actor_map.has(speaker)
+		if not actor_map.has(speaker) and not offscreen:
+			return {}
 		var localized: Variant = line.get("localized", {})
 		if not localized is Dictionary:
 			return {}
@@ -281,9 +285,9 @@ static func build_config(beat_id: String, locale: String, scene: Dictionary, ent
 		var cue: Dictionary = line_cues[0]
 		if cue.get("manualReview") != false or cue.get("sceneId") != beat_id or cue.get("speakerId") != speaker:
 			return {}
-		if cue.get("portraitVisible") != true:
+		if cue.get("portraitVisible") != not offscreen:
 			return {}
-		if not _has_art(speaker, str(cue.get("poseId", "")), str(cue.get("emotionId", "")), portraits):
+		if not offscreen and not _has_art(speaker, str(cue.get("poseId", "")), str(cue.get("emotionId", "")), portraits):
 			return {}
 		ordered_line_ids.append(line_id)
 		output_lines.append({

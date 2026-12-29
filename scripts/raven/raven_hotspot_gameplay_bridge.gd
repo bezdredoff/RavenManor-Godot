@@ -13,18 +13,21 @@ const HOTSPOT_STEPS := {"RM-HS-005": "access", "RM-HS-002": "restore1",
 	"RM-HS-003": "restore2", "RM-HS-004": "clue", "RM-HS-KITCHEN-SAFETY": "electrician",
 	"RM-HS-LIBRARY-SHELF": "shelf", "RM-HS-POSTCARDS": "postcards",
 	"RM-HS-CONSERVATORY-GLASS": "glazier", "RM-HS-CHILD-MAP": "child-map",
-	"RM-HS-OLD-LETTERS": "old-letters", "RM-HS-WINDOW-FRAME": "window-frame"}
+	"RM-HS-OLD-LETTERS": "old-letters", "RM-HS-WINDOW-FRAME": "window-frame",
+	"RM-HS-ARCHIVE-CABINET": "archive", "RM-HS-RESTORATION-PLAN": "restoration-plan"}
 const ACTION_STEPS := {"access": "level1", "restore1": "bedroom",
 	"restore2": "clue", "clue": "night", "electrician": "lunch",
 	"shelf": "album", "postcards": "lucas",
 	"glazier": "conservatory", "child-map": "evening",
-	"old-letters": "other-story", "window-frame": "chapter-five-end"}
+	"old-letters": "other-story", "window-frame": "papers",
+	"archive": "house-keys", "restoration-plan": "diary"}
 ## Which screen follows each action. "map" means the player keeps walking.
 const ACTION_PRESENTATIONS := {"access": "match3", "restore1": "vn",
 	"restore2": "map", "clue": "vn", "electrician": "map",
 	"shelf": "map", "postcards": "map",
 	"glazier": "map", "child-map": "map",
-	"old-letters": "map", "window-frame": "map"}
+	"old-letters": "map", "window-frame": "map",
+	"archive": "map", "restoration-plan": "map"}
 
 var store: RefCounted
 var state: Dictionary = {}

@@ -68,6 +68,12 @@ const HOTSPOT_NAMES := {
 	"RM-HS-LIBRARY-NIGHT": {"ru": "Ада", "be": "Ада", "en": "Ada"},
 	"RM-HS-HALL-MORNING": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
 	"RM-HS-WINDOW-FRAME": {"ru": "Столяр", "be": "Сталяр", "en": "Carpenter"},
+	"RM-HS-ESTATE-PAPERS": {"ru": "Лукас", "be": "Лукас", "en": "Lucas"},
+	"RM-HS-ARCHIVE-CABINET": {"ru": "Шкаф", "be": "Шафа", "en": "Cabinet"},
+	"RM-HS-ESTATE-PLAN": {"ru": "План дома", "be": "План дома", "en": "House plan"},
+	"RM-HS-RESTORATION-PLAN": {"ru": "План дома", "be": "План дома", "en": "House plan"},
+	"RM-HS-DIARY": {"ru": "Дневник", "be": "Дзённік", "en": "Diary"},
+	"RM-HS-UNTOUCHED-CUP": {"ru": "Чашка чая", "be": "Кубак гарбаты", "en": "Cup of tea"},
 }
 const TARGET_BUTTON_SIZE := Vector2(136, 50)
 const TARGET_BUTTON_GAP := 6.0
@@ -142,7 +148,7 @@ var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
 var _people: Node2D
-## Only during the night of the storm.
+## Only during the dark hours.
 var _storm: Node2D
 ## Lanterns in sight: x, y and radius.
 var _lamps: Array[Vector3] = []
@@ -453,10 +459,11 @@ func _refresh_props() -> void:
 ## The night is read from the saved scenes, like everything else on the map.
 func _refresh_storm() -> void:
 	_lamps.clear()
-	if not Later.is_storm_night(host.state):
-		if is_instance_valid(_storm):
-			_storm.queue_free()
-			_storm = null
+	var hours := Later.night(host.state)
+	if is_instance_valid(_storm) and _storm.kind != hours:
+		_storm.queue_free()
+		_storm = null
+	if hours.is_empty():
 		return
 	for item: Dictionary in Source.story_props() + Source.people():
 		if item.has("light") and Source.present_in(item, host.state):
@@ -465,7 +472,7 @@ func _refresh_storm() -> void:
 			_lamps.append(Vector3(at.x, at.y, float(item.light)))
 	if not is_instance_valid(_storm):
 		_storm = Storm.new()
-		_storm.setup(background.position, background.texture.get_size() * background.scale)
+		_storm.setup(background.position, background.texture.get_size() * background.scale, hours)
 		# Over the people and the shut doors, under everything one can tap.
 		_storm.z_index = 13
 		add_child(_storm)
@@ -816,9 +823,9 @@ func _close_notice(action: String) -> void:
 	notice = null
 	if action == "menu":
 		_request_menu()
-	elif action == "continue" and Later.next_step(host.state).get("kind", "") == "done":
-		# The last thing in the story was a piece of work, not a scene.
-		_show_notice(str(Later.CHAPTER_CARDS.get(str(Later.next_step(host.state).id), "")))
+	elif action == "continue" and Later.CHAPTER_CARDS.has(Later.next_step(host.state).get("id", "")):
+		# The last thing in the chapter was a piece of work, not a scene.
+		_show_notice(Later.CHAPTER_CARDS[Later.next_step(host.state).id])
 	else:
 		_maybe_open_presentation()
 

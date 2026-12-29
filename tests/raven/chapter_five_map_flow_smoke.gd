@@ -12,7 +12,7 @@ func _run() -> void:
 		root.size = VIEWPORTS[locale]
 		root.content_scale_size = root.size
 		await _play_chapter(locale)
-	await _play_with_go_button("storm", "chapter-five-end")
+	await _play_with_go_button("storm", "papers")
 	print("Chapter V map flow, Continue on every step and ending smoke passed")
 	quit()
 
@@ -21,7 +21,7 @@ func _play_chapter(locale: String) -> void:
 	storage = Memory.new()
 	_seed_until("evening")
 	await _reopen(locale)
-	assert(not is_instance_valid(map._storm), "No storm before the evening talk")
+	assert(map._storm == null, "No storm before the evening talk")
 	storage = Memory.new()
 	_seed_until("storm")
 	await _reopen(locale)
@@ -77,7 +77,7 @@ func _play_chapter(locale: String) -> void:
 	_tap("RM-HS-LIBRARY-NIGHT", locale)
 	_finish_scene("other-story", locale)
 	_expect("storm-morning", locale)
-	assert(not is_instance_valid(map._storm) and _prop("PROP-LANTERN-LIBRARY") == null, "The storm ends with the night")
+	assert(map._storm == null and _prop("PROP-LANTERN-LIBRARY") == null, "The storm ends with the night")
 
 	await _reopen(locale)
 	_enter_hall()
@@ -99,12 +99,12 @@ func _play_chapter(locale: String) -> void:
 	map.notice.find_child("MapNotice_continue", true, false).pressed.emit()
 	assert(_saved().completedRestorations.has("RM-REST-005") and _saved().workPoints == 0)
 	assert(_prop("PROP-WET-WINDOW") == null and _prop("PROP-LETTER-LINE") == null)
-	_expect("chapter-five-end", locale)
+	_expect("papers", locale)
 	_close_notice("chapter-five-complete", locale, "stay")
-	assert(not map._go_button.visible and not is_instance_valid(map.notice))
+	assert(map._go_button.visible and not is_instance_valid(map.notice))
 
 	await _reopen(locale)
-	_expect("chapter-five-end", locale)
+	_expect("papers", locale)
 	assert(not is_instance_valid(map.notice) and not is_instance_valid(map.overlay))
 	map.queue_free()
 	await process_frame
@@ -120,11 +120,11 @@ func _check_storm_gates() -> void:
 	var state: Dictionary = preload("res://scripts/raven/raven_snapshot.gd").fresh()
 	var foundation: Dictionary = preload("res://data/raven/foundation_catalog.json").data
 	var phase := func(ref: String) -> bool: return Dispatch._gate_satisfied({"kind": "time_phase", "ref": ref}, state, foundation, {})
-	assert(not phase.call("storm_night") and not phase.call("storm_morning") and not Later.is_storm_night(state))
+	assert(not phase.call("storm_night") and not phase.call("storm_morning") and Later.night(state) == "")
 	state.storyBeatsSeen.append("RM-BEAT-04-04")
-	assert(phase.call("storm_night") and not phase.call("storm_morning") and Later.is_storm_night(state))
+	assert(phase.call("storm_night") and not phase.call("storm_morning") and Later.night(state) == "storm")
 	state.storyBeatsSeen.append("RM-BEAT-05-03")
-	assert(phase.call("storm_morning") and not Later.is_storm_night(state))
+	assert(phase.call("storm_morning") and Later.night(state) == "")
 	assert(not phase.call("unknown") and not phase.call(""), "An unknown time of day never opens a scene")
 
 

@@ -1,7 +1,7 @@
 extends Node2D
-## The night of the storm on the manor map: the house is dark except around the
-## lanterns and Evelyn, rain falls outside and a far flash lights the garden now
-## and then. It is only a picture. Nothing here decides or saves anything.
+## Dark hours on the manor map. The house is dim except around lights and Evelyn.
+## In the storm it is darker, rain falls outside and a far flash lights the
+## garden now and then. It is only a picture. Nothing here decides or saves anything.
 
 ## The outer walls and the conservatory, in pixels of the painting.
 const HOUSE := [Vector2(203, 176), Vector2(312, 164), Vector2(355, 134), Vector2(490, 134),
@@ -20,11 +20,13 @@ const EVELYN_LIGHT := 92.0
 const FLASH_EVERY := 11.0
 const FLASH_SECONDS := 1.1
 const FLASH := 0.38
+const CALM := Vector3(0.5, 0.52, 0.72)
 const NIGHT := """shader_type canvas_item;
 render_mode blend_mul;
 uniform vec3 lights[6];
 uniform int light_count = 0;
 uniform float flash = 0.0;
+uniform vec3 dark = vec3(0.33, 0.38, 0.6);
 varying vec2 at;
 void vertex() { at = VERTEX; }
 void fragment() {
@@ -33,7 +35,7 @@ void fragment() {
 		float d = distance(at, lights[i].xy) / max(lights[i].z, 1.0);
 		glow = max(glow, 1.0 - smoothstep(0.15, 1.0, d));
 	}
-	vec3 night = mix(vec3(0.33, 0.38, 0.6), vec3(0.78, 0.84, 1.0), flash);
+	vec3 night = mix(dark, vec3(0.78, 0.84, 1.0), flash);
 	COLOR = vec4(mix(night, vec3(1.0, 0.95, 0.84), glow), 1.0);
 }"""
 const RAIN := """shader_type canvas_item;
@@ -55,13 +57,15 @@ void fragment() {
 	COLOR = vec4(0.72, 0.82, 1.0, rain);
 }"""
 
+var kind := ""
 var _night: Polygon2D
 var _rain: Polygon2D
 var _origin := Vector2.ZERO
 var _time := 0.0
 
 
-func setup(origin: Vector2, painting: Vector2) -> void:
+func setup(origin: Vector2, painting: Vector2, hours := "storm") -> void:
+	kind = hours
 	name = "Storm"
 	_origin = origin
 	_night = Polygon2D.new()
@@ -70,6 +74,9 @@ func setup(origin: Vector2, painting: Vector2) -> void:
 	_night.polygon = [area.position, Vector2(area.end.x, area.position.y), area.end, Vector2(area.position.x, area.end.y)]
 	_night.material = _material(NIGHT)
 	add_child(_night)
+	if kind != "storm":
+		_night.material.set_shader_parameter("dark", CALM)
+		return
 	_rain = Polygon2D.new()
 	_rain.name = "Rain"
 	_rain.polygon = HOUSE.map(func(point: Vector2) -> Vector2: return origin + point)
@@ -97,6 +104,8 @@ func light(actor_feet: Vector2, lamps: Array, delta: float, reduced_motion: bool
 	lights.resize(MAX_LIGHTS)
 	_night.material.set_shader_parameter("lights", lights)
 	_night.material.set_shader_parameter("light_count", count)
+	if _rain == null:
+		return
 	_night.material.set_shader_parameter("flash", flash_at(_time))
 	_rain.material.set_shader_parameter("clock", _time)
 

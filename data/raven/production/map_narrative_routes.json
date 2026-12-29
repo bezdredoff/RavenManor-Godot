@@ -374,8 +374,8 @@
       "gate": {
         "kind": "npc_tap",
         "ref": "RM-CHAR-LUCAS",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library_evening",
       "whenReached": "play_once_then_unlock_next_state",
@@ -389,8 +389,8 @@
       "gate": {
         "kind": "object_tap",
         "ref": "estate_plan",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "hall",
       "whenReached": "play_once_then_unlock_next_state",
@@ -404,8 +404,8 @@
       "gate": {
         "kind": "scene_complete",
         "ref": "RM-BEAT-06-02",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "bedroom_night",
       "whenReached": "play_once_then_unlock_next_state",
@@ -419,8 +419,8 @@
       "gate": {
         "kind": "optional_postcredits",
         "ref": "season_completed",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library_evening",
       "whenReached": "play_once_then_unlock_next_state",

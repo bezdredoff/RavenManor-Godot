@@ -138,10 +138,38 @@ const OBJECTIVES := {
 		"ru": "Пришёл столяр. Покажите ему окно в библиотеке.",
 		"be": "Прыйшоў сталяр. Пакажыце яму акно ў бібліятэцы.",
 		"en": "The carpenter is here. Show them the library window."},
-	"chapter-five-end": {
-		"ru": "Пятая глава завершена. Продолжение следует.",
-		"be": "Пятая глава завершана. Працяг будзе.",
-		"en": "Chapter five is complete. To be continued."},
+	"papers": {
+		"ru": "Вечер. Лукас привёз бумаги и ждёт в библиотеке.",
+		"be": "Вечар. Лукас прывёз паперы і чакае ў бібліятэцы.",
+		"en": "Evening. Lucas has brought the papers and is waiting in the library."},
+	"travel-level9": {
+		"ru": "Бумаги в библиотеке ждут, чтобы их разложили.",
+		"be": "Паперы ў бібліятэцы чакаюць, каб іх расклалі.",
+		"en": "The papers in the library are waiting to be put away."},
+	"archive": {
+		"ru": "Уберите письма и бумаги в шкаф у двери библиотеки.",
+		"be": "Прыбярыце лісты і паперы ў шафу каля дзвярэй бібліятэкі.",
+		"en": "Put the letters and papers into the cabinet by the library door."},
+	"house-keys": {
+		"ru": "Новый день. Ада и Роуэн разложили план дома в холле.",
+		"be": "Новы дзень. Ада і Роўэн расклалі план дома ў холе.",
+		"en": "A new day. Ada and Rowan have spread the plan of the house in the hall."},
+	"restoration-plan": {
+		"ru": "План остался на столе в холле. Посмотрите, что впереди.",
+		"be": "План застаўся на стале ў холе. Паглядзіце, што наперадзе.",
+		"en": "The plan is still on the hall table. See what lies ahead."},
+	"diary": {
+		"ru": "Ночь. В спальне на столе лежит дневник.",
+		"be": "Ноч. У спальні на стале ляжыць дзённік.",
+		"en": "Night. The diary is on the bedroom desk."},
+	"after-credits": {
+		"ru": "Сезон завершён. А в библиотеке осталась нетронутая чашка.",
+		"be": "Сезон завершаны. А ў бібліятэцы застаўся некрануты кубак.",
+		"en": "The season is complete. But there is an untouched cup in the library."},
+	"season-end": {
+		"ru": "Первый сезон завершён. По дому можно гулять дальше.",
+		"be": "Першы сезон завершаны. Па доме можна гуляць далей.",
+		"en": "Season one is complete. You can keep walking around the house."},
 }
 const RESUME_OBJECTIVE := {
 	"ru": "История ждёт. Нажмите «Сцена», чтобы продолжить.",
@@ -203,10 +231,22 @@ const NOTICES := {
 		"ru": ["Конец четвёртой главы", "Оранжерея снова под целым стеклом, а в старой коробке нашлась детская карта дома. Ночью обещают бурю. Прогресс сохранён."],
 		"be": ["Канец чацвёртай главы", "Аранжарэя зноў пад цэлым шклом, а ў старой скрынцы знайшлася дзіцячая карта дома. Уначы абяцаюць буру. Прагрэс захаваны."],
 		"en": ["End of chapter four", "The conservatory is under whole glass again, and an old box held a child's map of the house. A storm is forecast tonight. Your progress is saved."]},
+	"RM-HS-ARCHIVE-CABINET": {
+		"ru": ["Архив", "Письма, открытки и бумаги разложены по годам. Теперь здесь можно что-то найти."],
+		"be": ["Архіў", "Лісты, паштоўкі і паперы раскладзены па гадах. Цяпер тут можна нешта знайсці."],
+		"en": ["Archive", "The letters, postcards and papers are sorted by year. Now things can be found here."]},
+	"RM-HS-RESTORATION-PLAN": {
+		"ru": ["Что впереди", "Оранжерея: ещё один визит стекольщика. Крыша: течёт в нескольких местах. Лестница: заменить ступени. Западное крыло: сначала инженер. До тех пор там закрыто."],
+		"be": ["Што наперадзе", "Аранжарэя: яшчэ адзін візіт шкляра. Дах: працякае ў некалькіх месцах. Лесвіца: замяніць прыступкі. Заходняе крыло: спачатку інжынер. Да таго часу там зачынена."],
+		"en": ["What lies ahead", "Conservatory: one more visit from the glazier. Roof: leaks in several places. Stairs: new steps. West wing: an engineer first. Until then it stays closed."]},
 	"chapter-five-complete": {
 		"ru": ["Конец пятой главы", "Дом пережил бурю, письма спасены. Об отъезде Эвелин они рассказывают иначе, чем она помнит. Кто их писал, пока неизвестно. Прогресс сохранён."],
 		"be": ["Канец пятай главы", "Дом перажыў буру, лісты ўратаваныя. Пра ад’езд Эвелін яны расказваюць інакш, чым яна памятае. Хто іх пісаў, пакуль невядома. Прагрэс захаваны."],
 		"en": ["End of chapter five", "The house has come through the storm and the letters are safe. They tell the story of Evelyn leaving differently from the way she remembers it. Who wrote them is still unknown. Your progress is saved."]},
+	"season-one-complete": {
+		"ru": ["Конец первого сезона", "Эвелин остаётся в поместье. Чей голос она вспомнила, пока неизвестно. Спасибо, что прошли этот путь вместе с ней. Прогресс сохранён."],
+		"be": ["Канец першага сезона", "Эвелін застаецца ў маёнтку. Чый голас яна ўспомніла, пакуль невядома. Дзякуй, што прайшлі гэты шлях разам з ёй. Прагрэс захаваны."],
+		"en": ["End of season one", "Evelyn is staying at the manor. Whose voice she remembered is still unknown. Thank you for walking this way with her. Your progress is saved."]},
 }
 const NOTICE_ACTIONS := {
 	"continue": {"ru": "Дальше", "be": "Далей", "en": "Continue"},

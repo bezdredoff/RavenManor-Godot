@@ -51,6 +51,10 @@ const LEVELS := {
 		"ru": ["Спасти архив", "Снять паутину с сухих полок и собрать свитки, чтобы разложить их для сушки."],
 		"be": ["Уратаваць архіў", "Зняць павуцінне з сухіх паліц і сабраць скруткі, каб раскласці іх для сушкі."],
 		"en": ["Save the archive", "Take cobwebs off the dry shelves and gather the scrolls, so they can be laid out to dry."]},
+	"RM-LVL-009": {
+		"ru": ["Разложить архив", "Снять паутину с ящиков и собрать перья, чтобы разложить бумаги по местам."],
+		"be": ["Раскласці архіў", "Зняць павуцінне са скрынь і сабраць пёры, каб раскласці паперы па месцах."],
+		"en": ["Sort the archive", "Take cobwebs off the drawers and gather the quills, so the papers can be put away."]},
 }
 const OPTIONAL_LEVEL := {
 	"ru": ["Подготовка имущества", "Осмотр и подготовка вещей в поместье."],

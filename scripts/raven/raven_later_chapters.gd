@@ -6,6 +6,7 @@ extends RefCounted
 ## "match3": the level opens once she is in its room.
 ## "work": a repair or a find at a map point, saved as reducer events.
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Source = preload("res://scripts/raven/manor_navigation_source.gd")
 
 const STEPS := [
 	{"id": "tea", "kind": "scene", "scene": "RM-BEAT-02-01", "hotspot": "RM-HS-TEA-TABLE",
@@ -61,17 +62,35 @@ const STEPS := [
 		"target": "hall", "room": "RM-ROOM-HALL"},
 	{"id": "window-frame", "kind": "work", "restoration": "RM-REST-005", "hotspot": "RM-HS-WINDOW-FRAME",
 		"room": "RM-ROOM-ARCHIVE"},
+	{"id": "papers", "kind": "scene", "scene": "RM-BEAT-06-01", "hotspot": "RM-HS-ESTATE-PAPERS",
+		"target": "library_evening", "room": "RM-ROOM-ARCHIVE", "touch": {"kind": "npc_tap", "ref": "RM-CHAR-LUCAS"}},
+	{"id": "level9", "kind": "match3", "level": "RM-LVL-009", "room": "RM-ROOM-ARCHIVE"},
+	{"id": "archive", "kind": "work", "restoration": "RM-REST-006", "hotspot": "RM-HS-ARCHIVE-CABINET",
+		"room": "RM-ROOM-ARCHIVE"},
+	{"id": "house-keys", "kind": "scene", "scene": "RM-BEAT-06-02", "hotspot": "RM-HS-ESTATE-PLAN",
+		"target": "hall", "room": "RM-ROOM-HALL", "touch": {"kind": "object_tap", "ref": "estate_plan"}},
+	{"id": "restoration-plan", "kind": "work", "clue": "RM-CLUE-06-RESTORATION-PLAN", "hotspot": "RM-HS-RESTORATION-PLAN",
+		"room": "RM-ROOM-HALL"},
+	{"id": "diary", "kind": "scene", "scene": "RM-BEAT-06-03", "hotspot": "RM-HS-DIARY",
+		"target": "bedroom_night", "room": "RM-ROOM-BEDROOM"},
+	# The season is over before this one; the player may leave it unseen.
+	{"id": "after-credits", "kind": "scene", "scene": "RM-BEAT-06-POST", "hotspot": "RM-HS-UNTOUCHED-CUP",
+		"target": "library_evening", "room": "RM-ROOM-ARCHIVE"},
 ]
-const END := {"id": "chapter-five-end", "kind": "done"}
+const END := {"id": "season-end", "kind": "done"}
 ## A step is finished when what it names is in the save.
 const SAVED_IN := {"scene": "storyBeatsSeen", "level": "firstClearLevels",
 	"restoration": "completedRestorations", "clue": "recordedClues"}
 ## The card of a finished chapter, by the step that follows its last one.
 const CHAPTER_CARDS := {"tea": "chapter-complete", "library": "chapter-two-complete",
 	"garden": "chapter-three-complete", "storm": "chapter-four-complete",
-	"chapter-five-end": "chapter-five-complete"}
-## The scenes that begin and end the night of the storm.
-const STORM := ["RM-BEAT-04-04", "RM-BEAT-05-03"]
+	"papers": "chapter-five-complete", "after-credits": "season-one-complete"}
+## Dark hours on the map, by what begins and ends them.
+const NIGHTS := [
+	{"requires": "RM-BEAT-04-04", "until": "RM-BEAT-05-03", "kind": "storm"},
+	{"requires": "RM-REST-005", "until": "RM-REST-006", "kind": "calm"},
+	{"requires": "RM-CLUE-06-RESTORATION-PLAN", "until": "RM-BEAT-06-POST", "kind": "calm"},
+]
 
 
 ## Empty until chapter one is finished.
@@ -86,8 +105,12 @@ static func next_step(state: Dictionary) -> Dictionary:
 
 
 ## The clock of the house moves with the story, never with the player's own.
-static func is_storm_night(state: Dictionary) -> bool:
-	return state["storyBeatsSeen"].has(STORM[0]) and not state["storyBeatsSeen"].has(STORM[1])
+## Empty by day.
+static func night(state: Dictionary) -> String:
+	for hours: Dictionary in NIGHTS:
+		if Source.present_in(hours, state):
+			return hours.kind
+	return ""
 
 
 static func scene_at(hotspot_id: String) -> Dictionary:
@@ -129,4 +152,9 @@ static func events_for(step_id: String) -> Array[Dictionary]:
 		"window-frame": return [
 			{"type": "restoration_purchase", "restorationId": "RM-REST-005"},
 			{"type": "hotspot_state", "hotspotId": "RM-HS-WINDOW-FRAME", "state": "restored"}]
+		"archive": return [
+			{"type": "restoration_purchase", "restorationId": "RM-REST-006"},
+			{"type": "hotspot_state", "hotspotId": "RM-HS-ARCHIVE-CABINET", "state": "restored"}]
+		"restoration-plan": return [
+			{"type": "clue_recorded", "clueId": "RM-CLUE-06-RESTORATION-PLAN"}]
 	return []

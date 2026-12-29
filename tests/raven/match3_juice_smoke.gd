@@ -55,7 +55,7 @@ func _run() -> void:
 	assert(board._entering and not board.input_locked, "The entrance must not hold the player")
 
 	# A story level must not end with its first move, whichever move that is.
-	for story_index in 8:
+	for story_index in 9:
 		var level: Dictionary = Content.data.levels[story_index]
 		var columns := int(level.columns)
 		var probe := Game.new(level)
