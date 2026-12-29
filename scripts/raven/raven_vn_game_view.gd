@@ -177,6 +177,7 @@ func _build() -> void:
 
 	next_button = Button.new()
 	next_button.name = "VNNext"
+	next_button.set_meta("raven_cue", "vnAdvance")
 	next_button.text = "Далее ›"
 	UI.make_primary(next_button)
 	next_button.custom_minimum_size = Vector2(0, 44)

@@ -83,7 +83,7 @@ foreach ($script in @(
 	'res://scripts/raven/raven_menu_copy.gd',
 	'res://scripts/raven/raven_settings_dialog.gd',
 	'res://scripts/raven/raven_onboarding_dialog.gd',
-	'res://scripts/raven/raven_audio_synthesis.gd',
+	'res://scripts/raven/raven_audio_layer.gd',
 	'res://scripts/raven/raven_audio_runtime.gd',
 	'res://scripts/raven/upds_match3_campaign_adapter.gd',
 	'res://scripts/raven/raven_vn_player.gd',
@@ -154,7 +154,7 @@ Invoke-GodotCheck 'UPDS VN shell layout and input' @('--headless', '--path', $pr
 Invoke-GodotCheck 'VN game frame safe-area and locale overflow' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_shell_safe_area_smoke.gd', '--quit-after', '240') 'Raven VN game frame safe-area and locale overflow smoke passed'
 Invoke-GodotCheck 'Runtime settings persistence and modal' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/runtime_settings_smoke.gd', '--quit-after', '240') 'Raven runtime settings persistence, modal and locale smoke passed'
 Invoke-GodotCheck 'Replayable onboarding' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/onboarding_smoke.gd', '--quit-after', '240') 'Raven first-session and replayable onboarding smoke passed'
-Invoke-GodotCheck 'Procedural audio runtime' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/audio_runtime_smoke.gd', '--quit-after', '240') 'Raven procedural audio runtime, preference gating and focus smoke passed'
+Invoke-GodotCheck 'Soundscape and audio runtime' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/audio_runtime_smoke.gd', '--quit-after', '1200') 'Raven soundscape, audio runtime, preference gating and focus smoke passed'
 
 Invoke-GodotCheck 'VN persisted read-only Skip' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_read_skip_smoke.gd', '--quit-after', '600') 'Raven VN persisted read-only Skip smoke passed'
 Invoke-GodotCheck 'VN tri-locale save/reload parity' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_locale_save_parity_smoke.gd', '--quit-after', '240') 'Raven tri-locale VN save/reload parity smoke passed'

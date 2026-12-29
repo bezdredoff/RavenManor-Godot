@@ -166,6 +166,7 @@ var _pace := PACE_START
 var _camera_ready := false
 var _press := Vector2.INF
 var _dragging := false
+var _steps := 0
 
 
 func _ready() -> void:
@@ -533,6 +534,7 @@ func _refresh_storm() -> void:
 			_lamps.append(Vector3(at.x, at.y, float(item.light)))
 	if not is_instance_valid(_storm):
 		_storm = Storm.new()
+		_storm.flashed.connect(audio_runtime.lightning)
 		_storm.setup(background.position, background.texture.get_size() * background.scale, hours)
 		# Over the people and the shut doors, under everything one can tap.
 		_storm.z_index = 13
@@ -549,6 +551,8 @@ func _rebuild_targets() -> void:
 	_beacon.show_at(Vector2.INF)
 	if not _ready_for_input:
 		return
+	if not is_instance_valid(overlay):
+		audio_runtime.enter_room(_room_id, Later.night(host.state))
 	_rebuild_looks()
 	_rebuild_people()
 	_refresh_doors(false)
@@ -705,6 +709,7 @@ func _request_look(item: Dictionary) -> void:
 
 func _show_look(item: Dictionary) -> void:
 	var locale := str(prefs.locale)
+	audio_runtime.play_effect("dossier")
 	_open_notice([item.title.get(locale, item.title.ru), item.text.get(locale, item.text.ru)], ["close"])
 
 
@@ -835,6 +840,7 @@ func _process(delta: float) -> void:
 	if not _moving:
 		_pace = PACE_START
 	if is_instance_valid(host.navigation.actor):
+		_hear_steps()
 		_follow(delta)
 		_cover_with_landing(delta)
 		for figure in _people.get_children():
@@ -884,7 +890,11 @@ func _show_notice(id: String) -> void:
 	var copy: Array = Guidance.notice(id, str(prefs.locale))
 	if copy.is_empty() or is_instance_valid(notice) or not _ready_for_input:
 		return
-	_open_notice(copy, ["stay", "menu"] if id in Later.CHAPTER_CARDS.values() else ["continue"])
+	var is_chapter: bool = id in Later.CHAPTER_CARDS.values()
+	audio_runtime.notice(id, is_chapter)
+	if id == Later.CHAPTER_CARDS["after-credits"]:
+		audio_runtime.set_scene("ending")
+	_open_notice(copy, ["stay", "menu"] if is_chapter else ["continue"])
 
 
 func _open_notice(copy: Array, actions: Array) -> void:
@@ -903,6 +913,7 @@ func _close_notice(action: String) -> void:
 		return
 	notice.queue_free()
 	notice = null
+	audio_runtime.enter_room(_room_id, Later.night(host.state))
 	if action == "menu":
 		_request_menu()
 	elif action == "continue" and Later.CHAPTER_CARDS.has(Later.next_step(host.state).get("id", "")):
@@ -1041,7 +1052,7 @@ func _refresh_doors(animate: bool) -> void:
 	for door in _doors.get_children():
 		var near: bool = _moving and unlocked.has(door.door_id()) and feet.distance_to(door.center()) < DOOR_REACH
 		if door.set_open(near, animate) and animate:
-			audio_runtime.play_effect("dossier")
+			audio_runtime.play_effect("door")
 
 
 ## Whoever waits for Evelyn in this room. The portrait is a button as well.
@@ -1129,6 +1140,15 @@ func _cover_with_landing(delta: float) -> void:
 	var feet: float = host.navigation.actor.position.y - _door_foreground.position.y
 	_door_foreground.modulate.a = move_toward(_door_foreground.modulate.a,
 		0.0 if feet > LANDING_FRONT else 1.0, delta / LANDING_FADE)
+
+
+## A step sounds when the drawn foot meets the floor, twice in a walk cycle.
+func _hear_steps() -> void:
+	var body: Node = host.navigation.actor.visual()
+	var steps := floori((body.phase() - 0.125) * 2.0) if body.has_method("phase") else 0
+	if steps != _steps and _moving and not _paused:
+		audio_runtime.step()
+	_steps = steps
 
 
 ## The view glides after Evelyn. A hand on the map moves it at once.
