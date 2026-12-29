@@ -13,6 +13,8 @@ finish() {
   local code=$?
   adb logcat -d > "$OUT/logcat.txt" || true
   if [ "$code" -ne 0 ]; then
+    # Who closed the game: the game itself (finish) or Android (relaunch).
+    adb logcat -b events -d | grep -E 'configuration_changed|wm_(relaunch|destroy|finish|create|set_resumed)' | tail -40 || true
     adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mDisplayRotation' || true
     grep -iE 'godot|raven|AndroidRuntime|DEBUG  ' "$OUT/logcat.txt" | grep -v app_time_stats | head -150 || true
   fi
@@ -25,6 +27,17 @@ fail() { shot failed || true; echo "::error::$1"; exit 1; }
 # Tap a place given in percent of the screen.
 tap() { adb shell input tap $((WIDTH * $1 / 100)) $((HEIGHT * $2 / 100)); }
 
+# A phone that has just started is still finding its network and theme. Each
+# such change makes Android restart open apps, so wait until nothing changes.
+phone_state() { adb shell dumpsys window | grep -m1 mGlobalConfiguration | sed 's/ s\.[0-9]*.*//'; }
+before=""
+for attempt in $(seq 1 12); do
+  sleep 10
+  now="$(phone_state)"
+  if [ "$attempt" -ge 4 ] && [ "$now" = "$before" ]; then break; fi
+  before="$now"
+done
+echo "Phone settled after $((attempt * 10)) s"
 # The phone's own screen first: if this picture is blank too, the emulator is
 # at fault and not the game.
 adb shell input keyevent KEYCODE_HOME
