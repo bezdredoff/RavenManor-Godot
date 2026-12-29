@@ -163,7 +163,6 @@ func _ready() -> void:
 	add_child(_looks)
 	_people = Node2D.new()
 	_people.name = "People"
-	_people.z_index = 13
 	add_child(_people)
 	targets = Node2D.new()
 	targets.z_index = 14 # Above the z 12 door foreground, which must not cover buttons.
@@ -682,6 +681,8 @@ func _process(delta: float) -> void:
 	if is_instance_valid(host.navigation.actor):
 		_follow(delta)
 		_cover_with_landing(delta)
+		for figure in _people.get_children():
+			figure.stand_with(host.navigation.actor.position, delta, bool(prefs.accessibility.reducedMotion))
 		_layout_targets()
 		_layout_looks()
 		_refresh_doors(true)

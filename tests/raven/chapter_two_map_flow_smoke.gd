@@ -47,7 +47,8 @@ func _play_chapter(locale: String) -> void:
 	_expect("rowan", locale)
 	_assert_only_scene("RM-HS-ROWAN")
 	await _assert_targets_reachable()
-	# The portrait on the map is a button as well.
+	_assert_figures_stand_like_evelyn()
+	# The figure on the map is a button as well.
 	map._people.get_child(0).get_node("Touch").pressed.emit()
 	assert(map._moving, map.status.text)
 	_settle()
@@ -219,3 +220,22 @@ func _people() -> Array:
 func _prop(id: String) -> Node:
 	var prop: Node = map.get_node_or_null("StoryProps/" + id)
 	return null if prop == null or prop.is_queued_for_deletion() else prop
+
+
+## Everyone on the map stands at full height in Evelyn's frame, her feet and
+## theirs on the floor, and whoever stands lower covers the other.
+func _assert_figures_stand_like_evelyn() -> void:
+	for entry: Dictionary in Source.people():
+		var texture: Texture2D = load(str(entry.figure))
+		assert(texture != null and texture.get_size() == Vector2(256, 512), str(entry.id))
+		var used := texture.get_image().get_used_rect()
+		assert(absi(used.end.y - 480) <= 3 and used.size.y >= 440 and used.size.y <= 480, "%s %s" % [entry.id, used])
+	var person: Node2D = map._people.get_child(0)
+	var actor: Node2D = map.host.navigation.actor
+	person.stand_with(person.position + Vector2(0, 10), 0.1, false)
+	assert(person.z_index < actor.z_index, "A person farther away must not cover Evelyn")
+	person.stand_with(person.position - Vector2(0, 10), 0.1, false)
+	assert(person.z_index > actor.z_index, "A nearer person must cover Evelyn")
+	var figure: Sprite2D = person.get_node("Figure")
+	person.stand_with(actor.position, 1.0, true)
+	assert(is_equal_approx(figure.scale.x, figure.scale.y), "Reduced motion must stop breathing")
