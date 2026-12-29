@@ -1,10 +1,19 @@
 name: Windows and Android test builds
 
 # Builds the game for Windows and Android and starts it on both systems.
-# Nothing here is published and no store key is used: every file is signed with
-# a throwaway key, so a store will not accept it.
+# No store key is used: every file is signed with a throwaway key, so a store
+# will not accept it. After a change in main, builds that started on both systems
+# replace the files of the "latest-build" release, which the README links to.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "dashboard/**"
+      - "art-handbook/**"
+      - "data/raven/production/progress/**"
   pull_request:
     paths:
       - ".github/workflows/release-builds.yml"
@@ -209,3 +218,45 @@ jobs:
           name: shots-android
           path: shots
           retention-days: 14
+
+  publish:
+    name: publish latest build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [export, windows, android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: latest-build
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: raven-windows
+          path: files
+      - uses: actions/download-artifact@v4
+        with:
+          name: raven-android
+          path: files
+      - name: Replace the files behind the permanent links
+        shell: bash
+        run: |
+          set -euo pipefail
+          title="$(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M') · ${GITHUB_SHA::7}"
+          {
+            echo "Последняя тестовая сборка из \`main\`, коммит $GITHUB_SHA."
+            echo
+            echo "- [Играть в браузере](https://bezdredoff.github.io/RavenManor-Godot/)"
+            echo "- Windows: \`RavenManor.exe\`, установка не нужна."
+            echo "- Android: \`RavenManor.apk\`. Старую версию сначала удалите: у каждой тестовой сборки своя подпись."
+          } > notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+            gh release upload "$TAG" files/RavenManor.exe files/RavenManor.apk --clobber
+            gh release edit "$TAG" --title "$title" --notes-file notes.md --latest
+          else
+            gh release create "$TAG" files/RavenManor.exe files/RavenManor.apk \
+              --target "$GITHUB_SHA" --title "$title" --notes-file notes.md --latest
+          fi
