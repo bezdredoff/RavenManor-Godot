@@ -13,8 +13,8 @@ finish() {
   local code=$?
   adb logcat -d > "$OUT/logcat.txt" || true
   if [ "$code" -ne 0 ]; then
-    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
-    grep -iE 'godot|raven|AndroidRuntime|DEBUG  |lowmemory|EGL|ANR' "$OUT/logcat.txt" | tail -120 || true
+    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mDisplayRotation' || true
+    grep -iE 'godot|raven|AndroidRuntime|DEBUG  |emuglConfig|OpenGLRenderer' "$OUT/logcat.txt" | grep -v app_time_stats | head -150 || true
   fi
 }
 trap finish EXIT
@@ -25,6 +25,12 @@ fail() { shot failed || true; echo "::error::$1"; exit 1; }
 # Tap a place given in percent of the screen.
 tap() { adb shell input tap $((WIDTH * $1 / 100)) $((HEIGHT * $2 / 100)); }
 
+# The phone's own screen first: if this picture is blank too, the emulator is
+# at fault and not the game.
+adb shell input keyevent KEYCODE_HOME
+sleep 5
+shot 0-phone
+python3 "$HERE/compare_shots.py" "$OUT/0-phone.png" || true
 adb install -r "$APK"
 read -r WIDTH HEIGHT < <(adb shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr x ' ')
 adb logcat -c
@@ -39,7 +45,9 @@ for attempt in $(seq 1 12); do
   sleep 10
   running || fail "The game did not stay open after the start"
   shot 1-menu
-  if python3 "$HERE/compare_shots.py" "$OUT/1-menu.png" > /dev/null; then break; fi
+  if python3 "$HERE/compare_shots.py" "$OUT/1-menu.png"; then break; fi
+  # Halfway, stand the phone upright: this tells a turned phone from a blank game.
+  if [ "$attempt" -eq 6 ]; then echo "Phone upright now"; adb shell settings put system user_rotation 0; fi
 done
 echo "Waited for the menu: $((attempt * 10)) s"
 size="$(python3 -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$OUT/1-menu.png")"

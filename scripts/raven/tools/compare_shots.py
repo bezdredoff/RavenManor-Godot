@@ -15,7 +15,7 @@ MIN_CHANGED_PERCENT = 2.0
 def main() -> int:
     picture = Image.open(sys.argv[1]).convert("RGB")
     colours = len(picture.resize((400, 400), Image.NEAREST).getcolors(400 * 400))
-    print(f"{sys.argv[1]}: {picture.width}x{picture.height}, {colours} colours")
+    print(f"{sys.argv[1]}: {picture.width}x{picture.height}, {colours} colours, middle {picture.getpixel((picture.width // 2, picture.height // 2))}")
     if colours < MIN_COLOURS:
         print("::error::The screen is blank or almost blank")
         return 1
