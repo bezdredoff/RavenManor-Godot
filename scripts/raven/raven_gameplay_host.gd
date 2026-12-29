@@ -181,6 +181,18 @@ func request_story_hotspot(hotspot_id: String) -> Dictionary:
 	return outcome
 
 
+## Walk to a stop in the current room to look at something. Nothing is saved.
+func request_stop(stop_id: String) -> Dictionary:
+	if not _can_accept_input():
+		return _error("host-not-ready")
+	if not _pending_story.is_empty() or not _pending_transition.is_empty() or not _pending_safe_entry.is_empty() or not _pending_runtime.is_empty() or not _presentation_step.is_empty():
+		return _error("action-already-pending")
+	var graph = navigation.controller.room_graph(navigation.controller.room_id())
+	if graph == null or graph.interaction_anchor(stop_id).is_empty():
+		return _error("stop-not-in-current-room")
+	return navigation.request_hotspot(stop_id)
+
+
 ## Stable map anchor hotspot for a story hotspot in the current source.
 func story_map_hotspot(hotspot_id: String) -> String:
 	return str(_story_bindings.get(hotspot_id, hotspot_id))
@@ -446,6 +458,12 @@ func close_presentation() -> Dictionary:
 	if not _runtime_scene.is_empty() and str(state.get("vnCursor", {}).get("beatId", "")) == str(_runtime_scene.get("beatId", "")):
 		_runtime_scene_from_cursor = true
 	return {"ok": true, "status": "presentation-closed", "activity": current_activity()}
+
+
+## Evelyn is between a doorway and the first safe place behind it. Stopping
+## there would leave her without a point that can be saved.
+func leaving_doorway() -> bool:
+	return not _pending_safe_entry.is_empty()
 
 
 func cancel() -> Dictionary:

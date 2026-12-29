@@ -8,6 +8,7 @@ const Snapshot = preload("res://scripts/raven/raven_snapshot.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
 const Content = preload("res://data/raven/rm_vs_01_content.json")
+const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const Match3Copy = preload("res://scripts/raven/raven_match3_copy.gd")
 const LOCALES := ["ru", "be", "en"]
@@ -30,6 +31,7 @@ func _run() -> void:
 	var prefs: Variant = root.get_node("RavenAudio").preferences
 	var original_locale: String = prefs.locale
 	_check_lab_query()
+	_check_step_copy()
 	for locale: String in LOCALES:
 		assert(prefs.set_locale(locale) == OK)
 		await _check_menu(locale)
@@ -44,6 +46,15 @@ func _run() -> void:
 func _check_lab_query() -> void:
 	assert(UI.query_has_lab("?lab") and UI.query_has_lab("?a=1&lab=1"))
 	assert(not UI.query_has_lab("") and not UI.query_has_lab("?label=1") and not UI.query_has_lab("?a=lab"))
+
+
+func _check_step_copy() -> void:
+	for item: Dictionary in Director.STEPS:
+		for text: String in [str(item.title), str(item.get("body", ""))]:
+			assert(_technical.search(text) == null and "Match-3" not in text, "Service text in step %s: %s" % [item.id, text])
+		if item.id in Director.MAP_ACTION_STEPS or item.kind == "done":
+			for locale: String in LOCALES:
+				assert(not Guidance.objective(item, locale).is_empty(), "No objective for " + str(item.id))
 
 
 func _check_menu(locale: String) -> void:

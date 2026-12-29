@@ -4,7 +4,8 @@
     "RM-ROOM-HALL",
     "RM-ROOM-CORRIDOR",
     "RM-ROOM-BEDROOM",
-    "RM-ROOM-BATHROOM"
+    "RM-ROOM-BATHROOM",
+    "RM-ROOM-KITCHEN"
   ],
   "levels": {
     "RM-LVL-001": {
@@ -116,7 +117,9 @@
   },
   "doors": [
     "RM-DOOR-HALL-CORRIDOR",
-    "RM-DOOR-CORRIDOR-BEDROOM"
+    "RM-DOOR-CORRIDOR-BEDROOM",
+    "RM-DOOR-CORRIDOR-BATHROOM",
+    "RM-DOOR-HALL-KITCHEN-EAST"
   ],
   "hotspots": [
     "RM-HS-001",

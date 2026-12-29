@@ -25,6 +25,7 @@ const SettingsDialog = preload("res://scripts/raven/raven_settings_dialog.gd")
 const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
 const OptionalCampaign = preload("res://scripts/raven/raven_optional_campaign_controller.gd")
 const MapEntry = preload("res://scripts/raven/raven_player_map_entry.gd")
+const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
 const Match3Copy = preload("res://scripts/raven/raven_match3_copy.gd")
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const ICON_BACK = preload("res://assets/raven/ui/icons/back.svg")
@@ -104,7 +105,7 @@ func _ready() -> void:
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new(); bg.color = Color("0d1118"); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
+	var bg := ColorRect.new(); bg.color = Color("0d1118", 0.8 if embedded_in_manor else 1.0); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	campaign_backdrop = TextureRect.new()
 	campaign_backdrop.name = "RavenCampaignBackdrop"
 	campaign_backdrop.texture = load("res://assets/raven/vn_backgrounds/hall/evening_dusty.webp")
@@ -263,13 +264,19 @@ func _render() -> void:
 	if step.get("kind") == "vn":
 		var source: Dictionary = content.get("prologueScenes", {}).get(str(step.scene), content.vnScenes.get(str(step.scene), {}))
 		display_title = Copy.scene_title(str(source.get("beatId", "")), preferences.locale)
+	# Step titles and bodies are notes for checks. A player who cannot enter the
+	# map reads the same objective the map itself would show.
+	var waits_for_map: bool = normal_game_flow and not embedded_in_manor and (str(step.get("id", "")) in Director.MAP_ACTION_STEPS or step.get("kind") == "done")
+	if waits_for_map:
+		display_title = Guidance.objective(step, str(preferences.locale))
 	body.add_child(_label(display_title, 20, Color("f0dfbd")))
 	match str(step.kind):
 		"map","restore","clue":
-			body.add_child(_paragraph(str(step.body)))
+			if not waits_for_map:
+				body.add_child(_paragraph(str(step.body)))
 			# The embedded UI must not grant map actions without real physical
 			# arrival. Its parent closes this view at the map action steps.
-			if normal_game_flow and str(step.get("id", "")) in Director.MAP_ACTION_STEPS and not embedded_in_manor:
+			if waits_for_map:
 				body.add_child(_paragraph({
 					"ru": "Карта поместья сейчас не открывается. Прогресс сохранён, попробуйте продолжить игру позже.",
 					"be": "Мапа маёнтка зараз не адкрываецца. Прагрэс захаваны, паспрабуйце працягнуць гульню пазней.",
@@ -281,6 +288,9 @@ func _render() -> void:
 		"vn", "vn_production": _render_vn()
 		"match3": _render_match3()
 		"done":
+			if waits_for_map:
+				_add_button(body, {"ru": "Вернуться в меню", "be": "Вярнуцца ў меню", "en": "Return to menu"}.get(preferences.locale, "Menu"), func(): get_tree().change_scene_to_file("res://scenes/raven/main_menu.tscn"))
+				return
 			body.add_child(_paragraph(str(step.body)))
 			body.add_child(_paragraph("Уровни: %s\nРеставрации: %s\nУлики: %s" % [state.firstClearLevels, state.completedRestorations, state.recordedClues]))
 			if not normal_game_flow:
