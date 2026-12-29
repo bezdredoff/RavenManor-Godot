@@ -13,6 +13,7 @@ on:
       - "scripts/raven/raven_back_button.gd"
       - "scripts/raven/tools/android_launch_check.sh"
       - "scripts/raven/tools/windows_launch_check.ps1"
+      - "scripts/raven/tools/compare_shots.py"
 
 permissions:
   contents: read
@@ -150,6 +151,10 @@ jobs:
       - name: Start the game and take a picture
         shell: pwsh
         run: ./scripts/raven/tools/windows_launch_check.ps1 -Game game/RavenManor.exe -Out shots
+      - name: Check that the picture shows the game
+        run: |
+          python -m pip install --quiet pillow
+          python scripts/raven/tools/compare_shots.py shots/windows.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -182,7 +187,9 @@ jobs:
           "$ANDROID_HOME/platform-tools/adb" wait-for-device
           timeout 300 bash -c "until [ \"\$('$ANDROID_HOME/platform-tools/adb' shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
       - name: Start the game, press Back and take pictures
-        run: bash scripts/raven/tools/android_launch_check.sh game/RavenManor-emulator.apk shots
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          bash scripts/raven/tools/android_launch_check.sh game/RavenManor-emulator.apk shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

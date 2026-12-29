@@ -25,16 +25,26 @@ adb shell am start -W -n "$PACKAGE/com.godot.game.GodotAppLauncher" || adb shell
 sleep 25
 running || fail "The game did not stay open after the start"
 shot 1-menu
-size="$(python3 -c 'import struct,sys; d=open(sys.argv[1],"rb").read(24); print(*struct.unpack(">II", d[16:24]))' "$OUT/1-menu.png")"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+size="$(python3 -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$OUT/1-menu.png")"
 [ "${size% *}" -lt "${size#* }" ] || fail "The game is not upright: $size"
-# "New game" is the first of the buttons below the portraits.
-tap 50 "${NEW_GAME_Y:-60}"
-sleep 10
-shot 2-after-new-game
+python3 "$HERE/compare_shots.py" "$OUT/1-menu.png"
+# "New game" is the first button; the guide opens over the menu.
+tap 50 62
+sleep 6
+shot 2-guide
+python3 "$HERE/compare_shots.py" "$OUT/2-guide.png" "$OUT/1-menu.png"
+# Back closes the guide, and the first scene starts. The next Back is the pause.
+adb shell input keyevent KEYCODE_BACK
+sleep 12
+running || fail "Back closed the game on the guide"
+shot 3-first-scene
+python3 "$HERE/compare_shots.py" "$OUT/3-first-scene.png" "$OUT/2-guide.png"
 adb shell input keyevent KEYCODE_BACK
 sleep 4
 running || fail "Back closed the game in the middle of play"
-shot 3-after-back
+shot 4-pause
+python3 "$HERE/compare_shots.py" "$OUT/4-pause.png" "$OUT/3-first-scene.png"
 if adb logcat -d | grep -E 'SCRIPT ERROR|Parse Error|FATAL EXCEPTION|Fatal signal' | grep -v 'GoogleApi'; then
   fail "Errors in the device log"
 fi
