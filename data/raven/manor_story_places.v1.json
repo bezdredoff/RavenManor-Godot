@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "raven-story-places",
   "provenance": {
-    "taskId": "MAP-PLACE-01, MAP-LIVE-01",
+    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02",
     "ownerRequest": "2026-12-28: \"добавить место для вещей\"; \"нужно реализовать всю работу с картой поместья, перемещением по нему и открыванием дверей и взаимодействием с предметами\"",
     "positionReview": "PENDING_OWNER_REVIEW",
     "note": "Adds places, rooms, doors and things to look at on top of the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
@@ -289,6 +289,56 @@
       ],
       "kind": "interaction",
       "hotspotId": "MAP-STOP-SINK"
+    },
+    {
+      "id": "RM-NAV-HALL-TEA",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        984,
+        784
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-TEA-TABLE"
+    },
+    {
+      "id": "RM-NAV-ROWAN",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        984,
+        872
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-ROWAN"
+    },
+    {
+      "id": "RM-NAV-LEDGER",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1256,
+        720
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LEDGER"
+    },
+    {
+      "id": "RM-NAV-KITCHEN-PANEL",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1264,
+        636
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-KITCHEN-SAFETY"
+    },
+    {
+      "id": "RM-NAV-KITCHEN-MEAL",
+      "roomId": "RM-ROOM-KITCHEN",
+      "position": [
+        1256,
+        752
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-KITCHEN-MEAL"
     }
   ],
   "edges": [
@@ -525,6 +575,54 @@
         54
       ],
       "texture": "res://assets/raven/map/props/bath_leak.svg"
+    },
+    {
+      "id": "PROP-KITCHEN-BOXES",
+      "roomId": "RM-ROOM-KITCHEN",
+      "until": "RM-LVL-004",
+      "worldRect": [
+        1290,
+        682,
+        66,
+        54
+      ],
+      "texture": "res://assets/raven/map/props/kitchen_boxes.svg"
+    },
+    {
+      "id": "PROP-HOUSEHOLD-LEDGER",
+      "roomId": "RM-ROOM-KITCHEN",
+      "requires": "RM-LVL-004",
+      "worldRect": [
+        1302,
+        716,
+        34,
+        24
+      ],
+      "texture": "res://assets/raven/map/props/household_ledger.svg"
+    },
+    {
+      "id": "PROP-FUSE-BOX",
+      "roomId": "RM-ROOM-KITCHEN",
+      "until": "RM-REST-003",
+      "worldRect": [
+        1246,
+        588,
+        18,
+        22
+      ],
+      "texture": "res://assets/raven/map/props/fuse_box_off.svg"
+    },
+    {
+      "id": "PROP-FUSE-BOX-ON",
+      "roomId": "RM-ROOM-KITCHEN",
+      "requires": "RM-REST-003",
+      "worldRect": [
+        1246,
+        588,
+        18,
+        22
+      ],
+      "texture": "res://assets/raven/map/props/fuse_box_on.svg"
     }
   ],
   "paths": [
@@ -626,6 +724,36 @@
           424
         ]
       ]
+    },
+    {
+      "from": "RM-NAV-HS-001",
+      "to": "RM-NAV-HALL-TEA",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-HALL-SPAWN",
+      "to": "RM-NAV-ROWAN",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LOOK-KITCHEN-TABLE",
+      "to": "RM-NAV-LEDGER",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LOOK-KITCHEN-NORTH",
+      "to": "RM-NAV-KITCHEN-PANEL",
+      "through": [
+        [
+          1240,
+          636
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-LOOK-KITCHEN-TABLE",
+      "to": "RM-NAV-KITCHEN-MEAL",
+      "through": []
     }
   ],
   "portalPairs": [
@@ -1403,7 +1531,7 @@
         44
       ],
       "requires": "",
-      "until": "",
+      "until": "RM-REST-003",
       "title": {
         "ru": "Медная посуда",
         "be": "Медны посуд",
@@ -1413,6 +1541,29 @@
         "ru": "Кастрюли начищены до блеска, но готовить пока нельзя: газ отключён, а проводку ещё не проверили.",
         "be": "Рондалі начышчаныя да бляску, але гатаваць пакуль нельга: газ адключаны, а праводку яшчэ не праверылі.",
         "en": "The pans shine, but nobody can cook yet: the gas is off and the wiring has not been checked."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-PANS-LIT",
+      "roomId": "RM-ROOM-KITCHEN",
+      "stopHotspotId": "MAP-STOP-KITCHEN-NORTH",
+      "worldRect": [
+        1320,
+        606,
+        126,
+        44
+      ],
+      "requires": "RM-REST-003",
+      "until": "",
+      "title": {
+        "ru": "Медная посуда",
+        "be": "Медны посуд",
+        "en": "Copper pans"
+      },
+      "text": {
+        "ru": "При свете видно каждую вмятину. Готовить пока нельзя: плиту ещё не проверили.",
+        "be": "Пры святле відаць кожная ўвагнутасць. Гатаваць пакуль нельга: пліту яшчэ не праверылі.",
+        "en": "In the light every dent shows. No cooking yet: the stove has not been checked."
       }
     },
     {
@@ -1437,6 +1588,88 @@
         "be": "Накрыўкі падпісаныя крэйдай, але надпісы амаль сцерліся.",
         "en": "The lids are labelled in chalk, but the writing has almost worn off."
       }
+    }
+  ],
+  "people": [
+    {
+      "id": "PERSON-ADA-TEA",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-01-05",
+      "until": "RM-BEAT-02-01",
+      "hotspots": [
+        "RM-HS-TEA-TABLE"
+      ],
+      "position": [
+        1026,
+        764
+      ],
+      "portrait": "res://assets/raven/characters/ada/base_warm.webp",
+      "face": [
+        544,
+        205,
+        150
+      ]
+    },
+    {
+      "id": "PERSON-ROWAN-ENTRY",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-02-01",
+      "until": "RM-BEAT-02-02",
+      "hotspots": [
+        "RM-HS-ROWAN"
+      ],
+      "position": [
+        1016,
+        876
+      ],
+      "portrait": "res://assets/raven/characters/rowan/point_route.webp",
+      "face": [
+        526,
+        190,
+        150
+      ]
+    },
+    {
+      "id": "PERSON-ADA-LEDGER",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-KITCHEN",
+      "requires": "RM-LVL-004",
+      "until": "RM-BEAT-02-03",
+      "hotspots": [
+        "RM-HS-LEDGER"
+      ],
+      "position": [
+        1302,
+        664
+      ],
+      "portrait": "res://assets/raven/characters/ada/base_dry_amused.webp",
+      "face": [
+        544,
+        205,
+        150
+      ]
+    },
+    {
+      "id": "PERSON-ADA-MEAL",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-KITCHEN",
+      "requires": "RM-REST-003",
+      "until": "RM-BEAT-02-04",
+      "hotspots": [
+        "RM-HS-KITCHEN-MEAL"
+      ],
+      "position": [
+        1302,
+        664
+      ],
+      "portrait": "res://assets/raven/characters/ada/base_dry_amused.webp",
+      "face": [
+        544,
+        205,
+        150
+      ]
     }
   ]
 }

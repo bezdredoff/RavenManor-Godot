@@ -11,18 +11,15 @@ const Cues = preload("res://data/raven/production/line_performance_cues.json")
 const Foundation = preload("res://data/raven/foundation_catalog.json")
 const Backgrounds = preload("res://data/raven/production/vn_background_catalog.json")
 const Portraits = preload("res://data/raven/production/vn_character_catalog.json")
-const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 
 const APPROVED_SCENE_STATUS := "runtime_approved"
 const APPROVED_ART_STATUS := "accepted"
 const ARRIVAL_FOOT_TOLERANCE := 0.25
 
-# This is the ONLY production map-to-narrative binding in the first Chapter II
-# activation. The navigation graph continues to own the real RM-HS-* arrival.
-const HALL_TEA_BEAT := "RM-BEAT-02-01"
-const HALL_TEA_MAP_HOTSPOT := "RM-HS-TEA-TABLE"
-const HALL_TEA_NARRATIVE_TARGET := "hall_chair_table"
-const HALL_TEA_ROOM := "RM-ROOM-HALL"
+## A route gate may name the finished work of a specialist. The work itself is a
+## restoration that only the reducer completes.
+const SPECIALIST_RESULTS := {"kitchen_power_safe": "RM-REST-003"}
 
 ## Legacy vertical_slice invokes next_scene() after the RM-VS-01 director.
 ## Physically triggered scenes MUST NOT auto-start without verified arrival.
@@ -36,21 +33,20 @@ static func next_scene(state: Dictionary, locale: String = "ru") -> Dictionary:
 ## Content lookup is read-only: a scene returned here is NOT an arrival receipt.
 ## Only the verified host path below can start a new interaction.
 static func canonical_interaction_target(map_hotspot_id: String) -> String:
-	if map_hotspot_id == HALL_TEA_MAP_HOTSPOT:
-		return HALL_TEA_NARRATIVE_TARGET
-	return ""
+	return str(Later.scene_at(map_hotspot_id).get("target", ""))
 
 
 static func approved_for_map_hotspot(state: Dictionary, map_hotspot_id: String,
 		locale: String = "ru") -> Dictionary:
-	var target := canonical_interaction_target(map_hotspot_id)
-	if target.is_empty():
+	var step := Later.scene_at(map_hotspot_id)
+	# Every earlier step must be finished, so scenes cannot start out of order.
+	if step.is_empty() or Later.next_step(state) != step:
 		return {}
 	var config: Dictionary = find_approved(state, Copy.normalize_locale(locale),
 		Dialogue.data, Routes.data, Staging.data, Cues.data, Foundation.data,
-		Backgrounds.data, Portraits.data, target)
-	# Do not accidentally route a future different table scene through this bridge.
-	return config if str(config.get("beatId", "")) == HALL_TEA_BEAT else {}
+		Backgrounds.data, Portraits.data, step.target, false, step.get("touch", {}))
+	# Several scenes share a room; the point on the map names exactly one.
+	return config if str(config.get("beatId", "")) == step.scene else {}
 
 
 ## Continue is NOT a new interaction: only a persisted, normalized VN cursor
@@ -64,18 +60,17 @@ static func resume_scene_from_saved_cursor(state: Dictionary,
 		if not state.get(field) is Array:
 			return {}
 	# A copied/old cursor with RM-BEAT-01-05 alone is not proof that Chapter I
-	# finished; the single existing slice director checks all milestones.
-	if Director.next_step(state).get("kind", "") != "done":
-		return {}
-	if str(state.get("lastRoomId", "")) != HALL_TEA_ROOM:
+	# finished; the story order checks all milestones.
+	var step := Later.next_step(state)
+	if step.get("kind", "") != "scene" or str(state.get("lastRoomId", "")) != step.room:
 		return {}
 	var cursor: Variant = state.get("vnCursor", {})
-	if not cursor is Dictionary or str(cursor.get("beatId", "")) != HALL_TEA_BEAT:
+	if not cursor is Dictionary or str(cursor.get("beatId", "")) != step.scene:
 		return {}
 	var index: Variant = cursor.get("lineIndex", -1)
 	if _strict_integral_ordinal(index) < 0:
 		return {}
-	var config := approved_for_map_hotspot(state, HALL_TEA_MAP_HOTSPOT, locale)
+	var config := approved_for_map_hotspot(state, step.hotspot, locale)
 	if config.is_empty() or int(index) >= config.get("lines", []).size():
 		return {}
 	return config
@@ -104,7 +99,7 @@ static func next_scene_at_confirmed_hotspot(host: Node, hotspot_id: String,
 	if not navigation.controller.ready_transition().is_empty():
 		return {}
 	var room_id: String = str(navigation.controller.room_id())
-	if room_id != HALL_TEA_ROOM or canonical_interaction_target(hotspot_id).is_empty():
+	if room_id != str(Later.scene_at(hotspot_id).get("room", "")):
 		return {}
 	var anchor_id: String = str(navigation.controller.confirmed_anchor())
 	var graph: Variant = navigation.controller.room_graph(room_id)
@@ -120,7 +115,7 @@ static func next_scene_at_confirmed_hotspot(host: Node, hotspot_id: String,
 static func find_approved(state: Dictionary, locale: String, dialogue: Dictionary,
 		routes: Dictionary, staging: Dictionary, cues: Dictionary, foundation: Dictionary,
 		backgrounds: Dictionary, portraits: Dictionary,
-		arrived_target: String = "", auto_only: bool = false) -> Dictionary:
+		arrived_target: String = "", auto_only: bool = false, touched: Dictionary = {}) -> Dictionary:
 	if locale not in ["ru", "be", "en"]:
 		return {}
 	if not state.get("storyBeatsSeen", []) is Array or not state.get("firstClearLevels", []) is Array:
@@ -162,7 +157,7 @@ static func find_approved(state: Dictionary, locale: String, dialogue: Dictionar
 			continue
 		if not foundation.get("storyBeats", []).has(beat_id) or state["storyBeatsSeen"].has(beat_id):
 			continue
-		if not _gate_satisfied(gate, state, foundation, known_scenes):
+		if not _gate_satisfied(gate, state, foundation, known_scenes, touched):
 			continue
 		if ordinal >= best_ordinal:
 			continue
@@ -185,7 +180,7 @@ static func find_approved(state: Dictionary, locale: String, dialogue: Dictionar
 
 
 static func _gate_satisfied(gate: Dictionary, state: Dictionary,
-		foundation: Dictionary, scenes: Dictionary) -> bool:
+		foundation: Dictionary, scenes: Dictionary, touched: Dictionary = {}) -> bool:
 	var kind: String = str(gate.get("kind", ""))
 	var ref: String = str(gate.get("ref", ""))
 	match kind:
@@ -200,6 +195,11 @@ static func _gate_satisfied(gate: Dictionary, state: Dictionary,
 			return foundation.get("restorations", {}).has(ref) and state.get("completedRestorations", []).has(ref)
 		"clue_recorded":
 			return foundation.get("clues", {}).has(ref) and state.get("recordedClues", []).has(ref)
+		"npc_tap", "object_tap":
+			# Only the bound map point supplies this, never a tap on its own.
+			return touched.get("kind", "") == kind and touched.get("ref", "") == ref
+		"specialist_result":
+			return state.get("completedRestorations", []).has(SPECIALIST_RESULTS.get(ref, ref + "?"))
 	return false  # No choice, script, time or arbitrary branch in D2C.
 
 

@@ -83,12 +83,15 @@ static func _verify_readiness_manifest() -> void:
 				assert(shot.is_empty(), id + ": multiple shots")
 				shot = entry
 		assert(not scene.is_empty() and not route.is_empty() and not shot.is_empty())
-		assert(record.catalogStatus == scene.status and record.catalogStatus != "runtime_approved")
+		# Chapter II is connected to the map; chapter III is still review-only.
+		var live := id.begins_with("RM-BEAT-02-")
+		assert(record.catalogStatus == scene.status and (scene.status == "runtime_approved") == live)
 		assert(record.ordinal == route.ordinal)
 		assert(record.interactionTarget == route.interactionTarget)
 		assert(record.gate.kind == route.gate.kind and record.gate.ref == route.gate.ref)
-		assert(record.gate.approvedRuntime == false and route.gate.approvedRuntime == false)
-		assert(record.gate.proposedRuntime == true and route.gate.proposedRuntime == true)
+		assert(record.gate.approvedRuntime == live and route.gate.approvedRuntime == live)
+		assert(record.gate.proposedRuntime != live and route.gate.proposedRuntime != live)
+		assert(record.blockers.is_empty() == live)
 		assert(record.saveBeatRegistered == Foundation.data.storyBeats.has(id))
 		assert(record.background.backgroundId == shot.backgroundId)
 		assert(record.background.lighting == shot.lighting)
@@ -209,7 +212,7 @@ static func _verify_hall_tea_fixture() -> void:
 	var clean: Dictionary = Snapshot.fresh()
 	var after_slice: Dictionary = Snapshot.fresh()
 	after_slice.storyBeatsSeen.append(PREVIOUS)
-	# Real canonical production stays unavailable even after RM-VS-01.
+	# Hall Tea waits for an arrival at the table and never starts by itself.
 	for locale in LOCALES:
 		assert(Runtime.next_scene(after_slice, locale).is_empty())
 		assert(Runtime.next_scene(clean, locale).is_empty())
@@ -340,7 +343,7 @@ static func _verify_hall_tea_fixture() -> void:
 	assert(Runtime.next_scene(after_slice).is_empty())
 	for scene: Dictionary in Dialogue.data.scenes:
 		if scene.sceneId == BEAT:
-			assert(scene.status == "pilot_runtime")
+			assert(scene.status == "runtime_approved")
 
 
 static func _find(data: Dictionary, state: Dictionary, locale: String = "ru",

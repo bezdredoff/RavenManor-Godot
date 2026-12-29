@@ -33,6 +33,7 @@
   "levelSets": [
     {"id": "RM-LVL-001", "tileSet": ["candle", "key", "book", "cup", "brooch"], "fiction": "вещи из разорённой спальни; сбор по типам = сортировка"},
     {"id": "RM-LVL-002", "tileSet": ["candle", "key", "rose", "quill", "raven"], "fiction": "следы и инструменты в ванной; сбор = осмотр"},
-    {"id": "RM-LVL-003", "tileSet": ["candle", "key", "cup", "quill", "brooch"], "fiction": "детали и материалы для мастера; сбор = подготовка"}
+    {"id": "RM-LVL-003", "tileSet": ["candle", "key", "cup", "quill", "brooch"], "fiction": "детали и материалы для мастера; сбор = подготовка"},
+    {"id": "RM-LVL-004", "tileSet": ["candle", "key", "cup", "quill", "book"], "fiction": "посуда и бумаги с кухонного стола; сбор = уборка"}
   ]
 }

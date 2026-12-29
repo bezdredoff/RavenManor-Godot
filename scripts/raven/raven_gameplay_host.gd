@@ -12,6 +12,7 @@ const MapHarness = preload("res://scripts/raven/manor_gameplay_integration_harne
 const Bridge = preload("res://scripts/raven/raven_hotspot_gameplay_bridge.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Ids = preload("res://scripts/raven/raven_ids.gd")
 const Dispatch = preload("res://scripts/raven/raven_vn_runtime_dispatch.gd")
@@ -154,6 +155,8 @@ func current_activity() -> Dictionary:
 	var activity: Dictionary = Director.next_step(state)
 	if not _runtime_scene.is_empty() and not state.storyBeatsSeen.has(_runtime_scene.beatId):
 		return {"id": "production-" + str(_runtime_scene.beatId), "kind": "vn_production", "config": _runtime_scene.duplicate(true)}
+	if not bool(source.get("draftOnly", true)) and activity.get("kind") == "done" and navigation != null:
+		return Later.activity(state, navigation.controller.room_id())
 	if not bool(source.get("draftOnly", true)) and activity.get("id") == "level1" and navigation != null and navigation.controller.room_id() != "RM-ROOM-BEDROOM":
 		return {"id": "travel-bedroom", "kind": "map"}
 	return activity
@@ -251,7 +254,7 @@ func advance(delta: float = 0.05) -> Dictionary:
 		_pending_story = ""
 		_pending_map_hotspot = ""
 		_pending_transition = ""
-		# A failed dispatch must not strand a Hall Tea request. Recovery always
+		# A failed dispatch must not strand a scene request. Recovery always
 		# starts from the controller's next verified, stable position.
 		_pending_runtime = ""
 		return result
@@ -456,7 +459,7 @@ func mount_presentation(parent: Node, locale: String = "ru") -> Control:
 			confirmed = Dispatch.resume_scene_from_saved_cursor(state, locale)
 		else:
 			confirmed = Dispatch.next_scene_at_confirmed_hotspot(
-				self, Dispatch.HALL_TEA_MAP_HOTSPOT, locale)
+				self, str(Later.next_step(state).get("hotspot", "")), locale)
 		if confirmed.is_empty() or confirmed.get("beatId") != _runtime_scene.get("beatId"):
 			_runtime_scene = {}
 			return null
@@ -465,6 +468,7 @@ func mount_presentation(parent: Node, locale: String = "ru") -> Control:
 	_presentation.embedded_in_manor = true
 	_presentation.normal_game_flow = not bool(source.get("draftOnly", true))
 	_presentation.confirmed_production_scene = _runtime_scene.duplicate(true)
+	_presentation.manor_room = navigation.controller.room_id()
 	_presentation.store = store
 	parent.add_child(_presentation)
 	return _presentation
@@ -480,6 +484,9 @@ func close_presentation() -> Dictionary:
 	# If Match-3 or VN was dismissed early the activity remains pending, and
 	# opening the same existing UI again resumes its saved cursor/board.
 	_presentation_step = ""
+	if state.storyBeatsSeen.has(str(_runtime_scene.get("beatId", ""))):
+		_runtime_scene = {}
+		_runtime_scene_from_cursor = false
 	if not _runtime_scene.is_empty() and str(state.get("vnCursor", {}).get("beatId", "")) == str(_runtime_scene.get("beatId", "")):
 		_runtime_scene_from_cursor = true
 	return {"ok": true, "status": "presentation-closed", "activity": current_activity()}
@@ -580,20 +587,21 @@ func runtime_hotspot_available(hotspot_id: String) -> bool:
 func _runtime_hotspot_gate_error(hotspot_id: String) -> String:
 	if bool(source.get("draftOnly", true)):
 		return "production-host-required"
-	if Dispatch.canonical_interaction_target(hotspot_id).is_empty():
+	var step := Later.scene_at(hotspot_id)
+	if step.is_empty():
 		return "unknown-runtime-hotspot"
-	if Director.next_step(state).get("kind", "") != "done" or not state.get("storyBeatsSeen", []).has("RM-BEAT-01-05"):
-		return "runtime-story-gate-closed"
-	if state.get("storyBeatsSeen", []).has(Dispatch.HALL_TEA_BEAT):
+	if state.get("storyBeatsSeen", []).has(step.scene):
 		return "runtime-already-completed"
+	if Later.next_step(state) != step:
+		return "runtime-story-gate-closed"
 	if not _runtime_scene.is_empty() or not state.get("vnCursor", {}).is_empty():
 		return "runtime-already-started"
-	if navigation == null or navigation.controller.room_id() != Dispatch.HALL_TEA_ROOM:
+	if navigation == null or navigation.controller.room_id() != step.room:
 		return "runtime-wrong-room"
 	var graph = navigation.controller.room_graph(navigation.controller.room_id())
 	if graph == null or graph.interaction_anchor(hotspot_id).is_empty():
 		return "runtime-hotspot-not-in-current-room"
-	# An approved route, accepted art, all 12 lines and Chapter I gate must be
+	# An approved route, accepted art, every line and all earlier steps must be
 	# available before movement is even offered. No synthetic runtime catalogs.
 	if Dispatch.approved_for_map_hotspot(state, hotspot_id, str(_request.get("locale", "ru"))).is_empty():
 		return "runtime-scene-unapproved"
@@ -606,7 +614,7 @@ func request_runtime_hotspot(hotspot_id: String) -> Dictionary:
 	if not _pending_story.is_empty() or not _pending_transition.is_empty() or not _pending_safe_entry.is_empty() or not _pending_runtime.is_empty() or not _presentation_step.is_empty():
 		return _error("action-already-pending")
 	# A cancelled leg may still be physically finishing; it cannot be used to
-	# queue a second action or manufacture a new tea-table arrival.
+	# queue a second action or manufacture a new arrival.
 	if navigation.actor.has_active_segment() or not navigation.controller.ready_transition().is_empty():
 		return _error("action-already-pending")
 	var loaded := _load_state()

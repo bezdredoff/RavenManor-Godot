@@ -10,6 +10,7 @@ const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const Snapshot = preload("res://scripts/raven/raven_snapshot.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const BEATS := {"letter": "RM-BEAT-00-01", "road": "RM-BEAT-00-02", "gates": "RM-BEAT-00-03",
 	"arrival": "RM-BEAT-01-01", "bedroom": "RM-BEAT-01-02", "trace": "RM-BEAT-01-03",
 	"night": "RM-BEAT-01-04", "complete": "RM-BEAT-01-05"}
@@ -138,7 +139,7 @@ func _check_rooms() -> void:
 	map._dismiss_presentation()
 	_look_at_everything()
 	await _open("done")
-	assert(not map._go_button.visible)
+	assert(map._go_button.visible, "Chapter two waits in the hall")
 	_look_at_everything()
 	for door_id in [KITCHEN_DOOR, KITCHEN_DOOR, "RM-DOOR-HALL-CORRIDOR", BATH_DOOR]:
 		_cross(door_id)
@@ -148,6 +149,10 @@ func _check_rooms() -> void:
 	assert(map.host.room_state().roomId == "RM-ROOM-BATHROOM")
 	_cross(BATH_DOOR)
 	_cross("RM-DOOR-CORRIDOR-BEDROOM")
+	_look_at_everything()
+	await _open("chapter-two-end")
+	assert(not map._go_button.visible)
+	_cross(KITCHEN_DOOR)
 	_look_at_everything()
 
 
@@ -208,11 +213,17 @@ func _mouse(at: Vector2, pressed: bool) -> void:
 
 func _at(step_id: String) -> Dictionary:
 	var state := Snapshot.fresh()
-	while Director.next_step(state).id != step_id:
+	while true:
 		var step: Dictionary = Director.next_step(state)
-		var events: Array = Director.events_for(step.id)
-		if step.kind == "vn":
-			events = [{"type": "story_beat_seen", "storyBeatId": BEATS[step.id]}]
+		if step.id == step_id:
+			break
+		if step.kind == "done":
+			step = Later.next_step(state)
+			if step.id == step_id:
+				break
+		var events: Array = Director.events_for(step.id) + Later.events_for(step.id)
+		if step.kind in ["vn", "scene"]:
+			events = [{"type": "story_beat_seen", "storyBeatId": step.scene if step.kind == "scene" else BEATS[step.id]}]
 		elif step.kind == "match3":
 			events = [{"type": "level_won", "levelId": step.level}]
 		for event: Dictionary in events:

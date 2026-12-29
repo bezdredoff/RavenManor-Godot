@@ -3,7 +3,7 @@ extends SceneTree
 ##
 ## Answers two separate questions with executable evidence:
 ##  1. Which of the 28 authored Season 1 scenes are actually playable today?
-##     The only live path is RM-VS-01 (raven_slice_director.gd + vertical_slice.gd):
+##     The first path is RM-VS-01 (raven_slice_director.gd + vertical_slice.gd):
 ##     eight beats, played here through the real vertical_slice scene, the real
 ##     reducer/store and the real VN player, locale by locale.
 ##  2. For every other scene, which exact production gate refuses it?
@@ -31,6 +31,7 @@ const Snapshot = preload("res://scripts/raven/raven_snapshot.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const CatalogAdapter = preload("res://scripts/raven/raven_vn_catalog_adapter.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const RuntimeDispatch = preload("res://scripts/raven/raven_vn_runtime_dispatch.gd")
 const MemoryStorage = preload("res://tests/support/memory_storage.gd")
 
@@ -41,6 +42,8 @@ const EXPECTED_EXECUTABLE := [
 	"RM-BEAT-00-01", "RM-BEAT-00-02", "RM-BEAT-00-03", "RM-BEAT-01-01",
 	"RM-BEAT-01-02", "RM-BEAT-01-03", "RM-BEAT-01-04", "RM-BEAT-01-05",
 ]
+## Chapter II runs through the production dispatcher, at its own map points.
+const EXPECTED_SELECTABLE := ["RM-BEAT-02-01", "RM-BEAT-02-02", "RM-BEAT-02-03", "RM-BEAT-02-04"]
 const EXPECTED_STEPS := [
 	"letter", "road", "gates", "arrival", "access", "level1", "restore1",
 	"bedroom", "level2", "trace", "level3", "restore2", "clue", "night", "complete",
@@ -122,6 +125,7 @@ func _audit_scenes() -> Array[Dictionary]:
 			entry.playback = "legacy_runtime"
 			executable.append(beat_id)
 		var blockers: Array[String] = []
+		var touched := _touch_for(beat_id)
 		if entry.status != RuntimeDispatch.APPROVED_SCENE_STATUS:
 			blockers.append("scene_status:" + entry.status)
 		var route := _route_for(beat_id)
@@ -133,15 +137,14 @@ func _audit_scenes() -> Array[Dictionary]:
 			if gate.get("approvedRuntime") != true or gate.get("proposedRuntime") != false:
 				blockers.append("route_gate_not_approved_runtime")
 			# JSON resources decode every number as float; the dispatcher accepts
-			# only int ordinals, so every route in this canonical registry is
-			# currently refused before its gate is even evaluated.
-			var ordinal: Variant = route.get("ordinal", -1)
-			if typeof(ordinal) != TYPE_INT:
-				blockers.append("route_ordinal_json_float:%s" % str(ordinal))
+			# an ordinal with a whole value.
+			var ordinal: float = float(route.get("ordinal", -1))
+			if ordinal != floorf(ordinal):
+				blockers.append("route_ordinal_not_whole:%s" % str(ordinal))
 			# Same production predicate the runtime uses; a fully satisfied state
 			# isolates "is this gate kind even supported" from "is it reached".
 			var satisfied := _state_with_all_others_seen(beat_id)
-			if not RuntimeDispatch._gate_satisfied(gate, satisfied, Foundation.data, known_scenes):
+			if not RuntimeDispatch._gate_satisfied(gate, satisfied, Foundation.data, known_scenes, touched):
 				blockers.append("gate_kind_unsupported:" + str(gate.get("kind", "")))
 		if not Foundation.data.storyBeats.has(beat_id):
 			blockers.append("story_beat_not_registered")
@@ -161,7 +164,7 @@ func _audit_scenes() -> Array[Dictionary]:
 		entry.blockers = blockers
 		var selected: Dictionary = RuntimeDispatch.find_approved(_state_with_all_others_seen(beat_id),
 			"ru", Dialogue.data, Routes.data, Staging.data, Cues.data, Foundation.data,
-			Backgrounds.data, Portraits.data)
+			Backgrounds.data, Portraits.data, "", false, touched)
 		var selectable := str(selected.get("beatId", "")) == beat_id
 		assert(selectable == blockers.is_empty(),
 			"%s: dispatcher decision (%s) contradicts the recorded blockers %s" %
@@ -174,13 +177,12 @@ func _audit_scenes() -> Array[Dictionary]:
 	for entry: Dictionary in audit:
 		if entry.playback == "none":
 			blocked += 1
-			assert(not entry.blockers.is_empty(), entry.sceneId + " is unplayable but has no recorded blocker")
+			assert(not entry.blockers.is_empty() or entry.sceneId in EXPECTED_SELECTABLE, entry.sceneId + " is unplayable but has no recorded blocker")
 	assert(blocked == EXPECTED_SCENE_COUNT - EXPECTED_EXECUTABLE.size(),
 		"Blocked scene count changed; update the CODE-08-01 audit note deliberately")
-	# Nothing is currently selectable through the production dispatcher: no scene
-	# is runtime_approved yet, so the legacy path is the only live campaign.
-	for entry: Dictionary in audit:
-		assert(not entry.selectable, entry.sceneId + " became production-selectable; re-audit needed")
+	var selectable_ids: Array = audit.filter(func(entry: Dictionary) -> bool: return entry.selectable).map(
+		func(entry: Dictionary) -> String: return entry.sceneId)
+	assert(selectable_ids == EXPECTED_SELECTABLE, "Production-selectable scenes changed: " + str(selectable_ids))
 	return audit
 
 
@@ -279,17 +281,17 @@ func _play_current_path() -> void:
 	assert(game.state.completedRestorations.size() == 2, "Both first-stage restorations must be complete")
 	assert(game.state.boosterInventory == {"hammer": 2, "shuffle": 2}, "Restoration boosters must be granted once")
 	assert(game.state.recordedClues == ["RM-CLUE-01-CHILDHOOD-OBJECT"], "Story clue was not recorded")
-	# The production dispatcher has nothing approved to continue with, in any locale.
+	# Chapter II waits for a walk to its map point and never plays by itself.
 	for locale in LOCALES:
 		assert(RuntimeDispatch.next_scene(game.state, locale).is_empty(),
-			"Production dispatch must stay empty until a scene is runtime_approved (" + locale + ")")
+			"Chapter II must not start without an arrival (" + locale + ")")
 	# Persistence: the completed campaign must resume as completed.
 	assert(Store.new(adapter).load_campaign().storyBeatsSeen.size() == EXPECTED_EXECUTABLE.size(),
 		"Saved campaign lost story beats")
 	assert(Director.next_step(Store.new(adapter).load_campaign()).get("id") == "done",
 		"Saved campaign did not resume as completed")
 	# Unregistered story beats cannot be persisted even if a reducer call accepted them.
-	for beat_id in ["RM-BEAT-02-02", "RM-BEAT-06-POST"]:
+	for beat_id in ["RM-BEAT-03-01", "RM-BEAT-06-POST"]:
 		assert(not Foundation.data.storyBeats.has(beat_id), beat_id + " unexpectedly registered")
 		var rejected: Dictionary = Reducer.apply(game.state,
 			{"eventId": "audit-unregistered-" + beat_id, "type": "story_beat_seen", "storyBeatId": beat_id})
@@ -335,12 +337,21 @@ func _route_for(scene_id: String) -> Dictionary:
 	return {}
 
 
+## What the map confirms on arrival at the point of this scene.
+func _touch_for(scene_id: String) -> Dictionary:
+	for step: Dictionary in Later.STEPS:
+		if step.get("scene", "") == scene_id:
+			return step.get("touch", {})
+	return {}
+
+
 func _state_with_all_others_seen(scene_id: String) -> Dictionary:
 	var state: Dictionary = Snapshot.fresh()
 	for scene: Dictionary in Dialogue.data.scenes:
 		var id := str(scene.get("sceneId", ""))
 		if id != scene_id and not state.storyBeatsSeen.has(id):
 			state.storyBeatsSeen.append(id)
+	state.completedRestorations = Foundation.data.restorations.keys()
 	for level_id in Foundation.data.levels:
 		if not state.firstClearLevels.has(level_id):
 			state.firstClearLevels.append(level_id)
@@ -458,14 +469,17 @@ func _accepted_asset(asset: Dictionary, root_path: String) -> bool:
 
 func _report(audit: Array[Dictionary]) -> void:
 	var playable := 0
+	var selectable := 0
 	for index in audit.size():
 		var entry: Dictionary = audit[index]
 		if entry.playback == "legacy_runtime":
 			playable += 1
+		elif entry.selectable:
+			selectable += 1
 		var reasons := "none" if entry.blockers.is_empty() else ";".join(entry.blockers)
 		print("AUDIT %02d/28 %s status=%s playback=%s dispatch=%s reasons=%s" % [
 			index + 1, entry.sceneId, entry.status, entry.playback,
 			"selectable" if entry.selectable else "blocked", reasons])
-	print("AUDIT summary scenes=28 playable=%d blocked=%d production_selectable=0" % [
-		playable, audit.size() - playable])
+	print("AUDIT summary scenes=28 playable=%d blocked=%d production_selectable=%d" % [
+		playable, audit.size() - playable - selectable, selectable])
 	print("Raven Manor campaign Season 1 audit passed")

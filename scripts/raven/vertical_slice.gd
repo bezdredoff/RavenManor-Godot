@@ -7,6 +7,7 @@ const Snapshot = preload("res://scripts/raven/raven_snapshot.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const Match3Session = preload("res://scripts/raven/raven_match3_session.gd")
 const BoosterUI = preload("res://scripts/raven/raven_match3_booster_ui.gd")
 const Match3Board = preload("res://scripts/match3/match3_board_presenter.gd")
@@ -50,6 +51,8 @@ var active_booster := ""
 var booster_action_saved := true
 var embedded_in_manor := false
 var confirmed_production_scene: Dictionary = {}
+## The room Evelyn stands in while the manor map shows this view.
+var manor_room := ""
 var normal_game_flow := false
 var _map_entry_scheduled := false
 var content: Dictionary
@@ -246,6 +249,8 @@ func _render() -> void:
 		if not approved.is_empty():
 			step = {"id": "production-" + str(approved["beatId"]), "kind": "vn_production",
 				"scene": approved["beatId"], "title": approved["title"], "config": approved}
+		elif embedded_in_manor and normal_game_flow:
+			step = {"title": "", "body": ""}.merged(Later.activity(state, manor_room))
 	var is_vn: bool = step.get("kind") in ["vn", "vn_production"]
 	var is_match3: bool = step.get("kind") == "match3"
 	# The manor map closes this view on its own steps and at the chapter end, so

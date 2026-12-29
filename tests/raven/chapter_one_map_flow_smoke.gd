@@ -153,7 +153,7 @@ func _saved() -> Dictionary:
 func _expect(step_id: String, locale: String) -> void:
 	assert(Director.next_step(_saved()).id == step_id, "Expected step " + step_id)
 	if step_id in Guidance.OBJECTIVES:
-		assert(map.objective.visible and map.objective.text == Guidance.OBJECTIVES[step_id][locale],
+		assert(map.objective.visible and map.objective.text == Guidance.OBJECTIVES["tea" if step_id == "done" else step_id][locale],
 			"Missing objective for " + step_id)
 
 

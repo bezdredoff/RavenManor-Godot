@@ -29,7 +29,8 @@ func _initialize() -> void:
 	assert(Director.next_step(canon).id == "letter", "Existing RM-VS-01 must remain unchanged")
 	var data := _synthetic()
 	var state := Snapshot.fresh()
-	state.storyBeatsSeen.append("RM-BEAT-01-05")
+	# The real chapter II opens with the tea scene; here it is already behind.
+	state.storyBeatsSeen.append_array(["RM-BEAT-01-05", "RM-BEAT-02-01"])
 	var ready: Dictionary = _find(data, state)
 	assert(ready.get("beatId") == BEAT, "Only fully approved and eligible beat should launch")
 	assert(ready.get("source") == "canonical_production_only")
@@ -175,7 +176,7 @@ func _find(data: Dictionary, state: Dictionary, locale: String = "ru") -> Dictio
 func _assert_blocked(data: Dictionary, initial_state: Dictionary = {}) -> void:
 	var state: Dictionary = Snapshot.fresh() if initial_state.is_empty() else initial_state
 	if initial_state.is_empty():
-		state.storyBeatsSeen.append("RM-BEAT-01-05")
+		state.storyBeatsSeen.append_array(["RM-BEAT-01-05", "RM-BEAT-02-01"])
 	assert(_find(data, state).is_empty(), "Unsafe synthetic candidate accepted")
 
 

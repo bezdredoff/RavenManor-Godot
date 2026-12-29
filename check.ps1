@@ -167,6 +167,7 @@ Invoke-GodotCheck 'MAP-PROD-01 candidate' @('--headless', '--path', $projectPath
 
 Invoke-GodotCheck 'G2 production integration' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/game_loop_g2_production_integration_smoke.gd', '--quit-after', '1000') 'G2 production-contract integrated map, Evelyn, traversal, VN/Match-3, save/recovery and RU/BE/EN PASS'
 Invoke-GodotCheck 'Chapter I map flow' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/chapter_one_map_flow_smoke.gd', '--quit-after', '1000') 'Chapter I map flow, Continue on every step and ending smoke passed'
+Invoke-GodotCheck 'Chapter II map flow' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/chapter_two_map_flow_smoke.gd', '--quit-after', '1000') 'Chapter II map flow, Continue on every step and ending smoke passed'
 Invoke-GodotCheck 'Living manor map' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/map_live_01_smoke.gd', '--quit-after', '2000') 'Raven living manor map smoke passed'
 Invoke-GodotCheck 'Even walking pace' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/walk_pace_smoke.gd', '--quit-after', '2500') 'Raven even walking pace smoke passed'
 Invoke-GodotCheck 'Match-3 phone board and motion' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/match3_juice_smoke.gd', '--quit-after', '4000') 'Raven Match-3 phone board, tile motion and celebration smoke passed'

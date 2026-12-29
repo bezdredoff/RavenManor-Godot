@@ -13,6 +13,7 @@ const Dispatch = preload("res://scripts/raven/raven_vn_runtime_dispatch.gd")
 const VN = preload("res://scripts/raven/raven_vn_player.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
 const Contract = preload("res://data/save_contract.json")
+const TEA := "RM-BEAT-02-01"
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -50,14 +51,14 @@ func _assert_synthetic_hall_tea_transaction(locale: String) -> void:
 	var campaign := Store.new(storage)
 	var original: Dictionary = campaign.load_campaign()
 	var staged: Dictionary = original.duplicate(true)
-	staged.vnCursor = {"beatId": Dispatch.HALL_TEA_BEAT, "lineIndex": 0}
+	staged.vnCursor = {"beatId": TEA, "lineIndex": 0}
 	storage.fail_write = true
 	assert(not campaign.save_campaign(staged), "Failed first cursor write must not succeed")
 	assert(campaign.load_campaign().vnCursor.is_empty(), "Failed first cursor write must not persist")
 	storage.fail_write = false
 	assert(campaign.save_campaign(staged))
 
-	var fixture: Dictionary = {"beatId": Dispatch.HALL_TEA_BEAT,
+	var fixture: Dictionary = {"beatId": TEA,
 		"source": "canonical_production_only", "lines": []}
 	for line_index in range(12):
 		fixture.lines.append({"speaker": "SYNTHETIC-" + locale,
@@ -73,12 +74,12 @@ func _assert_synthetic_hall_tea_transaction(locale: String) -> void:
 			var in_progress: Dictionary = campaign.load_campaign()
 			in_progress.vnCursor.lineIndex = index + 1
 			assert(campaign.save_campaign(in_progress))
-			assert(not campaign.load_campaign().storyBeatsSeen.has(Dispatch.HALL_TEA_BEAT))
+			assert(not campaign.load_campaign().storyBeatsSeen.has(TEA))
 	var last_line: Dictionary = campaign.load_campaign()
 	assert(last_line.vnCursor.lineIndex == 11)
 	var event: Dictionary = Dispatch.completion_event(
 		fixture, true, "synthetic-g2-tea-" + locale)
-	assert(event.get("type") == "story_beat_seen" and event.get("storyBeatId") == Dispatch.HALL_TEA_BEAT)
+	assert(event.get("type") == "story_beat_seen" and event.get("storyBeatId") == TEA)
 	var proposal: Dictionary = Reducer.apply(last_line, event)
 	assert(proposal.get("ok", false) and not proposal.get("duplicate", true))
 	var completed: Dictionary = proposal.state
@@ -86,11 +87,11 @@ func _assert_synthetic_hall_tea_transaction(locale: String) -> void:
 	storage.fail_write = true
 	assert(not campaign.save_campaign(completed), "Final beat and cursor must commit together")
 	var after_failure: Dictionary = campaign.load_campaign()
-	assert(after_failure.vnCursor.lineIndex == 11 and not after_failure.storyBeatsSeen.has(Dispatch.HALL_TEA_BEAT))
+	assert(after_failure.vnCursor.lineIndex == 11 and not after_failure.storyBeatsSeen.has(TEA))
 	storage.fail_write = false
 	assert(campaign.save_campaign(completed), "Retry writes the same reducer result")
 	var done: Dictionary = campaign.load_campaign()
-	assert(done.vnCursor.is_empty() and done.storyBeatsSeen.count(Dispatch.HALL_TEA_BEAT) == 1)
+	assert(done.vnCursor.is_empty() and done.storyBeatsSeen.count(TEA) == 1)
 	assert(done.revision == last_line.revision + 1)
 	var duplicate: Dictionary = Reducer.apply(done, event)
 	assert(duplicate.get("ok", false) and duplicate.get("duplicate", false))
@@ -274,8 +275,8 @@ func _run() -> void:
 		assert(map.host.state.workPoints == 0 and map.host.state.completedRestorations.size() == 1)
 		map.queue_free()
 		await process_frame
-	# The canonical Hall Tea scene, its route and art are still blocked.
-	# Even after a saved Chapter I completion, no scene may auto-play.
+	# After a saved Chapter I the tea scene waits at its table and never plays
+	# by itself.
 	for locale in ["ru", "be", "en"]:
 		var tea_storage = Memory.new()
 		_seed_finished_chapter_negative_fixture(tea_storage)
@@ -284,14 +285,15 @@ func _run() -> void:
 		await process_frame
 		assert(tea_host.configure(Fixture.request().merged({"locale": locale})).ok)
 		assert(Director.next_step(tea_host.state).get("kind") == "done")
-		assert(tea_host.current_activity().get("kind") == "done", "Chapter I must not auto-play tea")
+		assert(tea_host.current_activity().get("kind") == "scene", "Chapter I must not auto-play tea")
 		var finished_saved: Dictionary = Store.new(tea_storage).load_campaign()
-		assert(tea_host.request_runtime_hotspot("RM-HS-TEA-TABLE").get("error") == "runtime-hotspot-not-in-current-room")
+		assert(tea_host.runtime_hotspot_available("RM-HS-TEA-TABLE"))
 		assert(tea_host.request_runtime_hotspot("hall_chair_table").get("error") == "unknown-runtime-hotspot")
-		assert(Dispatch.approved_for_map_hotspot(tea_host.state, "RM-HS-TEA-TABLE", locale).is_empty())
-		assert(not tea_host.runtime_hotspot_available("RM-HS-TEA-TABLE"))
+		assert(Dispatch.approved_for_map_hotspot(tea_host.state, "RM-HS-TEA-TABLE", locale).beatId == TEA)
+		assert(Dispatch.next_scene_at_confirmed_hotspot(tea_host, "RM-HS-TEA-TABLE", locale).is_empty(),
+			"Standing elsewhere in the hall is not an arrival")
 		# A real, already-authorized door request keeps a second tap from
-		# becoming a simultaneous tea-route intent (still no tea anchor).
+		# becoming a simultaneous tea-route intent.
 		var door_request: Dictionary = tea_host.request_transition(str(tea_host.source.contract.transitions[0].id))
 		assert(door_request.get("ok", false))
 		assert(tea_host.request_runtime_hotspot("RM-HS-TEA-TABLE").get("error") == "action-already-pending")
@@ -304,15 +306,15 @@ func _run() -> void:
 		tea_host.queue_free()
 		await process_frame
 
-		# A saved cursor is not an approval or a forged physical arrival.
+		# A saved cursor alone, without the story behind it, opens nothing.
 		assert(Dispatch.resume_scene_from_saved_cursor({
-			"lastRoomId": Dispatch.HALL_TEA_ROOM,
-			"vnCursor": {"beatId": Dispatch.HALL_TEA_BEAT, "lineIndex": 2}
+			"lastRoomId": "RM-ROOM-HALL",
+			"vnCursor": {"beatId": TEA, "lineIndex": 2}
 		}, locale).is_empty(), "Malformed snapshot may not resume VN")
 		# Snapshot normalization is shared with all real store writes.
 		for invalid_index in [-1, 3.5, "4", true, 10000]:
 			var bad_cursor: Dictionary = finished_saved.duplicate(true)
-			bad_cursor.vnCursor = {"beatId": Dispatch.HALL_TEA_BEAT, "lineIndex": invalid_index}
+			bad_cursor.vnCursor = {"beatId": TEA, "lineIndex": invalid_index}
 			assert(Store.new(tea_storage).save_campaign(bad_cursor))
 			assert(Store.new(tea_storage).load_campaign().vnCursor.is_empty(),
 				"Invalid VN cursor must not survive normalization")
@@ -322,8 +324,8 @@ func _run() -> void:
 		root.add_child(cursor_host)
 		await process_frame
 		assert(cursor_host.configure(Fixture.request().merged({"locale": locale})).ok)
-		assert(cursor_host._runtime_scene.is_empty())
-		assert(cursor_host.current_activity().get("kind") == "done")
+		assert(cursor_host._runtime_scene.beatId == TEA, "Continue resumes the scene that was already open")
+		assert(cursor_host.current_activity().get("kind") == "vn_production")
 		cursor_host.queue_free()
 		await process_frame
 
