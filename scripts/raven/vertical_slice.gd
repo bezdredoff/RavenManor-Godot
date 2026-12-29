@@ -351,6 +351,8 @@ func _render_vn() -> void:
 		ReadHistory.at_checkpoint(config, vn_player.line_index))
 	var line_ids: Array = config.get("lineIds", [])
 	var line_id: String = str(line_ids[vn_player.line_index]) if vn_player.line_index < line_ids.size() else ""
+	audio_runtime.enter_scene(str(config.beatId))
+	audio_runtime.say_line(line_id)
 	vn_view.show_beat(str(config.beatId), vn_player.current_speaker(), vn_player.current_line(), vn_player.progress_text(), _advance_vn, line_id, preferences.locale)
 	_apply_accessibility_settings()
 
@@ -429,6 +431,7 @@ func _render_match3() -> void:
 	# Both the story gate and optional levels get the same full-screen native
 	# UPDS-derived composition. The Raven technical shell remains available
 	# for non-Match-3 screens, but never competes for the Match-3 viewport.
+	audio_runtime.enter_level(embedded_in_manor)
 	technical_shell.visible = false
 	vn_frame.visible = false
 	match3_frame.visible = true
@@ -602,6 +605,7 @@ func _open_optional_campaign() -> void:
 
 
 func _render_optional_campaign() -> void:
+	audio_runtime.set_scene("menu")
 	step = OptionalCampaign.campaign_step(preferences.locale)
 	technical_shell.visible = true
 	vn_frame.visible = false

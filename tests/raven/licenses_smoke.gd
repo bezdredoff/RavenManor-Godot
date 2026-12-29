@@ -36,7 +36,7 @@ func _run() -> void:
 			var shown := ""
 			for label: Label in dialog.find_children("*", "Label", true, false):
 				shown += label.text + "\n"
-			for expected in ["Cormorant Project Authors", "EB Garamond Project Authors", "Grenze Gotisch Project Authors", "SIL OPEN FONT LICENSE", "Godot Engine contributors", "FreeType"]:
+			for expected in ["Cormorant Project Authors", "EB Garamond Project Authors", "Grenze Gotisch Project Authors", "SIL OPEN FONT LICENSE", "Frank Wen", "Godot Engine contributors", "FreeType"]:
 				assert(shown.contains(expected), "Missing in the licences: " + expected)
 			(dialog.find_child("RavenLicensesClose", true, false) as Button).pressed.emit()
 			await process_frame

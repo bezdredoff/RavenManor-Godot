@@ -3,6 +3,8 @@ extends Node2D
 ## In the storm it is darker, rain falls outside and a far flash lights the
 ## garden now and then. It is only a picture. Nothing here decides or saves anything.
 
+signal flashed
+
 ## The outer walls and the conservatory, in pixels of the painting.
 const HOUSE := [Vector2(203, 176), Vector2(312, 164), Vector2(355, 134), Vector2(490, 134),
 	Vector2(516, 158), Vector2(545, 144), Vector2(648, 144), Vector2(658, 176), Vector2(700, 178),
@@ -96,7 +98,10 @@ func _material(code: String) -> ShaderMaterial:
 
 ## `lamps` holds x, y and radius of every lantern in sight.
 func light(actor_feet: Vector2, lamps: Array, delta: float, reduced_motion: bool) -> void:
+	var before := flash_at(_time)
 	_time = 0.0 if reduced_motion else _time + delta
+	if _rain != null and before == 0.0 and flash_at(_time) > 0.0:
+		flashed.emit()
 	var lights := PackedVector3Array([Vector3(actor_feet.x, actor_feet.y - 28.0, EVELYN_LIGHT)])
 	for lamp: Vector3 in lamps.slice(0, MAX_LIGHTS - 1):
 		lights.append(lamp)

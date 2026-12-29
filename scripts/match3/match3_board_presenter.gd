@@ -835,7 +835,8 @@ func _play_result(result: Dictionary, first: int, second: int) -> void:
 	var primary_feedback := str(result.get("primaryFeedback", "match"))
 	feedback.text = str(skin.get("matched", "Комбинация!"))
 	if reduced_motion:
-		audio_cue.emit("special" if primary_feedback == "special" else "match")
+		audio_cue.emit("reshuffle" if bool(result.get("reshuffled", false)) else "booster" if primary_feedback == "booster" \
+			else "special" if primary_feedback == "special" else "match")
 	else:
 		if is_instance_valid(moves_label) and moves_label.text != str(game.moves_left):
 			moves_label.text = str(game.moves_left)
@@ -848,6 +849,7 @@ func _play_result(result: Dictionary, first: int, second: int) -> void:
 			match str(frame.get("phase", "")):
 				"swap":
 					if first != second:
+						audio_cue.emit("swap")
 						await _slide_pair(first, second, _between(first, second))
 					_paint_frame(frame)
 				"clear":
@@ -916,7 +918,7 @@ func _play_clear(frame: Dictionary, first: int, second: int) -> void:
 	for index in cleared:
 		if not FrameVisuals.special_at(frame, index).is_empty():
 			sources.append(index)
-	audio_cue.emit("special" if not sources.is_empty() else "cascade" if cascade >= 2 else "match")
+	audio_cue.emit("booster" if kind == "booster" else "special" if not sources.is_empty() else "cascade" if cascade >= 2 else "match")
 	if cascade >= 2:
 		_say("%s ×%d" % [str(skin.get("chain", "Цепочка")), cascade], "chain")
 	elif not sources.is_empty() or kind == "special":
@@ -947,11 +949,15 @@ func _play_settle(frame: Dictionary) -> void:
 	var old_specials := _shown_specials
 	_clear_impacts()
 	_paint_frame(frame)
+	var torn := false
 	for index in cells.size():
 		if int(old_blockers[index]) > int(_shown_blockers[index]):
+			torn = true
 			fx.burst(_center(index), _cell_size, Color("e9e2f4"), 12)
 			fx.ring(_center(index), _cell_size * 1.5, Color("cfc4e2", 0.7))
 			_send_to_goal("", index, 0.0)
+	if torn:
+		audio_cue.emit("blocker")
 	_send_delivered(old_ingredients)
 	var fallen: Array[int] = []
 	await get_tree().process_frame
@@ -977,6 +983,7 @@ func _play_settle(frame: Dictionary) -> void:
 
 func _play_reshuffle(frame: Dictionary) -> void:
 	_paint_frame(frame)
+	audio_cue.emit("reshuffle")
 	_say(str(skin.get("reshuffle", "Поле перемешано")), "special")
 	for index in cells.size():
 		var stack := stacks[index]

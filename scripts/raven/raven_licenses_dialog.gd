@@ -4,10 +4,11 @@ extends Window
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const FONT_LICENSES := "res://assets/raven/ui/fonts/%s-OFL.txt"
 const FONTS := {"Cormorant": "Cormorant", "EB Garamond": "EBGaramond", "Grenze Gotisch": "GrenzeGotisch"}
+const SOUND_LICENSE := "res://assets/raven/audio/FluidR3-LICENSE.txt"
 const COPY := {
-	"ru": ["Лицензии", "Игра сделана на движке Godot и использует свободные шрифты. Ниже их лицензии на английском языке.", "Назад", "Шрифты", "Движок Godot", "Части движка", "Тексты лицензий"],
-	"be": ["Ліцэнзіі", "Гульня зроблена на рухавіку Godot і выкарыстоўвае свабодныя шрыфты. Ніжэй іх ліцэнзіі на англійскай мове.", "Назад", "Шрыфты", "Рухавік Godot", "Часткі рухавіка", "Тэксты ліцэнзій"],
-	"en": ["Licences", "The game is made with Godot Engine and uses free fonts. Their licences are below.", "Back", "Fonts", "Godot Engine", "Parts of the engine", "Licence texts"],
+	"ru": ["Лицензии", "Игра сделана на движке Godot и использует свободные шрифты и звуки инструментов. Ниже их лицензии на английском языке.", "Назад", "Шрифты", "Движок Godot", "Части движка", "Тексты лицензий", "Музыка"],
+	"be": ["Ліцэнзіі", "Гульня зроблена на рухавіку Godot і выкарыстоўвае свабодныя шрыфты і гукі інструментаў. Ніжэй іх ліцэнзіі на англійскай мове.", "Назад", "Шрыфты", "Рухавік Godot", "Часткі рухавіка", "Тэксты ліцэнзій", "Музыка"],
+	"en": ["Licences", "The game is made with Godot Engine and uses free fonts and instrument sounds. Their licences are below.", "Back", "Fonts", "Godot Engine", "Parts of the engine", "Licence texts", "Music"],
 }
 
 var _body: VBoxContainer
@@ -32,6 +33,8 @@ func setup(locale: String) -> void:
 	_heading(copy[3])
 	for font_name: String in FONTS:
 		_text(font_name + "\n" + _font_license(font_name), 15)
+	_heading(copy[7])
+	_text(FileAccess.get_file_as_string(SOUND_LICENSE), 15)
 	_heading(copy[4])
 	_text(Engine.get_license_text(), 15)
 	_heading(copy[5])

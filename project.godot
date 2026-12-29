@@ -19,6 +19,11 @@ boot_splash/bg_color=Color(0.0941176, 0.0588235, 0.133333, 1)
 boot_splash/show_image=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[audio]
+
+; Only the streamed music and air wait this long; effects are samples on the Web.
+driver/output_latency.web=200
+
 [autoload]
 
 RavenAudio="*res://scripts/raven/raven_audio_runtime.gd"
