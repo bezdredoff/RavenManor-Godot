@@ -18,7 +18,7 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const Doors = preload("res://scripts/raven/raven_map_doors.gd")
-const ICON_LOOK = preload("res://assets/raven/ui/icons/look.svg")
+const Beacon = preload("res://scripts/raven/raven_map_beacon.gd")
 const ICON_ARROW = preload("res://assets/raven/ui/icons/arrow.svg")
 const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
 
@@ -100,6 +100,9 @@ const STEP_HOTSPOTS := {"access": "RM-HS-005", "restore1": "RM-HS-002",
 const HOTSPOT_ROOMS := {"RM-HS-005": "RM-ROOM-CORRIDOR", "RM-HS-002": "RM-ROOM-BEDROOM",
 	"RM-HS-003": "RM-ROOM-CORRIDOR", "RM-HS-004": "RM-ROOM-BEDROOM"}
 const LOOK_SIZE := 44.0
+const LENS_SIZE := 34.0
+const OBJECT_SIZE := 60.0
+const FACES := {"RM-CHAR-ADA": "ada_round", "RM-CHAR-ROWAN": "rowan_round", "RM-CHAR-LUCAS": "lucas_round"}
 const HUD_WIDTH := 640.0
 ## Evelyn is this close to a doorway when its leaf starts to move.
 const DOOR_REACH := 64.0
@@ -147,6 +150,9 @@ var _door_art: Node2D
 var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
+var _beacon: Beacon
+var _task_face: TextureRect
+var _candle_slot: MarginContainer
 var _people: Node2D
 ## Only during the dark hours.
 var _storm: Node2D
@@ -184,6 +190,9 @@ func _ready() -> void:
 		var door := Doors.new()
 		door.setup(spec)
 		_doors.add_child(door)
+	_beacon = Beacon.new()
+	_beacon.name = "Beacon"
+	add_child(_beacon)
 	_looks = Node2D.new()
 	_looks.name = "Looks"
 	_looks.z_index = 13
@@ -242,25 +251,36 @@ func _build_hud() -> void:
 	top.offset_left = 8.0
 	top.offset_top = 8.0 + insets.y
 	top.offset_right = -8.0
+	var band := UI.framed("panel_plum", 22.0, 10.0)
+	band.content_margin_right = 16.0
+	top.add_theme_stylebox_override("panel", band)
 	surface.add_child(top)
 	_hud_top = top
 	var top_row := HBoxContainer.new()
+	top_row.add_theme_constant_override("separation", 12)
 	top.add_child(top_row)
+	# Whoever the task comes from looks out of the card.
+	_task_face = UI.bust("evelyn_round", Vector2(70, 70))
+	_task_face.name = "MapTaskFace"
+	_task_face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top_row.add_child(_task_face)
 	var top_column := VBoxContainer.new()
 	top_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top_column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top_column.add_theme_constant_override("separation", 1)
 	top_row.add_child(top_column)
-	_go_button = Button.new()
-	_go_button.name = "MapGoToObjective"
-	_go_button.custom_minimum_size = Vector2(76, 48)
-	_go_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UI.make_primary(_go_button)
-	_go_button.pressed.connect(_go_to_objective)
-	top_row.add_child(_go_button)
+	var title_row := HBoxContainer.new()
+	top_column.add_child(title_row)
 	heading = Label.new()
 	heading.add_theme_font_override("font", UI.TITLE_FONT)
 	heading.add_theme_color_override("font_color", UI.TITLE_COLOR)
 	heading.add_theme_font_size_override("font_size", 22)
-	top_column.add_child(heading)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.clip_text = true
+	title_row.add_child(heading)
+	_candle_slot = MarginContainer.new()
+	_candle_slot.name = "MapChapterCandles"
+	title_row.add_child(_candle_slot)
 	status = Label.new()
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.add_theme_font_size_override("font_size", 14)
@@ -271,29 +291,40 @@ func _build_hud() -> void:
 	objective.add_theme_font_size_override("font_size", 17)
 	objective.add_theme_color_override("font_color", UI.TEXT_COLOR)
 	top_column.add_child(objective)
-	var bottom := PanelContainer.new()
+	var bottom := MarginContainer.new()
 	bottom.anchor_left = 0.0
 	bottom.anchor_right = 1.0
 	bottom.anchor_top = 1.0
 	bottom.anchor_bottom = 1.0
 	bottom.offset_left = 8.0
 	bottom.offset_right = -8.0
-	bottom.offset_top = -8.0 - insets.w
-	bottom.offset_bottom = -8.0 - insets.w
+	bottom.offset_top = -10.0 - insets.w
+	bottom.offset_bottom = -10.0 - insets.w
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	surface.add_child(bottom)
 	_hud_bottom = bottom
 	# One row: walking controls while Evelyn moves, the rest when she stands.
 	var controls := HBoxContainer.new()
-	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	controls.add_theme_constant_override("separation", 6)
+	controls.custom_minimum_size.y = OBJECT_SIZE + 20.0
+	controls.add_theme_constant_override("separation", 8)
 	bottom.add_child(controls)
-	resume_button = _hud_button(controls, _copy(6), _resume_presentation)
+	menu_button = _hud_object(controls, _copy(5), "home", _request_menu)
+	var middle := HBoxContainer.new()
+	middle.alignment = BoxContainer.ALIGNMENT_CENTER
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.add_theme_constant_override("separation", 8)
+	controls.add_child(middle)
+	resume_button = _hud_button(middle, _copy(6), _resume_presentation)
+	UI.make_primary(resume_button)
 	resume_button.visible = false
-	pause_button = _hud_button(controls, _copy(1), _toggle_pause)
-	cancel_button = _hud_button(controls, _copy(3), _cancel)
-	settings_button = _hud_button(controls, _copy(4), _show_settings)
-	menu_button = _hud_button(controls, _copy(5), _request_menu)
+	_go_button = _hud_button(middle, _copy(16), _go_to_objective)
+	_go_button.name = "MapGoToObjective"
+	_go_button.custom_minimum_size = Vector2(150, 60)
+	_go_button.add_theme_font_size_override("font_size", 27)
+	UI.make_primary(_go_button)
+	pause_button = _hud_button(middle, _copy(1), _toggle_pause)
+	cancel_button = _hud_button(middle, _copy(3), _cancel)
+	settings_button = _hud_object(controls, _copy(4), "settings", _show_settings)
 	_fit_hud()
 	_refresh_controls()
 	settings = SettingsDialog.new()
@@ -309,17 +340,32 @@ func _fit_hud() -> void:
 	if _hud_top == null or _hud_bottom == null:
 		return
 	var side := maxf(8.0, (get_viewport_rect().size.x - HUD_WIDTH) * 0.5)
+	# A narrow phone keeps the card low: the garden lies right under it.
+	var narrow := get_viewport_rect().size.x < 360.0
+	_task_face.custom_minimum_size = Vector2.ONE * (52.0 if narrow else 70.0)
+	objective.add_theme_font_size_override("font_size", 15 if narrow else 17)
 	for panel: Control in [_hud_top, _hud_bottom]:
 		panel.offset_left = side
 		panel.offset_right = -side
 
 
+func _hud_object(parent: Control, caption: String, object: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = caption
+	UI.make_object(button, object, OBJECT_SIZE, 15)
+	button.custom_minimum_size.x = 82.0
+	button.size_flags_vertical = Control.SIZE_SHRINK_END
+	button.pressed.connect(action)
+	parent.add_child(button)
+	return button
+
+
 func _hud_button(parent: Control, caption: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(0, 48)
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.clip_text = true
+	button.custom_minimum_size = Vector2(112, 52)
+	button.size_flags_vertical = Control.SIZE_SHRINK_END
+	UI.springy(button)
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
@@ -374,7 +420,7 @@ func _refresh_room() -> bool:
 		_door_art.position = Vector2(float(origin[0]), float(origin[1]))
 		_door_foreground.position = _door_art.position
 	_room_id = room
-	heading.text = _copy(0) + " · " + _room_name(room)
+	heading.text = _room_name(room)
 	_refresh_ui_copy()
 	_rebuild_targets()
 	_resize_camera()
@@ -418,7 +464,21 @@ func _refresh_objective() -> void:
 	objective.text = Guidance.objective(host.current_activity(), str(prefs.locale))
 	objective.visible = not objective.text.is_empty()
 	_go_button.text = _copy(16)
+	_task_face.texture = load("res://assets/raven/ui/busts/%s.webp" % _task_giver())
+	for child in _candle_slot.get_children():
+		_candle_slot.remove_child(child)
+		child.queue_free()
+	_candle_slot.add_child(UI.candles(Later.candles(host.state), 5, 36.0))
 	_refresh_controls()
+
+
+## Whoever waits at the next point of the story, or Evelyn on her own errands.
+func _task_giver() -> String:
+	var hotspot := str(host.current_activity().get("hotspot", ""))
+	for person: Dictionary in Source.people():
+		if hotspot in person.hotspots and Source.present_in(person, host.state):
+			return str(FACES.get(str(person.characterId), "evelyn_round"))
+	return "evelyn_round"
 
 
 func _resize_camera() -> void:
@@ -485,6 +545,8 @@ func _rebuild_targets() -> void:
 	_refresh_storm()
 	for child in targets.get_children():
 		child.queue_free()
+	_beacon.still = prefs != null and bool(prefs.accessibility.reducedMotion)
+	_beacon.show_at(Vector2.INF)
 	if not _ready_for_input:
 		return
 	_rebuild_looks()
@@ -552,6 +614,8 @@ func _world_button(coords: Variant, caption: String, action: Callable, enabled: 
 	button.text = caption
 	# A door is a quiet sign; the place of the story is the one burgundy button.
 	var story := icon == null and enabled
+	if story:
+		_beacon.show_at(Vector2(float(coords[0]), float(coords[1])))
 	button.add_theme_font_size_override("font_size", 19 if story else 17)
 	# The Web font has no arrow or lock glyph, so both are drawn icons.
 	if icon != null or not enabled:
@@ -587,7 +651,7 @@ func _add_plate(button: Button, story: bool, enabled: bool) -> void:
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(state, around)
 	var fill := UI.BURGUNDY if story else Color(UI.PLUM, 0.86)
-	var edge := Color("#e3bd6a") if story else UI.GILT if enabled else Color("#6d6070")
+	var edge := Color("#e79ab0") if story else UI.EDGE if enabled else Color("#6d6070")
 	plate.add_theme_stylebox_override("panel", UI.panel(fill, edge))
 	button.add_child(plate)
 	if enabled:
@@ -1009,25 +1073,9 @@ func _rebuild_looks() -> void:
 		for state in ["normal", "hover", "pressed", "focus"]:
 			button.add_theme_stylebox_override(state, _look_style(state))
 		button.pressed.connect(_request_look.bind(item))
-		var lens := Panel.new()
-		lens.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lens.size = Vector2(26, 26)
+		var lens := UI.picture(UI.object_picture("lens"), Vector2.ONE * LENS_SIZE)
+		lens.size = Vector2.ONE * LENS_SIZE
 		lens.position = (size - lens.size) * 0.5
-		var disc := StyleBoxFlat.new()
-		disc.bg_color = Color("#1c1026d9")
-		disc.border_color = Color("#c9a86a")
-		disc.set_border_width_all(1)
-		disc.set_corner_radius_all(13)
-		lens.add_theme_stylebox_override("panel", disc)
-		var icon := TextureRect.new()
-		icon.texture = ICON_LOOK
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon.position = Vector2(6, 6)
-		icon.size = Vector2(14, 14)
-		icon.modulate = Color("#f3dca2")
-		lens.add_child(icon)
 		button.add_child(lens)
 		_looks.add_child(button)
 

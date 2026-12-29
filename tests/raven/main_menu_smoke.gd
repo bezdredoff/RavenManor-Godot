@@ -30,7 +30,7 @@ func _run() -> void:
 	var lab: Button = instance.find_child("PrototypeLab", true, false)
 	var how_to_play: Button = instance.find_child("HowToPlay", true, false)
 	assert(new_game != null and continue_game != null and match3_levels != null and settings != null and lab != null and how_to_play != null, "Required menu actions missing")
-	assert(match3_levels.text == "Уровни Match-3", "Match-3 campaign entry must be visible and localized")
+	assert(match3_levels.text == "Уровни", "Match-3 campaign entry must be visible and localized")
 	assert(match3_levels.pressed.get_connections().size() > 0, "Match-3 campaign action not connected")
 	assert(lab.pressed.get_connections().size() > 0, "Prototype Lab action not connected")
 	assert(ResourceLoader.exists(LAB), "Prototype Lab must stay in the same build")

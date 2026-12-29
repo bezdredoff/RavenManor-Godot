@@ -27,6 +27,7 @@ const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
 const OptionalCampaign = preload("res://scripts/raven/raven_optional_campaign_controller.gd")
 const MapEntry = preload("res://scripts/raven/raven_player_map_entry.gd")
 const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
+const LevelCard = preload("res://scripts/raven/raven_level_card.gd")
 const Match3Copy = preload("res://scripts/raven/raven_match3_copy.gd")
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const ICON_BACK = preload("res://assets/raven/ui/icons/back.svg")
@@ -183,6 +184,8 @@ func _build_shell() -> void:
 	locale_selector.select(Copy.SUPPORTED_LOCALES.find(preferences.locale))
 	locale_selector.item_selected.connect(_switch_locale)
 	footer.add_child(locale_selector)
+	for child: Control in footer.get_children():
+		child.add_theme_font_size_override("font_size", 16)
 	vn_frame = Control.new()
 	vn_frame.name = "GameVNFrame"
 	add_child(vn_frame)
@@ -450,10 +453,38 @@ func _render_match3() -> void:
 	slots.booster_slot.visible = not state.get("completedRestorations", []).is_empty()
 	# Only a level that was just opened deals its items; a redraw does not.
 	if match_game.move_history.is_empty() and not match_game.has_meta("dealt"):
-		board_view.call_deferred("play_entrance")
+		_show_start_card(level, board_view)
 	match_game.set_meta("dealt", true)
 	if active_booster == "hammer":
-		BoosterUI.render_target_hint(slots.booster_slot, str(preferences.locale))
+		slots.remark.text = _booster_copy("target")
+
+
+func _show_start_card(level: Dictionary, board_view: Control) -> void:
+	var locale := str(preferences.locale)
+	var goals: Array = []
+	var skin: Dictionary = Match3Theme.for_level(match_game.level_data, locale)
+	for index in mini(skin.goals.size(), match_game.level_data.objectives.size()):
+		goals.append({"icon": skin.goals[index].icons[0], "count": int(match_game.level_data.objectives[index].get("target", 0))})
+	var card := LevelCard.new()
+	match3_frame.add_child(card)
+	card.show_start(Match3Copy.level_title(level, locale), Match3Copy.level_fiction(level, locale), goals,
+		int(match_game.moves_left), locale, bool(preferences.accessibility.reducedMotion))
+	card.closed.connect(func() -> void:
+		audio_runtime.play_effect("uiClick")
+		if is_instance_valid(board_view):
+			board_view.play_entrance())
+
+
+## The step is saved and the next screen is already open under the card.
+func _show_win_card(level: Dictionary, moves_left: int) -> void:
+	var host: Node = get_parent() if embedded_in_manor else self
+	if host == null:
+		return
+	var card := LevelCard.new()
+	host.add_child(card)
+	card.show_win(Match3Copy.level_title(level, str(preferences.locale)),
+		0 if optional_campaign else int(Later.chapter_progress(state).chapter), Later.candles(state),
+		moves_left, str(preferences.locale), bool(preferences.accessibility.reducedMotion))
 
 
 func _toggle_hammer() -> void:
@@ -549,8 +580,12 @@ func _complete_level() -> void:
 		_show_save_error()
 		return
 	state = result.state
+	var won_level: Dictionary = match_game.level_data
+	var moves_left := int(match_game.moves_left)
 	match_game = null
 	_render()
+	_show_win_card(won_level, moves_left)
+
 
 func _open_optional_campaign() -> void:
 	optional_campaign = true

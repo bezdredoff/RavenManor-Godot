@@ -4,14 +4,16 @@ extends RefCounted
 const DIALOG_WIDTH := 330.0
 const SCREEN_MARGIN := 40.0
 const WINDOW_PADDING := 10
+const CANDLE = preload("res://assets/raven/match3/gothic/candle.webp")
 const PORTRAIT_RATIO := 256.0 / 208.0
 const WINDOW_COLOR := Color("#1c1026")
-# One set of rules for every player screen (GAME-UI-03). Interface: plum glass
-# with a gilt hairline. Story: parchment. Burgundy: only the step that moves the
-# story on. Cormorant carries titles and buttons, EB Garamond everything read.
+# One set of rules for every player screen (GAME-UI-03, GAME-UI-04). Interface:
+# raised plum enamel. Story: parchment. Burgundy: only the step that moves the
+# story on. Gold belongs to the logo and to things, not to frames. An action
+# that has a picture is that thing itself, with its name below. Cormorant carries titles and buttons, EB Garamond everything read.
 const RADIUS := 8
 const PLUM := Color("#1c1026f0")
-const GILT := Color("#b08a50")
+const EDGE := Color("#68507f")
 const BURGUNDY := Color("#7a1f38")
 const TITLE_COLOR := Color("#f3dca2")
 const TEXT_COLOR := Color("#f4e8d2")
@@ -59,7 +61,7 @@ static func ornate_frame(kind: String, padding: float = 0.0, outset: float = 0.0
 
 
 ## Every flat surface of the interface has the same corners and hairline.
-static func panel(fill: Color = PLUM, border: Color = GILT, padding: float = 0.0) -> StyleBoxFlat:
+static func panel(fill: Color = PLUM, border: Color = EDGE, padding: float = 0.0) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
 	style.border_color = border
@@ -69,21 +71,129 @@ static func panel(fill: Color = PLUM, border: Color = GILT, padding: float = 0.0
 	return style
 
 
-## The parchment of the dialogue on a card too small for the large ornament.
-static func paper_card(padding: float = 9.0) -> StyleBoxTexture:
+## A stretched picture from assets/raven/ui/frames: `margin` is its fixed corner.
+static func framed(frame: String, margin: float, padding: float) -> StyleBoxTexture:
 	var style := StyleBoxTexture.new()
-	style.texture = load("res://assets/raven/ui/frames/frame_parchment_card.svg")
-	style.set_texture_margin_all(22.0)
+	style.texture = load("res://assets/raven/ui/frames/%s.svg" % frame)
+	style.set_texture_margin_all(margin)
 	style.set_content_margin_all(padding)
-	# The words stay clear of the double line; the height goes to the board.
-	style.content_margin_left = padding + 5.0
-	style.content_margin_right = padding + 5.0
 	return style
 
 
 ## The one action on the screen that moves the story on.
 static func make_primary(button: Button, primary: bool = true) -> void:
 	button.theme_type_variation = &"PrimaryButton" if primary else &""
+
+
+static func object_picture(object: String) -> Texture2D:
+	return load("res://assets/raven/ui/objects/%s.webp" % object)
+
+
+## A round action: the thing itself on a dark disc and its name below.
+static func make_object(button: Button, object: String, size: float, font_size: int = 16) -> void:
+	button.icon = object_picture(object)
+	button.expand_icon = false
+	button.add_theme_constant_override("icon_max_width", int(size))
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	button.add_theme_constant_override("h_separation", 0)
+	button.add_theme_constant_override("outline_size", 6)
+	button.add_theme_color_override("font_outline_color", Color("#1a0a14d0"))
+	button.add_theme_font_size_override("font_size", font_size)
+	button.custom_minimum_size = Vector2(maxf(size, 44.0), maxf(size, 44.0) + (font_size * 1.3 if not button.text.is_empty() else 0.0))
+	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	var disc := button.get_node_or_null("Disc") as TextureRect
+	if disc == null:
+		disc = TextureRect.new()
+		disc.name = "Disc"
+		disc.texture = load("res://assets/raven/ui/frames/disc.svg")
+		disc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		disc.show_behind_parent = true
+		button.add_child(disc)
+		springy(button)
+	disc.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	disc.offset_left = -size * 0.5
+	disc.offset_right = size * 0.5
+	disc.offset_top = 0.0
+	disc.offset_bottom = size
+
+
+## How many are left, on the shoulder of a round action.
+static func set_badge(button: Button, count: int, size: float) -> void:
+	var badge := button.get_node_or_null("Badge") as Label
+	if badge == null:
+		badge = Label.new()
+		badge.name = "Badge"
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		badge.add_theme_font_override("font", TITLE_FONT)
+		badge.add_theme_font_size_override("font_size", 18)
+		badge.add_theme_color_override("font_color", Color("#fff3d2"))
+		var plate := panel(Color("#a32647"), Color("#1a0d26"))
+		plate.set_border_width_all(2)
+		plate.set_corner_radius_all(13)
+		badge.add_theme_stylebox_override("normal", plate)
+		button.add_child(badge)
+	badge.text = str(count)
+	badge.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	badge.offset_left = size * 0.5 - 20.0
+	badge.offset_right = size * 0.5 + 6.0
+	badge.offset_top = -5.0
+	badge.offset_bottom = 21.0
+
+
+## A pressed action gives way under the finger and springs back.
+static func springy(button: Button) -> void:
+	button.button_down.connect(_press.bind(button, 0.92, 0.06))
+	button.button_up.connect(_press.bind(button, 1.0, 0.22))
+
+
+static func _press(button: Button, amount: float, seconds: float) -> void:
+	if not button.is_inside_tree():
+		return
+	button.pivot_offset = button.size * 0.5
+	var tween := button.create_tween()
+	tween.tween_property(button, "scale", Vector2.ONE * amount, seconds) \
+		.set_trans(Tween.TRANS_BACK if amount >= 1.0 else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+## Candles of the Match-3 board: burning for what is done, cold ones for what lies ahead.
+static func candles(done: int, total: int, size: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = "Candles"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", int(-size * 0.36))
+	for index in total:
+		var candle := TextureRect.new()
+		candle.texture = CANDLE if index < done else object_picture("candle_off")
+		candle.custom_minimum_size = Vector2(size, size)
+		candle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		candle.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		candle.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		candle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(candle)
+	return row
+
+
+## Head and shoulders from the accepted art, or a round cameo ("ada_round").
+static func bust(who: String, size: Vector2) -> TextureRect:
+	return picture(load("res://assets/raven/ui/busts/%s.webp" % who), size)
+
+
+static func picture(texture: Texture2D, size: Vector2) -> TextureRect:
+	var rect := TextureRect.new()
+	rect.texture = texture
+	rect.custom_minimum_size = size
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return rect
 
 
 ## The oval cameo portraits used by the menu and the Match-3 comment card.

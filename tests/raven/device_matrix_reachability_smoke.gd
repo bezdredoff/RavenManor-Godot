@@ -42,9 +42,9 @@ const DEVICES: Array[Vector2] = [Vector2(320, 568), Vector2(390, 844), Vector2(4
 const LOCALES := ["ru", "be", "en"]
 const MIN_TOUCH := 44.0
 const MENU_EXPECT := {
-	"ru": ["Новая игра", "Продолжить", "Уровни Match-3", "Настройки", "Prototype Lab", "Как играть", "Назад"],
-	"be": ["Новая гульня", "Працягнуць", "Узроўні Match-3", "Налады", "Prototype Lab", "Як гуляць", "Назад"],
-	"en": ["New game", "Continue", "Match-3 Levels", "Settings", "Prototype Lab", "How to play", "Back"],
+	"ru": ["Новая игра", "Продолжить", "Уровни", "Настройки", "Prototype Lab", "Как играть", "Назад"],
+	"be": ["Новая гульня", "Працягнуць", "Узроўні", "Налады", "Prototype Lab", "Як гуляць", "Назад"],
+	"en": ["New game", "Continue", "Levels", "Settings", "Prototype Lab", "How to play", "Back"],
 }
 const QA_ENTRY_COPY := "ТЕСТИРОВАТЬ MATCH-3 БЕЗ СЮЖЕТА"
 

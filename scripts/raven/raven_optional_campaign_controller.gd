@@ -6,6 +6,8 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 const ICON_CHECK = preload("res://assets/raven/ui/icons/check.svg")
 const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
 const UI = preload("res://scripts/raven/raven_ui.gd")
+const COLUMNS := 4
+const LEVEL_SIZE := 66.0
 const RETURN_COPY := {"ru": "В главное меню", "be": "У галоўнае меню", "en": "To Main Menu"}
 const STATUS_COPY := "Дополнительные уровни. Историю они не меняют"
 const INTRO_COPY := "Разбирайте вещи поместья в удобном порядке. Пройденный уровень открывает следующий."
@@ -73,6 +75,15 @@ static func render_list(body: VBoxContainer, levels: Array, completed: Array,
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro.custom_minimum_size = Vector2(0, 54)
 	body.add_child(intro)
+	# A path of round numbers, as on a map of levels. The full caption stays in
+	# the tooltip, where a screen reader finds it.
+	var path := GridContainer.new()
+	path.name = "LevelPath"
+	path.columns = COLUMNS
+	path.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	path.add_theme_constant_override("h_separation", 10)
+	path.add_theme_constant_override("v_separation", 12)
+	body.add_child(path)
 	var campaign: Array[Dictionary] = entries(levels, completed)
 	for position in campaign.size():
 		var entry: Dictionary = campaign[position]
@@ -81,21 +92,41 @@ static func render_list(body: VBoxContainer, levels: Array, completed: Array,
 		var caption := str(copy.level) % (position + 1)
 		if unlocked:
 			caption += " · " + (str(copy.replay) if completed_level else str(copy.play))
-		var button := _button(body, caption, on_level.bind(str(entry.levelId)))
+		var button := _button(path, str(position + 1), on_level.bind(str(entry.levelId)))
+		button.tooltip_text = caption
+		button.accessibility_name = caption
 		button.disabled = not unlocked
+		button.custom_minimum_size = Vector2(LEVEL_SIZE, LEVEL_SIZE)
+		button.add_theme_font_size_override("font_size", 28)
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			button.add_theme_stylebox_override(state, _disc(bool(entry.isNext), unlocked))
 		# The Web font has no check mark or lock glyph, so the state is an icon.
 		if completed_level or not unlocked:
-			UI.set_icon(button, ICON_CHECK if completed_level else ICON_LOCK, 18)
-		if bool(entry.isNext):
-			button.add_theme_stylebox_override("normal", button.get_theme_stylebox("pressed"))
+			UI.set_icon(button, ICON_CHECK if completed_level else ICON_LOCK, 16)
+			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
+			button.expand_icon = true
+			button.add_theme_constant_override("h_separation", 0)
 	_button(body, str(RETURN_COPY.get(locale, RETURN_COPY.ru)) if from_main_menu else str(copy.return_story), on_leave)
+
+
+static func _disc(next: bool, unlocked: bool) -> StyleBoxFlat:
+	var disc := UI.panel(UI.BURGUNDY if next else Color("#3d2857") if unlocked else Color("#1c1026c0"),
+		Color("#e79ab0") if next else UI.EDGE)
+	disc.set_corner_radius_all(int(LEVEL_SIZE * 0.5))
+	disc.set_border_width_all(3 if next else 1)
+	disc.content_margin_bottom = 7.0
+	disc.content_margin_top = 4.0
+	return disc
 
 
 static func _button(parent: Container, label: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = label
 	button.custom_minimum_size = Vector2(0, MobileLayout.MIN_TAP)
+	button.add_theme_font_size_override("font_size", 18)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UI.springy(button)
 	button.pressed.connect(callback)
 	parent.add_child(button)
 	return button
