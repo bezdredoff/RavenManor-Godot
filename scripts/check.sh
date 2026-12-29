@@ -151,4 +151,5 @@ run_check 'Chapter VI map flow' 'Chapter VI map flow, Continue on every step and
 run_check 'Living manor map' 'Raven living manor map smoke passed' --script res://tests/raven/map_live_01_smoke.gd --quit-after 2000
 run_check 'Even walking pace' 'Raven even walking pace smoke passed' --script res://tests/raven/walk_pace_smoke.gd --quit-after 2500
 run_check 'Match-3 phone board and motion' 'Raven Match-3 phone board, tile motion and celebration smoke passed' --script res://tests/raven/match3_juice_smoke.gd --quit-after 4000
+run_check 'Match-3 start card' 'Raven Match-3 start card smoke passed' --script res://tests/raven/match3_start_card_smoke.gd --quit-after 4000
 run_check 'Player screens without stubs' 'Raven player screens without developer stubs smoke passed' --script res://tests/raven/player_screens_no_stubs_smoke.gd --quit-after 4000
