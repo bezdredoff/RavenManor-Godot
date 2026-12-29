@@ -36,6 +36,8 @@
     {"id": "RM-LVL-003", "tileSet": ["candle", "key", "cup", "quill", "brooch"], "fiction": "детали и материалы для мастера; сбор = подготовка"},
     {"id": "RM-LVL-004", "tileSet": ["candle", "key", "cup", "quill", "book"], "fiction": "посуда и бумаги с кухонного стола; сбор = уборка"},
     {"id": "RM-LVL-005", "tileSet": ["candle", "key", "quill", "brooch", "book"], "fiction": "книги и бумаги со стола в библиотеке; сбор = разбор"},
-    {"id": "RM-LVL-006", "tileSet": ["candle", "key", "rose", "cup", "raven"], "fiction": "вещи и ветки с садовой дорожки; сбор = расчистка"}
+    {"id": "RM-LVL-006", "tileSet": ["candle", "key", "rose", "cup", "raven"], "fiction": "вещи и ветки с садовой дорожки; сбор = расчистка"},
+    {"id": "RM-LVL-007", "tileSet": ["candle", "key", "cup", "rose", "brooch"], "fiction": "свечи и вещи из холла; сбор = подготовка к ночи"},
+    {"id": "RM-LVL-008", "tileSet": ["candle", "key", "quill", "cup", "book"], "fiction": "бумаги от мокрого окна; сбор = подготовка к сушке"}
   ]
 }

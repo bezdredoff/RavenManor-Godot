@@ -225,7 +225,7 @@
         "en": "5.1. The Storm"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-05-02",
@@ -235,7 +235,7 @@
         "en": "5.2. Soaked Letters"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-05-03",
@@ -245,7 +245,7 @@
         "en": "5.3. Not the Story She Remembered"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-05-04",
@@ -255,7 +255,7 @@
         "en": "5.4. A House That Never Asked for Heroes"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-06-01",

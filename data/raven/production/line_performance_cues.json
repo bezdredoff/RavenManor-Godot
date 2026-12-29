@@ -3402,7 +3402,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L002",
@@ -3410,7 +3410,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "apron_reach",
-      "emotionId": "regretful",
+      "emotionId": "neutral",
       "microOnEnter": "ada_apron_reach",
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3421,7 +3421,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L003",
@@ -3440,7 +3440,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L004",
@@ -3448,7 +3448,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "apron_reach",
-      "emotionId": "regretful",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3459,7 +3459,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L005",
@@ -3478,15 +3478,15 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L006",
       "sceneId": "RM-BEAT-05-02",
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
-      "poseId": "apron_reach",
-      "emotionId": "regretful",
+      "poseId": "composed",
+      "emotionId": "dry_amused",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3497,7 +3497,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L007",
@@ -3516,15 +3516,15 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L008",
       "sceneId": "RM-BEAT-05-02",
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
-      "poseId": "apron_reach",
-      "emotionId": "regretful",
+      "poseId": "composed",
+      "emotionId": "dry_amused",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3535,7 +3535,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L009",
@@ -3554,14 +3554,14 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L010",
       "sceneId": "RM-BEAT-05-02",
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
-      "poseId": "apron_reach",
+      "poseId": "composed",
       "emotionId": "regretful",
       "microOnEnter": "ada_apron_reach",
       "lipSync": "procedural",
@@ -3573,7 +3573,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L011",
@@ -3581,7 +3581,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "apron_reach",
-      "emotionId": "regretful",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3592,7 +3592,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L012",
@@ -3611,7 +3611,7 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-02-L013",
@@ -3619,7 +3619,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "apron_reach",
-      "emotionId": "regretful",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3630,14 +3630,14 @@
         "expression": "face_layer_fade",
         "reducedMotion": "instant"
       },
-      "manualReview": true
+      "manualReview": false
     },
     {
       "lineId": "RM-BEAT-05-03-L001",
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
+      "poseId": "relaxed",
       "emotionId": "worried",
       "microOnEnter": "evelyn_note_glance",
       "lipSync": "procedural",
@@ -3675,7 +3675,7 @@
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
+      "poseId": "relaxed",
       "emotionId": "worried",
       "microOnEnter": null,
       "lipSync": "procedural",
@@ -3695,7 +3695,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "composed",
-      "emotionId": "concerned",
+      "emotionId": "warm",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3713,7 +3713,7 @@
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
+      "poseId": "relaxed",
       "emotionId": "worried",
       "microOnEnter": null,
       "lipSync": "procedural",
@@ -3733,7 +3733,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "composed",
-      "emotionId": "concerned",
+      "emotionId": "dry_amused",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3751,8 +3751,8 @@
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
-      "emotionId": "worried",
+      "poseId": "relaxed",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3771,7 +3771,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "composed",
-      "emotionId": "concerned",
+      "emotionId": "warm",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3790,7 +3790,7 @@
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
       "poseId": "investigate",
-      "emotionId": "worried",
+      "emotionId": "neutral",
       "microOnEnter": "evelyn_note_glance",
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3809,7 +3809,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "composed",
-      "emotionId": "concerned",
+      "emotionId": "regretful",
       "microOnEnter": "ada_long_paused_blink",
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3827,7 +3827,7 @@
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
+      "poseId": "relaxed",
       "emotionId": "worried",
       "microOnEnter": null,
       "lipSync": "procedural",
@@ -3865,8 +3865,8 @@
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
-      "emotionId": "worried",
+      "poseId": "relaxed",
+      "emotionId": "curious",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3885,7 +3885,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "composed",
-      "emotionId": "concerned",
+      "emotionId": "warm",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3903,8 +3903,8 @@
       "sceneId": "RM-BEAT-05-03",
       "speakerId": "RM-CHAR-EVELYN",
       "portraitVisible": true,
-      "poseId": "investigate",
-      "emotionId": "worried",
+      "poseId": "relaxed",
+      "emotionId": "determined",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3923,7 +3923,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "composed",
-      "emotionId": "concerned",
+      "emotionId": "warm",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3960,8 +3960,8 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
-      "emotionId": "friendly",
+      "poseId": "work_ready",
+      "emotionId": "wry",
       "microOnEnter": "rowan_tool_lower",
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3980,7 +3980,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "offer_tray",
-      "emotionId": "dry_amused",
+      "emotionId": "neutral",
       "microOnEnter": "ada_precise_straighten",
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -3998,8 +3998,8 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
-      "emotionId": "friendly",
+      "poseId": "work_ready",
+      "emotionId": "focused",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -4036,7 +4036,7 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
+      "poseId": "work_ready",
       "emotionId": "friendly",
       "microOnEnter": null,
       "lipSync": "procedural",
@@ -4056,7 +4056,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "offer_tray",
-      "emotionId": "dry_amused",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -4074,7 +4074,7 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
+      "poseId": "work_ready",
       "emotionId": "friendly",
       "microOnEnter": null,
       "lipSync": "procedural",
@@ -4094,7 +4094,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "offer_tray",
-      "emotionId": "dry_amused",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -4112,8 +4112,8 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
-      "emotionId": "friendly",
+      "poseId": "work_ready",
+      "emotionId": "wry",
       "microOnEnter": "rowan_tool_lower",
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -4132,7 +4132,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "offer_tray",
-      "emotionId": "dry_amused",
+      "emotionId": "neutral",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -4169,7 +4169,7 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
+      "poseId": "work_ready",
       "emotionId": "friendly",
       "microOnEnter": null,
       "lipSync": "procedural",
@@ -4207,8 +4207,8 @@
       "sceneId": "RM-BEAT-05-04",
       "speakerId": "RM-CHAR-ROWAN",
       "portraitVisible": true,
-      "poseId": "rest_tool",
-      "emotionId": "friendly",
+      "poseId": "work_ready",
+      "emotionId": "concerned",
       "microOnEnter": null,
       "lipSync": "procedural",
       "eyeBlink": "procedural",
@@ -4246,7 +4246,7 @@
       "speakerId": "RM-CHAR-ADA",
       "portraitVisible": true,
       "poseId": "offer_tray",
-      "emotionId": "dry_amused",
+      "emotionId": "neutral",
       "microOnEnter": "ada_precise_straighten",
       "lipSync": "procedural",
       "eyeBlink": "procedural",

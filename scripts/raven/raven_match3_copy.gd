@@ -43,6 +43,14 @@ const LEVELS := {
 		"ru": ["Дорожка к оранжерее", "Снять паутину, собрать розы и освободить место для стекольщика."],
 		"be": ["Дарожка да аранжарэі", "Зняць павуцінне, сабраць ружы і вызваліць месца для шкляра."],
 		"en": ["The conservatory path", "Take down cobwebs, gather the roses and make room for the glazier."]},
+	"RM-LVL-007": {
+		"ru": ["Подготовиться к буре", "Снять паутину с фонарей и собрать свечи, чтобы в доме был свет."],
+		"be": ["Падрыхтавацца да буры", "Зняць павуцінне з ліхтароў і сабраць свечкі, каб у доме было святло."],
+		"en": ["Ready for the storm", "Take cobwebs off the lanterns and gather candles, so the house has light."]},
+	"RM-LVL-008": {
+		"ru": ["Спасти архив", "Снять паутину с сухих полок и собрать свитки, чтобы разложить их для сушки."],
+		"be": ["Уратаваць архіў", "Зняць павуцінне з сухіх паліц і сабраць скруткі, каб раскласці іх для сушкі."],
+		"en": ["Save the archive", "Take cobwebs off the dry shelves and gather the scrolls, so they can be laid out to dry."]},
 }
 const OPTIONAL_LEVEL := {
 	"ru": ["Подготовка имущества", "Осмотр и подготовка вещей в поместье."],

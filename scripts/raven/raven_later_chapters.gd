@@ -46,14 +46,32 @@ const STEPS := [
 		"room": "RM-ROOM-CONSERVATORY"},
 	{"id": "evening", "kind": "scene", "scene": "RM-BEAT-04-04", "hotspot": "RM-HS-CONSERVATORY-EVENING",
 		"target": "conservatory_evening", "room": "RM-ROOM-CONSERVATORY"},
+	{"id": "storm", "kind": "scene", "scene": "RM-BEAT-05-01", "hotspot": "RM-HS-HALL-STORM",
+		"target": "hall", "room": "RM-ROOM-HALL"},
+	{"id": "level7", "kind": "match3", "level": "RM-LVL-007", "room": "RM-ROOM-HALL"},
+	{"id": "wet-letters", "kind": "scene", "scene": "RM-BEAT-05-02", "hotspot": "RM-HS-LIBRARY-WINDOW",
+		"target": "library_window", "room": "RM-ROOM-ARCHIVE",
+		"touch": {"kind": "object_tap", "ref": "PROP-WET-DOCUMENTS"}},
+	{"id": "level8", "kind": "match3", "level": "RM-LVL-008", "room": "RM-ROOM-ARCHIVE"},
+	{"id": "old-letters", "kind": "work", "clue": "RM-CLUE-05-OLD-CORRESPONDENCE", "hotspot": "RM-HS-OLD-LETTERS",
+		"room": "RM-ROOM-ARCHIVE"},
+	{"id": "other-story", "kind": "scene", "scene": "RM-BEAT-05-03", "hotspot": "RM-HS-LIBRARY-NIGHT",
+		"target": "library", "room": "RM-ROOM-ARCHIVE"},
+	{"id": "storm-morning", "kind": "scene", "scene": "RM-BEAT-05-04", "hotspot": "RM-HS-HALL-MORNING",
+		"target": "hall", "room": "RM-ROOM-HALL"},
+	{"id": "window-frame", "kind": "work", "restoration": "RM-REST-005", "hotspot": "RM-HS-WINDOW-FRAME",
+		"room": "RM-ROOM-ARCHIVE"},
 ]
-const END := {"id": "chapter-four-end", "kind": "done"}
+const END := {"id": "chapter-five-end", "kind": "done"}
 ## A step is finished when what it names is in the save.
 const SAVED_IN := {"scene": "storyBeatsSeen", "level": "firstClearLevels",
 	"restoration": "completedRestorations", "clue": "recordedClues"}
-## The card of a finished chapter, by the step that follows its last scene.
+## The card of a finished chapter, by the step that follows its last one.
 const CHAPTER_CARDS := {"tea": "chapter-complete", "library": "chapter-two-complete",
-	"garden": "chapter-three-complete", "chapter-four-end": "chapter-four-complete"}
+	"garden": "chapter-three-complete", "storm": "chapter-four-complete",
+	"chapter-five-end": "chapter-five-complete"}
+## The scenes that begin and end the night of the storm.
+const STORM := ["RM-BEAT-04-04", "RM-BEAT-05-03"]
 
 
 ## Empty until chapter one is finished.
@@ -65,6 +83,11 @@ static func next_step(state: Dictionary) -> Dictionary:
 			if step.has(key) and not state[SAVED_IN[key]].has(step[key]):
 				return step
 	return END
+
+
+## The clock of the house moves with the story, never with the player's own.
+static func is_storm_night(state: Dictionary) -> bool:
+	return state["storyBeatsSeen"].has(STORM[0]) and not state["storyBeatsSeen"].has(STORM[1])
 
 
 static func scene_at(hotspot_id: String) -> Dictionary:
@@ -101,4 +124,9 @@ static func events_for(step_id: String) -> Array[Dictionary]:
 			{"type": "hotspot_state", "hotspotId": "RM-HS-CONSERVATORY-GLASS", "state": "restored"}]
 		"child-map": return [
 			{"type": "clue_recorded", "clueId": "RM-CLUE-04-CHILD-MAP"}]
+		"old-letters": return [
+			{"type": "clue_recorded", "clueId": "RM-CLUE-05-OLD-CORRESPONDENCE"}]
+		"window-frame": return [
+			{"type": "restoration_purchase", "restorationId": "RM-REST-005"},
+			{"type": "hotspot_state", "hotspotId": "RM-HS-WINDOW-FRAME", "state": "restored"}]
 	return []

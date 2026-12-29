@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "raven-story-places",
   "provenance": {
-    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03, CHAPTER-04",
+    "taskId": "MAP-PLACE-01, MAP-LIVE-01, CHAPTER-02, CHAPTER-03, CHAPTER-04, CHAPTER-05",
     "ownerRequest": "2026-12-28: \"добавить место для вещей\"; \"нужно реализовать всю работу с картой поместья, перемещением по нему и открыванием дверей и взаимодействием с предметами\"",
     "positionReview": "PENDING_OWNER_REVIEW",
     "note": "Adds places, rooms, doors and things to look at on top of the signed world plan without editing it. The merged plan passes the same clearance checks as the signed one."
@@ -565,6 +565,66 @@
       ],
       "kind": "interaction",
       "hotspotId": "RM-HS-CHILD-MAP"
+    },
+    {
+      "id": "RM-NAV-HALL-STORM",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        984,
+        828
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-HALL-STORM"
+    },
+    {
+      "id": "RM-NAV-HALL-MORNING",
+      "roomId": "RM-ROOM-HALL",
+      "position": [
+        936,
+        848
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-HALL-MORNING"
+    },
+    {
+      "id": "RM-NAV-LIBRARY-WINDOW",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        538,
+        840
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LIBRARY-WINDOW"
+    },
+    {
+      "id": "RM-NAV-WINDOW-FRAME",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        556,
+        842
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-WINDOW-FRAME"
+    },
+    {
+      "id": "RM-NAV-OLD-LETTERS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        572,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-OLD-LETTERS"
+    },
+    {
+      "id": "RM-NAV-LIBRARY-NIGHT",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "position": [
+        656,
+        736
+      ],
+      "kind": "interaction",
+      "hotspotId": "RM-HS-LIBRARY-NIGHT"
     }
   ],
   "edges": [
@@ -1024,6 +1084,98 @@
         24
       ],
       "texture": "res://assets/raven/map/props/child_map.svg"
+    },
+    {
+      "id": "PROP-WET-WINDOW",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-04-04",
+      "until": "RM-REST-005",
+      "worldRect": [
+        529,
+        828,
+        68,
+        59
+      ],
+      "texture": "res://assets/raven/map/props/wet_window.svg"
+    },
+    {
+      "id": "PROP-WET-DOCUMENTS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-05-01",
+      "until": "RM-BEAT-05-02",
+      "worldRect": [
+        590,
+        832,
+        34,
+        22
+      ],
+      "texture": "res://assets/raven/map/props/wet_documents.svg"
+    },
+    {
+      "id": "PROP-LETTER-LINE",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-05-02",
+      "until": "RM-REST-005",
+      "worldRect": [
+        453,
+        612,
+        155,
+        34
+      ],
+      "texture": "res://assets/raven/map/props/letter_line.svg"
+    },
+    {
+      "id": "PROP-OLD-LETTERS",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-LVL-008",
+      "until": "RM-CLUE-05-OLD-CORRESPONDENCE",
+      "worldRect": [
+        560,
+        762,
+        26,
+        18
+      ],
+      "texture": "res://assets/raven/map/props/old_letters.svg"
+    },
+    {
+      "id": "PROP-LANTERN-HALL",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-05-01",
+      "until": "RM-BEAT-05-03",
+      "light": 130,
+      "worldRect": [
+        990,
+        698,
+        16,
+        27
+      ],
+      "texture": "res://assets/raven/map/props/storm_lantern.svg"
+    },
+    {
+      "id": "PROP-LANTERN-LIBRARY",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-05-01",
+      "until": "RM-BEAT-05-03",
+      "light": 150,
+      "worldRect": [
+        630,
+        812,
+        16,
+        27
+      ],
+      "texture": "res://assets/raven/map/props/storm_lantern.svg"
+    },
+    {
+      "id": "PROP-FALLEN-TREE",
+      "roomId": "RM-ROOM-GARDEN",
+      "requires": "RM-BEAT-05-03",
+      "worldRect": [
+        1284,
+        172,
+        110,
+        67
+      ],
+      "texture": "res://assets/raven/map/props/fallen_tree.svg"
     }
   ],
   "paths": [
@@ -1273,6 +1425,50 @@
     {
       "from": "RM-NAV-CONSERVATORY-BENCH",
       "to": "RM-NAV-CHILD-MAP",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-HALL-TEA",
+      "to": "RM-NAV-HALL-STORM",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-HALL-STORM",
+      "to": "RM-NAV-ROWAN",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-HALL-STORM",
+      "to": "RM-NAV-HALL-MORNING",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-LIBRARY-CENTER",
+      "to": "RM-NAV-LIBRARY-NIGHT",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-ALBUM",
+      "to": "RM-NAV-OLD-LETTERS",
+      "through": []
+    },
+    {
+      "from": "RM-NAV-POSTCARDS",
+      "to": "RM-NAV-LIBRARY-WINDOW",
+      "through": [
+        [
+          509,
+          736
+        ],
+        [
+          509,
+          834
+        ]
+      ]
+    },
+    {
+      "from": "RM-NAV-LIBRARY-WINDOW",
+      "to": "RM-NAV-WINDOW-FRAME",
       "through": []
     }
   ],
@@ -1671,6 +1867,56 @@
         ]
       ],
       "visualCue": "Tiles south of the bench"
+    },
+    {
+      "id": "CHAPTER-05-GLOBE-GAP",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "pointsPx": [
+        [
+          366,
+          590
+        ],
+        [
+          394,
+          590
+        ],
+        [
+          394,
+          708
+        ],
+        [
+          366,
+          708
+        ]
+      ],
+      "visualCue": "Parquet between the globe and the desk"
+    },
+    {
+      "id": "CHAPTER-05-WINDOW-BAY",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "pointsPx": [
+        [
+          366,
+          690
+        ],
+        [
+          472,
+          690
+        ],
+        [
+          472,
+          728
+        ],
+        [
+          396,
+          728
+        ],
+        [
+          366,
+          708
+        ]
+      ],
+      "visualCue": "Rug in the bay of the window"
     }
   ],
   "noGoReplacements": {
@@ -1720,6 +1966,102 @@
           ]
         ],
         "visualCue": "Bathroom wall east of the doorway"
+      }
+    ],
+    "QA-08B-ARCHIVE-DESK": [
+      {
+        "id": "CHAPTER-05-DESK",
+        "roomId": "RM-ROOM-ARCHIVE",
+        "pointsPx": [
+          [
+            407,
+            625
+          ],
+          [
+            499,
+            625
+          ],
+          [
+            499,
+            698
+          ],
+          [
+            407,
+            698
+          ]
+        ],
+        "visualCue": "Desk top and drawers"
+      },
+      {
+        "id": "CHAPTER-05-DESK-CHAIR-WEST",
+        "roomId": "RM-ROOM-ARCHIVE",
+        "pointsPx": [
+          [
+            393,
+            645
+          ],
+          [
+            407,
+            645
+          ],
+          [
+            407,
+            693
+          ],
+          [
+            393,
+            693
+          ]
+        ],
+        "visualCue": "Chair at the west end of the desk"
+      },
+      {
+        "id": "CHAPTER-05-DESK-CHAIR-EAST",
+        "roomId": "RM-ROOM-ARCHIVE",
+        "pointsPx": [
+          [
+            499,
+            643
+          ],
+          [
+            515,
+            643
+          ],
+          [
+            515,
+            693
+          ],
+          [
+            499,
+            693
+          ]
+        ],
+        "visualCue": "Chair at the east end of the desk"
+      }
+    ],
+    "QA-08B-ARCHIVE-GLOBE": [
+      {
+        "id": "CHAPTER-05-GLOBE",
+        "roomId": "RM-ROOM-ARCHIVE",
+        "pointsPx": [
+          [
+            331,
+            614
+          ],
+          [
+            369,
+            614
+          ],
+          [
+            369,
+            666
+          ],
+          [
+            331,
+            666
+          ]
+        ],
+        "visualCue": "Globe and its stand, without the bare parquet beside them"
       }
     ]
   },
@@ -2565,6 +2907,52 @@
         "be": "Камень, стужка і каралеўскі гузік. Скрынка зноў на сваім месцы.",
         "en": "A stone, a ribbon and a royal button. The box is back in its place."
       }
+    },
+    {
+      "id": "LOOK-LETTER-LINE",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "stopHotspotId": "RM-HS-ALBUM",
+      "worldRect": [
+        470,
+        614,
+        120,
+        32
+      ],
+      "requires": "RM-BEAT-05-02",
+      "until": "RM-REST-005",
+      "title": {
+        "ru": "Верёвка с письмами",
+        "be": "Вяроўка з лістамі",
+        "en": "Letters on a line"
+      },
+      "text": {
+        "ru": "Плотные листы сохнут на прищепках. Хрупкие лежат отдельно и ждут реставратора.",
+        "be": "Шчыльныя аркушы сохнуць на прышчэпках. Крохкія ляжаць асобна і чакаюць рэстаўратара.",
+        "en": "The sturdy sheets are drying on pegs. The fragile ones lie apart, waiting for a conservator."
+      }
+    },
+    {
+      "id": "LOOK-FALLEN-TREE",
+      "roomId": "RM-ROOM-GARDEN",
+      "stopHotspotId": "RM-HS-GARDEN-ROWAN",
+      "worldRect": [
+        1300,
+        176,
+        88,
+        56
+      ],
+      "requires": "RM-BEAT-05-03",
+      "until": "",
+      "title": {
+        "ru": "Упавшее дерево",
+        "be": "Паваленае дрэва",
+        "en": "Fallen tree"
+      },
+      "text": {
+        "ru": "Дерево упало рядом с оранжереей. Крышу не задело.",
+        "be": "Дрэва ўпала побач з аранжарэяй. Дах не зачапіла.",
+        "en": "The tree came down beside the conservatory. It missed the roof."
+      }
     }
   ],
   "people": [
@@ -2733,6 +3121,83 @@
         258
       ],
       "figure": "res://assets/raven/chibi/cast/rowan_thermos_mug.png"
+    },
+    {
+      "id": "PERSON-ADA-STORM",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-04-04",
+      "until": "RM-BEAT-05-01",
+      "hotspots": [
+        "RM-HS-HALL-STORM"
+      ],
+      "position": [
+        944,
+        814
+      ],
+      "figure": "res://assets/raven/chibi/cast/ada_lantern.png",
+      "light": 130
+    },
+    {
+      "id": "PERSON-ADA-WINDOW",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-05-01",
+      "until": "RM-BEAT-05-02",
+      "hotspots": [
+        "RM-HS-LIBRARY-WINDOW"
+      ],
+      "position": [
+        574,
+        838
+      ],
+      "figure": "res://assets/raven/chibi/cast/ada_base_neutral.png"
+    },
+    {
+      "id": "PERSON-ADA-LETTERS",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-BEAT-05-02",
+      "until": "RM-BEAT-05-03",
+      "hotspots": [
+        "RM-HS-LIBRARY-NIGHT"
+      ],
+      "position": [
+        612,
+        696
+      ],
+      "figure": "res://assets/raven/chibi/cast/ada_letters_bundle.png",
+      "light": 80
+    },
+    {
+      "id": "PERSON-ROWAN-MORNING",
+      "characterId": "RM-CHAR-ROWAN",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-05-03",
+      "until": "RM-BEAT-05-04",
+      "hotspots": [
+        "RM-HS-HALL-MORNING"
+      ],
+      "position": [
+        1022,
+        866
+      ],
+      "figure": "res://assets/raven/chibi/cast/rowan_base_neutral.png"
+    },
+    {
+      "id": "PERSON-ADA-MORNING",
+      "characterId": "RM-CHAR-ADA",
+      "roomId": "RM-ROOM-HALL",
+      "requires": "RM-BEAT-05-03",
+      "until": "RM-BEAT-05-04",
+      "hotspots": [
+        "RM-HS-HALL-MORNING"
+      ],
+      "position": [
+        968,
+        806
+      ],
+      "figure": "res://assets/raven/chibi/cast/ada_offer_tray.png"
     }
   ]
 }
