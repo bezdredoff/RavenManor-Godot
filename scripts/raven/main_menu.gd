@@ -397,5 +397,13 @@ func _close_settings() -> void:
 			break
 
 
+## Android Back: settings close first; false lets the caller leave the game.
+func go_back() -> bool:
+	if not is_instance_valid(settings_container):
+		return false
+	_close_settings()
+	return true
+
+
 func _open_normal_scene(target: String) -> Error:
 	return get_tree().change_scene_to_file(target)
