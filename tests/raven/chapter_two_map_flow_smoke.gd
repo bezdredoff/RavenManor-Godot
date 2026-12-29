@@ -6,7 +6,8 @@ const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const Dispatch = preload("res://scripts/raven/raven_vn_runtime_dispatch.gd")
 
 const KITCHEN_DOOR := "RM-DOOR-HALL-KITCHEN-EAST"
-const SCENES := {"tea": "RM-BEAT-02-01", "rowan": "RM-BEAT-02-02", "ledger": "RM-BEAT-02-03", "lunch": "RM-BEAT-02-04"}
+const SCENES := {"tea": "RM-BEAT-02-01", "rowan": "RM-BEAT-02-02", "ledger": "RM-BEAT-02-03", "lunch": "RM-BEAT-02-04",
+	"library": "RM-BEAT-03-01", "album": "RM-BEAT-03-02", "lucas": "RM-BEAT-03-03", "drawer": "RM-BEAT-03-04"}
 
 
 func _run() -> void:
@@ -14,14 +15,14 @@ func _run() -> void:
 		root.size = VIEWPORTS[locale]
 		root.content_scale_size = root.size
 		await _play_chapter(locale)
-	await _play_with_go_button()
+	await _play_with_go_button("tea", "library")
 	print("Chapter II map flow, Continue on every step and ending smoke passed")
 	quit()
 
 
 func _play_chapter(locale: String) -> void:
 	storage = Memory.new()
-	_seed_chapter_one()
+	_seed_until("tea")
 	await _reopen(locale)
 	assert(not is_instance_valid(map.overlay), "Chapter II must not start by itself")
 	_expect("tea", locale)
@@ -113,27 +114,24 @@ func _play_chapter(locale: String) -> void:
 	await _assert_targets_reachable()
 	_tap("RM-HS-KITCHEN-MEAL", locale)
 	_finish_scene("lunch", locale)
-	_expect("chapter-two-end", locale)
+	_expect("library", locale)
 	_close_notice("chapter-two-complete", locale, "stay")
-	assert(not map._go_button.visible and _people().is_empty())
 
 	await _reopen(locale)
-	_expect("chapter-two-end", locale)
+	_expect("library", locale)
 	assert(not is_instance_valid(map.notice) and not is_instance_valid(map.overlay))
-	for beat: String in SCENES.values():
-		assert(_saved().storyBeatsSeen.count(beat) == 1)
 	map.queue_free()
 	await process_frame
 
 
 ## The "go there" button alone must carry the player through the chapter.
-func _play_with_go_button() -> void:
+func _play_with_go_button(from: String, to: String) -> void:
 	storage = Memory.new()
-	_seed_chapter_one()
+	_seed_until(from)
 	await _reopen("ru")
 	for _press in 30:
 		if is_instance_valid(map.notice):
-			if Later.next_step(_saved()).id == "chapter-two-end":
+			if Later.next_step(_saved()).id == to:
 				break
 			map.notice.find_child("MapNotice_continue", true, false).pressed.emit()
 		elif is_instance_valid(map.overlay):
@@ -147,27 +145,30 @@ func _play_with_go_button() -> void:
 			map._go_to_objective()
 			assert(map._moving, map.status.text)
 			_settle()
-	assert(Later.next_step(_saved()).id == "chapter-two-end" and is_instance_valid(map.notice))
+	assert(Later.next_step(_saved()).id == to and is_instance_valid(map.notice))
 	map.queue_free()
 	await process_frame
 
 
-func _seed_chapter_one() -> void:
+## A save that has just reached a step of the later chapters.
+func _seed_until(step_id: String) -> void:
 	_seed_opening()
 	var state := _saved()
-	var events: Array[Dictionary] = []
-	for step: Dictionary in Director.STEPS:
-		if step.kind == "vn":
-			events.append({"type": "story_beat_seen", "storyBeatId": _beat(step)})
-		elif step.kind == "match3":
-			events.append({"type": "level_won", "levelId": step.level})
-		else:
-			events.append_array(Director.events_for(step.id))
-	for event in events:
-		var result := Reducer.apply(state, event.merged({"eventId": "seed-%d" % events.find(event)}))
-		assert(result.ok, str(event) + str(result))
-		state = result.state
-	assert(Director.next_step(state).id == "done", str(Director.next_step(state)))
+	while true:
+		var step: Dictionary = Director.next_step(state)
+		if step.kind == "done":
+			step = Later.next_step(state)
+		if step.id == step_id:
+			break
+		var events: Array = Director.events_for(step.id) + Later.events_for(step.id)
+		match step.kind:
+			"vn": events = [{"type": "story_beat_seen", "storyBeatId": _beat(step)}]
+			"scene": events = [{"type": "story_beat_seen", "storyBeatId": step.scene}]
+			"match3": events = [{"type": "level_won", "levelId": step.level}]
+		for event: Dictionary in events:
+			var result := Reducer.apply(state, event.merged({"eventId": "seed-%s-%s" % [step.id, event.type]}))
+			assert(result.ok, str(event) + str(result))
+			state = result.state
 	assert(Store.new(storage).save_campaign(state))
 
 

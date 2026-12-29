@@ -83,15 +83,14 @@ static func _verify_readiness_manifest() -> void:
 				assert(shot.is_empty(), id + ": multiple shots")
 				shot = entry
 		assert(not scene.is_empty() and not route.is_empty() and not shot.is_empty())
-		# Chapter II is connected to the map; chapter III is still review-only.
-		var live := id.begins_with("RM-BEAT-02-")
-		assert(record.catalogStatus == scene.status and (scene.status == "runtime_approved") == live)
+		# Both chapters are connected to the map.
+		assert(record.catalogStatus == scene.status and scene.status == "runtime_approved")
 		assert(record.ordinal == route.ordinal)
 		assert(record.interactionTarget == route.interactionTarget)
 		assert(record.gate.kind == route.gate.kind and record.gate.ref == route.gate.ref)
-		assert(record.gate.approvedRuntime == live and route.gate.approvedRuntime == live)
-		assert(record.gate.proposedRuntime != live and route.gate.proposedRuntime != live)
-		assert(record.blockers.is_empty() == live)
+		assert(record.gate.approvedRuntime == true and route.gate.approvedRuntime == true)
+		assert(record.gate.proposedRuntime == false and route.gate.proposedRuntime == false)
+		assert(record.blockers.is_empty())
 		assert(record.saveBeatRegistered == Foundation.data.storyBeats.has(id))
 		assert(record.background.backgroundId == shot.backgroundId)
 		assert(record.background.lighting == shot.lighting)

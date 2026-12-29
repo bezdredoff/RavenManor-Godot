@@ -50,10 +50,38 @@ const OBJECTIVES := {
 		"ru": "На кухне снова есть свет. Ада ждёт у стола.",
 		"be": "На кухні зноў ёсць святло. Ада чакае каля стала.",
 		"en": "The kitchen has light again. Ada is waiting by the table."},
-	"chapter-two-end": {
-		"ru": "Вторая глава завершена. Продолжение следует.",
-		"be": "Другая глава завершана. Працяг будзе.",
-		"en": "Chapter two is complete. To be continued."},
+	"library": {
+		"ru": "Вечер. Лукас ждёт у двери библиотеки.",
+		"be": "Вечар. Лукас чакае каля дзвярэй бібліятэкі.",
+		"en": "Evening. Lucas is waiting by the library door."},
+	"travel-level5": {
+		"ru": "Стол в библиотеке завален бумагами. Войдите и разберите его.",
+		"be": "Стол у бібліятэцы завалены паперамі. Увайдзіце і разбярыце яго.",
+		"en": "The library desk is buried in papers. Go in and clear it."},
+	"shelf": {
+		"ru": "Пришёл столяр. Покажите ему покосившуюся полку.",
+		"be": "Прыйшоў сталяр. Пакажыце яму пахіленую паліцу.",
+		"en": "The carpenter is here. Show them the leaning shelf."},
+	"album": {
+		"ru": "На столе лежит семейный альбом. Откройте его.",
+		"be": "На стале ляжыць сямейны альбом. Адкрыйце яго.",
+		"en": "The family album is on the desk. Open it."},
+	"postcards": {
+		"ru": "На столе остались открытки из альбома. Рассмотрите их.",
+		"be": "На стале засталіся паштоўкі з альбома. Разгледзьце іх.",
+		"en": "The postcards from the album are still on the desk. Look at them."},
+	"lucas": {
+		"ru": "Лукас ещё в библиотеке. Поговорите с ним.",
+		"be": "Лукас яшчэ ў бібліятэцы. Пагаварыце з ім.",
+		"en": "Lucas is still in the library. Talk to him."},
+	"drawer": {
+		"ru": "Утро. Проверьте ящик письменного стола.",
+		"be": "Раніца. Праверце шуфляду пісьмовага стала.",
+		"en": "Morning. Check the drawer of the writing desk."},
+	"chapter-three-end": {
+		"ru": "Третья глава завершена. Продолжение следует.",
+		"be": "Трэцяя глава завершана. Працяг будзе.",
+		"en": "Chapter three is complete. To be continued."},
 }
 const RESUME_OBJECTIVE := {
 	"ru": "История ждёт. Нажмите «Сцена», чтобы продолжить.",
@@ -83,6 +111,18 @@ const NOTICES := {
 		"ru": ["Конец второй главы", "На кухне есть свет и чай. Завтра вечером приедет Лукас, и ему понадобится библиотека. Прогресс сохранён."],
 		"be": ["Канец другой главы", "На кухні ёсць святло і гарбата. Заўтра ўвечары прыедзе Лукас, і яму спатрэбіцца бібліятэка. Прагрэс захаваны."],
 		"en": ["End of chapter two", "The kitchen has light and tea. Lucas arrives tomorrow evening and will need the library. Your progress is saved."]},
+	"RM-HS-LIBRARY-SHELF": {
+		"ru": ["Библиотека", "Столяр закрепил полку. Теперь к книгам можно подойти."],
+		"be": ["Бібліятэка", "Сталяр замацаваў паліцу. Цяпер да кніг можна падысці."],
+		"en": ["Library", "The carpenter has secured the shelf. It is safe to come near the books now."]},
+	"RM-HS-POSTCARDS": {
+		"ru": ["Неотправленные открытки", "Все адресованы мне. Ни марок, ни почтовых отметок. Кто-то писал мне, но так и не отправил."],
+		"be": ["Неадпраўленыя паштоўкі", "Усе адрасаваныя мне. Ні марак, ні паштовых адзнак. Нехта пісаў мне, але так і не адправіў."],
+		"en": ["Unsent postcards", "All addressed to me. No stamps, no postmarks. Someone wrote to me and never sent them."]},
+	"chapter-three-complete": {
+		"ru": ["Конец третьей главы", "Библиотека снова открыта. В ней нашлись открытки и письмо без подписи, но кто их писал, пока неизвестно. Может быть, помнит Роуэн. Прогресс сохранён."],
+		"be": ["Канец трэцяй главы", "Бібліятэка зноў адкрытая. У ёй знайшліся паштоўкі і ліст без подпісу, але хто іх пісаў, пакуль невядома. Можа, памятае Роўэн. Прагрэс захаваны."],
+		"en": ["End of chapter three", "The library is open again. It held postcards and an unsigned letter, but who wrote them is still unknown. Rowan may remember. Your progress is saved."]},
 }
 const NOTICE_ACTIONS := {
 	"continue": {"ru": "Дальше", "be": "Далей", "en": "Continue"},

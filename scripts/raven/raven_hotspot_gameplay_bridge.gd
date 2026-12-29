@@ -10,12 +10,15 @@ const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 
 const HOTSPOT_STEPS := {"RM-HS-005": "access", "RM-HS-002": "restore1",
-	"RM-HS-003": "restore2", "RM-HS-004": "clue", "RM-HS-KITCHEN-SAFETY": "electrician"}
+	"RM-HS-003": "restore2", "RM-HS-004": "clue", "RM-HS-KITCHEN-SAFETY": "electrician",
+	"RM-HS-LIBRARY-SHELF": "shelf", "RM-HS-POSTCARDS": "postcards"}
 const ACTION_STEPS := {"access": "level1", "restore1": "bedroom",
-	"restore2": "clue", "clue": "night", "electrician": "lunch"}
+	"restore2": "clue", "clue": "night", "electrician": "lunch",
+	"shelf": "album", "postcards": "lucas"}
 ## Which screen follows each action. "map" means the player keeps walking.
 const ACTION_PRESENTATIONS := {"access": "match3", "restore1": "vn",
-	"restore2": "map", "clue": "vn", "electrician": "map"}
+	"restore2": "map", "clue": "vn", "electrician": "map",
+	"shelf": "map", "postcards": "map"}
 
 var store: RefCounted
 var state: Dictionary = {}

@@ -194,8 +194,8 @@
       "gate": {
         "kind": "door_tap",
         "ref": "RM-DOOR-HALL-ARCHIVE",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library",
       "whenReached": "play_once_then_unlock_next_state",
@@ -209,8 +209,8 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-FAMILY-ALBUM",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library_desk",
       "whenReached": "play_once_then_unlock_next_state",
@@ -224,8 +224,8 @@
       "gate": {
         "kind": "npc_tap",
         "ref": "RM-CHAR-LUCAS",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library",
       "whenReached": "play_once_then_unlock_next_state",
@@ -239,8 +239,8 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-LIBRARY-DESK",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "library_drawer",
       "whenReached": "play_once_then_unlock_next_state",

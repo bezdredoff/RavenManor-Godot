@@ -42,8 +42,9 @@ const EXPECTED_EXECUTABLE := [
 	"RM-BEAT-00-01", "RM-BEAT-00-02", "RM-BEAT-00-03", "RM-BEAT-01-01",
 	"RM-BEAT-01-02", "RM-BEAT-01-03", "RM-BEAT-01-04", "RM-BEAT-01-05",
 ]
-## Chapter II runs through the production dispatcher, at its own map points.
-const EXPECTED_SELECTABLE := ["RM-BEAT-02-01", "RM-BEAT-02-02", "RM-BEAT-02-03", "RM-BEAT-02-04"]
+## Chapters II and III run through the production dispatcher, at its own map points.
+const EXPECTED_SELECTABLE := ["RM-BEAT-02-01", "RM-BEAT-02-02", "RM-BEAT-02-03", "RM-BEAT-02-04",
+	"RM-BEAT-03-01", "RM-BEAT-03-02", "RM-BEAT-03-03", "RM-BEAT-03-04"]
 const EXPECTED_STEPS := [
 	"letter", "road", "gates", "arrival", "access", "level1", "restore1",
 	"bedroom", "level2", "trace", "level3", "restore2", "clue", "night", "complete",
@@ -291,7 +292,7 @@ func _play_current_path() -> void:
 	assert(Director.next_step(Store.new(adapter).load_campaign()).get("id") == "done",
 		"Saved campaign did not resume as completed")
 	# Unregistered story beats cannot be persisted even if a reducer call accepted them.
-	for beat_id in ["RM-BEAT-03-01", "RM-BEAT-06-POST"]:
+	for beat_id in ["RM-BEAT-04-01", "RM-BEAT-06-POST"]:
 		assert(not Foundation.data.storyBeats.has(beat_id), beat_id + " unexpectedly registered")
 		var rejected: Dictionary = Reducer.apply(game.state,
 			{"eventId": "audit-unregistered-" + beat_id, "type": "story_beat_seen", "storyBeatId": beat_id})

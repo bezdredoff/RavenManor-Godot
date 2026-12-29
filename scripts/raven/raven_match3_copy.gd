@@ -35,6 +35,10 @@ const LEVELS := {
 		"ru": ["Разобрать кухонный стол", "Снять паутину, собрать посуду и освободить место для электрика."],
 		"be": ["Разабраць кухонны стол", "Зняць павуцінне, сабраць посуд і вызваліць месца для электрыка."],
 		"en": ["Clear the kitchen table", "Take down cobwebs, gather the crockery and make room for the electrician."]},
+	"RM-LVL-005": {
+		"ru": ["Стол в библиотеке", "Снять паутину, собрать свитки и найти место для альбома."],
+		"be": ["Стол у бібліятэцы", "Зняць павуцінне, сабраць скруткі і знайсці месца для альбома."],
+		"en": ["The library desk", "Take down cobwebs, gather the scrolls and make room for the album."]},
 }
 const OPTIONAL_LEVEL := {
 	"ru": ["Подготовка имущества", "Осмотр и подготовка вещей в поместье."],

@@ -5,7 +5,8 @@
     "RM-ROOM-CORRIDOR",
     "RM-ROOM-BEDROOM",
     "RM-ROOM-BATHROOM",
-    "RM-ROOM-KITCHEN"
+    "RM-ROOM-KITCHEN",
+    "RM-ROOM-ARCHIVE"
   ],
   "levels": {
     "RM-LVL-001": {
@@ -18,6 +19,9 @@
       "reward": 2
     },
     "RM-LVL-004": {
+      "reward": 2
+    },
+    "RM-LVL-005": {
       "reward": 2
     },
     "RM-LVL-101": {
@@ -131,13 +135,29 @@
         {"kind": "hammer", "amount": 1},
         {"kind": "shuffle", "amount": 1}
       ]
+    },
+    "RM-REST-004": {
+      "roomId": "RM-ROOM-ARCHIVE",
+      "cost": 2,
+      "requiresLevels": [
+        "RM-LVL-005"
+      ],
+      "requiresRestorations": [],
+      "requiresFlags": [
+        "service.carpenter_available"
+      ],
+      "boosterRewards": [
+        {"kind": "hammer", "amount": 1},
+        {"kind": "shuffle", "amount": 1}
+      ]
     }
   },
   "doors": [
     "RM-DOOR-HALL-CORRIDOR",
     "RM-DOOR-CORRIDOR-BEDROOM",
     "RM-DOOR-CORRIDOR-BATHROOM",
-    "RM-DOOR-HALL-KITCHEN-EAST"
+    "RM-DOOR-HALL-KITCHEN-EAST",
+    "RM-DOOR-HALL-ARCHIVE"
   ],
   "hotspots": [
     "RM-HS-001",
@@ -149,15 +169,23 @@
     "RM-HS-ROWAN",
     "RM-HS-LEDGER",
     "RM-HS-KITCHEN-SAFETY",
-    "RM-HS-KITCHEN-MEAL"
+    "RM-HS-KITCHEN-MEAL",
+    "RM-HS-LIBRARY-DOOR",
+    "RM-HS-LIBRARY-SHELF",
+    "RM-HS-ALBUM",
+    "RM-HS-POSTCARDS",
+    "RM-HS-LUCAS",
+    "RM-HS-LIBRARY-DRAWER"
   ],
   "clues": [
-    "RM-CLUE-01-CHILDHOOD-OBJECT"
+    "RM-CLUE-01-CHILDHOOD-OBJECT",
+    "RM-CLUE-03-UNSENT-POSTCARDS"
   ],
   "storyFlags": [
     "RM-FLAG-BEDROOM-ACCESS-CLEARED",
     "service.plumber_available",
-    "service.electrician_available"
+    "service.electrician_available",
+    "service.carpenter_available"
   ],
   "storyBeats": [
     "RM-BEAT-00-01",
@@ -171,7 +199,11 @@
     "RM-BEAT-02-01",
     "RM-BEAT-02-02",
     "RM-BEAT-02-03",
-    "RM-BEAT-02-04"
+    "RM-BEAT-02-04",
+    "RM-BEAT-03-01",
+    "RM-BEAT-03-02",
+    "RM-BEAT-03-03",
+    "RM-BEAT-03-04"
   ],
   "doorAliases": {
     "RM-DOOR-HALL-BEDROOM": "RM-DOOR-CORRIDOR-BEDROOM"
