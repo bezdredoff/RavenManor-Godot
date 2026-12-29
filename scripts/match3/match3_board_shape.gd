@@ -41,7 +41,7 @@ func _draw() -> void:
 					draw_rect(Rect2(position, Vector2(width, cell_height)), fill_color, true)
 		return
 	var line_width := minf(cell_width, cell_height) * 0.03
-	var outline_color := Color("#c9a86a")
+	var outline_color := Color("#8468a0")
 	for row in rows:
 		for column in columns:
 			var index := row * columns + column

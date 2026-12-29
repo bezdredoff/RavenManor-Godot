@@ -23,7 +23,7 @@ func _run() -> void:
 	menu._refresh()
 	var before: Dictionary = menu.store.load_campaign()
 	var entry: Button = menu.find_child("Match3Levels", true, false)
-	assert(entry != null and entry.text == "Уровни Match-3")
+	assert(entry != null and entry.text == "Уровни")
 	entry.pressed.emit()
 	await process_frame
 	await process_frame
@@ -47,7 +47,7 @@ func _run() -> void:
 		assert(slice.status.text == Campaign.status_text(str(locale_state.locale)), "Campaign status header did not follow selected language")
 		assert(slice.step.title == str(Campaign.campaign_step(str(locale_state.locale)).title), "Campaign metadata title did not follow locale")
 		var locale_buttons: Array[Node] = slice.body.find_children("*", "Button", true, false)
-		assert(locale_buttons.size() >= 23 and (locale_buttons[0] as Button).text.begins_with(str(locale_state.level_prefix)), "Campaign list did not re-localize alongside header")
+		assert(locale_buttons.size() >= 23 and (locale_buttons[0] as Button).tooltip_text.begins_with(str(locale_state.level_prefix)), "Campaign list did not re-localize alongside header")
 		assert(slice.state.revision == before.revision and slice.state.storyBeatsSeen == before.storyBeatsSeen, "Changing locale must not advance campaign state")
 	# Restore RU for the legacy main-menu smoke and its exact-ID assertions.
 	slice._switch_locale(0)

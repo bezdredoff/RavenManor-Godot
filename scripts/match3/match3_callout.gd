@@ -4,7 +4,7 @@ extends CenterContainer
 
 const TITLE_FONT = preload("res://assets/raven/ui/fonts/title_font.tres")
 const FILLS := {"chain": Color("#7a1f38f2"), "special": Color("#4b2a6bf2"), "reject": Color("#2a1722f2"),
-	"win": Color("#8a5a1cf5"), "loss": Color("#2a1722f5")}
+	"win": Color("#8f1f3ff5"), "loss": Color("#2a1722f5")}
 const LARGE := ["chain", "special", "win"]
 
 var _panel: PanelContainer
@@ -32,7 +32,7 @@ func _init() -> void:
 func show_text(text: String, kind: String, seconds: float, still: bool) -> void:
 	var style := StyleBoxFlat.new()
 	style.bg_color = FILLS.get(kind, FILLS.chain)
-	style.border_color = Color("#d8b873")
+	style.border_color = Color("#f0d8dc")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)
 	style.shadow_color = Color("#0a0510aa")

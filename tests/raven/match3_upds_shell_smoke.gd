@@ -46,7 +46,7 @@ func _run() -> void:
 		assert(extent.x <= Shell.available_board_width(width) + 1.0, "Board width overflows phone at %s px" % width)
 		assert(game.moves_left == initial_moves, "Visual reflow must not reset or spend a move")
 		assert(slots.surface.size.x == width, "Match-3 shell did not fill phone viewport")
-	assert(Shell.available_board_width(320.0) == 284.0)
+	assert(Shell.available_board_width(320.0) == 312.0)
 	assert(Shell.COPY.get("de", Shell.COPY.ru).title == Shell.COPY.ru.title)
 	host.queue_free()
 	print("Raven UPDS-style Match-3 full-screen layout smoke passed")

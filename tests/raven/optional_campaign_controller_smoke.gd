@@ -21,9 +21,8 @@ func _on_leave() -> void:
 
 func _buttons(container: VBoxContainer) -> Array[Button]:
 	var found: Array[Button] = []
-	for child in container.get_children():
-		if child is Button:
-			found.append(child)
+	for child in container.find_children("*", "Button", true, false):
+		found.append(child)
 	return found
 
 
@@ -60,8 +59,8 @@ func _run() -> void:
 	var first := _render(completed)
 	var buttons: Array[Button] = _buttons(first)
 	assert(buttons.size() == 23, "22 optional levels plus return action")
-	assert(buttons[0].text == "Уровень 01 · Играть" and not buttons[0].disabled)
-	assert(buttons[1].text == "Уровень 02" and buttons[1].disabled and buttons[1].icon == Campaign.ICON_LOCK)
+	assert(buttons[0].tooltip_text == "Уровень 01 · Играть" and not buttons[0].disabled)
+	assert(buttons[1].tooltip_text == "Уровень 02" and buttons[1].disabled and buttons[1].icon == Campaign.ICON_LOCK)
 	assert(buttons[22].text == "Вернуться к истории")
 	buttons[0].pressed.emit()
 	assert(started == ["RM-LVL-101"], "Level callback must preserve authored level ID")
@@ -78,9 +77,9 @@ func _run() -> void:
 	assert(progress == ["RM-LVL-101", "RM-LVL-102"], "Status model mutated firstClearLevels")
 	var menu := _render(progress, "be", true)
 	var menu_buttons := _buttons(menu)
-	assert(menu_buttons[0].text == "Узровень 01 · Паўтарыць" and menu_buttons[0].icon == Campaign.ICON_CHECK and not menu_buttons[0].disabled)
-	assert(menu_buttons[2].text == "Узровень 03 · Гуляць" and not menu_buttons[2].disabled)
-	assert(menu_buttons[3].text == "Узровень 04" and menu_buttons[3].disabled)
+	assert(menu_buttons[0].tooltip_text == "Узровень 01 · Паўтарыць" and menu_buttons[0].icon == Campaign.ICON_CHECK and not menu_buttons[0].disabled)
+	assert(menu_buttons[2].tooltip_text == "Узровень 03 · Гуляць" and not menu_buttons[2].disabled)
+	assert(menu_buttons[3].tooltip_text == "Узровень 04" and menu_buttons[3].disabled)
 	assert(menu_buttons[22].text == "У галоўнае меню")
 	assert((menu.get_child(0) as Label).text == str(Campaign.UI_COPY.be.intro))
 	assert((menu.get_child(0) as Label).autowrap_mode == TextServer.AUTOWRAP_WORD_SMART)
@@ -100,23 +99,23 @@ func _run() -> void:
 	var english_buttons := _buttons(english)
 	assert(english_buttons[22].text == "To Main Menu")
 	assert((english.get_child(0) as Label).text == str(Campaign.UI_COPY.en.intro))
-	assert(english_buttons[0].text == "Level 01 · Replay", "English complete labels must be translated")
+	assert(english_buttons[0].tooltip_text == "Level 01 · Replay", "English complete labels must be translated")
 	for index in range(22):
 		assert(english_buttons[index].icon == Campaign.ICON_CHECK, "Every completed entry must carry the check icon")
-		assert(english_buttons[index].text.begins_with("Level "), "Every English completed entry must be translated")
+		assert(english_buttons[index].tooltip_text.begins_with("Level "), "Every English completed entry must be translated")
 	english.queue_free()
 	await process_frame
 	var english_progress := _render(progress, "en")
 	var english_progress_buttons := _buttons(english_progress)
-	assert(english_progress_buttons[0].text == "Level 01 · Replay")
-	assert(english_progress_buttons[2].text == "Level 03 · Play")
-	assert(english_progress_buttons[3].text == "Level 04" and english_progress_buttons[3].disabled)
+	assert(english_progress_buttons[0].tooltip_text == "Level 01 · Replay")
+	assert(english_progress_buttons[2].tooltip_text == "Level 03 · Play")
+	assert(english_progress_buttons[3].tooltip_text == "Level 04" and english_progress_buttons[3].disabled)
 	assert(english_progress_buttons[22].text == "Return to story")
 	english_progress.queue_free()
 	await process_frame
 	var fallback := _render([], "de", true)
 	var fallback_buttons := _buttons(fallback)
-	assert(fallback_buttons[0].text == "Уровень 01 · Играть")
+	assert(fallback_buttons[0].tooltip_text == "Уровень 01 · Играть")
 	assert(fallback_buttons[22].text == "В главное меню")
 	assert((fallback.get_child(0) as Label).text == Campaign.INTRO_COPY)
 	fallback.queue_free()

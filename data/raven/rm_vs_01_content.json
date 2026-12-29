@@ -153,8 +153,8 @@
       "title": "Разобрать кухонный стол",
       "fiction": "Уборка кухни: снять паутину, собрать посуду и освободить стол и подход к щитку для электрика.",
       "workKind": "sorting_cleaning",
-      "seed": 4204,
-      "rows": 8,
+      "seed": 4210,
+      "rows": 9,
       "columns": 7,
       "moves": 22,
       "tiles": [
@@ -181,12 +181,12 @@
       "blockers": [
         {"index": 14, "layers": 1},
         {"index": 20, "layers": 1},
-        {"index": 28, "layers": 1},
-        {"index": 34, "layers": 1},
-        {"index": 42, "layers": 1},
-        {"index": 48, "layers": 1},
-        {"index": 50, "layers": 1},
-        {"index": 54, "layers": 1}
+        {"index": 35, "layers": 1},
+        {"index": 41, "layers": 1},
+        {"index": 49, "layers": 1},
+        {"index": 55, "layers": 1},
+        {"index": 57, "layers": 1},
+        {"index": 61, "layers": 1}
       ]
     },
     {
@@ -195,7 +195,7 @@
       "fiction": "Уборка библиотеки: снять паутину, собрать свитки и освободить стол для альбома и бумаг.",
       "workKind": "sorting_cleaning",
       "seed": 4312,
-      "rows": 8,
+      "rows": 9,
       "columns": 7,
       "moves": 24,
       "tiles": [
@@ -224,11 +224,11 @@
         {"index": 16, "layers": 1},
         {"index": 18, "layers": 1},
         {"index": 19, "layers": 1},
-        {"index": 29, "layers": 1},
-        {"index": 33, "layers": 1},
-        {"index": 37, "layers": 1},
-        {"index": 38, "layers": 1},
-        {"index": 39, "layers": 1}
+        {"index": 36, "layers": 1},
+        {"index": 40, "layers": 1},
+        {"index": 44, "layers": 1},
+        {"index": 45, "layers": 1},
+        {"index": 46, "layers": 1}
       ]
     },
     {
@@ -237,7 +237,7 @@
       "fiction": "Расчистка подхода к оранжерее: снять паутину, собрать розы и освободить место для стекольщика.",
       "workKind": "sorting_cleaning",
       "seed": 4410,
-      "rows": 8,
+      "rows": 9,
       "columns": 7,
       "moves": 24,
       "tiles": [
@@ -261,16 +261,16 @@
           "label": "Паутина"
         }
       ],
-      "boardHoles": [0, 1, 5, 6, 7, 13, 42, 48, 49, 50, 54, 55],
+      "boardHoles": [0, 1, 5, 6, 7, 13, 49, 55, 56, 57, 61, 62],
       "blockers": [
         {"index": 16, "layers": 1},
         {"index": 18, "layers": 1},
         {"index": 22, "layers": 1},
         {"index": 26, "layers": 1},
-        {"index": 29, "layers": 1},
-        {"index": 33, "layers": 1},
-        {"index": 37, "layers": 1},
-        {"index": 39, "layers": 1}
+        {"index": 36, "layers": 1},
+        {"index": 40, "layers": 1},
+        {"index": 44, "layers": 1},
+        {"index": 46, "layers": 1}
       ]
     },
     {
@@ -279,7 +279,7 @@
       "fiction": "Подготовка холла к буре: снять паутину с фонарей и собрать свечи, чтобы в доме был свет.",
       "workKind": "sorting_cleaning",
       "seed": 4505,
-      "rows": 8,
+      "rows": 9,
       "columns": 7,
       "moves": 24,
       "tiles": [
@@ -303,17 +303,17 @@
           "label": "Паутина"
         }
       ],
-      "boardHoles": [0, 6, 49, 55],
+      "boardHoles": [0, 6, 56, 62],
       "blockers": [
         {"index": 15, "layers": 1},
         {"index": 19, "layers": 1},
         {"index": 23, "layers": 2},
         {"index": 24, "layers": 2},
         {"index": 25, "layers": 2},
-        {"index": 30, "layers": 1},
-        {"index": 32, "layers": 1},
         {"index": 37, "layers": 1},
-        {"index": 39, "layers": 1}
+        {"index": 39, "layers": 1},
+        {"index": 44, "layers": 1},
+        {"index": 46, "layers": 1}
       ]
     },
     {
@@ -322,7 +322,7 @@
       "fiction": "Архив у мокрого окна: снять паутину с сухих полок и собрать свитки, чтобы разложить их для сушки.",
       "workKind": "sorting_cleaning",
       "seed": 4504,
-      "rows": 8,
+      "rows": 9,
       "columns": 7,
       "moves": 24,
       "tiles": [
@@ -346,18 +346,18 @@
           "label": "Паутина"
         }
       ],
-      "boardHoles": [21, 27, 28, 34],
+      "boardHoles": [21, 27, 28, 34, 35, 41],
       "blockers": [
         {"index": 9, "layers": 1},
         {"index": 11, "layers": 1},
         {"index": 16, "layers": 1},
         {"index": 18, "layers": 1},
         {"index": 24, "layers": 2},
-        {"index": 31, "layers": 2},
-        {"index": 37, "layers": 1},
-        {"index": 39, "layers": 1},
+        {"index": 38, "layers": 2},
         {"index": 44, "layers": 1},
-        {"index": 46, "layers": 1}
+        {"index": 46, "layers": 1},
+        {"index": 51, "layers": 1},
+        {"index": 53, "layers": 1}
       ]
     },
     {
@@ -366,7 +366,7 @@
       "fiction": "Библиотека вечером: снять паутину с ящиков и собрать перья, чтобы разложить бумаги по местам.",
       "workKind": "sorting_cleaning",
       "seed": 4602,
-      "rows": 8,
+      "rows": 9,
       "columns": 7,
       "moves": 24,
       "tiles": [
@@ -390,18 +390,18 @@
           "label": "Паутина"
         }
       ],
-      "boardHoles": [3, 21, 27, 28, 34, 52],
+      "boardHoles": [3, 21, 27, 28, 34, 35, 41, 59],
       "blockers": [
         {"index": 8, "layers": 1},
         {"index": 12, "layers": 1},
         {"index": 15, "layers": 2},
         {"index": 19, "layers": 2},
         {"index": 24, "layers": 1},
-        {"index": 29, "layers": 1},
-        {"index": 33, "layers": 1},
-        {"index": 38, "layers": 2},
-        {"index": 43, "layers": 1},
-        {"index": 47, "layers": 1}
+        {"index": 36, "layers": 1},
+        {"index": 40, "layers": 1},
+        {"index": 45, "layers": 2},
+        {"index": 50, "layers": 1},
+        {"index": 54, "layers": 1}
       ]
     },
     {
