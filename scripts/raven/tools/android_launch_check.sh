@@ -64,8 +64,8 @@ echo "Waited for the menu: $((attempt * 10)) s"
 size="$(python3 -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$OUT/1-menu.png")"
 [ "${size% *}" -lt "${size#* }" ] || fail "The game is not upright: $size"
 python3 "$HERE/compare_shots.py" "$OUT/1-menu.png"
-# "New game" is the first button; the guide opens over the menu.
-tap 50 62
+# "New game" is the big button on a first start; the guide opens over the menu.
+tap 50 75
 sleep 6
 shot 2-guide
 python3 "$HERE/compare_shots.py" "$OUT/2-guide.png" "$OUT/1-menu.png"
