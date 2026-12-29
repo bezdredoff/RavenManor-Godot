@@ -5,6 +5,7 @@ const UI = preload("res://scripts/raven/raven_ui.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const Preferences = preload("res://scripts/shared/upds/player_preferences.gd")
 const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
+const Licenses = preload("res://scripts/raven/raven_licenses_dialog.gd")
 const MapEntry = preload("res://scripts/raven/raven_player_map_entry.gd")
 const SLICE := "res://scenes/raven/vertical_slice.tscn"
 const LAB := "res://scenes/raven/prototype_launcher.tscn"
@@ -352,11 +353,31 @@ func _show_settings() -> void:
 	preview_effects.add_theme_font_size_override("font_size", 13)
 	preview_effects.pressed.connect(audio_runtime.preview_effects)
 	previews.add_child(preview_effects)
+	# Licences share the row with Back: the settings already fill a short phone.
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	settings_panel.add_child(actions)
+	var licenses := Button.new()
+	licenses.name = "Licenses"
+	licenses.text = Licenses.COPY.get(prefs.locale, Licenses.COPY["ru"])[0]
+	licenses.pressed.connect(_show_licenses)
 	var back := Button.new()
+	back.name = "SettingsBack"
 	back.text = _tr(12)
-	back.custom_minimum_size.y = 52
 	back.pressed.connect(_close_settings)
-	settings_panel.add_child(back)
+	for button: Button in [licenses, back]:
+		button.custom_minimum_size.y = 52
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(button)
+
+
+func _show_licenses() -> void:
+	var dialog := Licenses.new()
+	dialog.name = "RavenLicenses"
+	dialog.setup(prefs.locale)
+	add_child(dialog)
+	dialog.open_centered()
+
 
 func _settings_heading(value: String) -> void:
 	var heading := Label.new()

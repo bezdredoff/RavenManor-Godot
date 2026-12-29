@@ -11,6 +11,7 @@ on:
       - "export_presets.cfg"
       - "project.godot"
       - "scripts/raven/raven_back_button.gd"
+      - "scripts/raven/raven_licenses_dialog.gd"
       - "scripts/raven/tools/android_launch_check.sh"
       - "scripts/raven/tools/windows_launch_check.ps1"
       - "scripts/raven/tools/compare_shots.py"
@@ -90,6 +91,12 @@ jobs:
           sed -i 's#^architectures/x86_64=false#architectures/x86_64=true#; s#^architectures/arm\(.*\)=true#architectures/arm\1=false#' export_presets.cfg
           godot --headless --path . --export-release "Android APK" build/emulator/RavenManor-emulator.apk
           cp "$RUNNER_TEMP/export_presets.cfg" export_presets.cfg
+          # The temporary Onoe sheets may not ship (RM-DEC-016).
+          for pack in windows android; do
+            if grep -aq 'onoe_[a-z_0-9]*\.png-' "build/packs/$pack.pck"; then
+              echo "::error::Onoe placeholder art is in the $pack package"; exit 1
+            fi
+          done
           test -s build/windows/RavenManor.exe
           test -s build/android/RavenManor.apk
           test -s build/emulator/RavenManor-emulator.apk
@@ -101,7 +108,7 @@ jobs:
             scripts/raven/tools/run_smoke_in_package.sh godot "build/packs/$pack.pck" \
               chapter_one_map_flow_smoke.gd chapter_two_map_flow_smoke.gd chapter_three_map_flow_smoke.gd \
               chapter_four_map_flow_smoke.gd chapter_five_map_flow_smoke.gd chapter_six_map_flow_smoke.gd \
-              player_screens_no_stubs_smoke.gd back_button_smoke.gd > "$RUNNER_TEMP/$pack.log" 2>&1 &
+              player_screens_no_stubs_smoke.gd back_button_smoke.gd licenses_smoke.gd > "$RUNNER_TEMP/$pack.log" 2>&1 &
             pids="${pids:-} $!"
           done
           failed=0
