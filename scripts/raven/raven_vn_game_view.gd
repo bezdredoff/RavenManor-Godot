@@ -150,7 +150,7 @@ func _build() -> void:
 	nameplate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nameplate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nameplate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	nameplate.add_theme_stylebox_override("normal", UI.panel(UI.BURGUNDY, Color("#e3bd6a")))
+	nameplate.add_theme_stylebox_override("normal", UI.panel(UI.BURGUNDY, Color("#33091a")))
 	dialogue_panel.add_child(nameplate)
 
 	dialogue = _label(20, UI.INK)
@@ -170,7 +170,7 @@ func _build() -> void:
 	controls_panel.name = "VNControls"
 	var strip := StyleBoxFlat.new()
 	strip.bg_color = Color("1c1026")
-	strip.border_color = Color("b08a50")
+	strip.border_color = UI.EDGE
 	strip.border_width_top = 1
 	controls_panel.add_theme_stylebox_override("panel", strip)
 	add_child(controls_panel)
@@ -406,6 +406,8 @@ func _layout() -> void:
 	_place(dialogue, layout.text)
 	_place(progress, layout.progress)
 	_place(controls_panel, layout.controls)
+	for button: Button in [skip_button, auto_button, next_button]:
+		button.add_theme_font_size_override("font_size", 16 if w <= 340 else 20)
 	_place(skip_button, layout.buttons[0])
 	_place(auto_button, layout.buttons[1])
 	_place(next_button, layout.buttons[2])

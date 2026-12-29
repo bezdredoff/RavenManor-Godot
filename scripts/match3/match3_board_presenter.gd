@@ -21,10 +21,12 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 # UPDS board surface: dark glass over the room, a thin grid and no colour behind
 # the items, so every item is told apart by its own silhouette and colour.
 const CELL_GAP := 3
-const CELL_FILL := Color("4a2f5a59")
+const CELL_FILL := Color("4a2f5a47")
 const CELL_FILL_BLOCKED := Color("120a1ab8")
 const CELL_FILL_SELECTED := Color("e3bd6a66")
-const CELL_LINE := Color("c9a86a4d")
+const TITLE_FONT = preload("res://assets/raven/ui/fonts/title_font.tres")
+const DONE_ICON = preload("res://assets/raven/ui/icons/check.svg")
+const CELL_LINE := Color("7a5f9440")
 
 # Timing and curves of UPDS match3_screen.gd (UPDS-godot@3deed62, blob 76b42df3).
 const SWAP_SECONDS := 0.15
@@ -203,10 +205,10 @@ func _build() -> void:
 		tile_image.visible = false
 		stack.add_child(tile_image)
 		tile_image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		tile_image.offset_left = 1
-		tile_image.offset_top = 1
-		tile_image.offset_right = -1
-		tile_image.offset_bottom = -1
+		tile_image.offset_left = -1
+		tile_image.offset_top = -1
+		tile_image.offset_right = 1
+		tile_image.offset_bottom = 1
 		# Drawn icons, anchored in fractions so they scale with the cell.
 		_add_tile_icon(stack, "BlockerIcon", Rect2(0.0, 0.0, 1.0, 1.0)).modulate.a = 0.75
 		_add_tile_icon(stack, "SpecialBadge", Rect2(0.0, 0.0, 1.0, 1.0))
@@ -338,7 +340,7 @@ func _build() -> void:
 	help_panel.visible = false
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color("1c1026")
-	panel_style.border_color = Color("b08a50")
+	panel_style.border_color = Color("68507f")
 	panel_style.set_border_width_all(1)
 	panel_style.set_corner_radius_all(8)
 	panel_style.set_content_margin_all(12)
@@ -389,26 +391,46 @@ func show_goal_rows(slot: Container) -> void:
 	if goals.is_empty() or goals.size() != game.level_data.get("objectives", []).size():
 		return
 	objective.hide()
+	var side := 34.0 if goals.size() > 2 else 42.0 if get_viewport_rect().size.x < 360.0 else 50.0
 	for goal: Dictionary in goals:
+		# A picture and how many are left: the words wait in the hint of the picture.
+		var cell := VBoxContainer.new()
+		cell.alignment = BoxContainer.ALIGNMENT_CENTER
+		cell.add_theme_constant_override("separation", -6)
+		cell.tooltip_text = str(goal.text)
+		slot.add_child(cell)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 4)
-		slot.add_child(row)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", -8)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(row)
 		for texture: Texture2D in goal.icons:
 			var icon := TextureRect.new()
 			icon.texture = texture
-			icon.custom_minimum_size = Vector2(22, 22)
+			icon.custom_minimum_size = Vector2.ONE * (side if goal.icons.size() == 1 else side * 0.72)
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			row.add_child(icon)
 			if row.get_child_count() == 1:
 				goal_icons.append(icon)
 		var label := Label.new()
-		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_color_override("font_color", Color("#33202c"))
-		label.add_theme_font_size_override("font_size", 15)
-		row.add_child(label)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_override("font", TITLE_FONT)
+		label.add_theme_color_override("font_color", Color("#fff3d2"))
+		label.add_theme_font_size_override("font_size", 26)
+		cell.add_child(label)
 		goal_labels.append(label)
+		var tick := TextureRect.new()
+		tick.name = "Done"
+		tick.texture = DONE_ICON
+		tick.modulate = Color("#9be08a")
+		tick.custom_minimum_size = Vector2(26, 26)
+		tick.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tick.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tick.visible = false
+		cell.add_child(tick)
 
 
 func _on_board_resized() -> void:
@@ -1326,19 +1348,21 @@ func _shake_board(strength: float) -> void:
 		tween.tween_property(grid, "position", by * strength, 0.045)
 
 
+## Light of a special item leaves the board, as the item itself cannot.
+const BEYOND := 1.7
+
+
 func _light_specials(frame: Dictionary, sources: Array[int]) -> void:
 	var extent := board_area.size
 	for index in sources:
 		var at := _center(index)
 		var kind := FrameVisuals.special_at(frame, index)
 		var color := FrameVisuals.impact_color(kind, "special")
-		var row := [Vector2(extent.x * 0.5, at.y), Vector2(extent.x, _cell_size * 1.15)]
-		var column := [Vector2(at.x, extent.y * 0.5), Vector2(_cell_size * 1.15, extent.y)]
 		match kind:
 			"flash-row":
-				fx.beam(row[0], row[1], color)
+				fx.beam(at, Vector2(extent.x * BEYOND * 1.4, _cell_size * 1.15), color)
 			"flash-column":
-				fx.beam(column[0], column[1], color)
+				fx.beam(at, Vector2(_cell_size * 1.15, extent.y * BEYOND * 1.4), color)
 			"evidence":
 				fx.ring(at, _cell_size * 4.6, color)
 				fx.flash(at, _cell_size * 4.0, color, 0.36)
@@ -1346,7 +1370,7 @@ func _light_specials(frame: Dictionary, sources: Array[int]) -> void:
 				fx.beam(at, Vector2(_cell_size * 4.6, _cell_size), color)
 				fx.beam(at, Vector2(_cell_size, _cell_size * 4.6), color)
 			_:
-				fx.ring(at, extent.length() * 1.2, color, 0.6)
+				fx.ring(at, extent.length() * BEYOND, color, 0.6)
 				fx.ring(at, extent.length() * 0.8, BoardFx.GOLD, 0.6, 0.08)
 		fx.burst(at, _cell_size * 1.3, color, 14)
 
@@ -1357,9 +1381,10 @@ func _write_goal(index: int) -> void:
 	if index >= goal_labels.size() or index >= _goal_values.size():
 		return
 	var target := int(game.level_data.objectives[index].get("target", 0))
-	goal_labels[index].text = "%s %d/%d" % [str(skin.goals[index].text), mini(target, _goal_values[index]), target]
-	var done := _goal_values[index] >= target
-	goal_labels[index].add_theme_color_override("font_color", Color("#2f6b45") if done else Color("#33202c"))
+	var left := maxi(0, target - _goal_values[index])
+	goal_labels[index].text = str(left)
+	goal_labels[index].visible = left > 0
+	goal_labels[index].get_parent().get_node("Done").visible = left == 0
 
 
 ## `tile` is an item id, or empty for a removed web.
@@ -1441,6 +1466,7 @@ func _remark_on(result: Dictionary) -> void:
 	if _fiction.is_empty():
 		_fiction = remark_label.text
 	_change_remark(str(lines[int(game.moves_left) % lines.size()]))
+	_show_mood("worried" if key == "lost" else "curious" if key == "low" else "calm")
 	if is_instance_valid(remark_portrait):
 		_bump(remark_portrait)
 	if key in ["won", "lost"] or not is_inside_tree():
@@ -1456,6 +1482,12 @@ func _remark_on(result: Dictionary) -> void:
 func _restore_fiction() -> void:
 	if is_instance_valid(remark_label) and not _fiction.is_empty() and remark_label.text != _fiction:
 		_change_remark(_fiction)
+	_show_mood("calm")
+
+
+func _show_mood(mood: String) -> void:
+	if remark_portrait is TextureRect:
+		(remark_portrait as TextureRect).texture = load("res://assets/raven/ui/busts/evelyn_%s.webp" % mood)
 
 
 func _change_remark(line: String) -> void:
@@ -1518,7 +1550,7 @@ func _box(look: String) -> StyleBoxFlat:
 			style.shadow_size = 15
 		"blocked":
 			style.bg_color = CELL_FILL_BLOCKED
-			style.border_color = Color("d5aa79")
+			style.border_color = Color("8a7a9c80")
 			style.set_border_width_all(2)
 		"deliver":
 			style.border_color = Color("f0c969")

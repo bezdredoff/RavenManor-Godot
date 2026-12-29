@@ -25,6 +25,11 @@ func _buttons(container: VBoxContainer) -> Dictionary:
 		"shuffle": bar.get_node("RavenShuffleBooster")}
 
 
+## The number left stands on the shoulder of the picture.
+func _count(button: Button) -> int:
+	return int((button.get_node("Badge") as Label).text)
+
+
 func _render(state: Dictionary, locale: String, selected: String) -> VBoxContainer:
 	var parent := VBoxContainer.new()
 	root.add_child(parent)
@@ -36,9 +41,9 @@ func _run() -> void:
 	var locked: Dictionary = Snapshot.fresh()
 	var initial := _render(locked, "ru", "")
 	var defaults := _buttons(initial)
-	assert(defaults.bar.get_theme_constant("separation") == 8)
-	assert(defaults.hammer.text == "Молот ×0" and defaults.hammer.disabled)
-	assert(defaults.shuffle.text == "Перемешать ×0" and defaults.shuffle.disabled)
+	assert(defaults.bar.get_theme_constant("separation") == 7)
+	assert(defaults.hammer.text == "Молот" and _count(defaults.hammer) == 0 and defaults.hammer.disabled)
+	assert(defaults.shuffle.text == "Смешать" and _count(defaults.shuffle) == 0 and defaults.shuffle.disabled)
 	initial.queue_free()
 	await process_frame
 	# Inventory alone cannot unlock a booster before its restoration gate.
@@ -47,27 +52,26 @@ func _run() -> void:
 	stocked.boosterInventory.shuffle = 1
 	var no_repairs := _render(stocked, "en", "")
 	var before_gates := _buttons(no_repairs)
-	assert(before_gates.hammer.text == "Hammer ×2" and before_gates.hammer.disabled)
-	assert(before_gates.shuffle.text == "Shuffle ×1" and before_gates.shuffle.disabled)
+	assert(before_gates.hammer.text == "Hammer" and _count(before_gates.hammer) == 2 and before_gates.hammer.disabled)
+	assert(before_gates.shuffle.text == "Shuffle" and _count(before_gates.shuffle) == 1 and before_gates.shuffle.disabled)
 	no_repairs.queue_free()
 	await process_frame
 	# Bedroom unlocks hammer, bathroom unlocks shuffle independently.
 	stocked.completedRestorations = ["RM-REST-001"]
 	var bedroom := _render(stocked, "ru", "hammer")
 	var h := _buttons(bedroom)
-	assert(h.hammer.text == "Молот · Выбран ×2" and not h.hammer.disabled)
-	assert(h.shuffle.text == "Перемешать ×1" and h.shuffle.disabled)
+	assert(h.hammer.text == "Выбран" and _count(h.hammer) == 2 and not h.hammer.disabled)
+	assert(h.shuffle.text == "Смешать" and _count(h.shuffle) == 1 and h.shuffle.disabled)
 	h.hammer.pressed.emit()
 	assert(hammer_presses == 1 and shuffle_presses == 0)
-	BoosterUI.render_target_hint(bedroom, "ru")
-	assert((bedroom.get_child(1) as Label).text == "Выберите плитку или блокер для молотка.")
+	assert(BoosterUI.text("target", "ru") == "Выберите предмет или паутину для молота.")
 	bedroom.queue_free()
 	await process_frame
 	stocked.completedRestorations.append("RM-REST-002")
 	var belarusian := _render(stocked, "be", "")
 	var b := _buttons(belarusian)
-	assert(b.hammer.text == "Молат ×2" and not b.hammer.disabled)
-	assert(b.shuffle.text == "Перамяшаць ×1" and not b.shuffle.disabled)
+	assert(b.hammer.text == "Молат" and _count(b.hammer) == 2 and not b.hammer.disabled)
+	assert(b.shuffle.text == "Змяшаць" and _count(b.shuffle) == 1 and not b.shuffle.disabled)
 	b.shuffle.pressed.emit()
 	assert(shuffle_presses == 1)
 	assert(BoosterUI.text("saved", "be") == "Не ўдалося захаваць выкарыстанне бустара")
@@ -75,8 +79,8 @@ func _run() -> void:
 	await process_frame
 	var english := _render(stocked, "en", "hammer")
 	var e := _buttons(english)
-	assert(e.hammer.text == "Hammer · Selected ×2")
-	assert(e.shuffle.text == "Shuffle ×1")
+	assert(e.hammer.text == "Selected" and _count(e.hammer) == 2)
+	assert(e.shuffle.text == "Shuffle" and _count(e.shuffle) == 1)
 	assert(BoosterUI.text("unavailable", "en") == "Shuffle is unavailable right now")
 	assert(BoosterUI.text("hammer", "unsupported") == "Hammer")
 	assert(stocked.boosterInventory.hammer == 2 and stocked.boosterInventory.shuffle == 1,

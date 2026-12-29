@@ -104,6 +104,34 @@ static func next_step(state: Dictionary) -> Dictionary:
 	return END
 
 
+## {"chapter": 1..6, "done": n, "total": n} for the candles on the map and the
+## cards. The prologue belongs to the first chapter.
+static func chapter_progress(state: Dictionary) -> Dictionary:
+	var current := Director.next_step(state)
+	if str(current.get("kind", "")) != "done":
+		var ids: Array = Director.STEPS.map(func(step: Dictionary) -> String: return step.id)
+		return {"chapter": 1, "done": ids.find(current.id), "total": ids.size() - 1}
+	var next := str(next_step(state).id)
+	var result := {"chapter": 1, "done": 0, "total": 0}
+	var found := false
+	for step: Dictionary in STEPS:
+		if CHAPTER_CARDS.has(step.id):
+			if found or step.id == "after-credits":
+				break
+			result = {"chapter": int(result.chapter) + 1, "done": 0, "total": 0}
+		found = found or step.id == next
+		result.total += 1
+		if not found:
+			result.done += 1
+	return result
+
+
+## The same progress in lit candles. All burn only when nothing is left.
+static func candles(state: Dictionary, total: int = 5) -> int:
+	var progress := chapter_progress(state)
+	return floori(float(progress.done) * total / maxf(1.0, progress.total))
+
+
 ## The clock of the house moves with the story, never with the player's own.
 ## Empty by day.
 static func night(state: Dictionary) -> String:

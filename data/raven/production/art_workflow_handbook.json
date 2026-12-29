@@ -19921,6 +19921,168 @@
       "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
       "sourcePath": "assets/raven/match3/gothic/brooch.webp",
       "reuseReason": "GAME-UI-03: the same tile with lower saturation; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-BACK",
+      "image": "assets/raven/ui/objects/back.webp",
+      "sha256": "3c46b9b3e48d9145b48be6708786ad7d036640edd98134a82a056e2356eef843",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-BOOK",
+      "image": "assets/raven/ui/objects/book.webp",
+      "sha256": "fe40b57ca0a8009430d025c881378d6f658eb79835909ab0bcf1299a96cd20a4",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-CANDLE-OFF",
+      "image": "assets/raven/ui/objects/candle_off.webp",
+      "sha256": "56b3ef32c3baf76bd4d695a73bdad8bb88fa0a7d78a8c9392284adb429c0273d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "assets/raven/match3/gothic/candle.webp",
+      "reuseReason": "GAME-UI-04: the Match-3 candle without its flame, baked by candle.py; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-HAMMER",
+      "image": "assets/raven/ui/objects/hammer.webp",
+      "sha256": "23f2536da343a9c68f027ca0978b36e0483bfc37e093eb31e2af2cddbbe0ac1c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-HELP",
+      "image": "assets/raven/ui/objects/help.webp",
+      "sha256": "a2ac6d6ac55a0d02cd43a23fa4e5c1ac963a3f3c8fdcca8881099910b5b5264a",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-HOME",
+      "image": "assets/raven/ui/objects/home.webp",
+      "sha256": "6907b667dcb0063e8aeb9dc55ae48bbc76ea24a9795d7a91cc3fd19441eb1c34",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-LANTERN",
+      "image": "assets/raven/ui/objects/lantern.webp",
+      "sha256": "7b8ca19ef72722a07712cdf9ec519e1cf21578d56fc06672b7465699659064af",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-LENS",
+      "image": "assets/raven/ui/objects/lens.webp",
+      "sha256": "b5d29d325fc27894d77cf3b68c24449edaf6b6d07fa15a8b951900d228d3de75",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-LEVELS",
+      "image": "assets/raven/ui/objects/levels.webp",
+      "sha256": "4e971896181169519a1697ac6e6eca90e38bbfbdacd4d9aa155f09b2ac201d78",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-SETTINGS",
+      "image": "assets/raven/ui/objects/settings.webp",
+      "sha256": "6847690205b4ebaadd4a46f450f3bbf38fb5f47e5bcf9eaad9b1eec84b62c75b",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-OBJECT-SHUFFLE",
+      "image": "assets/raven/ui/objects/shuffle.webp",
+      "sha256": "e2024f841c5a1d21150c3cd59343d6409d72d94efe431ca1b9c7eb6812520ed5",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/make.py",
+      "reuseReason": "GAME-UI-04: modelled and rendered in Blender by make.py and post.py for the interface; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-ADA-ROUND",
+      "image": "assets/raven/ui/busts/ada_round.webp",
+      "sha256": "dc97bc87d3f094a67a7c93020e1f7e9c921a504e9ea7ca1c26ada126f81a6225",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-EVELYN-CALM",
+      "image": "assets/raven/ui/busts/evelyn_calm.webp",
+      "sha256": "df3ae2ee426e80b5e08d5633a88a28ebb5c6e2f8e594e583b64b88e6b2f11fa9",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-EVELYN-CURIOUS",
+      "image": "assets/raven/ui/busts/evelyn_curious.webp",
+      "sha256": "7c40c1e8b809869d05de5b645060bd3af871f38a2e33efa747b150dd46955aed",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-EVELYN-ROUND",
+      "image": "assets/raven/ui/busts/evelyn_round.webp",
+      "sha256": "891ed1ed5975f2def78d9ad8d9e1d38a8fb67176a3cd7a520d417830c131f2f8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-EVELYN-WORRIED",
+      "image": "assets/raven/ui/busts/evelyn_worried.webp",
+      "sha256": "5091fc511394f242c218f2ab236e9a86c5dca99c717449a9fbf40f91db91bbd8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-LUCAS-ROUND",
+      "image": "assets/raven/ui/busts/lucas_round.webp",
+      "sha256": "f84693d8c1530dadaaa6763d3b203c21ff7fb10811f535f89e79f3fb5ff3da36",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-UI-BUST-ROWAN-ROUND",
+      "image": "assets/raven/ui/busts/rowan_round.webp",
+      "sha256": "95e2d47b602bbe98b63bc398f7ddddc038ccaa9fbf4ba3653fb3cbf8333ab124",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
+      "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
+      "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
     }
   ]
 }

@@ -2,6 +2,7 @@ extends Control
 ## GAME-UI-01: player-facing entry point. Prototype Lab stays in the same build,
 ## but only developers see its button (raven_ui.gd lab_enabled).
 const UI = preload("res://scripts/raven/raven_ui.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 const Preferences = preload("res://scripts/shared/upds/player_preferences.gd")
 const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
@@ -11,15 +12,20 @@ const SLICE := "res://scenes/raven/vertical_slice.tscn"
 const LAB := "res://scenes/raven/prototype_launcher.tscn"
 const NORMAL_GAME_ROUTE_META := "raven_normal_gameplay_from_menu"
 const COPY := {
-	"ru": ["Новая игра", "Продолжить", "Настройки", "Prototype Lab", "Новая игра удалит текущий прогресс. Продолжить?", "Начать", "Отмена", "Язык", "Музыка", "Эффекты", "Без звука", "Вибрация", "Назад", "Не удалось сохранить настройки", "Нет сохранённой игры", "Уменьшить анимацию", "Проверить музыку", "Проверить эффекты", "Как играть", "Уровни Match-3", "Не удалось открыть уровни Match-3", "Не удалось прочитать сохранение. Сохранённые данные не изменены.", "Сохранение повреждено. При возможности сохранена резервная копия.", "Не удалось сбросить прогресс игры"],
-	"be": ["Новая гульня", "Працягнуць", "Налады", "Prototype Lab", "Новая гульня выдаліць бягучы прагрэс. Працягнуць?", "Пачаць", "Скасаваць", "Мова", "Музыка", "Эфекты", "Без гуку", "Вібрацыя", "Назад", "Не ўдалося захаваць налады", "Няма захаванай гульні", "Паменшыць анімацыю", "Праверыць музыку", "Праверыць эфекты", "Як гуляць", "Узроўні Match-3", "Не ўдалося адкрыць узроўні Match-3", "Не ўдалося прачытаць захаванне. Захаваныя даныя не змененыя.", "Захаванне пашкоджанае. Пры магчымасці захаваная рэзервовая копія.", "Не ўдалося скінуць прагрэс гульні"],
-	"en": ["New game", "Continue", "Settings", "Prototype Lab", "Starting a new game will erase your progress. Continue?", "Start", "Cancel", "Language", "Music", "Effects", "Mute", "Haptics", "Back", "Could not save settings", "No saved game", "Reduce motion", "Preview music", "Preview effects", "How to play", "Match-3 Levels", "Could not open Match-3 levels", "Could not read the save. Stored data has not been changed.", "The save could not be loaded. A recovery copy was kept when storage allowed it.", "Could not reset game progress"]
+	"ru": ["Новая игра", "Продолжить", "Настройки", "Prototype Lab", "Новая игра удалит текущий прогресс. Продолжить?", "Начать", "Отмена", "Язык", "Музыка", "Эффекты", "Без звука", "Вибрация", "Назад", "Не удалось сохранить настройки", "Нет сохранённой игры", "Уменьшить анимацию", "Проверить музыку", "Проверить эффекты", "Как играть", "Уровни", "Не удалось открыть уровни Match-3", "Не удалось прочитать сохранение. Сохранённые данные не изменены.", "Сохранение повреждено. При возможности сохранена резервная копия.", "Не удалось сбросить прогресс игры"],
+	"be": ["Новая гульня", "Працягнуць", "Налады", "Prototype Lab", "Новая гульня выдаліць бягучы прагрэс. Працягнуць?", "Пачаць", "Скасаваць", "Мова", "Музыка", "Эфекты", "Без гуку", "Вібрацыя", "Назад", "Не ўдалося захаваць налады", "Няма захаванай гульні", "Паменшыць анімацыю", "Праверыць музыку", "Праверыць эфекты", "Як гуляць", "Узроўні", "Не ўдалося адкрыць узроўні Match-3", "Не ўдалося прачытаць захаванне. Захаваныя даныя не змененыя.", "Захаванне пашкоджанае. Пры магчымасці захаваная рэзервовая копія.", "Не ўдалося скінуць прагрэс гульні"],
+	"en": ["New game", "Continue", "Settings", "Prototype Lab", "Starting a new game will erase your progress. Continue?", "Start", "Cancel", "Language", "Music", "Effects", "Mute", "Haptics", "Back", "Could not save settings", "No saved game", "Reduce motion", "Preview music", "Preview effects", "How to play", "Levels", "Could not open Match-3 levels", "Could not read the save. Stored data has not been changed.", "The save could not be loaded. A recovery copy was kept when storage allowed it.", "Could not reset game progress"]
 }
 const COPY_SAVE_READ_FAILED := 21
 const COPY_SAVE_RECOVERED := 22
 const DISABLED_ACTION_ALPHA := 0.38
 const BACKDROP := "res://assets/raven/vn_backgrounds/entry/dusk_approachable.webp"
 const LOGO := "res://assets/raven/ui/brand/logo.svg"
+const FIGURE := "res://assets/raven/characters/evelyn/base_amused.webp"
+## Evelyn's feet dissolve into the dusk behind the main button.
+const FIGURE_FADE := "shader_type canvas_item; void fragment() { COLOR.a *= 1.0 - smoothstep(0.62, 0.86, UV.y); }"
+const CHAPTER := {"ru": "Глава", "be": "Раздзел", "en": "Chapter"}
+const OBJECTS := {"NewGame": "book", "Match3Levels": "levels", "HowToPlay": "help", "Settings": "settings"}
 const CONTENT_WIDTH := 380.0
 const TAGLINE := {
 	"ru": "Визуальная новелла и «три в ряд»",
@@ -34,7 +40,11 @@ var column: VBoxContainer
 var page: MarginContainer
 var logo: TextureRect
 var tagline: Label
-var medallions: HBoxContainer
+var figure: TextureRect
+var chapter: Label
+var big_slot: CenterContainer
+var shelf: HBoxContainer
+var spacer: Control
 var message: Label
 var save_status: Label
 var save_report := {"status": "fresh", "detail": "not-loaded"}
@@ -71,6 +81,14 @@ func _ready() -> void:
 	veil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(veil)
+	figure = UI.picture(load(FIGURE), Vector2.ZERO)
+	figure.name = "Evelyn"
+	figure.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var fade := ShaderMaterial.new()
+	fade.shader = Shader.new()
+	fade.shader.code = FIGURE_FADE
+	figure.material = fade
+	add_child(figure)
 	page = MarginContainer.new()
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(page)
@@ -92,23 +110,31 @@ func _ready() -> void:
 	tagline.add_theme_color_override("font_outline_color", Color("#150b1f"))
 	tagline.add_theme_constant_override("outline_size", 5)
 	column.add_child(tagline)
-	medallions = HBoxContainer.new()
-	medallions.name = "Medallions"
-	medallions.alignment = BoxContainer.ALIGNMENT_CENTER
-	medallions.add_theme_constant_override("separation", 8)
-	for character in ["evelyn", "ada", "rowan"]:
-		medallions.add_child(UI.portrait(character, 78.0))
-	column.add_child(medallions)
-	var spacer := Control.new()
+	spacer = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spacer.resized.connect(_place_figure)
 	column.add_child(spacer)
-	_add_action("NewGame", 0, _new_game)
-	continue_button = _add_action("Continue", 1, _continue_game)
-	_add_action("Match3Levels", 19, _open_match3_levels)
-	_add_action("Settings", 2, _show_settings)
-	_add_action("PrototypeLab", 3, func(): get_tree().change_scene_to_file(LAB)).visible = UI.lab_enabled()
-	_add_action("HowToPlay", 18, _show_onboarding)
+	# One big action moves the player on; the rest are things on a shelf.
+	big_slot = CenterContainer.new()
+	column.add_child(big_slot)
+	chapter = Label.new()
+	chapter.name = "Chapter"
+	chapter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	chapter.add_theme_font_override("font", UI.STORY_FONT)
+	chapter.add_theme_font_size_override("font_size", 19)
+	chapter.add_theme_color_override("font_color", Color("#f0dfbd"))
+	column.add_child(chapter)
+	shelf = HBoxContainer.new()
+	shelf.name = "Shelf"
+	shelf.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(shelf)
+	_add_action("NewGame", 0, _new_game, shelf)
+	continue_button = _add_action("Continue", 1, _continue_game, big_slot)
+	_add_action("Match3Levels", 19, _open_match3_levels, shelf)
+	_add_action("HowToPlay", 18, _show_onboarding, shelf)
+	_add_action("Settings", 2, _show_settings, shelf)
+	_add_action("PrototypeLab", 3, func(): get_tree().change_scene_to_file(LAB), column).visible = UI.lab_enabled()
 	message = Label.new()
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -143,16 +169,63 @@ func _layout() -> void:
 	column.add_theme_constant_override("separation", 6 if compact else 9)
 	logo.custom_minimum_size.y = 92.0 if narrow else 150.0 if compact else 218.0
 	tagline.add_theme_font_size_override("font_size", 14 if narrow else 19)
-	for picture: TextureRect in medallions.get_children():
-		picture.custom_minimum_size = Vector2(1.0, UI.PORTRAIT_RATIO) * (40.0 if narrow else 54.0 if compact else 76.0)
+	tagline.visible = not compact
+	shelf.add_theme_constant_override("separation", 4 if narrow else 10)
+	_dress_actions()
+	_place_figure()
+
+
+## Continue is the big action once there is a story to go back to. Before that
+## the only way on is a new game, and Continue stays off the screen.
+func _dress_actions() -> void:
+	var new_game := action_buttons[0]
+	var started := not continue_button.disabled
+	var home: Control = shelf if started else big_slot
+	if new_game.get_parent() != home:
+		new_game.reparent(home, false)
+		if started:
+			shelf.move_child(new_game, 1)
+	continue_button.visible = started
+	var narrow := size.x <= 340.0
 	for button in action_buttons:
-		button.custom_minimum_size.y = 52.0
+		var big := button.get_parent() == big_slot
+		if button.name == &"PrototypeLab":
+			button.custom_minimum_size.y = 52.0
+			continue
+		if big:
+			_make_big(button)
+		else:
+			UI.make_object(button, OBJECTS[str(button.name)], 52.0 if narrow else 62.0, 13 if narrow else 15)
+			button.custom_minimum_size.x = 66.0 if narrow else 76.0
+
+
+func _make_big(button: Button) -> void:
+	button.icon = null
+	var disc := button.get_node_or_null("Disc")
+	if disc != null:
+		button.remove_child(disc)
+		disc.queue_free()
+	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		button.remove_theme_stylebox_override(state)
+	UI.make_primary(button)
+	button.add_theme_stylebox_override("disabled", button.get_theme_stylebox("normal"))
+	button.add_theme_font_size_override("font_size", 30)
+	button.custom_minimum_size = Vector2(minf(270.0, size.x - 60.0), 56.0 if size.y <= 760.0 else 68.0)
+
+
+## Evelyn stands between the logo and the big button, where there is room.
+func _place_figure() -> void:
+	var room := spacer.get_global_rect()
+	figure.visible = column.visible and room.size.y >= 90.0
+	var tall := room.size.y * 1.42
+	figure.size = Vector2(tall * 0.56, tall)
+	figure.position = Vector2((size.x - figure.size.x) * 0.5, room.position.y + 4.0)
 
 
 func _tr(index: int) -> String:
 	return COPY.get(prefs.locale, COPY["ru"])[index]
 
-func _add_action(action_name: String, copy_index: int, callback: Callable) -> Button:
+func _add_action(action_name: String, copy_index: int, callback: Callable, home: Control) -> Button:
 	var button := Button.new()
 	button.name = action_name
 	button.text = _tr(copy_index)
@@ -161,7 +234,7 @@ func _add_action(action_name: String, copy_index: int, callback: Callable) -> Bu
 	button.add_theme_color_override("font_disabled_color", UI.TEXT_COLOR)
 	button.pressed.connect(func() -> void: audio_runtime.play_effect("uiClick"))
 	button.pressed.connect(callback)
-	column.add_child(button)
+	home.add_child(button)
 	# UPDS menu_theme keeps a disabled action on its normal surface and only
 	# dims the whole control, so a locked Continue stays readable.
 	button.add_theme_stylebox_override("disabled", button.get_theme_stylebox("normal"))
@@ -189,10 +262,11 @@ func _refresh() -> void:
 	for index in action_buttons.size():
 		action_buttons[index].text = _tr(action_copy_indices[index])
 	continue_button.disabled = not _has_progress()
-	# The burgundy action is the one that moves this player on.
-	UI.make_primary(continue_button, not continue_button.disabled)
-	UI.make_primary(action_buttons[0], continue_button.disabled)
 	continue_button.modulate = Color(1, 1, 1, DISABLED_ACTION_ALPHA) if continue_button.disabled else Color.WHITE
+	chapter.visible = not continue_button.disabled
+	if chapter.visible:
+		chapter.text = "%s %s" % [CHAPTER.get(prefs.locale, CHAPTER.ru), ["I", "II", "III", "IV", "V", "VI"][int(Later.chapter_progress(store.load_campaign()).chapter) - 1]]
+	_dress_actions()
 	_refresh_save_status()
 	confirm.title = _tr(0)
 	confirm.dialog_text = _tr(4)
@@ -281,8 +355,9 @@ func _on_onboarding_closed() -> void:
 
 func _show_settings() -> void:
 	column.visible = false
+	figure.visible = false
 	settings_panel = VBoxContainer.new()
-	settings_panel.add_theme_constant_override("separation", 14)
+	settings_panel.add_theme_constant_override("separation", 10 if size.y < 640.0 else 14)
 	settings_container = CenterContainer.new()
 	settings_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	settings_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -343,6 +418,7 @@ func _show_settings() -> void:
 	preview_music.name = "PreviewMusic"
 	preview_music.text = _tr(16)
 	preview_music.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_music.custom_minimum_size.y = 38.0 if size.y < 640.0 else 44.0
 	preview_music.add_theme_font_size_override("font_size", 13)
 	preview_music.pressed.connect(audio_runtime.preview_music)
 	previews.add_child(preview_music)
@@ -350,6 +426,7 @@ func _show_settings() -> void:
 	preview_effects.name = "PreviewEffects"
 	preview_effects.text = _tr(17)
 	preview_effects.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_effects.custom_minimum_size.y = 38.0 if size.y < 640.0 else 44.0
 	preview_effects.add_theme_font_size_override("font_size", 13)
 	preview_effects.pressed.connect(audio_runtime.preview_effects)
 	previews.add_child(preview_effects)
@@ -395,6 +472,7 @@ func _close_settings() -> void:
 		settings_container = null
 		settings_panel = null
 	column.visible = true
+	_place_figure()
 	_refresh()
 	# Donor menu returns focus to the Settings action so keyboard/gamepad users
 	# resume where they left off instead of losing the focus owner.
