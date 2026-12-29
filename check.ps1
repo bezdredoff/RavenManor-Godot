@@ -156,6 +156,7 @@ Invoke-GodotCheck 'Runtime settings persistence and modal' @('--headless', '--pa
 Invoke-GodotCheck 'Replayable onboarding' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/onboarding_smoke.gd', '--quit-after', '240') 'Raven first-session and replayable onboarding smoke passed'
 Invoke-GodotCheck 'Soundscape and audio runtime' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/audio_runtime_smoke.gd', '--quit-after', '1200') 'Raven soundscape, audio runtime, preference gating and focus smoke passed'
 
+Invoke-GodotCheck 'VN portrait rig' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_portrait_rig_smoke.gd', '--quit-after', '600') 'Raven VN portrait rig smoke passed'
 Invoke-GodotCheck 'VN persisted read-only Skip' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_read_skip_smoke.gd', '--quit-after', '600') 'Raven VN persisted read-only Skip smoke passed'
 Invoke-GodotCheck 'VN tri-locale save/reload parity' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_locale_save_parity_smoke.gd', '--quit-after', '240') 'Raven tri-locale VN save/reload parity smoke passed'
 Invoke-GodotCheck 'Canonical-only VN runtime dispatch' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_production_runtime_dispatch_smoke.gd', '--quit-after', '240') 'Raven VN VNS5-06D2C approved-only runtime dispatch/save/locale/art smoke passed'

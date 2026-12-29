@@ -32,7 +32,7 @@ func _run() -> void:
 	assert(road._full_text == Copy.line_text("RM-BEAT-00-02-L001", "ru"))
 	assert(road.nameplate.text == "ЭВЕЛИН")
 	assert(road.actors.size() == 1)
-	assert((road.actors[0]["node"] as TextureRect).texture != null)
+	assert(road.actors[0]["node"].texture != null)
 	# Long lines may occupy several real pages; one tap must not skip text.
 	for page_click in range(64):
 		if preview.vn_player.line_index == 1:

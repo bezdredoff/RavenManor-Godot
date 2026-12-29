@@ -82,6 +82,7 @@ run_check 'MAP-GAME-01A navigation source adapter' 'MAP-GAME-01A navigation sour
 run_check 'MAP-QA-09 door evidence' 'MAP-QA-09 physical door evidence and fail-closed room approaches passed' --script res://tests/raven/map_qa_09_door_review_smoke.gd --quit-after 240
 run_check 'MAP-QA-09B opening blueprint' 'MAP-QA-09B editable opening blueprint and zero-jump threshold crossings passed' --script res://tests/raven/map_qa_09b_opening_blueprint_smoke.gd --quit-after 300
 run_check 'CODE-05-02/09D HC-CB architectural smoke' 'CODE-05-02/09D architectural review, paired technical travel, gates and fail-closed routes passed' --script res://tests/raven/map_qa_09d_hc_cb_architectural_smoke.gd --quit-after 300
+run_check 'VN portrait rig' 'Raven VN portrait rig smoke passed' --script res://tests/raven/vn_portrait_rig_smoke.gd --quit-after 600
 run_check 'VN persisted read-only Skip' 'Raven VN persisted read-only Skip smoke passed' --script res://tests/raven/vn_read_skip_smoke.gd --quit-after 600
 run_check 'VN tri-locale save/reload parity' 'Raven tri-locale VN save/reload parity smoke passed' --script res://tests/raven/vn_locale_save_parity_smoke.gd --quit-after 240
 run_check 'UPDS VN shell layout and input' 'Raven UPDS VN shell layout and input smoke passed' --script res://tests/raven/vn_shell_layout_smoke.gd --quit-after 600

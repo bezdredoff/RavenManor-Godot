@@ -80,7 +80,7 @@ func _run() -> void:
 		view.show_beat(scene_id, str(line["speakerId"]), text, "1/1", Callable())
 		assert(not view.actors.is_empty())
 		for actor: Dictionary in view.actors:
-			assert(actor["node"] is TextureRect, actor["characterId"])
+			assert(actor["node"].texture != null, actor["characterId"])
 			assert(actor["asset"]["characterId"] == actor["characterId"])
 			assert(str(actor["asset"]["path"]).begins_with("res://assets/raven/characters/"))
 		view.queue_free()
