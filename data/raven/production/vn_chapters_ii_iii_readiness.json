@@ -24,7 +24,7 @@
         "be": "2.1. Сняданак без кухні",
         "en": "2.1. Breakfast Without a Kitchen"
       },
-      "catalogStatus": "pilot_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 8,
       "lineCount": 12,
       "localeLineCounts": {
@@ -81,17 +81,14 @@
         "kind": "scene_complete",
         "ref": "RM-BEAT-01-05",
         "kindCurrentlySupported": true,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "Existing authoritative storyBeatsSeen contains RM-BEAT-01-05; physical arrival at hall_chair_table and separate owner approval of runtime activation still required (Ada portrait staging uses approved existing offer_tray/neutral)."
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "storyBeatsSeen contains RM-BEAT-01-05 and Evelyn has physically arrived at RM-HS-TEA-TABLE."
       },
       "interactionTarget": "hall_chair_table",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
       "saveBeatRegistered": true,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime"
-      ]
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-02-02",
@@ -101,7 +98,7 @@
         "be": "2.2. Чалавек у брудных ботах",
         "en": "2.2. The Man with Muddy Boots"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 9,
       "lineCount": 13,
       "localeLineCounts": {
@@ -165,20 +162,15 @@
       "gate": {
         "kind": "npc_tap",
         "ref": "RM-CHAR-ROWAN",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative NPC-tap event/snapshot predicate in dispatcher. Agent B/map interaction owner must define arrived NPC interaction token/state with single-use semantics; never infer tap from NPC presence."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "Confirmed physical arrival at RM-HS-ROWAN; raven_later_chapters.gd binds that point to RM-CHAR-ROWAN and keeps the story order."
       },
       "interactionTarget": "entry",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:npc_tap",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-02-03",
@@ -188,7 +180,7 @@
         "be": "2.3. Спіс, які ўсё расце",
         "en": "2.3. The Ever-Growing List"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 10,
       "lineCount": 19,
       "localeLineCounts": {
@@ -251,20 +243,15 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-HOUSEHOLD-LEDGER",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative object-tap event/snapshot predicate in dispatcher. Agent B/map interaction owner must define completed physical prop interaction token/state, validated by route/hotspot authority."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "Confirmed physical arrival at RM-HS-LEDGER; raven_later_chapters.gd binds that point to PROP-HOUSEHOLD-LEDGER and keeps the story order."
       },
       "interactionTarget": "kitchen_table",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:object_tap",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-02-04",
@@ -274,7 +261,7 @@
         "be": "2.4. Абед, які ўсё ж адбыўся",
         "en": "2.4. Lunch, After All"
       },
-      "catalogStatus": "proposed_future_runtime",
+      "catalogStatus": "runtime_approved",
       "ordinal": 11,
       "lineCount": 13,
       "localeLineCounts": {
@@ -331,20 +318,15 @@
       "gate": {
         "kind": "specialist_result",
         "ref": "kitchen_power_safe",
-        "kindCurrentlySupported": false,
-        "approvedRuntime": false,
-        "proposedRuntime": true,
-        "authoritativeContract": "No authoritative kitchen_power_safe specialist-result event/state predicate in dispatcher. Requires specialist workflow event and persisted validated state, not UI tap or scene existence."
+        "kindCurrentlySupported": true,
+        "approvedRuntime": true,
+        "proposedRuntime": false,
+        "authoritativeContract": "kitchen_power_safe is the reducer-completed restoration RM-REST-003, then a confirmed physical arrival at RM-HS-KITCHEN-MEAL."
       },
       "interactionTarget": "kitchen",
       "completionAction": "record_story_beat_only_after_player_finishes_VN",
-      "saveBeatRegistered": false,
-      "blockers": [
-        "scene_status_review_only",
-        "route_not_approved_for_runtime",
-        "unsupported_gate_kind:specialist_result",
-        "story_beat_not_in_foundation"
-      ]
+      "saveBeatRegistered": true,
+      "blockers": []
     },
     {
       "sceneId": "RM-BEAT-03-01",

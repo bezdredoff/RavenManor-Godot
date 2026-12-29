@@ -5,16 +5,17 @@ extends RefCounted
 ## Preview only: graph uses the historical greybox, never the unapproved 08B portal geometry.
 const NavigationSource = preload("res://scripts/raven/manor_navigation_source.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
 
 const HOTSPOT_STEPS := {"RM-HS-005": "access", "RM-HS-002": "restore1",
-	"RM-HS-003": "restore2", "RM-HS-004": "clue"}
+	"RM-HS-003": "restore2", "RM-HS-004": "clue", "RM-HS-KITCHEN-SAFETY": "electrician"}
 const ACTION_STEPS := {"access": "level1", "restore1": "bedroom",
-	"restore2": "clue", "clue": "night"}
+	"restore2": "clue", "clue": "night", "electrician": "lunch"}
 ## Which screen follows each action. "map" means the player keeps walking.
 const ACTION_PRESENTATIONS := {"access": "match3", "restore1": "vn",
-	"restore2": "map", "clue": "vn"}
+	"restore2": "map", "clue": "vn", "electrician": "map"}
 
 var store: RefCounted
 var state: Dictionary = {}
@@ -123,11 +124,16 @@ func _hotspot_available(hotspot_id: String) -> bool:
 	return story_available(state, hotspot_id)
 
 
+static func current_step(snapshot: Dictionary) -> String:
+	var step: Dictionary = Director.next_step(snapshot)
+	return str((Later.next_step(snapshot) if step.kind == "done" else step).id)
+
+
 ## Pure story-gate contract reused by G1's route session and the G2
 ## multi-room host. Movement/arrival must be verified by the caller first.
 static func story_available(snapshot: Dictionary, hotspot_id: String) -> bool:
 	return HOTSPOT_STEPS.has(hotspot_id) and \
-		str(Director.next_step(snapshot).get("id", "")) == HOTSPOT_STEPS[hotspot_id] and \
+		current_step(snapshot) == HOTSPOT_STEPS[hotspot_id] and \
 		str(snapshot.get("hotspotStates", {}).get(hotspot_id, "")) not in ["cleared", "restored"]
 
 
@@ -139,14 +145,14 @@ static func story_arrival_proposal(snapshot: Dictionary, hotspot_id: String) -> 
 		return {"ok": false, "error": "no-longer-available"}
 	var step_id: String = HOTSPOT_STEPS[hotspot_id]
 	var proposed: Dictionary = snapshot.duplicate(true)
-	for raw_event in Director.events_for(step_id):
+	for raw_event in Director.events_for(step_id) + Later.events_for(step_id):
 		var event: Dictionary = raw_event.duplicate(true)
 		event["eventId"] = "loop01a-%s-%s" % [step_id, str(event.get("type", ""))]
 		var reduced: Dictionary = Reducer.apply(proposed, event)
 		if not reduced.get("ok", false):
 			return {"ok": false, "error": str(reduced.get("error", "reducer-rejected"))}
 		proposed = reduced.state
-	if str(Director.next_step(proposed).get("id", "")) != ACTION_STEPS[step_id]:
+	if current_step(proposed) != ACTION_STEPS[step_id]:
 		return {"ok": false, "error": "unexpected-story-transition"}
 	return {"ok": true, "state": proposed, "status": "action-committed",
 		"hotspotId": hotspot_id, "nextStep": ACTION_STEPS[step_id],

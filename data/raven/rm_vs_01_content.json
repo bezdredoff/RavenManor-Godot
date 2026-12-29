@@ -149,6 +149,47 @@
       }
     },
     {
+      "id": "RM-LVL-004",
+      "title": "Разобрать кухонный стол",
+      "fiction": "Уборка кухни: снять паутину, собрать посуду и освободить стол и подход к щитку для электрика.",
+      "workKind": "sorting_cleaning",
+      "seed": 4204,
+      "rows": 8,
+      "columns": 7,
+      "moves": 22,
+      "tiles": [
+        "candle",
+        "key",
+        "cup",
+        "quill",
+        "book"
+      ],
+      "tileSetFiction": "посуда и бумаги с кухонного стола; сбор = уборка",
+      "objectives": [
+        {
+          "kind": "collect",
+          "tile": "cup",
+          "target": 12,
+          "label": "Посуда"
+        },
+        {
+          "kind": "clearBlockers",
+          "target": 8,
+          "label": "Паутина"
+        }
+      ],
+      "blockers": [
+        {"index": 14, "layers": 1},
+        {"index": 20, "layers": 1},
+        {"index": 28, "layers": 1},
+        {"index": 34, "layers": 1},
+        {"index": 42, "layers": 1},
+        {"index": 48, "layers": 1},
+        {"index": 50, "layers": 1},
+        {"index": 54, "layers": 1}
+      ]
+    },
+    {
       "id": "RM-LVL-101",
       "title": "Подготовка имущества 01",
       "fiction": "Осмотр и подготовка вещей в поместье. Эта работа не заменяет ремонт специалиста.",

@@ -2,6 +2,8 @@
 
 **Task:** VN-GATES-01, bounded follow-up to registered `VN-RUNTIME-01` (vn-runtime, P1). **Baseline:** `main@32a8d98d2fd3e75bf7613b8391f5ea7a769abd5a`, after merged #291, 2026-11-17. **State:** implementation-ready contract ONLY; no runtime activation, new save authority, portrait approval, or production promotion. Agent B owns current Hall Tea integration; Agent A owns canonical portrait substitutions. Product owner approves any resulting art/map/story promotion.
 
+**Update 2026-12-29:** chapter II is implemented, see `docs/changes/CHAPTER-02-kitchen.md`. The text below describes the 2026-11-17 baseline and stays the contract for chapter III.
+
 ## 1. Authoritative sources and current negative baseline
 
 Read root and local `AGENTS.md` (production and progress), `docs/process/AGENT_ORCHESTRATION_RU.md`, `docs/DECISIONS.md` (RM-DEC-004/-021/-026/-027/-030/-031), `docs/NARRATIVE_GAMEPLAY_INTEGRATION.md`, `data/raven/production/vn_chapters_ii_iii_readiness.json`, `map_narrative_routes.json`, `season1_dialogue_catalog.json`, `foundation_catalog.json`, `raven_vn_runtime_dispatch.gd`, `raven_gameplay_host.gd`, `raven_reducer.gd`, `raven_snapshot.gd`, `raven_campaign_store.gd`. `season1_world_map.json` is PROPOSED geometry; it is not playable route authority.

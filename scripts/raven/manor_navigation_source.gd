@@ -174,6 +174,10 @@ static func story_props() -> Array:
 	return STORY_PLACES.data.get("props", [])
 
 
+static func people() -> Array:
+	return STORY_PLACES.data.get("people", [])
+
+
 static func doors() -> Array:
 	return STORY_PLACES.data.get("doors", [])
 

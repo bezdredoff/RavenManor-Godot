@@ -134,8 +134,8 @@
       "gate": {
         "kind": "scene_complete",
         "ref": "RM-BEAT-01-05",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "hall_chair_table",
       "whenReached": "play_once_then_unlock_next_state",
@@ -149,8 +149,8 @@
       "gate": {
         "kind": "npc_tap",
         "ref": "RM-CHAR-ROWAN",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "entry",
       "whenReached": "play_once_then_unlock_next_state",
@@ -164,8 +164,8 @@
       "gate": {
         "kind": "object_tap",
         "ref": "PROP-HOUSEHOLD-LEDGER",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "kitchen_table",
       "whenReached": "play_once_then_unlock_next_state",
@@ -179,8 +179,8 @@
       "gate": {
         "kind": "specialist_result",
         "ref": "kitchen_power_safe",
-        "approvedRuntime": false,
-        "proposedRuntime": true
+        "approvedRuntime": true,
+        "proposedRuntime": false
       },
       "interactionTarget": "kitchen",
       "whenReached": "play_once_then_unlock_next_state",

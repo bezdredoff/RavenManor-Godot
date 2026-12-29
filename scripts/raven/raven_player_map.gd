@@ -6,6 +6,8 @@ const Host = preload("res://scripts/raven/raven_gameplay_host.gd")
 const Entry = preload("res://scripts/raven/raven_player_map_entry.gd")
 const Source = preload("res://scripts/raven/manor_navigation_source.gd")
 const Director = preload("res://scripts/raven/raven_slice_director.gd")
+const Later = preload("res://scripts/raven/raven_later_chapters.gd")
+const People = preload("res://scripts/raven/raven_map_people.gd")
 const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
 const Notice = preload("res://scripts/raven/raven_map_notice.gd")
 const Bridge = preload("res://scripts/raven/raven_hotspot_gameplay_bridge.gd")
@@ -42,7 +44,11 @@ const HOTSPOT_NAMES := {
 	"RM-HS-002": {"ru": "Обустройство", "be": "Аднаўленне", "en": "Restore bedroom"},
 	"RM-HS-003": {"ru": "Ванная", "be": "Ванная", "en": "Bathroom"},
 	"RM-HS-004": {"ru": "Вещь из детства", "be": "Рэч з дзяцінства", "en": "Childhood keepsake"},
-	"RM-HS-TEA-TABLE": {"ru": "Чайный столик", "be": "Чайны столік", "en": "Tea table"},
+	"RM-HS-TEA-TABLE": {"ru": "Чай с Адой", "be": "Гарбата з Адай", "en": "Tea with Ada"},
+	"RM-HS-ROWAN": {"ru": "Роуэн", "be": "Роўэн", "en": "Rowan"},
+	"RM-HS-LEDGER": {"ru": "Книга на столе", "be": "Кніга на стале", "en": "Book on the table"},
+	"RM-HS-KITCHEN-SAFETY": {"ru": "Электрик", "be": "Электрык", "en": "Electrician"},
+	"RM-HS-KITCHEN-MEAL": {"ru": "Обед с Адой", "be": "Абед з Адай", "en": "Meal with Ada"},
 }
 const TARGET_BUTTON_SIZE := Vector2(136, 50)
 const TARGET_BUTTON_GAP := 6.0
@@ -53,6 +59,7 @@ const TARGET_BUTTON_DROP := 12.0
 const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0, "RM-HS-004": -84.0}
 const SAVE_PROBLEM := 13
 const CHAPTER_COMPLETE_NOTICE := "chapter-complete"
+const CHAPTER_TWO_NOTICE := "chapter-two-complete"
 const ROOM_NAMES := {
 	"RM-ROOM-HALL": 10,
 	"RM-ROOM-CORRIDOR": 11,
@@ -112,6 +119,7 @@ var _door_art: Node2D
 var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
+var _people: Node2D
 var _go_button: Button
 ## Legs still ahead on a walk through several rooms, then the last action.
 var _legs: Array[Callable] = []
@@ -148,6 +156,10 @@ func _ready() -> void:
 	_looks.name = "Looks"
 	_looks.z_index = 13
 	add_child(_looks)
+	_people = Node2D.new()
+	_people.name = "People"
+	_people.z_index = 13
+	add_child(_people)
 	targets = Node2D.new()
 	targets.z_index = 14 # Above the z 12 door foreground, which must not cover buttons.
 	add_child(targets)
@@ -397,6 +409,7 @@ func _rebuild_targets() -> void:
 	if not _ready_for_input:
 		return
 	_rebuild_looks()
+	_rebuild_people()
 	_refresh_doors(false)
 	var room_data: Dictionary = {}
 	for candidate in host.source.get("contract", {}).get("rooms", []):
@@ -405,12 +418,14 @@ func _rebuild_targets() -> void:
 			break
 	for anchor in room_data.get("graph", {}).get("anchors", []):
 		var hotspot_id := str(anchor.get("hotspotId", ""))
-		if hotspot_id == "RM-HS-TEA-TABLE":
-			var tea_available: bool = host.runtime_hotspot_available(hotspot_id)
-			var tea_caption: String = str(HOTSPOT_NAMES[hotspot_id].get(str(prefs.locale), _copy(6)))
-			_world_button(anchor.get("position", []),
-				tea_caption,
-				Callable(self, "_request_runtime").bind(hotspot_id), tea_available)
+		var scene_step := Later.scene_at(hotspot_id)
+		if not scene_step.is_empty():
+			# Later scenes stay hidden until their turn, so they spoil nothing.
+			# Only progress counts: Evelyn may still be walking in from a door.
+			if Later.next_step(host.state) == scene_step:
+				_world_button(anchor.get("position", []),
+					str(HOTSPOT_NAMES[hotspot_id].get(str(prefs.locale), _copy(6))),
+					Callable(self, "_request_runtime").bind(hotspot_id), true)
 			continue
 		_add_story_button(anchor)
 	for transition in host.source.get("contract", {}).get("transitions", []):
@@ -556,16 +571,18 @@ func _accept_request_from(request: Callable) -> void:
 func _go_to_objective() -> void:
 	if not _can_choose() or _moving:
 		return
-	var step := str(host.current_activity().get("id", ""))
-	var hotspot := str(STEP_HOTSPOTS.get(step, ""))
-	var goal := "RM-ROOM-BEDROOM" if step == "travel-bedroom" else str(HOTSPOT_ROOMS.get(hotspot, ""))
+	var activity: Dictionary = host.current_activity()
+	var step := str(activity.get("id", ""))
+	var hotspot := str(activity.get("hotspot", STEP_HOTSPOTS.get(step, "")))
+	var goal := "RM-ROOM-BEDROOM" if step == "travel-bedroom" else str(activity.get("room", HOTSPOT_ROOMS.get(hotspot, "")))
 	if goal.is_empty():
 		return
 	var requests: Array[Callable] = []
 	for transition_id: String in _route_through_doors(_room_id, goal):
 		requests.append(func() -> Dictionary: return host.request_transition(transition_id))
 	if not hotspot.is_empty():
-		requests.append(func() -> Dictionary: return host.request_story_hotspot(hotspot))
+		requests.append(func() -> Dictionary:
+			return host.request_story_hotspot(hotspot) if Bridge.HOTSPOT_STEPS.has(hotspot) else host.request_runtime_hotspot(hotspot))
 	if requests.is_empty():
 		return
 	var then: Array[Callable] = []
@@ -665,18 +682,23 @@ func _process(delta: float) -> void:
 		_refresh_doors(true)
 	# A wide window shows the dimmed house on both sides of a scene or a level.
 	var covered := is_instance_valid(overlay)
-	for item in [_hud_top, _hud_bottom, targets, _looks]:
+	for item in [_hud_top, _hud_bottom, targets, _looks, _people]:
 		if item.visible == covered:
 			item.visible = not covered
 	if covered:
 		var active_step: Variant = overlay.get("step")
 		if active_step is Dictionary:
-			var step_id := str(active_step.get("id", ""))
-			if step_id in Director.MAP_ACTION_STEPS:
-				_close_presentation(false)
-			elif step_id == "done":
-				_close_presentation(false)
-				_show_notice(CHAPTER_COMPLETE_NOTICE)
+			match str(active_step.get("kind", "")):
+				"vn", "vn_production", "match3":
+					pass
+				"done":
+					_close_presentation(false)
+					_show_notice(CHAPTER_TWO_NOTICE)
+				_:
+					_close_presentation(false)
+					# The first walk of chapter two follows the last scene of one.
+					if str(active_step.get("id", "")) == Later.STEPS[0].id:
+						_show_notice(CHAPTER_COMPLETE_NOTICE)
 	if _exit_requested and not _moving and not host.navigation.actor.has_active_segment():
 		get_tree().change_scene_to_file(MENU)
 
@@ -703,7 +725,7 @@ func _show_notice(id: String) -> void:
 	var copy: Array = Guidance.notice(id, str(prefs.locale))
 	if copy.is_empty() or is_instance_valid(notice) or not _ready_for_input:
 		return
-	_open_notice(copy, ["stay", "menu"] if id == CHAPTER_COMPLETE_NOTICE else ["continue"])
+	_open_notice(copy, ["stay", "menu"] if id in [CHAPTER_COMPLETE_NOTICE, CHAPTER_TWO_NOTICE] else ["continue"])
 
 
 func _open_notice(copy: Array, actions: Array) -> void:
@@ -830,8 +852,8 @@ func _refresh_controls() -> void:
 	settings_button.visible = not _moving
 	menu_button.visible = not _moving
 	if host != null and _ready_for_input:
-		var step := str(host.current_activity().get("id", ""))
-		_go_button.visible = not _moving and (STEP_HOTSPOTS.has(step) or step == "travel-bedroom")
+		var activity: Dictionary = host.current_activity()
+		_go_button.visible = not _moving and str(activity.get("kind", "")) not in ["vn", "vn_production", "match3", "done"]
 	else:
 		_go_button.visible = false
 
@@ -848,6 +870,23 @@ func _refresh_doors(animate: bool) -> void:
 		var near: bool = _moving and unlocked.has(door.door_id()) and feet.distance_to(door.center()) < DOOR_REACH
 		if door.set_open(near, animate) and animate:
 			audio_runtime.play_effect("dossier")
+
+
+## Whoever waits for Evelyn in this room. The portrait is a button as well.
+func _rebuild_people() -> void:
+	for child in _people.get_children():
+		_people.remove_child(child)
+		child.queue_free()
+	for person: Dictionary in Source.people():
+		if str(person.roomId) != _room_id or not Source.present_in(person, host.state):
+			continue
+		var figure := People.new()
+		figure.setup(person)
+		figure.chosen.connect(func() -> void:
+			var hotspot := str(host.current_activity().get("hotspot", ""))
+			if hotspot in person.hotspots and not Later.scene_at(hotspot).is_empty():
+				_request_runtime(hotspot))
+		_people.add_child(figure)
 
 
 ## Things to look at: the picture itself is the button, with a small lens on it.

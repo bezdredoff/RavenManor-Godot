@@ -17,7 +17,7 @@ const GOALS := {
 	"be": {"collect": "Сабраць", "clearBlockers": "Прыбраць павуцінне", "drop": "Апусціць уніз"},
 	"en": {"collect": "Collect", "clearBlockers": "Clear cobwebs", "drop": "Bring down"},
 }
-## The three story levels have their own titles. Optional levels share one.
+## The story levels have their own titles. Optional levels share one.
 const LEVELS := {
 	"RM-LVL-001": {
 		"ru": ["Разобрать спальню", "Освободить комнату и отделить нужные вещи от мусора."],
@@ -31,6 +31,10 @@ const LEVELS := {
 		"ru": ["Подготовить ванную", "Расчистить доступ к трубам и собрать всё, что пригодится сантехнику."],
 		"be": ["Падрыхтаваць ванную", "Расчысціць доступ да труб і сабраць усё, што спатрэбіцца сантэхніку."],
 		"en": ["Prepare the bathroom", "Clear the way to the pipes and gather what the plumber will need."]},
+	"RM-LVL-004": {
+		"ru": ["Разобрать кухонный стол", "Снять паутину, собрать посуду и освободить место для электрика."],
+		"be": ["Разабраць кухонны стол", "Зняць павуцінне, сабраць посуд і вызваліць месца для электрыка."],
+		"en": ["Clear the kitchen table", "Take down cobwebs, gather the crockery and make room for the electrician."]},
 }
 const OPTIONAL_LEVEL := {
 	"ru": ["Подготовка имущества", "Осмотр и подготовка вещей в поместье."],

@@ -48,7 +48,7 @@ func _run() -> void:
 	assert(Campaign.campaign_step("be").title == "Падрыхтоўка маёмасці")
 	assert(Campaign.campaign_step("en").title == "Preparing the estate")
 	assert(Campaign.campaign_step("de").title == Campaign.campaign_step("ru").title)
-	var level: Dictionary = Content.data.levels[3]
+	var level: Dictionary = Content.data.levels.filter(func(item: Dictionary) -> bool: return item.id == "RM-LVL-101")[0]
 	assert(Campaign.level_step(level).id == "optional-RM-LVL-101")
 	var completed: Array = []
 	var clean: Array[Dictionary] = Campaign.entries(Content.data.levels, completed)

@@ -105,7 +105,7 @@
         "en": "2.1. Breakfast Without a Kitchen"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "pilot_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-02-02",
@@ -115,7 +115,7 @@
         "en": "2.2. The Man with Muddy Boots"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-02-03",
@@ -125,7 +125,7 @@
         "en": "2.3. The Ever-Growing List"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-02-04",
@@ -135,7 +135,7 @@
         "en": "2.4. Lunch, After All"
       },
       "source": "docs/NARRATIVE_SCRIPT_READABLE.md",
-      "status": "proposed_future_runtime"
+      "status": "runtime_approved"
     },
     {
       "sceneId": "RM-BEAT-03-01",

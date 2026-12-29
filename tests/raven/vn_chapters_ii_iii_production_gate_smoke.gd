@@ -362,8 +362,8 @@ func _synthetic_hall_tea_positive_and_negative() -> void:
             if route.sceneId == TEA:
                 route.gate.kind = kind
         assert(_find(unsafe, state, "ru", target).is_empty(), "Unsupported authoritative gate bypass: " + kind)
-    # All seven future scenes with unsupported gates remain closed even if
-    # their dialog/route approvals are synthetically toggled.
+    # The other seven scenes stay closed without a confirmed arrival at their
+    # own map point, even if their approvals are synthetically toggled.
     for future_id: String in SCENES.slice(1):
         unsafe = copies.duplicate(true)
         for scene: Dictionary in unsafe.dialogue.scenes:
