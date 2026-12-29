@@ -108,6 +108,8 @@ func _check_levels(locale: String) -> void:
 	_dialog_fits(slice.pause_dialog, locale + " pause")
 	_audit(slice.pause_dialog, locale + " pause")
 	slice.pause_dialog.hide()
+	# The help button lies under the card before the level until "Start".
+	slice.start_card.button.pressed.emit()
 	last.toggle_help()
 	await _frames(3)
 	_dialog_fits(last.help_dialog, locale + " help")
