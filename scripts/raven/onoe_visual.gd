@@ -3,14 +3,18 @@ extends Node2D
 ## Onoe's technical sprite set, extracted from Hall and Whole Manor greyboxes.
 ## Node2D.position is the FEET / floor-contact position in its parent's space.
 ## The image is already painted; this script never projects or moves the root.
-const WALK = preload("res://assets/prototypes/onoe/onoe_walk_sheet_v1.png")
-const SIDE = preload("res://assets/prototypes/onoe/onoe_side_walk_v2.png")
+## The sheets are loaded only when drawn: Evelyn reuses the direction helper of
+## this script, and the game for Windows and Android ships without the sheets.
+const WALK_PATH := "res://assets/prototypes/onoe/onoe_walk_sheet_v1.png"
+const SIDE_PATH := "res://assets/prototypes/onoe/onoe_side_walk_v2.png"
 
 var _sprite: AnimatedSprite2D
 var _height_px: float = 104.0
 
 
 static func build_sprite_frames() -> SpriteFrames:
+	var walk: Texture2D = load(WALK_PATH)
+	var side: Texture2D = load(SIDE_PATH)
 	var result := SpriteFrames.new()
 	result.remove_animation("default")
 	for clip in [["down", 0], ["up", 3]]:
@@ -19,7 +23,7 @@ static func build_sprite_frames() -> SpriteFrames:
 		result.set_animation_loop(str(clip[0]), true)
 		for column in range(4):
 			var atlas := AtlasTexture.new()
-			atlas.atlas = WALK
+			atlas.atlas = walk
 			atlas.region = Rect2(column * 256, int(clip[1]) * 384, 256, 384)
 			result.add_frame(str(clip[0]), atlas)
 	result.add_animation("side")
@@ -27,7 +31,7 @@ static func build_sprite_frames() -> SpriteFrames:
 	result.set_animation_loop("side", true)
 	for column in range(8):
 		var atlas := AtlasTexture.new()
-		atlas.atlas = SIDE
+		atlas.atlas = side
 		atlas.region = Rect2(column * 272, 0, 272, 724)
 		result.add_frame("side", atlas)
 	return result

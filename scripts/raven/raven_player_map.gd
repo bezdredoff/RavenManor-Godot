@@ -969,6 +969,16 @@ func _show_settings() -> void:
 			mini(600, int(get_viewport_rect().size.y) - 90)))
 
 
+## Android Back: a scene over the map answers first. A card stays until the
+## player presses its button, because the button may open the next scene.
+func go_back() -> bool:
+	if is_instance_valid(overlay) and overlay.has_method("go_back"):
+		return overlay.go_back()
+	if not is_instance_valid(notice):
+		_request_menu()
+	return true
+
+
 func _request_menu() -> void:
 	if _moving:
 		_exit_requested = true

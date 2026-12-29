@@ -738,6 +738,15 @@ func _refresh_pause_copy() -> void:
 	pause_dialog.ok_button_text = copy[2]
 	pause_dialog.cancel_button_text = copy[3]
 
+## Android Back: the level list closes, a scene or a level asks before leaving.
+func go_back() -> bool:
+	if optional_campaign and technical_shell.visible:
+		_leave_optional_campaign()
+	else:
+		_open_pause()
+	return true
+
+
 func _open_pause() -> void:
 	_refresh_pause_copy()
 	UI.popup_message(pause_dialog)

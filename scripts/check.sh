@@ -97,6 +97,8 @@ run_check 'Match-3 transaction/session boundary' 'Raven Match-3 session persiste
 run_check 'Match-3 independent booster UI' 'Raven Match-3 booster UI labels, gates and callbacks smoke passed' --script res://tests/raven/match3_booster_ui_smoke.gd --quit-after 120
 run_check 'Match-3 checkpoint smoke' 'Raven Manor Match-3 replay checkpoint smoke passed' --script res://tests/raven/match3_checkpoint_smoke.gd --quit-after 120
 run_check 'VN line checkpoint smoke' 'Raven Manor VN line checkpoint smoke passed' --script res://tests/raven/vn_cursor_smoke.gd --quit-after 120
+run_check 'Licences screen' 'Raven licences screen smoke passed' --script res://tests/raven/licenses_smoke.gd --quit-after 600
+run_check 'Android Back button' 'Raven Android Back button smoke passed' --script res://tests/raven/back_button_smoke.gd --quit-after 240
 run_check 'Gameplay pause smoke' 'Raven Manor save-and-exit pause smoke passed' --script res://tests/raven/game_pause_smoke.gd --quit-after 120
 run_check 'Main menu smoke' 'Raven Manor main menu and Prototype Lab navigation smoke passed' --script res://tests/raven/main_menu_smoke.gd --quit-after 120
 run_check 'GAME-QA-02 normal menu entry boundary' 'GAME-QA-02 menu blocked-receipt fail-closed, approved real map entry and recovery smoke passed' --script res://tests/raven/game_qa_02_menu_boundary_smoke.gd --quit-after 240
