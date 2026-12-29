@@ -70,6 +70,7 @@ var status: Label
 var pause_dialog: ConfirmationDialog
 var settings_dialog: Window
 var onboarding_dialog: Window
+var start_card: Control
 var onboarding_button: Button
 const QA_TITLE := "RAVEN MANOR · RM-VS-01"
 const ONBOARDING_LABEL := {"ru": "Как играть", "be": "Як гуляць", "en": "How to play"}
@@ -389,21 +390,23 @@ func _on_settings_locale_selected(locale: String) -> void:
 
 
 func _on_settings_visibility_changed() -> void:
-	var blocked := settings_dialog.visible or onboarding_dialog.visible
-	if is_instance_valid(vn_view):
-		vn_view.set_interaction_blocked(blocked)
-	var board := find_child("RavenMatch3Board", true, false)
-	if board != null and board.has_method("set_interaction_blocked"):
-		board.set_interaction_blocked(blocked)
+	_block_covered_views()
 
 
 func _on_onboarding_visibility_changed() -> void:
-	var blocked := onboarding_dialog.visible or settings_dialog.visible
+	_block_covered_views()
+
+
+## The board reads a press before any button does, so whatever lies over it
+## (a dialog, the card before a level) must also switch it off.
+func _block_covered_views() -> void:
+	var blocked: bool = (is_instance_valid(settings_dialog) and settings_dialog.visible) \
+		or (is_instance_valid(onboarding_dialog) and onboarding_dialog.visible)
 	if is_instance_valid(vn_view):
 		vn_view.set_interaction_blocked(blocked)
 	var board := find_child("RavenMatch3Board", true, false)
 	if board != null and board.has_method("set_interaction_blocked"):
-		board.set_interaction_blocked(blocked)
+		board.set_interaction_blocked(blocked or is_instance_valid(start_card))
 
 
 func _open_onboarding() -> void:
@@ -446,7 +449,8 @@ func _render_match3() -> void:
 	slots.board_slot.add_child(board_view)
 	board_view.setup(match_game, Match3Theme.for_level(match_game.level_data, str(preferences.locale)))
 	Match3ScreenShell.adopt_board(board_view, slots, match3_frame)
-	board_view.set_interaction_blocked((is_instance_valid(settings_dialog) and settings_dialog.visible) or (is_instance_valid(onboarding_dialog) and onboarding_dialog.visible))
+	start_card = null # A redraw removed the old card with the old board.
+	_block_covered_views()
 	board_view.set_reduced_motion(bool(preferences.accessibility.reducedMotion))
 	board_view.audio_cue.connect(audio_runtime.play_effect)
 	board_view.level_won.connect(_complete_level)
@@ -472,7 +476,11 @@ func _show_start_card(level: Dictionary, board_view: Control) -> void:
 	match3_frame.add_child(card)
 	card.show_start(Match3Copy.level_title(level, locale), Match3Copy.level_fiction(level, locale), goals,
 		int(match_game.moves_left), locale, bool(preferences.accessibility.reducedMotion))
+	start_card = card
+	_block_covered_views()
 	card.closed.connect(func() -> void:
+		start_card = null
+		_block_covered_views()
 		audio_runtime.play_effect("uiClick")
 		if is_instance_valid(board_view):
 			board_view.play_entrance())

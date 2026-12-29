@@ -1,4 +1,26 @@
-# Raven Manor (Godot)
+# Raven Manor
+
+Готическая аниме-история о старом поместье: визуальная новелла, карта дома и «три в ряд».
+
+### [▶ Играть в браузере](https://bezdredoff.github.io/RavenManor-Godot/)
+
+| Последняя сборка | |
+| --- | --- |
+| **Браузер**, телефон или компьютер | [Открыть игру](https://bezdredoff.github.io/RavenManor-Godot/) |
+| **Windows** | [Скачать RavenManor.exe](https://github.com/bezdredoff/RavenManor-Godot/releases/download/latest-build/RavenManor.exe) |
+| **Android** | [Скачать RavenManor.apk](https://github.com/bezdredoff/RavenManor-Godot/releases/download/latest-build/RavenManor.apk) |
+
+[![Последняя сборка](https://img.shields.io/github/v/release/bezdredoff/RavenManor-Godot?display_name=release&label=%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B0&color=8f1f3f)](https://github.com/bezdredoff/RavenManor-Godot/releases/tag/latest-build)
+
+Ссылки не меняются: после каждого изменения игры в `main` за ними появляется новая сборка. Если браузер показывает старую версию, обновите страницу. Это тестовые сборки: Windows и Android могут предупредить о неизвестном издателе, а на Android перед новой версией нужно удалить старую вместе с её сохранением.
+
+![Меню, карта поместья, уровень и победа](docs/images/screens.webp)
+
+_In English: [play in the browser](https://bezdredoff.github.io/RavenManor-Godot/), or take the latest [Windows](https://github.com/bezdredoff/RavenManor-Godot/releases/download/latest-build/RavenManor.exe) and [Android](https://github.com/bezdredoff/RavenManor-Godot/releases/download/latest-build/RavenManor.apk) test builds. The links always lead to the newest build of `main`._
+
+---
+
+# For developers
 
 ## Approved UPDS-first UI migration (2026-11-03)
 
@@ -7,7 +29,7 @@
 
 Cozy gothic-anime, portrait-first narrative restoration game.
 
-[Launch the interactive Prototype Lab](https://bezdredoff.github.io/RavenManor-Godot/)
+[Open the Prototype Lab](https://bezdredoff.github.io/RavenManor-Godot/?lab): the button appears in the menu of the same Web build.
 
 **Pages scope (2026-11-06):** only the Godot Web game and the lightweight `/dashboard/` are deployed. Art Handbook, Room Builder and candidate preview source stay in GitHub and are tested where appropriate, without being published. The dashboard may be removed from Pages later without changing the game.
 
