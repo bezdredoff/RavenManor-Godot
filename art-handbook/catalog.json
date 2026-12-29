@@ -19651,6 +19651,276 @@
       "sourceCommit": "c1bc31cd651c31c0e0c314c8ccab2f703ae16385",
       "sourcePath": "a_detailed_top_down_isometric_game_map_illustratio.png",
       "reuseReason": "CHAPTER-04: composed by compose_garden.py from pieces of the approved manor painting plus drawn lines; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-BATH-LEAK",
+      "image": "assets/raven/map/props/painted/bath_leak.png",
+      "sha256": "e58f7f82c363657233edd51836562d9a691365d0b3e8a78b0bd79abc606964fa",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/bath_leak.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-BED-COVER",
+      "image": "assets/raven/map/props/painted/bed_cover.png",
+      "sha256": "09acb90c7097bb234ca61d250b0775a738418a580928a5f1b5b3b6ea8082a838",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/bed_cover.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-BEDROOM-BOXES",
+      "image": "assets/raven/map/props/painted/bedroom_boxes.png",
+      "sha256": "88878156283124aa09ffef7ac04cca8b6a4f7ac016316edc504db92c8e22c9d2",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/bedroom_boxes.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-CHILD-MAP",
+      "image": "assets/raven/map/props/painted/child_map.png",
+      "sha256": "bc8d1b6427f96123390216225b2e5ca8ffe200e1e3d7a231bf71e17351c79bd8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/child_map.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-CHILD-TRUNK-CLOSED",
+      "image": "assets/raven/map/props/painted/child_trunk_closed.png",
+      "sha256": "ae01977d7e10ca07c03f72acbf73eabb8f41e9ac0f4f796c7f07298ee5b2e858",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/child_trunk_closed.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-CHILD-TRUNK-OPEN",
+      "image": "assets/raven/map/props/painted/child_trunk_open.png",
+      "sha256": "0970f9fbb8bee28d2a21480486a7236caf29642cf3864cfff45a9a05b4f82bec",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/child_trunk_open.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-CONSERVATORY-BENCH",
+      "image": "assets/raven/map/props/painted/conservatory_bench.png",
+      "sha256": "2d42fbd6999e4797487d153dd31c54be27445efbf570b143808ef55cce85a423",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/conservatory_bench.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-CONSERVATORY-BROKEN",
+      "image": "assets/raven/map/props/painted/conservatory_broken.png",
+      "sha256": "75d7e937cc3b308a8f659f75023112d4991ad8d609bc607cf2e6e277526a57f1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/conservatory_broken.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-DIARY",
+      "image": "assets/raven/map/props/painted/diary.png",
+      "sha256": "20a69db7474f63146ec0ab10903e64f4e08f3f26283ebb16877884e5af9053c0",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/diary.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-DOOR-CRATES",
+      "image": "assets/raven/map/props/painted/door_crates.png",
+      "sha256": "823486086168f3504bf317a4b26d20b6047b6a97ca14625ce378f4dfe3bb3bf3",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/door_crates.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-ESTATE-PAPERS",
+      "image": "assets/raven/map/props/painted/estate_papers.png",
+      "sha256": "e19519d14f5501dc9f1a1733a9bbc27cdcb874d2886ce912e97cd53e839b00d8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/estate_papers.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-ESTATE-PLAN",
+      "image": "assets/raven/map/props/painted/estate_plan.png",
+      "sha256": "32bdf42e0e67eb8ae555adc9d21ee4f9079bbcb8bf827600d59df66f3ce7b1c6",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/estate_plan.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-FALLEN-TREE",
+      "image": "assets/raven/map/props/painted/fallen_tree.png",
+      "sha256": "2ae3e2ac59f31369b6a3345a6d9abf3145da31b201c6c5bf2c4e30c9222ecdc8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/fallen_tree.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-FUSE-BOX-OFF",
+      "image": "assets/raven/map/props/painted/fuse_box_off.png",
+      "sha256": "44a1ed766a8e3946e298b6554e3fe684be8eb4da85237446a8b08611d28e1697",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/fuse_box_off.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-FUSE-BOX-ON",
+      "image": "assets/raven/map/props/painted/fuse_box_on.png",
+      "sha256": "59b33a3dc76cbc0d1acafdf27476a908245bfc128fabca20fcd09ea713351f15",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/fuse_box_on.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-GARDEN-BARRIER",
+      "image": "assets/raven/map/props/painted/garden_barrier.png",
+      "sha256": "c2d3f273ac588107a42a90a40ccfe94a543a951c61a462b381975f8f528d9967",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/garden_barrier.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-HOUSEHOLD-LEDGER",
+      "image": "assets/raven/map/props/painted/household_ledger.png",
+      "sha256": "be038bfbf560970887446a83ae24947a45a1ca8929746c9fc4cf1d7ca836d681",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/household_ledger.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-KITCHEN-BOXES",
+      "image": "assets/raven/map/props/painted/kitchen_boxes.png",
+      "sha256": "0519ff8a8ebefa42e3e1ab139619ff20f3e945b06e261d2912cb5fe09ea73734",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/kitchen_boxes.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-LETTER-LINE",
+      "image": "assets/raven/map/props/painted/letter_line.png",
+      "sha256": "4f9c5c2a50e1f3baf9348cd7e613244131fdce4467c632fcaf6594db8014b3cc",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/letter_line.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-LIBRARY-PAPERS",
+      "image": "assets/raven/map/props/painted/library_papers.png",
+      "sha256": "086576e593eaef7318c6174b3b7ebd218551d317abf65d2b07eaaa6fe5cbf502",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/library_papers.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-OLD-LETTERS",
+      "image": "assets/raven/map/props/painted/old_letters.png",
+      "sha256": "d1cfa565ef4e47071d3d007458dd2bde860b789b3a3224fcd9dc071012b4d9bb",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/old_letters.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-POSTCARDS",
+      "image": "assets/raven/map/props/painted/postcards.png",
+      "sha256": "df881610b4ac814c434f2b24f72ceccf56769c823c5d080f728c0f4bd66a985d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/postcards.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-SHELF-LOOSE",
+      "image": "assets/raven/map/props/painted/shelf_loose.png",
+      "sha256": "f4d1c24af5ab2f7acc20cab1046b070228c2c04b80b5c1c5073bf0fa8b030e26",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/shelf_loose.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-STORM-LANTERN",
+      "image": "assets/raven/map/props/painted/storm_lantern.png",
+      "sha256": "be565ddd1d7a9ffa35044f93ff2f1a0ca7f3bd14e8daf462cfd9b32f289746a4",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/storm_lantern.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-TEA-CUP",
+      "image": "assets/raven/map/props/painted/tea_cup.png",
+      "sha256": "06d7401102fa1b74551f8685891be19f60c8b74e5f8347d5e512c1406e7fe10c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/tea_cup.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-TREASURE-BOX",
+      "image": "assets/raven/map/props/painted/treasure_box.png",
+      "sha256": "dc34091b7197ef8e141e4a844563841fd4d17825af7188fef5b54a0ccf6d877f",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/treasure_box.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-WET-DOCUMENTS",
+      "image": "assets/raven/map/props/painted/wet_documents.png",
+      "sha256": "c7549b26e11bb96312aa575ec218634e0ce897f2662c853e81cc5ff33aa2cd41",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/wet_documents.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-WET-WINDOW",
+      "image": "assets/raven/map/props/painted/wet_window.png",
+      "sha256": "3cb1bc6cef48576ba80ff33f17cd5926dc2856a63b28cb6ae4082b714f44d56e",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/map/props/wet_window.svg",
+      "reuseReason": "GAME-UI-03: baked by bake_map_props.py from the hand-drawn prop in the light and palette of the approved manor painting; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-M3-DUSK-QUILL",
+      "image": "assets/raven/match3/gothic/quill_dusk.webp",
+      "sha256": "3c27a1c1656d9cd4064fc907c17b8e8959befdf95940f1b1c25a36dc5a456825",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/match3/gothic/quill.webp",
+      "reuseReason": "GAME-UI-03: the same tile with lower saturation; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-M3-DUSK-BROOCH",
+      "image": "assets/raven/match3/gothic/brooch_dusk.webp",
+      "sha256": "78933b0ea70a1ad7b6dab2b23c56910e161ca26c9fa50a3fde2f8de12c60ad61",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "35211b82d52f744c8d753f695441ce5ed37b17bc",
+      "sourcePath": "assets/raven/match3/gothic/brooch.webp",
+      "reuseReason": "GAME-UI-03: the same tile with lower saturation; no generation. Pending owner review."
     }
   ],
   "environmentSnapshot": {

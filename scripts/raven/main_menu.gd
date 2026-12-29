@@ -148,15 +148,6 @@ func _layout() -> void:
 		button.custom_minimum_size.y = 52.0
 
 
-func _action_style(fill: Color, border: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = border
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
-	return style
-
-
 func _tr(index: int) -> String:
 	return COPY.get(prefs.locale, COPY["ru"])[index]
 
@@ -164,17 +155,9 @@ func _add_action(action_name: String, copy_index: int, callback: Callable) -> Bu
 	var button := Button.new()
 	button.name = action_name
 	button.text = _tr(copy_index)
-	button.add_theme_font_override("font", UI.TITLE_FONT)
 	button.add_theme_font_size_override("font_size", 23)
-	# One burgundy primary action, dark glass with a gilt line for the rest.
-	var primary := action_name == "NewGame"
-	var fill := Color("#7a1f38f2") if primary else Color("#1f122aeb")
-	var border := Color("#e3bd6a") if primary else Color("#a98550")
-	button.add_theme_stylebox_override("normal", _action_style(fill, border))
-	button.add_theme_stylebox_override("hover", _action_style(fill.lightened(0.1), border))
-	button.add_theme_stylebox_override("pressed", _action_style(fill.darkened(0.12), border))
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
-		button.add_theme_color_override(state, Color("#fbeccb"))
+	UI.make_primary(button, action_name == "NewGame")
+	button.add_theme_color_override("font_disabled_color", UI.TEXT_COLOR)
 	button.pressed.connect(func() -> void: audio_runtime.play_effect("uiClick"))
 	button.pressed.connect(callback)
 	column.add_child(button)
@@ -205,6 +188,9 @@ func _refresh() -> void:
 	for index in action_buttons.size():
 		action_buttons[index].text = _tr(action_copy_indices[index])
 	continue_button.disabled = not _has_progress()
+	# The burgundy action is the one that moves this player on.
+	UI.make_primary(continue_button, not continue_button.disabled)
+	UI.make_primary(action_buttons[0], continue_button.disabled)
 	continue_button.modulate = Color(1, 1, 1, DISABLED_ACTION_ALPHA) if continue_button.disabled else Color.WHITE
 	_refresh_save_status()
 	confirm.title = _tr(0)

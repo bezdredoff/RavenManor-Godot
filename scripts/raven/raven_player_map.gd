@@ -253,22 +253,23 @@ func _build_hud() -> void:
 	_go_button.name = "MapGoToObjective"
 	_go_button.custom_minimum_size = Vector2(76, 48)
 	_go_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UI.make_primary(_go_button)
 	_go_button.pressed.connect(_go_to_objective)
 	top_row.add_child(_go_button)
 	heading = Label.new()
 	heading.add_theme_font_override("font", UI.TITLE_FONT)
-	heading.add_theme_color_override("font_color", Color("#f3dca2"))
-	heading.add_theme_font_size_override("font_size", 21)
+	heading.add_theme_color_override("font_color", UI.TITLE_COLOR)
+	heading.add_theme_font_size_override("font_size", 22)
 	top_column.add_child(heading)
 	status = Label.new()
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.add_theme_font_size_override("font_size", 12)
+	status.add_theme_font_size_override("font_size", 14)
 	top_column.add_child(status)
 	objective = Label.new()
 	objective.name = "MapObjective"
 	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objective.add_theme_font_size_override("font_size", 15)
-	objective.add_theme_color_override("font_color", Color("#f0d9a8"))
+	objective.add_theme_font_size_override("font_size", 17)
+	objective.add_theme_color_override("font_color", UI.TEXT_COLOR)
 	top_column.add_child(objective)
 	var bottom := PanelContainer.new()
 	bottom.anchor_left = 0.0
@@ -549,16 +550,16 @@ func _world_button(coords: Variant, caption: String, action: Callable, enabled: 
 		return
 	var button := Button.new()
 	button.text = caption
-	button.add_theme_font_size_override("font_size", 14)
+	# A door is a quiet sign; the place of the story is the one burgundy button.
+	var story := icon == null and enabled
+	button.add_theme_font_size_override("font_size", 19 if story else 17)
 	# The Web font has no arrow or lock glyph, so both are drawn icons.
 	if icon != null or not enabled:
 		UI.set_icon(button, icon if enabled else ICON_LOCK, 16)
 	button.custom_minimum_size = TARGET_BUTTON_SIZE
 	button.position = Vector2(float(coords[0]) - TARGET_BUTTON_SIZE.x * 0.5, float(coords[1]) + drop)
 	button.set_meta("home", button.position)
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		button.add_theme_stylebox_override(state, _target_style(state))
-	button.modulate = Color.WHITE if enabled else Color(0.92, 0.9, 0.92, 0.95)
+	_add_plate(button, story, enabled)
 	# Visual dimming alone still leaves a focusable/clickable button. A locked
 	# authored target must be disabled for touch, keyboard and accessibility.
 	button.disabled = not enabled
@@ -566,15 +567,32 @@ func _world_button(coords: Variant, caption: String, action: Callable, enabled: 
 	targets.add_child(button)
 
 
-func _target_style(state: String) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#7a1f38") if state in ["hover", "pressed"] else Color("#1c1026e8")
-	style.border_color = Color("#6d6070") if state == "disabled" else Color("#c9a86a")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 10.0
-	style.content_margin_right = 10.0
-	return style
+## The finger gets the whole button, the painting loses only the sign: the
+## visible plate is as wide as its words.
+func _add_plate(button: Button, story: bool, enabled: bool) -> void:
+	var font := button.get_theme_font("font", "Button")
+	var words := font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		button.get_theme_font_size("font_size")).x + (22.0 if button.icon != null else 0.0)
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var plate := Panel.new()
+	plate.name = "Plate"
+	plate.show_behind_parent = true
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inside := Vector2(clampf(words + 30.0, 64.0, TARGET_BUTTON_SIZE.x), 42.0 if story else 34.0)
+	plate.size = inside
+	plate.position = (TARGET_BUTTON_SIZE - inside) * 0.5
+	var around := StyleBoxEmpty.new()
+	around.content_margin_left = plate.position.x + 10.0
+	around.content_margin_right = plate.position.x + 10.0
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		button.add_theme_stylebox_override(state, around)
+	var fill := UI.BURGUNDY if story else Color(UI.PLUM, 0.86)
+	var edge := Color("#e3bd6a") if story else UI.GILT if enabled else Color("#6d6070")
+	plate.add_theme_stylebox_override("panel", UI.panel(fill, edge))
+	button.add_child(plate)
+	if enabled:
+		button.button_down.connect(func() -> void: plate.modulate = Color(1.3, 1.25, 1.3))
+		button.button_up.connect(func() -> void: plate.modulate = Color.WHITE)
 
 
 ## A room is wider than a portrait phone and the player cannot pan the camera.

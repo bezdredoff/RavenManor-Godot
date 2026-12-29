@@ -5,7 +5,7 @@ extends RefCounted
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 # Ink on the parchment cards.
-const INK := Color("#4a1a2c")
+const INK := UI.INK
 # The room being sorted stays visible behind the board, as in UPDS, in the
 # manor's own evening light where such a painting exists.
 const ROOMS := "res://assets/raven/vn_backgrounds/%s.webp"
@@ -13,6 +13,12 @@ const STORY_ROOMS := {
 	"RM-LVL-001": "bedroom/day_livable",
 	"RM-LVL-002": "bath_vignette/day_wet_unsafe",
 	"RM-LVL-003": "bath_vignette/day_wet_unsafe",
+	"RM-LVL-004": "kitchen/evening_partial_lighting",
+	"RM-LVL-005": "library/evening_usable",
+	"RM-LVL-006": "garden/day_unsafe_path",
+	"RM-LVL-007": "hall/night_storm",
+	"RM-LVL-008": "library/night_storm_leak",
+	"RM-LVL-009": "library/evening_usable",
 }
 const OPTIONAL_ROOMS := ["hall/night_habitable", "kitchen/evening_partial_lighting", "library/evening_usable",
 	"conservatory/dusk_partially_safe", "garden/day_unsafe_path", "bedroom/night_livable", "entry/dusk_approachable"]
@@ -37,16 +43,6 @@ static func available_board_width(frame_width: float) -> float:
 	# 12px page gutters on both sides + 6px inner frame/gutter on both
 	# sides; preserve the donor's responsive, phone-first board sizing.
 	return maxf(1.0, frame_width - 36.0)
-
-
-static func _panel(fill: Color, border: Color, border_px: int = 0, padding: int = 0) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = border
-	style.set_border_width_all(border_px)
-	style.set_corner_radius_all(8)
-	style.set_content_margin_all(padding)
-	return style
 
 
 static func _spacer(column: Container) -> void:
@@ -117,9 +113,10 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var header := PanelContainer.new()
 	header.name = "UPDSMatch3Header"
 	header.custom_minimum_size.y = 60
-	var header_style := _panel(Color("#1c1026f5"), Color("#b08a50"), 0, 7)
+	var header_style := UI.panel(UI.PLUM, UI.GILT, 7.0)
 	header_style.set_corner_radius_all(0)
-	header_style.border_width_bottom = 2
+	header_style.set_border_width_all(0)
+	header_style.border_width_bottom = 1
 	header_style.content_margin_left = 9
 	header_style.content_margin_right = 9
 	header.add_theme_stylebox_override("panel", header_style)
@@ -139,8 +136,8 @@ static func build(host: Control, level: Dictionary, locale: String,
 	# campaignIndex is zero-based; the level list and players count from one.
 	# Story levels have no number, so they show the kind of work instead.
 	var short := "%s %02d" % [str(copy.level), int(level.campaignIndex) + 1] if level.has("campaignIndex") else str(copy.title)
-	_label(heading, "UPDSMatch3Level", short, 11, Color("#c9a86a"))
-	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 20, Color("#f3dca2")).add_theme_font_override("font", UI.TITLE_FONT)
+	_label(heading, "UPDSMatch3Level", short, 13, Color("#c9a86a"))
+	_label(heading, "UPDSMatch3Title", title if not title.is_empty() else str(copy.title), 21, UI.TITLE_COLOR).add_theme_font_override("font", UI.TITLE_FONT)
 	var actions := HBoxContainer.new()
 	actions.name = "UPDSMatch3HeaderActions"
 	actions.add_theme_constant_override("separation", 5)
@@ -169,7 +166,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	column.name = "UPDSMatch3Content"
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 7)
 	scroll.add_child(column)
 
 	var hud := HBoxContainer.new()
@@ -180,30 +177,32 @@ static func build(host: Control, level: Dictionary, locale: String,
 	goal_card.name = "UPDSGoalCard"
 	goal_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	goal_card.custom_minimum_size.y = 66
-	goal_card.add_theme_stylebox_override("panel", _panel(Color("#efe2c6f2"), Color("#b08a50"), 2, 6))
+	goal_card.add_theme_stylebox_override("panel", UI.paper_card(9.0))
 	hud.add_child(goal_card)
 	var goal_slot := VBoxContainer.new()
 	goal_slot.name = "UPDSGoalContent"
-	goal_slot.add_theme_constant_override("separation", 2)
+	goal_slot.add_theme_constant_override("separation", 0)
 	goal_card.add_child(goal_slot)
-	_label(goal_slot, "UPDSGoalHeading", str(copy.goal), 10, INK)
+	goal_slot.alignment = BoxContainer.ALIGNMENT_CENTER
+	# "Collect" and "Clear" already say that this is the goal; the row goes to the board.
+	_label(goal_slot, "UPDSGoalHeading", str(copy.goal), 11, UI.INK_TITLE).hide()
 	var stage_card := PanelContainer.new()
 	stage_card.name = "UPDSMovesCard"
 	stage_card.custom_minimum_size = Vector2(76, 66)
-	stage_card.add_theme_stylebox_override("panel", _panel(Color("#efe2c6f2"), Color("#b08a50"), 2, 6))
+	stage_card.add_theme_stylebox_override("panel", UI.paper_card(9.0))
 	hud.add_child(stage_card)
 	var moves_slot := VBoxContainer.new()
 	moves_slot.name = "UPDSMovesContent"
 	moves_slot.alignment = BoxContainer.ALIGNMENT_CENTER
 	stage_card.add_child(moves_slot)
-	var moves_title := _label(moves_slot, "UPDSMovesHeading", str(copy.moves), 10, INK)
+	var moves_title := _label(moves_slot, "UPDSMovesHeading", str(copy.moves), 11, UI.INK_TITLE)
 	moves_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	# Free height on a long phone goes evenly around the board.
 	_spacer(column)
 	var board_card := PanelContainer.new()
 	board_card.name = "UPDSMatch3BoardFrame"
-	board_card.add_theme_stylebox_override("panel", _panel(Color("#140b1cd0"), Color("#c9a86a"), 2, 4))
+	board_card.add_theme_stylebox_override("panel", UI.panel(Color("#140b1cd8"), UI.GILT, 4.0))
 	column.add_child(board_card)
 	var board_slot := VBoxContainer.new()
 	board_slot.name = "UPDSMatch3BoardSlot"
@@ -214,11 +213,11 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var bark_card := PanelContainer.new()
 	bark_card.name = "UPDSMatch3Bark"
 	bark_card.custom_minimum_size.y = 54
-	bark_card.add_theme_stylebox_override("panel", _panel(Color("#efe2c6f2"), Color("#b08a50"), 2, 8))
+	bark_card.add_theme_stylebox_override("panel", UI.paper_card(8.0))
 	column.add_child(bark_card)
 	# UPDS lets a character comment on the board; here Evelyn sorts the house.
 	var bark_row := HBoxContainer.new()
-	bark_row.add_theme_constant_override("separation", 10)
+	bark_row.add_theme_constant_override("separation", 8)
 	bark_card.add_child(bark_row)
 	var speaker := UI.portrait("evelyn", 44.0)
 	speaker.name = "UPDSMatch3Speaker"
@@ -229,7 +228,8 @@ static func build(host: Control, level: Dictionary, locale: String,
 	bark_slot.alignment = BoxContainer.ALIGNMENT_CENTER
 	bark_slot.name = "UPDSMatch3BarkContent"
 	bark_row.add_child(bark_slot)
-	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 12, INK)
+	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 14, INK)
+	fiction.add_theme_constant_override("line_spacing", -2)
 	fiction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var feedback_slot := VBoxContainer.new()
 	feedback_slot.name = "UPDSMatch3Feedback"
@@ -267,14 +267,15 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	# feedback, Help, retry or any UPDS game/session logic.
 	board.objective.reparent(slots.goal_slot)
 	board.objective.add_theme_color_override("font_color", INK)
-	board.objective.add_theme_font_size_override("font_size", 12)
-	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 24, INK)
+	board.objective.add_theme_font_size_override("font_size", 15)
+	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 26, UI.INK_TITLE)
+	board.moves_label.add_theme_font_override("font", UI.TITLE_FONT)
 	board.moves_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	board.separate_hud = true
 	board.sized_by_shell = true
 	board.feedback.reparent(slots.feedback_slot)
 	board.feedback.add_theme_color_override("font_color", INK)
-	board.feedback.add_theme_font_size_override("font_size", 14)
+	board.feedback.add_theme_font_size_override("font_size", 16)
 	board.help_button.reparent(slots.help_slot)
 	board.help_button.tooltip_text = str(slots.copy.help)
 	board.help_button.text = ""

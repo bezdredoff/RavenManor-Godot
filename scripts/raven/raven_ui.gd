@@ -3,10 +3,21 @@ extends RefCounted
 ## project theme (assets/raven/ui/raven_theme.tres).
 const DIALOG_WIDTH := 330.0
 const SCREEN_MARGIN := 40.0
+const WINDOW_PADDING := 10
 const PORTRAIT_RATIO := 256.0 / 208.0
 const WINDOW_COLOR := Color("#1c1026")
-# An elegant serif carries titles, an old-style one the story, a plain face the controls.
-const TITLE_FONT := preload("res://assets/raven/ui/fonts/Cormorant-Bold.ttf")
+# One set of rules for every player screen (GAME-UI-03). Interface: plum glass
+# with a gilt hairline. Story: parchment. Burgundy: only the step that moves the
+# story on. Cormorant carries titles and buttons, EB Garamond everything read.
+const RADIUS := 8
+const PLUM := Color("#1c1026f0")
+const GILT := Color("#b08a50")
+const BURGUNDY := Color("#7a1f38")
+const TITLE_COLOR := Color("#f3dca2")
+const TEXT_COLOR := Color("#f4e8d2")
+const INK := Color("#33202c")
+const INK_TITLE := Color("#5b2333")
+const TITLE_FONT := preload("res://assets/raven/ui/fonts/title_font.tres")
 const STORY_FONT := preload("res://assets/raven/ui/fonts/EBGaramond-Medium.ttf")
 const LAB_QUERY := "lab"
 
@@ -33,7 +44,7 @@ static func window_column(window: Window) -> VBoxContainer:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	window.add_child(column)
-	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, WINDOW_PADDING)
 	return column
 
 
@@ -45,6 +56,34 @@ static func ornate_frame(kind: String, padding: float = 0.0, outset: float = 0.0
 	style.set_content_margin_all(padding)
 	style.set_expand_margin_all(outset)
 	return style
+
+
+## Every flat surface of the interface has the same corners and hairline.
+static func panel(fill: Color = PLUM, border: Color = GILT, padding: float = 0.0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(RADIUS)
+	style.set_content_margin_all(padding)
+	return style
+
+
+## The parchment of the dialogue on a card too small for the large ornament.
+static func paper_card(padding: float = 9.0) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = load("res://assets/raven/ui/frames/frame_parchment_card.svg")
+	style.set_texture_margin_all(22.0)
+	style.set_content_margin_all(padding)
+	# The words stay clear of the double line; the height goes to the board.
+	style.content_margin_left = padding + 5.0
+	style.content_margin_right = padding + 5.0
+	return style
+
+
+## The one action on the screen that moves the story on.
+static func make_primary(button: Button, primary: bool = true) -> void:
+	button.theme_type_variation = &"PrimaryButton" if primary else &""
 
 
 ## The oval cameo portraits used by the menu and the Match-3 comment card.
