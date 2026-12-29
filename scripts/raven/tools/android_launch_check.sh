@@ -7,7 +7,17 @@ APK="$1"; OUT="$2"
 PACKAGE=com.bezdredoff.ravenmanor
 export PATH="$PATH:${ANDROID_HOME:-}/platform-tools"
 mkdir -p "$OUT"
-trap 'adb logcat -d > "$OUT/logcat.txt" || true' EXIT
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# After a failure the job log must be enough to see why.
+finish() {
+  local code=$?
+  adb logcat -d > "$OUT/logcat.txt" || true
+  if [ "$code" -ne 0 ]; then
+    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
+    grep -iE 'godot|raven|AndroidRuntime|DEBUG  |lowmemory|EGL|ANR' "$OUT/logcat.txt" | tail -120 || true
+  fi
+}
+trap finish EXIT
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 running() { adb shell pidof "$PACKAGE" > /dev/null; }
@@ -18,14 +28,20 @@ tap() { adb shell input tap $((WIDTH * $1 / 100)) $((HEIGHT * $2 / 100)); }
 adb install -r "$APK"
 read -r WIDTH HEIGHT < <(adb shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr x ' ')
 adb logcat -c
+# Android's own hint about full-screen apps would cover the game.
+adb shell settings put secure immersive_mode_confirmations confirmed
 # A phone that lies on its side must still show the game upright.
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 adb shell am start -W -n "$PACKAGE/com.godot.game.GodotAppLauncher" || adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
-sleep 25
-running || fail "The game did not stay open after the start"
-shot 1-menu
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The emulator draws without a graphics card, so the first start can be slow.
+for attempt in $(seq 1 12); do
+  sleep 10
+  running || fail "The game did not stay open after the start"
+  shot 1-menu
+  if python3 "$HERE/compare_shots.py" "$OUT/1-menu.png" > /dev/null; then break; fi
+done
+echo "Waited for the menu: $((attempt * 10)) s"
 size="$(python3 -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$OUT/1-menu.png")"
 [ "${size% *}" -lt "${size#* }" ] || fail "The game is not upright: $size"
 python3 "$HERE/compare_shots.py" "$OUT/1-menu.png"
