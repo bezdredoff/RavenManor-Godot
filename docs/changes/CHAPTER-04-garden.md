@@ -2,7 +2,7 @@
 
 Task IDs: CODE-08-01, VN-RUNTIME-01
 Changes: The garden and the conservatory open on the map: Rowan at the fence, a Match-3 level of a new shape on the path, the glazier, the conservatory from inside, the old box, the child's map and the rainy evening.
-Verification: Godot 4.7.2 Linux headless suite 108 checks: 107 passed in the full run, the new chapter IV smoke passed after its own helper was corrected; the same smoke inside the exported Web package; every step looked at in rendered 780x1688 screenshots; `check.ps1` on Windows, a physical phone and sound NOT_RUN.
+Verification: Godot 4.7.2 Linux headless suite 108/108, including a new smoke that plays the whole chapter in RU/BE/EN with Continue between steps; the same smoke inside the exported Web package; every step looked at in rendered 780x1688 screenshots; `check.ps1` on Windows, a physical phone and sound NOT_RUN.
 Owner QA: NOT_RUN. The owner asked for this chapter on 2026-12-29; the chapter, its art and its level are candidates.
 Status impact: Evidence only; status, priority and approval are unchanged.
 
