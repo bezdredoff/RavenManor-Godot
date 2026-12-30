@@ -33,6 +33,8 @@ func _open_level() -> void:
 		await process_frame
 	slice.start_card.button.pressed.emit()
 	await process_frame
+	# The checks need a move that takes time, whatever settings were saved before.
+	slice._board_view().set_reduced_motion(false)
 
 
 func _swap() -> void:
