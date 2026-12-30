@@ -464,6 +464,9 @@ func _render_match3() -> void:
 	match_game.set_meta("dealt", true)
 	if active_booster == "hammer":
 		slots.remark.text = _booster_copy("target")
+	# A new language redraws the board, and the old one can no longer report a win.
+	if str(match_game.state) == "won":
+		_complete_level.call_deferred()
 
 
 func _show_start_card(level: Dictionary, board_view: Control) -> void:
@@ -498,13 +501,22 @@ func _show_win_card(level: Dictionary, moves_left: int) -> void:
 		moves_left, str(preferences.locale), bool(preferences.accessibility.reducedMotion))
 
 
+## Tools wait for the end of a move: a redraw in the middle of the winning one
+## lost the victory, and the level could be neither won nor played on.
+func _board_is_busy() -> bool:
+	var board: Variant = _board_view()
+	return board != null and board.input_locked
+
+
 func _toggle_hammer() -> void:
+	if _board_is_busy():
+		return
 	active_booster = "" if active_booster == "hammer" else "hammer"
 	_render()
 
 
 func _use_shuffle() -> void:
-	if match_game == null or int(state.get("boosterInventory", {}).get("shuffle", 0)) <= 0:
+	if match_game == null or _board_is_busy() or int(state.get("boosterInventory", {}).get("shuffle", 0)) <= 0:
 		return
 	booster_action_saved = true
 	var result: Dictionary = match_game.use_shuffle()
@@ -572,6 +584,8 @@ func _checkpoint_match3() -> void:
 
 
 func _complete_level() -> void:
+	if match_game == null:
+		return
 	event_serial += 1
 	var result: Dictionary = Match3Session.complete(match_game, state,
 		str(step.id), str(step.level), event_serial, store)

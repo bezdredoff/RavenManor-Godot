@@ -49,7 +49,7 @@ func _run() -> void:
 		board._paint_live()
 		var badge := board.stacks[0].get_node("SpecialBadge") as TextureRect
 		assert(badge.visible and badge.texture == badges[special], "Special badge must distinguish UPDS kind: " + str(special))
-		assert(board.cells[0].tooltip_text.contains(str(RavenSkin.Copy.SPECIAL_NAMES.ru[special])))
+		assert(board.cells[0].accessibility_name.contains(str(RavenSkin.Copy.SPECIAL_NAMES.ru[special])))
 	game.specials[0] = ""
 	game.tiles[0] = initial_tile
 	game.blocker_layers[1] = 2
@@ -57,7 +57,7 @@ func _run() -> void:
 	var blocker_badge := board.stacks[1].get_node("BlockerBadge") as Label
 	assert(blocker_badge.visible and blocker_badge.text == "2")
 	assert(board.cells[1].disabled, "Solid blocker must not be usable by pointer")
-	assert(board.cells[1].tooltip_text.contains("слоёв: 2"))
+	assert(board.cells[1].accessibility_name.contains("слоёв: 2"))
 	var blocked_color := board.cells[1].get_theme_stylebox("normal") as StyleBoxFlat
 	assert(blocked_color.border_width_top == 2)
 	board.show_hint()

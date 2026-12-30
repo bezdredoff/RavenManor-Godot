@@ -179,4 +179,6 @@ Invoke-GodotCheck 'Living manor map' @('--headless', '--path', $projectPath, '--
 Invoke-GodotCheck 'Even walking pace' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/walk_pace_smoke.gd', '--quit-after', '2500') 'Raven even walking pace smoke passed'
 Invoke-GodotCheck 'Match-3 phone board and motion' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/match3_juice_smoke.gd', '--quit-after', '4000') 'Raven Match-3 phone board, tile motion and celebration smoke passed'
 Invoke-GodotCheck 'Match-3 start card' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/match3_start_card_smoke.gd', '--quit-after', '4000') 'Raven Match-3 start card smoke passed'
+Invoke-GodotCheck 'Match-3 busy board' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/match3_busy_board_smoke.gd', '--quit-after', '8000') 'Raven Match-3 busy board smoke passed'
+Invoke-GodotCheck 'VN scene titles fit' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/vn_title_fit_smoke.gd', '--quit-after', '2000') 'Raven VN scene titles fit smoke passed'
 Invoke-GodotCheck 'Player screens without stubs' @('--headless', '--path', $projectPath, '--script', 'res://tests/raven/player_screens_no_stubs_smoke.gd', '--quit-after', '4000') 'Raven player screens without developer stubs smoke passed'
