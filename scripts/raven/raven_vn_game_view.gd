@@ -13,6 +13,9 @@ const ICON_MENU = preload("res://assets/raven/ui/icons/menu.svg")
 const ICON_HISTORY = preload("res://assets/raven/ui/icons/history.svg")
 const ICON_SETTINGS = preload("res://assets/raven/ui/icons/settings.svg")
 
+const TITLE_SIZE := 21
+const TITLE_SIZE_MIN := 15
+
 var scene_id := ""
 var background: TextureRect
 var missing_background: Label
@@ -107,7 +110,7 @@ func _build() -> void:
 	heading.color = Color("#1c1026e6")
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(heading)
-	chapter = _label(21, Color("f3dca2"))
+	chapter = _label(TITLE_SIZE, Color("f3dca2"))
 	chapter.name = "VNSceneTitle"
 	chapter.add_theme_font_override("font", UI.TITLE_FONT)
 	chapter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -436,6 +439,7 @@ func _layout() -> void:
 	_place(header_settings, layout.settings)
 	_place(header_history, layout.history)
 	_place(chapter, layout.title)
+	_fit_title()
 	_place(dialogue_panel, layout.dialogue)
 	_place(nameplate, layout.nameplate)
 	_place(dialogue, layout.text)
@@ -451,6 +455,23 @@ func _layout() -> void:
 	# Reflow on viewport resize, without advancing a line or replaying cues.
 	if not _full_text.is_empty() and _paging_box_size != dialogue.size:
 		_repaginate()
+
+
+## A long scene title gets smaller letters, then a second line, before it would
+## lose its end.
+func _fit_title() -> void:
+	var letters := TITLE_SIZE
+	while letters > TITLE_SIZE_MIN and _title_size(letters, -1.0).x > chapter.size.x:
+		letters -= 1
+	var one_line := _title_size(letters, -1.0).x <= chapter.size.x
+	while not one_line and letters > 10 and _title_size(letters, chapter.size.x).y > chapter.size.y:
+		letters -= 1
+	chapter.autowrap_mode = TextServer.AUTOWRAP_OFF if one_line else TextServer.AUTOWRAP_WORD_SMART
+	chapter.add_theme_font_size_override("font_size", letters)
+
+
+func _title_size(letters: int, width: float) -> Vector2:
+	return UI.TITLE_FONT.get_multiline_string_size(chapter.text, HORIZONTAL_ALIGNMENT_LEFT, width, letters)
 
 
 func _fits_dialogue(candidate: String) -> bool:

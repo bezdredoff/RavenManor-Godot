@@ -78,6 +78,10 @@ var stacks: Array[Control] = []
 var selected_index := -1
 var highlighted: Array[int] = []
 var input_locked := false
+## A move is still being shown. A dialog that closes meanwhile must not end that.
+var _playing_move := false
+## A dialog or a card lies over the board.
+var _covered := false
 var reduced_motion := false
 var _gesture_index := -1
 var _gesture_start := Vector2.ZERO
@@ -604,7 +608,8 @@ func set_reduced_motion(enabled: bool) -> void:
 
 
 func set_interaction_blocked(blocked: bool) -> void:
-	input_locked = blocked
+	_covered = blocked
+	input_locked = _covered or _playing_move
 	if blocked:
 		_gesture_index = -1
 		_gesture_kind = ""
@@ -825,6 +830,7 @@ func _show_clear_impacts(frame: Dictionary) -> void:
 
 
 func _play_result(result: Dictionary, first: int, second: int) -> void:
+	_playing_move = true
 	input_locked = true
 	highlighted.clear()
 	selected_index = -1
@@ -880,9 +886,15 @@ func _play_result(result: Dictionary, first: int, second: int) -> void:
 		_show_loss()
 		# Do not reset the board until the player explicitly requests a retry.
 		# Only the Raven reducer owns first-clear rewards, never this UI.
-	input_locked = false
-	_refresh_controls()
+	_end_move()
 	board_feedback.emit(feedback.text)
+
+
+## A dialog opened during the move keeps the board switched off after it.
+func _end_move() -> void:
+	_playing_move = false
+	input_locked = _covered
+	_refresh_controls()
 
 
 ## The items try the move, the board refuses and sends them back.
@@ -903,8 +915,7 @@ func _play_rejected(result: Dictionary, first: int, second: int) -> void:
 		await _slide_pair(first, second, Vector2.ZERO)
 		_rest(first)
 		_rest(second)
-	input_locked = false
-	_refresh_controls()
+	_end_move()
 
 
 func _play_clear(frame: Dictionary, first: int, second: int) -> void:
@@ -1046,7 +1057,7 @@ func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: A
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
 		if not active:
 			cell.disabled = true
-			cell.tooltip_text = ""
+			cell.accessibility_name = ""
 			continue
 		var tile := str(tiles[i])
 		var ingredient := str(ingredients[i])
@@ -1080,7 +1091,9 @@ func _paint_board(tiles: Array, specials: Array, blockers: Array, ingredients: A
 			description += " · %s" % str(skin.get("special_names", {}).get(special, special))
 		if blocker_layers > 0:
 			description += " · " + str(skin.get("blocker", "%d")) % blocker_layers
-		cell.tooltip_text = description
+		# Not a tooltip: under a resting mouse it covered the neighbouring items
+		# and kept the name of an item that had already fallen away.
+		cell.accessibility_name = description
 		var selectable: bool = game.can_interact_with_tile(i)
 		if target_selection_mode:
 			selectable = game._is_active(i) and (not tile.is_empty() or blocker_layers > 0)
