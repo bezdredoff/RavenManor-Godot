@@ -3,6 +3,7 @@
 Task IDs: GAME-UI-05, MAP-LIVE-01
 Changes: New interface kit, new animated map characters, new camera and markers, a sharp copy of the map painting. Places, routes, actions, saves and story are unchanged.
 Verification: Godot 4.7.2 Linux headless: all 113 smokes of `check.sh` and `check_data.sh`; three map smokes inside the exported Web package; the package was opened in Chromium and the menu and the guide answered to taps. Screens were looked at in captures at 320x568, 360x640, 390x844 (also at 2x) and 1280x720 in Russian, Belarusian and English. `check.ps1` on Windows and a physical phone NOT_RUN.
+After the figures were redrawn: again all 113 smokes and `check_data.sh`; the Web package was not exported again by hand.
 Owner QA: NOT_RUN. All new art is a candidate until the owner accepts it.
 Status impact: Evidence only; status, priority and approval are unchanged.
 
