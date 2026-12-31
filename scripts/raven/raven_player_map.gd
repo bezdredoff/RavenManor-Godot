@@ -132,9 +132,6 @@ const LEAN_IN := 1.10
 const LEAN_REACH := 70.0
 ## A flick lets the map glide on.
 const GLIDE_STOP := 5.0
-const LANDING_FADE := 0.25
-## The floor line of the raised landing, in pixels of the door layer.
-const LANDING_FRONT := 480.0
 const DRAG_THRESHOLD := 10.0
 
 var host
@@ -175,7 +172,6 @@ var _touches := {}
 var _hud_top: Control
 var _hud_bottom: Control
 var _door_art: Node2D
-var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
 var _beacon: Beacon
@@ -238,7 +234,7 @@ func _ready() -> void:
 	_people.name = "People"
 	add_child(_people)
 	targets = Node2D.new()
-	targets.z_index = 14 # Above the z 12 door foreground, which must not cover buttons.
+	targets.z_index = 14 # Above the doors, which must not cover buttons.
 	add_child(targets)
 	_life = Life.new()
 	_life.name = "Life"
@@ -368,15 +364,12 @@ func _refresh_room() -> bool:
 		if not is_instance_valid(_door_art):
 			var layer := Walls
 			_door_art = layer.new()
+			# Under everybody: a way never leads behind a wall, only through a doorway,
+			# and there the door itself knows who stands in front of whom.
 			_door_art.z_index = 2
 			add_child(_door_art)
-			_door_foreground = layer.new()
-			_door_foreground.foreground = true
-			_door_foreground.z_index = 12
-			add_child(_door_foreground)
 		var origin: Array = visual.artOrigin
 		_door_art.position = Vector2(float(origin[0]), float(origin[1]))
-		_door_foreground.position = _door_art.position
 	_room_id = room
 	heading.text = _room_name(room)
 	_refresh_ui_copy()
@@ -871,7 +864,6 @@ func _process(delta: float) -> void:
 		_walker.follow(host.navigation.actor.position, _moving and not _paused, delta)
 		_hear_steps()
 		_follow(delta)
-		_cover_with_landing(delta)
 		for figure in _people.get_children():
 			figure.stand_with(_walker.position, delta, bool(prefs.accessibility.reducedMotion))
 		if is_instance_valid(_storm):
@@ -1077,7 +1069,9 @@ func _refresh_doors(animate: bool) -> void:
 	var feet: Vector2 = host.navigation.actor.position
 	var unlocked: Array = host.state.get("unlockedDoors", [])
 	for door in _doors.get_children():
-		var near: bool = _moving and unlocked.has(door.door_id()) and feet.distance_to(door.center()) < DOOR_REACH
+		door.stand_with(_walker.position)
+		var near: bool = unlocked.has(door.door_id()) and (door.is_in_doorway(feet) \
+			or _moving and feet.distance_to(door.center()) < DOOR_REACH)
 		if door.set_open(near, animate) and animate:
 			audio_runtime.play_effect("door")
 
@@ -1158,17 +1152,6 @@ func _walking_pace(delta: float) -> float:
 	if _legs.is_empty():
 		return minf(_pace, lerpf(PACE_START, 1.0, clampf(host.navigation.route_left() / SLOW_DOWN_PX, 0.0, 1.0)))
 	return _pace
-
-
-## Evelyn walks under the landing on her way to the corridor. In front of it she
-## must be whole, and she never stops unseen behind it. The painting
-## below shows the same wall, so nothing but Evelyn changes when the layer fades.
-func _cover_with_landing(delta: float) -> void:
-	if not is_instance_valid(_door_foreground):
-		return
-	var feet: float = host.navigation.actor.position.y - _door_foreground.position.y
-	_door_foreground.modulate.a = move_toward(_door_foreground.modulate.a,
-		0.0 if feet > LANDING_FRONT or not _moving else 1.0, delta / LANDING_FADE)
 
 
 ## A step sounds when the drawn foot meets the floor, twice in a walk cycle.

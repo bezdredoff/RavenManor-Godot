@@ -72,7 +72,7 @@ func _run() -> void:
 	assert(map._ready_for_input and map.host.room_state().roomId == "RM-ROOM-HALL", map.status.text)
 	assert(map.host.room_state().anchorId == "RM-NAV-HALL-SPAWN")
 	assert(map.host.navigation.actor.get_script().resource_path.ends_with("evelyn_actor.gd"))
-	assert(map.background.texture != null and map._door_art != null and map._door_foreground != null)
+	assert(map.background.texture != null and map._door_art != null)
 	assert(not Store.new(memory).load_campaign().has("worldPlan"))
 	map.queue_free()
 	menu.queue_free()

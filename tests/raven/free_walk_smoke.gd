@@ -82,9 +82,25 @@ func _walk_everywhere(step: String) -> void:
 	var hall_door := Vector2(958, 588)
 	assert(FreeFloor._is_passage(hall_door))
 	assert(not FreeFloor._is_passage(FreeFloor.path("RM-ROOM-HALL", Vector2(952, 888), hall_door, map.host.state)[-1]))
+	_check_doors()
 	if step == "conservatory":
 		await _check_garden_gate(actor)
 	assert(opened >= (6 if step == "conservatory" else 1), "%s: %d rooms" % [step, opened])
+
+
+## Before a door she covers it, behind it the leaf covers her, and no leaf shuts
+## through her. No tap leaves her standing in a doorway.
+func _check_doors() -> void:
+	for door in map._doors.get_children():
+		var foot: Vector2 = door.center()
+		door.stand_with(foot + Vector2(0, 40))
+		assert(door.z_index < map._walker.z_index, "%s shows through her" % door.name)
+		door.stand_with(foot - Vector2(0, 40))
+		assert(door.z_index > map._walker.z_index, "She shows through %s" % door.name)
+		assert(door.is_in_doorway(foot) and not door.is_in_doorway(foot + Vector2(0, 60)))
+		for room: Dictionary in FreeFloor.DATA.data.rooms:
+			var way := FreeFloor.path(str(room.roomId), foot, foot, map.host.state)
+			assert(way.is_empty() or not door.is_in_doorway(way[-1]), "%s: she would stop in %s" % [room.roomId, door.name])
 
 
 ## The garden keeps its safe place by the house. Coming from the conservatory she
