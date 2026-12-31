@@ -29,5 +29,6 @@ exports/
 !assets/raven/ui/frames/*.svg.import
 !assets/raven/chibi/map_cast/*.webp.import
 !assets/raven/map/crisp/**/*.webp.import
+!assets/raven/fortune/**/*.import
 *.gd.uid
 __pycache__/

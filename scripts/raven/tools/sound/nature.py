@@ -271,6 +271,20 @@ def click(rng):
     return ring(.09, [(620, 1), (1310, .45), (2500, .2)], .014) + hit(rng, .09, 1200, 4000, .004) * .25
 
 
+def slosh(rng):
+    """Water and a die inside a ball that is being shaken."""
+    result = np.zeros(int(.5 * RATE))
+    t = seconds(.34)
+    put(result, noise(rng, len(t), 180, 1300, -3) * np.sin(np.pi * np.minimum(1, t / .32)) ** 1.5, 0, .8)
+    for at in rng.uniform(.02, .3, 4):
+        low = rng.uniform(320, 620)
+        length = rng.uniform(.04, .09)
+        s = seconds(length)
+        put(result, np.sin(2 * np.pi * (low * s + low * 3 * s * s)) * np.sin(np.pi * s / length), at, .35)
+    put(result, hit(rng, .1, 300, 1800, .012), rng.uniform(.08, .2), .6)
+    return result
+
+
 NAIL = [(1450, 1), (2310, .7), (3900, .35), (260, .8)]
 WOOD = [(185, 1), (330, .7), (540, .35)]
 SOUNDS = {
@@ -287,6 +301,7 @@ SOUNDS = {
     "glass": (-9, broken_glass),
     "keys": (-14, lambda rng: jingle(rng, 16, 2900, 6200, .45)),
     "cup": (-15, lambda rng: jingle(rng, 3, 2100, 3100, .12)),
+    **{f"slosh_{index}": (-13, slosh) for index in (1, 2, 3)},
     "creak": (-13, lambda rng: room(rng, creak(rng, 1.0), .6, .2, 3000)),
     "thunder_near": (-3, lambda rng: thunder(rng, True)),
     "thunder_far_1": (-8, lambda rng: thunder(rng, False)),

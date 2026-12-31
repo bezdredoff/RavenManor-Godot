@@ -34,15 +34,15 @@ Godot export templates for 4.7.2 must be installed.
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` runs on pull requests and `main`:
+`.github/workflows/pages.yml` starts only by hand (Actions → Test and deploy Prototype Lab → Run workflow → choose the branch):
 
 - installs the pinned Godot 4.7.2 editor and matching Web templates;
 - runs `scripts/check.sh`;
 - exports the `GitHub Pages Web` preset;
 - uploads the Web artifact;
-- deploys only for non-PR runs.
+- deploys only when it is run on `main`.
 
-The repository Pages build type is `workflow`. A push to `main` publishes **only the Godot Web game and the lightweight `/dashboard/`**. The dashboard is kept as the current project review surface, not a game dependency. Art Handbook, Room Builder and candidate preview are retained in the repository for local use and/or CI tests, **not bundled into the Pages artifact**. The `web-package` job asserts this publishing boundary. Candidate workflows may still upload separate short-lived review artifacts on an explicit dispatch; those are not Pages.
+The repository Pages build type is `workflow`. A manual run on `main` publishes **only the Godot Web game and the lightweight `/dashboard/`**. The dashboard is kept as the current project review surface, not a game dependency. Art Handbook, Room Builder and candidate preview are retained in the repository for local use and/or CI tests, **not bundled into the Pages artifact**. The `web-package` job asserts this publishing boundary. Candidate workflows may still upload separate short-lived review artifacts on an explicit dispatch; those are not Pages.
 
 ## Adding another prototype
 

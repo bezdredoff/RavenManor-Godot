@@ -252,6 +252,8 @@ const NOTICE_ACTIONS := {
 	"continue": {"ru": "Дальше", "be": "Далей", "en": "Continue"},
 	"stay": {"ru": "Остаться в поместье", "be": "Застацца ў маёнтку", "en": "Stay in the manor"},
 	"close": {"ru": "Понятно", "be": "Зразумела", "en": "Got it"},
+	"try": {"ru": "Попробовать", "be": "Паспрабаваць", "en": "Try it"},
+	"later": {"ru": "Потом", "be": "Потым", "en": "Later"},
 	"menu": {"ru": "В главное меню", "be": "У галоўнае меню", "en": "Main menu"},
 }
 

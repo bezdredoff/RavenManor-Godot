@@ -20515,6 +20515,744 @@
       "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
       "sourcePath": "assets/raven/map/props/painted/wet_window.png",
       "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-TAROT-M00",
+      "image": "assets/raven/fortune/cards/m00.webp",
+      "sha256": "48ae62d06b4d98cab137fde5e758486b01442b3348a878468964c81e840c91fc",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/00-TheFool.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M01",
+      "image": "assets/raven/fortune/cards/m01.webp",
+      "sha256": "ba167b6e7b6e69d967904aeef442fd2ab061b60a97d02dec85f9b64b1347d631",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/01-TheMagician.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M02",
+      "image": "assets/raven/fortune/cards/m02.webp",
+      "sha256": "d3d1689d61e365cd49854ac55ce190161814905167ed0b066c80887eaf386dea",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/02-TheHighPriestess.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M03",
+      "image": "assets/raven/fortune/cards/m03.webp",
+      "sha256": "4fafc9e327b53ea7ab7852a1852ef2721deb65b529e10396d1d689796ad4d869",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/03-TheEmpress.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M04",
+      "image": "assets/raven/fortune/cards/m04.webp",
+      "sha256": "9cd83f8cce547c2ca274ab800cf11b667a81642a729b2e07096abcd92741fd86",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/04-TheEmperor.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M05",
+      "image": "assets/raven/fortune/cards/m05.webp",
+      "sha256": "aa1e087cb820e27e40fe098fe84d5e66cf3b37d0c7f60e2bb9fae4f9d42a8b69",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/05-TheHierophant.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M06",
+      "image": "assets/raven/fortune/cards/m06.webp",
+      "sha256": "86e442924284fe349e65f18164a1b626a7519a469c1dc53f76435017e4f52e31",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/06-TheLovers.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M07",
+      "image": "assets/raven/fortune/cards/m07.webp",
+      "sha256": "b97f2fb146eff4b547b88cfd3d52002fb51f44ee751c6c0ca3aa195d12ca3401",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/07-TheChariot.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M08",
+      "image": "assets/raven/fortune/cards/m08.webp",
+      "sha256": "4afb0c957d6b5f14d9606c5bf19d4d781402eacd3922a428c76d2127bb5ec94e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/08-Strength.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M09",
+      "image": "assets/raven/fortune/cards/m09.webp",
+      "sha256": "ffb791e267381f397782bde3ccf9fa36a3c74afbbe2a083af2d1d231f221c2c0",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/09-TheHermit.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M10",
+      "image": "assets/raven/fortune/cards/m10.webp",
+      "sha256": "785d4c2cc2e40cae0f803e9f6e36df18fdc28a3848cd95ae93c7b2113329ccb6",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/10-WheelOfFortune.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M11",
+      "image": "assets/raven/fortune/cards/m11.webp",
+      "sha256": "8acb3eb96960db08c1f55fe3f8d3e82cdaf62178ec1b0fc592469044d4198d82",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/11-Justice.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M12",
+      "image": "assets/raven/fortune/cards/m12.webp",
+      "sha256": "f5da4ad5231d0ecb513c610764ca9339d805dbe2a39c33d59f9a8c175aee9a8c",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/12-TheHangedMan.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M13",
+      "image": "assets/raven/fortune/cards/m13.webp",
+      "sha256": "2196dac9c4566762e888830523de548bb35dc000222b31e69483905954dfc2ea",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/13-Death.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M14",
+      "image": "assets/raven/fortune/cards/m14.webp",
+      "sha256": "62a9e88c7a92303cb9dd3ea494bf03d981cab27f0c60926807e3d16d502cea3f",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/14-Temperance.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M15",
+      "image": "assets/raven/fortune/cards/m15.webp",
+      "sha256": "1c5e28b0ee6fb437f0497ab17992801cc33b38278d3bd0f23f6d276761766f5a",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/15-TheDevil.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M16",
+      "image": "assets/raven/fortune/cards/m16.webp",
+      "sha256": "934f327550d92d688b5f2916f3b6dce1e75b5796b13844f5c3da791d9714a155",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/16-TheTower.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M17",
+      "image": "assets/raven/fortune/cards/m17.webp",
+      "sha256": "028ba45c5ea698e9b910998f24d956bac84b3146316789bf56941877d30e4fe1",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/17-TheStar.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M18",
+      "image": "assets/raven/fortune/cards/m18.webp",
+      "sha256": "2bdc370cc4555cf9ecb264b89380a809d309763d6626e3edbf7c771037adde61",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/18-TheMoon.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M19",
+      "image": "assets/raven/fortune/cards/m19.webp",
+      "sha256": "f085484c0dc26eb69acb2f57a9df41f21561f05a76ddee7e12de4dc21b0b6142",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/19-TheSun.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M20",
+      "image": "assets/raven/fortune/cards/m20.webp",
+      "sha256": "4ee680079558b6abc1840a077ea896b1e3a072b1ac794cbbcf63cc26ac1e0518",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/20-Judgement.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-M21",
+      "image": "assets/raven/fortune/cards/m21.webp",
+      "sha256": "07a934c5a7d5e041ea484819e7ddfb31db611b7adf9fab07d0ed967bd32d000b",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/21-TheWorld.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W01",
+      "image": "assets/raven/fortune/cards/w01.webp",
+      "sha256": "5c8fb2ee2fc15e9d30ff3fad09f75b4a5b62b08769edfa623f8aad1c92b61259",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands01.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W02",
+      "image": "assets/raven/fortune/cards/w02.webp",
+      "sha256": "c594329106c19774fec131cb331d88c8eeffdd6f313147be4eddb0929fbdcaee",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands02.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W03",
+      "image": "assets/raven/fortune/cards/w03.webp",
+      "sha256": "9873a260582d3516b7d494bd4e2c3131ac909fa20166a8234670bb6ca7e41f0e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands03.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W04",
+      "image": "assets/raven/fortune/cards/w04.webp",
+      "sha256": "005dfdd9c0280b1b7ea4e259708b0f852c61259202bbb36a92ad5f43c605b141",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands04.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W05",
+      "image": "assets/raven/fortune/cards/w05.webp",
+      "sha256": "ef25f46fce60047a5768952714ad99049f76e543c2063c702568bb1dcf6976ae",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands05.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W06",
+      "image": "assets/raven/fortune/cards/w06.webp",
+      "sha256": "fbb65315a6f00d898113ced3a7aee9c0d87748931171313b322bcc95097d3644",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands06.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W07",
+      "image": "assets/raven/fortune/cards/w07.webp",
+      "sha256": "34fab68a43b9d876d25ff9129bc874c3778e4f31d6b76378cd263953177b022c",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands07.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W08",
+      "image": "assets/raven/fortune/cards/w08.webp",
+      "sha256": "05b478ba5296dd5d2ed5b4fb20e093c7267ab05a4558c7e946a340c3303dea2d",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands08.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W09",
+      "image": "assets/raven/fortune/cards/w09.webp",
+      "sha256": "9dab88f48620215222059370523a67e25df13ec02de470cab4897593226d4c7e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands09.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W10",
+      "image": "assets/raven/fortune/cards/w10.webp",
+      "sha256": "1359153120ea175c1f353a8dca6e0749a43ed37549f71a009e730508994f0b8d",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands10.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W11",
+      "image": "assets/raven/fortune/cards/w11.webp",
+      "sha256": "1f49399aef27d31863713325e490091f81663f1a1ca135bebd962974e199044a",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands11.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W12",
+      "image": "assets/raven/fortune/cards/w12.webp",
+      "sha256": "65495390146c1ac9000fb57db7a6365b5cd5a1ede73aa3dd3de41871d66df4b3",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands12.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W13",
+      "image": "assets/raven/fortune/cards/w13.webp",
+      "sha256": "a3108d5f3527e09c15ee2fdd9adb525ada212a0463c2883baa10509893132424",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands13.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-W14",
+      "image": "assets/raven/fortune/cards/w14.webp",
+      "sha256": "4d0900f332c60db0d32d4f8021336a602329d5578bd0ed1564b18f710365b5fa",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Wands14.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C01",
+      "image": "assets/raven/fortune/cards/c01.webp",
+      "sha256": "6434009931312dc7cd55c75ec0f07741ad5961ff7883958cfdff44a8c075b061",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups01.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C02",
+      "image": "assets/raven/fortune/cards/c02.webp",
+      "sha256": "ec00dc760336a9f8962c0f92262b45dcd3444716775220d54684fbb2485b5515",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups02.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C03",
+      "image": "assets/raven/fortune/cards/c03.webp",
+      "sha256": "ee3721b14fbf141146629d3af367a1fb064f648dd1ddc52ed880870bf9ea1940",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups03.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C04",
+      "image": "assets/raven/fortune/cards/c04.webp",
+      "sha256": "1e04bb1ddb7ea26d005560fea316fc84ff633d4b1af9185f9d9029e9fbbdc6f7",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups04.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C05",
+      "image": "assets/raven/fortune/cards/c05.webp",
+      "sha256": "7650b2878887472be93091e78bc432ecfe6642f0a736c50191db86d44f9c6e41",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups05.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C06",
+      "image": "assets/raven/fortune/cards/c06.webp",
+      "sha256": "aeea785f33678704dd7116e846e99cf10fe0b3aefc8504c7fbc84d094da7ed87",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups06.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C07",
+      "image": "assets/raven/fortune/cards/c07.webp",
+      "sha256": "1fda0e3c380178dfa9dea73921ee22191f6814f1c896281c108ddcae125f3a92",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups07.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C08",
+      "image": "assets/raven/fortune/cards/c08.webp",
+      "sha256": "06251073b8e2e312bbd8f0cdf3bc1e8b7e4c6598882de98293fe2bc0f22742b0",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups08.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C09",
+      "image": "assets/raven/fortune/cards/c09.webp",
+      "sha256": "d30a9392b68c320ae4aeddf3edc0234ee040a2e0759f9282154977bb0f99239e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups09.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C10",
+      "image": "assets/raven/fortune/cards/c10.webp",
+      "sha256": "6bfcdbb6d372ea9d696a315cd672a162c6e2623ff12406901459e0b7c9afc4f7",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups10.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C11",
+      "image": "assets/raven/fortune/cards/c11.webp",
+      "sha256": "76909bc664d0b20ba5e907cf23aa8faf25736ad5b677fc7de8e57c85a124aa45",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups11.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C12",
+      "image": "assets/raven/fortune/cards/c12.webp",
+      "sha256": "44668c48208c1c66a4377f2f0fa3ee7589a2a8d6b1554179887460142ebfbbba",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups12.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C13",
+      "image": "assets/raven/fortune/cards/c13.webp",
+      "sha256": "0ef10834206f670d7ce4e0492e68aef2c0ab0ae412fa96bb238f15a66c722e90",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups13.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-C14",
+      "image": "assets/raven/fortune/cards/c14.webp",
+      "sha256": "a3817fc0b05c4756f3dd5e4c66cc08b738bce39c434e2acd04e4521df89f029e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Cups14.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S01",
+      "image": "assets/raven/fortune/cards/s01.webp",
+      "sha256": "8180e44efe023f64dce7926c1208741c4ee1c0d887862b7611f0acca25bc82d4",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords01.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S02",
+      "image": "assets/raven/fortune/cards/s02.webp",
+      "sha256": "538eb105d6ded3ea63b93881469ba2c207faa307dc0035ada773fba1d58a2859",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords02.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S03",
+      "image": "assets/raven/fortune/cards/s03.webp",
+      "sha256": "cd197afca691249f26eced77bf93b4edc6d4888f4167d0d30c810c62eb0591b4",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords03.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S04",
+      "image": "assets/raven/fortune/cards/s04.webp",
+      "sha256": "0de5d731bb0e553eeacbe4e095d5418fb0e6bd65a2ad717951e77362d9ce895e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords04.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S05",
+      "image": "assets/raven/fortune/cards/s05.webp",
+      "sha256": "655d6c0b0a07e7d64406391146cb3fb150b96727ccb157f08057822dc9b4165d",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords05.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S06",
+      "image": "assets/raven/fortune/cards/s06.webp",
+      "sha256": "f2fe2de59f4402beda87a16b273c66aebb3fb88020e76aecd32bb1b01dc29ded",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords06.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S07",
+      "image": "assets/raven/fortune/cards/s07.webp",
+      "sha256": "a900e62a5a4f5b034e78d0a8feb91b7ee15bcc5b98b8678b9a9d2e7485093847",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords07.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S08",
+      "image": "assets/raven/fortune/cards/s08.webp",
+      "sha256": "0d433cd7c2f710e992f312ef89742b3811e8c715599ac26e3257fd01ad968069",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords08.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S09",
+      "image": "assets/raven/fortune/cards/s09.webp",
+      "sha256": "7974b2b954404fd335f88410020ca88ca86258ebe5eca70900ed814e7c214be2",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords09.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S10",
+      "image": "assets/raven/fortune/cards/s10.webp",
+      "sha256": "6bdb551fc4d5a869fd8a1344ca663c9aeeef9d02161d54f8fceb1dd8d51cda40",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords10.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S11",
+      "image": "assets/raven/fortune/cards/s11.webp",
+      "sha256": "4b1b132f72c1c2975f3b1bb7779356b589601b995a7e5da0fdc0df8c6c2043de",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords11.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S12",
+      "image": "assets/raven/fortune/cards/s12.webp",
+      "sha256": "0a3d3841e68685b9ddb4864dc81205492125090a3a79275adb011042f02729ad",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords12.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S13",
+      "image": "assets/raven/fortune/cards/s13.webp",
+      "sha256": "ab199512a38a84c8c3885552b7796c6cfe9bb1acdfb9623065fba063e2878344",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords13.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-S14",
+      "image": "assets/raven/fortune/cards/s14.webp",
+      "sha256": "87517504f83fe79004e7adfb56aae2fbd0c5add62fc2fd0f1aa80f4a5d521eb4",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Swords14.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P01",
+      "image": "assets/raven/fortune/cards/p01.webp",
+      "sha256": "331843af7764a187ab8fbe91c30bbb5d0b8bd5b27577287b21c07c0849c5386e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles01.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P02",
+      "image": "assets/raven/fortune/cards/p02.webp",
+      "sha256": "484ee87f171283d3936922a29157cb0ce194e2d96cad04572025c980e49c7a7b",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles02.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P03",
+      "image": "assets/raven/fortune/cards/p03.webp",
+      "sha256": "40aaec14d06b094812452e20725b4e0c0647357b02a9ff44b5e2b59988f159b2",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles03.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P04",
+      "image": "assets/raven/fortune/cards/p04.webp",
+      "sha256": "d82d69dccff135411f30070042cede493415a8d6084cb702c917b1907be3fee4",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles04.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P05",
+      "image": "assets/raven/fortune/cards/p05.webp",
+      "sha256": "64e173b08bc888f801e1f738a3ee9e0b9336d6a546fda5021c7c314192104aeb",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles05.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P06",
+      "image": "assets/raven/fortune/cards/p06.webp",
+      "sha256": "d7d0fb38887a04881a42300bbd5cb1256b09d8fbb364f9ef9eac32959d577899",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles06.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P07",
+      "image": "assets/raven/fortune/cards/p07.webp",
+      "sha256": "9eb61afb98e2c6b03962366e305f82545002548dd0cd386c442f1e872820119a",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles07.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P08",
+      "image": "assets/raven/fortune/cards/p08.webp",
+      "sha256": "11304b64a5aaeef9489c90e6517d01dfad3490b61d7cda93c98a2c4692c82934",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles08.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P09",
+      "image": "assets/raven/fortune/cards/p09.webp",
+      "sha256": "00d75944d18af7d970e443256fd37e69b2c200780b47acf42f64f4b0416c3870",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles09.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P10",
+      "image": "assets/raven/fortune/cards/p10.webp",
+      "sha256": "e4019f6fc070128002f961375009bf15b8e500865651eeafcfb47bfef7dd4b69",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles10.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P11",
+      "image": "assets/raven/fortune/cards/p11.webp",
+      "sha256": "c94fc20ecc47f5dad07f170f827901fa7baeaf54ddb5780ba4cb0a644e674e6e",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles11.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P12",
+      "image": "assets/raven/fortune/cards/p12.webp",
+      "sha256": "af6f6b46e98be05654d4318f349ba435f5f1020e3ec2c30cf6fb742b162cf260",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles12.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P13",
+      "image": "assets/raven/fortune/cards/p13.webp",
+      "sha256": "93418a4d8edff42753e747291f4b256d1dc91b1127e5744cc0c719ecd5cf5ef6",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles13.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-TAROT-P14",
+      "image": "assets/raven/fortune/cards/p14.webp",
+      "sha256": "e02f7412eeb3934f658f108273351b169790947688cf48a19b60eb59cd5df093",
+      "sourceRepository": "TaroSchenker/tarot-card-data",
+      "sourceCommit": "dd238d1c7b1a00484c42f89f4ce757cc37e19567",
+      "sourcePath": "images/Pentacles14.webp",
+      "reuseReason": "Temporary face: public domain drawing by Pamela Colman Smith (1909) in a Raven frame by bake_tarot_deck.py. To be redrawn, see docs/production/TAROT_COMFYUI_TASK_RU.md."
+    },
+    {
+      "id": "RM-MAP-PAINTED-EIGHT-BALL",
+      "image": "assets/raven/map/props/painted/eight_ball.png",
+      "sha256": "3bc58a0a6151288588731798ae514c2ff7dd3c8e40058d9b34e3db87abb574ef",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
+      "sourcePath": "assets/raven/map/props/eight_ball.svg",
+      "reuseReason": "A thing to find on the map, drawn as SVG for Raven Manor and given the painted look by the map prop tools. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-EIGHT-BALL",
+      "image": "assets/raven/map/crisp/props/eight_ball.webp",
+      "sha256": "525c1063d602a5d298d1a742b4e1a7cd284c4f2b48de7b4442a5b2f570269d52",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
+      "sourcePath": "assets/raven/map/props/painted/eight_ball.png",
+      "reuseReason": "The same thing enlarged twice for sharp screens. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-PAINTED-TAROT-DECK",
+      "image": "assets/raven/map/props/painted/tarot_deck.png",
+      "sha256": "558859cc756b5217d1627b814c65723372517dd7e9fe51de39db42e4c10cedc3",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
+      "sourcePath": "assets/raven/map/props/tarot_deck.svg",
+      "reuseReason": "A thing to find on the map, drawn as SVG for Raven Manor and given the painted look by the map prop tools. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-TAROT-DECK",
+      "image": "assets/raven/map/crisp/props/tarot_deck.webp",
+      "sha256": "5bd90467fcef95b1198034198b94e83cffea2399e189489e124028608a103cf6",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
+      "sourcePath": "assets/raven/map/props/painted/tarot_deck.png",
+      "reuseReason": "The same thing enlarged twice for sharp screens. Pending owner review."
     }
   ],
   "environmentSnapshot": {

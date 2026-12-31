@@ -150,6 +150,7 @@ run_check 'Chapter IV map flow' 'Chapter IV map flow, Continue on every step and
 run_check 'Chapter V map flow' 'Chapter V map flow, Continue on every step and ending smoke passed' --script res://tests/raven/chapter_five_map_flow_smoke.gd --quit-after 1000
 run_check 'Chapter VI map flow' 'Chapter VI map flow, Continue on every step and season ending smoke passed' --script res://tests/raven/chapter_six_map_flow_smoke.gd --quit-after 1000
 run_check 'Living manor map' 'Raven living manor map smoke passed' --script res://tests/raven/map_live_01_smoke.gd --quit-after 2000
+run_check 'Eight ball and tarot' 'Raven fortune smoke passed' --script res://tests/raven/fortune_smoke.gd --quit-after 2000
 run_check 'Free walking' 'Raven free walking smoke passed' --script res://tests/raven/free_walk_smoke.gd --quit-after 40000
 run_check 'Even walking pace' 'Raven even walking pace smoke passed' --script res://tests/raven/walk_pace_smoke.gd --quit-after 2500
 run_check 'Match-3 phone board and motion' 'Raven Match-3 phone board, tile motion and celebration smoke passed' --script res://tests/raven/match3_juice_smoke.gd --quit-after 4000

@@ -186,6 +186,12 @@ static func inspections() -> Array:
 	return STORY_PLACES.data.get("inspections", [])
 
 
+## Things Evelyn keeps once she has walked up to them. "flagId" remembers it in
+## the save, "opens" names the game of raven_fortune_screen.gd.
+static func finds() -> Array:
+	return STORY_PLACES.data.get("finds", [])
+
+
 ## Whether a thing is present for this save: "requires" has happened and "until"
 ## has not. Both name one stable progress id.
 static func present_in(item: Dictionary, state: Dictionary) -> bool:

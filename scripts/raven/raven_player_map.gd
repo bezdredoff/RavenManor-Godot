@@ -20,6 +20,7 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const Doors = preload("res://scripts/raven/raven_map_doors.gd")
 const FreeFloor = preload("res://scripts/raven/raven_free_floor.gd")
+const Fortune = preload("res://scripts/raven/raven_fortune_screen.gd")
 const Beacon = preload("res://scripts/raven/raven_map_beacon.gd")
 const Walker = preload("res://scripts/raven/raven_map_walker.gd")
 const Marks = preload("res://scripts/raven/raven_map_marks.gd")
@@ -304,6 +305,7 @@ func _build_hud() -> void:
 	hud.settings_pressed.connect(_show_settings)
 	hud.go_pressed.connect(_go_to_objective)
 	hud.resume_pressed.connect(_resume_presentation)
+	hud.find_pressed.connect(_open_find)
 	hud.pause_pressed.connect(_toggle_pause)
 	hud.cancel_pressed.connect(_cancel)
 	_refresh_controls()
@@ -414,9 +416,19 @@ func _refresh_objective() -> void:
 	_go_button.text = _copy(16)
 	hud.show_task(Guidance.objective(host.current_activity(), str(prefs.locale)),
 		load("res://assets/raven/ui/busts/%s.webp" % _task_giver()))
+	_refresh_finds()
 	var progress := Later.chapter_progress(host.state)
 	hud.show_progress(int(progress.chapter), float(progress.done) / maxf(1.0, progress.total))
 	_refresh_controls()
+
+
+## What Evelyn has found lies on the right, always at hand.
+func _refresh_finds() -> void:
+	var kinds: Array[String] = []
+	for item: Dictionary in Source.finds():
+		if host.state.get("storyFlags", []).has(str(item.flagId)):
+			kinds.append(str(item.opens))
+	hud.show_finds(kinds, str(prefs.locale))
 
 
 ## Whoever waits at the next point of the story, or Evelyn on her own errands.
@@ -617,6 +629,8 @@ func _layout_targets(delta: float) -> void:
 	var calm: bool = bool(prefs.accessibility.reducedMotion)
 	var time := Time.get_ticks_msec() * 0.001
 	var placed: Array[Rect2] = []
+	if hud.shelf.visible and hud.shelf.get_child_count() > 0:
+		placed.append(to_world * hud.shelf.get_global_rect())
 	for button: Button in targets.get_children():
 		if button.is_queued_for_deletion() or not button.has_meta("tip"):
 			continue
@@ -690,8 +704,37 @@ func _request_look(item: Dictionary) -> void:
 func _show_look(item: Dictionary) -> void:
 	var locale := str(prefs.locale)
 	_walker.attend(Rect2(float(item.worldRect[0]), float(item.worldRect[1]), float(item.worldRect[2]), float(item.worldRect[3])).get_center())
+	if item.has("opens"):
+		_take(item)
+		return
 	audio_runtime.play_effect("dossier")
 	_open_notice([item.title.get(locale, item.title.ru), item.text.get(locale, item.text.ru)], ["close"])
+
+
+## The thing leaves the room and stays with Evelyn. It is saved before the card opens.
+func _take(item: Dictionary) -> void:
+	var result: Dictionary = host.record_find(str(item.flagId))
+	if not bool(result.get("ok", false)):
+		_report_problem(str(result.get("error", "find-refused")))
+		return
+	_rebuild_targets()
+	_refresh_finds()
+	audio_runtime.play_effect("clue")
+	var locale := str(prefs.locale)
+	_open_notice([item.title.get(locale, item.title.ru), item.text.get(locale, item.text.ru)], ["try", "later"])
+	notice.action_selected.connect(func(action: String) -> void:
+		if action == "try":
+			_open_find.call_deferred(str(item.opens)))
+
+
+## A fortune-telling game lies over the map like any other card.
+func _open_find(kind: String) -> void:
+	if not _can_request():
+		return
+	_legs.clear()
+	notice = Fortune.open(kind, prefs, audio_runtime)
+	ui_layer.add_child(notice)
+	notice.closed.connect(_close_notice.bind("close"))
 
 
 ## A tap while Evelyn walks changes the goal: she finishes the current step and
@@ -1010,6 +1053,8 @@ func go_back() -> bool:
 		return overlay.go_back()
 	if not is_instance_valid(notice):
 		_request_menu()
+	elif notice.has_method("go_back"):
+		return notice.go_back()
 	return true
 
 
@@ -1098,7 +1143,7 @@ func _rebuild_looks() -> void:
 	for child in _looks.get_children():
 		_looks.remove_child(child)
 		child.queue_free()
-	for item: Dictionary in Source.inspections():
+	for item: Dictionary in Source.inspections() + Source.finds():
 		if str(item.roomId) != _room_id or not Source.present_in(item, host.state):
 			continue
 		# The bathroom door leads the story on while its step is active.
@@ -1120,6 +1165,9 @@ func _rebuild_looks() -> void:
 		glint.still = bool(prefs.accessibility.reducedMotion)
 		glint.size = Vector2(34, 34)
 		glint.position = (size - glint.size) * 0.5
+		if item.has("opens"):
+			# A small thing to take must be seen itself, so the glint sits on its edge.
+			glint.position += Vector2(11, -11)
 		button.add_child(glint)
 		_looks.add_child(button)
 
