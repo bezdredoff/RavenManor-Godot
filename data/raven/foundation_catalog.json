@@ -267,7 +267,9 @@
     "service.plumber_available",
     "service.electrician_available",
     "service.carpenter_available",
-    "service.glazier_available"
+    "service.glazier_available",
+    "RM-FLAG-FOUND-EIGHT-BALL",
+    "RM-FLAG-FOUND-TAROT"
   ],
   "storyBeats": [
     "RM-BEAT-00-01",

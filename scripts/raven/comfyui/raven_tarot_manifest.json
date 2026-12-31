@@ -1,0 +1,496 @@
+{
+ "schemaVersion": 1,
+ "kind": "raven_tarot_comfyui_batch",
+ "taskId": "FORTUNE-01",
+ "status": "not_run",
+ "canvas": [
+  864,
+  1504
+ ],
+ "model": {
+  "unet": "qwen_image_2.1_int8_convrot.safetensors",
+  "clip": "qwen3vl_8b_int8_convrot.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors"
+ },
+ "styleReference": "assets/raven/vn_backgrounds/library/night_usable.webp",
+ "trial": [
+  "m00",
+  "m09",
+  "m17",
+  "c08"
+ ],
+ "style": "Tarot card illustration for a cosy mystery game set in an old manor. Soft painterly anime illustration, clean confident line, warm candle light against a deep plum and violet night palette, muted gold accents, gentle faces, simple readable silhouettes that stay clear at the size of a thumb. One tall full-bleed picture, the main figure whole and centred with free space at the edges. Everybody is fully dressed in modest opaque clothes.",
+ "keepComposition": "Picture 2 is an old printed card: keep its composition, poses and the exact number of objects, but redraw everything anew in the style above. Do not copy its flat colours, its hatching, its paper, its signature or its numeral.",
+ "styleRule": "Picture 1 shows only the style: take its light, colours and brushwork, not its room or furniture.",
+ "negative": "text, letters, numerals, roman numerals, title, caption, signature, watermark, frame, border, card edge, paper texture, nudity, bare chest, revealing clothes, blood, gore, extra arms, extra hands, extra fingers, fused fingers, extra legs, duplicated person, wrong number of objects, photo, 3d render, blurry",
+ "jobs": [
+  {
+   "id": "m00",
+   "seed": 190900,
+   "fromOldCard": true,
+   "scene": "A light-hearted young traveller in a patterned tunic and cloak steps towards the edge of a sunny cliff, a small bundle on a stick over the shoulder, a white rose in the hand, a little white dog jumping beside them, mountains far behind"
+  },
+  {
+   "id": "m01",
+   "seed": 190901,
+   "fromOldCard": true,
+   "scene": "A magician in a white robe and red mantle behind a wooden table, one hand raises a short wand to the sky, the other points to the earth; on the table lie a cup, a sword, a wooden staff and a gold coin; roses above and lilies below"
+  },
+  {
+   "id": "m02",
+   "seed": 190902,
+   "fromOldCard": true,
+   "scene": "A calm priestess in flowing blue robes with a moon crown sits between one black and one white pillar, a rolled scroll in her lap, a crescent moon at her feet, a curtain with pomegranates behind her"
+  },
+  {
+   "id": "m03",
+   "seed": 190903,
+   "fromOldCard": true,
+   "scene": "A kind empress in a flowered full-length gown with a crown of stars rests on a cushioned seat in a ripe wheat field, a forest and a small waterfall behind her"
+  },
+  {
+   "id": "m04",
+   "seed": 190904,
+   "fromOldCard": true,
+   "scene": "A stern bearded emperor in armour and a red mantle on a stone throne with carved ram heads, a sceptre in his hand, bare orange mountains behind"
+  },
+  {
+   "id": "m05",
+   "seed": 190905,
+   "fromOldCard": true,
+   "scene": "A wise high priest in long red robes and a tall gold crown sits between two grey stone columns, one hand raised in blessing, two kneeling monks seen from behind, two crossed keys at his feet"
+  },
+  {
+   "id": "m06",
+   "seed": 190906,
+   "fromOldCard": false,
+   "scene": "A young woman in a long cream dress and a young man in a waistcoat and trousers hold hands under an apple tree in a moonlit garden, a kind winged angel in a full robe spreads arms over them in the clouds"
+  },
+  {
+   "id": "m07",
+   "seed": 190907,
+   "fromOldCard": true,
+   "scene": "A young warrior in armour stands in a chariot under a star-covered canopy, one black sphinx and one white sphinx lie in front of it, a walled city behind"
+  },
+  {
+   "id": "m08",
+   "seed": 190908,
+   "fromOldCard": true,
+   "scene": "A gentle woman in a white gown with a wreath of flowers calmly closes the mouth of a big friendly lion with her hands, green hills behind"
+  },
+  {
+   "id": "m09",
+   "seed": 190909,
+   "fromOldCard": true,
+   "scene": "An old hermit in a long grey hooded cloak on a snowy mountain top, holds up a glowing lantern in one hand and leans on a staff with the other, night sky"
+  },
+  {
+   "id": "m10",
+   "seed": 190910,
+   "fromOldCard": true,
+   "scene": "A big golden wheel floats among clouds, a sphinx with a sword sits on its top, a snake goes down on one side and a jackal rises on the other, four winged creatures with books in the corners"
+  },
+  {
+   "id": "m11",
+   "seed": 190911,
+   "fromOldCard": true,
+   "scene": "A crowned judge in a red robe sits between two stone pillars, a raised upright sword in the right hand, balanced golden scales in the left hand, a purple curtain behind"
+  },
+  {
+   "id": "m12",
+   "seed": 190912,
+   "fromOldCard": true,
+   "scene": "A peaceful young man in a blue tunic and red leggings hangs upside down by one foot from a living wooden T-shaped tree, the other leg crossed behind the knee, hands behind the back, a soft glow around the head"
+  },
+  {
+   "id": "m13",
+   "seed": 190913,
+   "fromOldCard": true,
+   "scene": "A skeleton knight in black armour rides a white horse slowly, holds a black banner with a white rose, the sun rises between two far towers, flowers grow by the road; calm and solemn, no blood"
+  },
+  {
+   "id": "m14",
+   "seed": 190914,
+   "fromOldCard": true,
+   "scene": "A winged angel in a long white robe pours shining water from one golden cup into another, one foot in a stream, one on the bank, yellow irises, a path leads to the sunrise"
+  },
+  {
+   "id": "m15",
+   "seed": 190915,
+   "fromOldCard": false,
+   "scene": "A horned stone gargoyle with bat wings sits on a dark pedestal holding a lowered torch, a man and a woman in full dark evening clothes stand below with loose chains around their shoulders, candle light; fully dressed, not scary"
+  },
+  {
+   "id": "m16",
+   "seed": 190916,
+   "fromOldCard": true,
+   "scene": "Lightning strikes the top of a tall stone tower on a rock, its golden crown falls, flames in the windows, two clothed figures jump down in the distance, dark stormy sky"
+  },
+  {
+   "id": "m17",
+   "seed": 190917,
+   "fromOldCard": false,
+   "scene": "A young woman in a long flowing pale blue dress kneels by a pond at night and pours water from two jugs, one to the pond, one to the grass; one large golden star and seven small white stars above, a bird on a tree"
+  },
+  {
+   "id": "m18",
+   "seed": 190918,
+   "fromOldCard": true,
+   "scene": "A big full moon with a calm face between two dark towers, a dog and a wolf howl at it, a crayfish crawls out of a pond in the foreground, a path goes away to the mountains"
+  },
+  {
+   "id": "m19",
+   "seed": 190919,
+   "fromOldCard": false,
+   "scene": "A big golden sun with a friendly face, a cheerful young rider in a white shirt, trousers and a sunflower wreath on a white horse, holds a long orange banner, sunflowers over a stone wall"
+  },
+  {
+   "id": "m20",
+   "seed": 190920,
+   "fromOldCard": false,
+   "scene": "An angel in a full robe blows a golden trumpet from the clouds, below grey-robed people stand up from the water with raised arms, fully covered by long robes, snowy mountains"
+  },
+  {
+   "id": "m21",
+   "seed": 190921,
+   "fromOldCard": false,
+   "scene": "A dancer in a long violet dress with a scarf inside a big oval laurel wreath, a short wand in each hand, the heads of a man, an eagle, a lion and a bull in the four corners among clouds"
+  },
+  {
+   "id": "w01",
+   "seed": 190922,
+   "fromOldCard": true,
+   "scene": "A hand comes out of a cloud and holds one thick wooden staff with young green leaves, a river, hills and a castle below"
+  },
+  {
+   "id": "w02",
+   "seed": 190923,
+   "fromOldCard": true,
+   "scene": "A man in a red cloak on a castle wall holds a small globe and looks at the sea, exactly two tall leafy staffs stand, one on each side of him"
+  },
+  {
+   "id": "w03",
+   "seed": 190924,
+   "fromOldCard": true,
+   "scene": "A man in a green and red cloak stands with his back to us on a cliff and watches ships on a golden sea, exactly three tall leafy staffs stand around him"
+  },
+  {
+   "id": "w04",
+   "seed": 190925,
+   "fromOldCard": true,
+   "scene": "Exactly four tall leafy staffs hold a garland of flowers and fruit, two happy people with bouquets behind it, a castle with towers"
+  },
+  {
+   "id": "w05",
+   "seed": 190926,
+   "fromOldCard": true,
+   "scene": "Five young men in bright tunics each swing one long wooden staff in a playful fight, exactly five staffs, uneven ground, blue sky"
+  },
+  {
+   "id": "w06",
+   "seed": 190927,
+   "fromOldCard": true,
+   "scene": "A rider with a laurel wreath on a white horse, one staff in his hand has a wreath tied to it, people walk beside, exactly six staffs in total"
+  },
+  {
+   "id": "w07",
+   "seed": 190928,
+   "fromOldCard": true,
+   "scene": "A young man in a green tunic on top of a hill defends himself with one staff held across, six more staffs rise from below, exactly seven staffs in total"
+  },
+  {
+   "id": "w08",
+   "seed": 190929,
+   "fromOldCard": true,
+   "scene": "Exactly eight leafy wooden staffs fly in parallel through a clear sky over a quiet river valley, no people"
+  },
+  {
+   "id": "w09",
+   "seed": 190930,
+   "fromOldCard": true,
+   "scene": "A tired man with a bandaged head leans on one staff, behind him eight more staffs stand in a row like a fence, exactly nine staffs in total"
+  },
+  {
+   "id": "w10",
+   "seed": 190931,
+   "fromOldCard": true,
+   "scene": "A bent man carries a heavy bundle of exactly ten long wooden staffs in both arms towards a small town"
+  },
+  {
+   "id": "w11",
+   "seed": 190932,
+   "fromOldCard": true,
+   "scene": "A young page in a yellow tunic and a hat with a feather holds one tall leafy staff in both hands and looks at its top, desert hills"
+  },
+  {
+   "id": "w12",
+   "seed": 190933,
+   "fromOldCard": true,
+   "scene": "A knight in armour and a yellow surcoat on a rearing chestnut horse holds one short leafy staff, desert hills"
+  },
+  {
+   "id": "w13",
+   "seed": 190934,
+   "fromOldCard": true,
+   "scene": "A crowned queen in a golden gown on a throne with carved lions, one leafy staff in the right hand, a sunflower in the left, a black cat at her feet"
+  },
+  {
+   "id": "w14",
+   "seed": 190935,
+   "fromOldCard": true,
+   "scene": "A crowned king in a flame-coloured robe on a throne with lions and salamanders, holds one leafy staff, a small salamander at his feet"
+  },
+  {
+   "id": "c01",
+   "seed": 190936,
+   "fromOldCard": true,
+   "scene": "A hand comes out of a cloud and holds one large golden cup, five thin streams of water flow over its edge into a pond with water lilies, a white dove above"
+  },
+  {
+   "id": "c02",
+   "seed": 190937,
+   "fromOldCard": true,
+   "scene": "A young man and a young woman with wreaths face each other and exchange cups, exactly two golden cups, a winged lion head over a winged staff between them"
+  },
+  {
+   "id": "c03",
+   "seed": 190938,
+   "fromOldCard": true,
+   "scene": "Three women in long bright dresses dance in a garden and raise exactly three golden cups, fruit and pumpkins on the ground"
+  },
+  {
+   "id": "c04",
+   "seed": 190939,
+   "fromOldCard": true,
+   "scene": "A young man sits under a tree with crossed arms, exactly three golden cups stand on the grass before him, a hand from a small cloud offers a fourth cup"
+  },
+  {
+   "id": "c05",
+   "seed": 190940,
+   "fromOldCard": true,
+   "scene": "A figure in a long black cloak looks at three spilled golden cups, two cups still stand behind, exactly five cups, a bridge and a castle over the river"
+  },
+  {
+   "id": "c06",
+   "seed": 190941,
+   "fromOldCard": true,
+   "scene": "In the yard of an old house a boy gives a small girl a cup with white flowers, exactly six golden cups with white flowers, warm childhood memory"
+  },
+  {
+   "id": "c07",
+   "seed": 190942,
+   "fromOldCard": true,
+   "scene": "A dark silhouette before a cloud that carries exactly seven golden cups, in them a face, a veiled light, a snake, a castle, jewels, a laurel wreath and a small dragon"
+  },
+  {
+   "id": "c08",
+   "seed": 190943,
+   "fromOldCard": true,
+   "scene": "A traveller in a red cloak with a staff goes away to the mountains at night under a moon, exactly eight golden cups stacked in front: five below, three above"
+  },
+  {
+   "id": "c09",
+   "seed": 190944,
+   "fromOldCard": true,
+   "scene": "A pleased man in a hat sits on a bench with crossed arms, exactly nine golden cups stand in a row on a curved shelf with a blue cloth behind him"
+  },
+  {
+   "id": "c10",
+   "seed": 190945,
+   "fromOldCard": true,
+   "scene": "A family of two parents with raised arms and two dancing children before a small house, a rainbow of exactly ten golden cups in the sky"
+  },
+  {
+   "id": "c11",
+   "seed": 190946,
+   "fromOldCard": true,
+   "scene": "A young page in a flowered blue tunic and a hat with a scarf stands by the sea and looks at a small fish that peeks out of the one golden cup in the hand"
+  },
+  {
+   "id": "c12",
+   "seed": 190947,
+   "fromOldCard": true,
+   "scene": "A knight with a winged helmet rides a calm white horse to a river and carries one golden cup before him"
+  },
+  {
+   "id": "c13",
+   "seed": 190948,
+   "fromOldCard": true,
+   "scene": "A crowned queen in a white and blue gown on a shell throne at the sea shore looks at one ornate golden cup with a lid"
+  },
+  {
+   "id": "c14",
+   "seed": 190949,
+   "fromOldCard": true,
+   "scene": "A crowned king in a blue robe with a yellow mantle on a stone throne that stands in the sea, one golden cup in the right hand, a short sceptre in the left, a ship and a dolphin far away"
+  },
+  {
+   "id": "s01",
+   "seed": 190950,
+   "fromOldCard": true,
+   "scene": "A hand comes out of a cloud and holds one upright shining sword, a golden crown with an olive and a palm branch on its point, bare mountains below"
+  },
+  {
+   "id": "s02",
+   "seed": 190951,
+   "fromOldCard": true,
+   "scene": "A blindfolded woman in a long white dress sits on a stone bench with her back to a calm sea, crosses exactly two long swords over her shoulders, a crescent moon"
+  },
+  {
+   "id": "s03",
+   "seed": 190952,
+   "fromOldCard": true,
+   "scene": "A big stylised red heart in a stormy sky pierced by exactly three swords, clouds and rain, no blood, no people"
+  },
+  {
+   "id": "s04",
+   "seed": 190953,
+   "fromOldCard": true,
+   "scene": "A knight carved in golden stone lies on a tomb with hands together, exactly three swords hang on the wall and one lies along the tomb, a stained glass window"
+  },
+  {
+   "id": "s05",
+   "seed": 190954,
+   "fromOldCard": true,
+   "scene": "A young man with a sly smile holds three swords, two swords lie on the ground, exactly five swords, two sad people go away to the sea, torn clouds"
+  },
+  {
+   "id": "s06",
+   "seed": 190955,
+   "fromOldCard": true,
+   "scene": "A ferryman with a pole carries a woman wrapped in a shawl and a child in a boat to a far shore, exactly six swords stand upright in the bow"
+  },
+  {
+   "id": "s07",
+   "seed": 190956,
+   "fromOldCard": true,
+   "scene": "A man in a tunic tiptoes away from a camp with bright tents and carries five swords, two more stand in the ground, exactly seven swords"
+  },
+  {
+   "id": "s08",
+   "seed": 190957,
+   "fromOldCard": true,
+   "scene": "A woman in a long red dress with a blindfold, loosely wrapped with ribbons, stands on wet sand, exactly eight swords stand in the ground around her, a castle on a rock behind"
+  },
+  {
+   "id": "s09",
+   "seed": 190958,
+   "fromOldCard": true,
+   "scene": "A woman in a long white nightgown sits up in bed and covers her face with her hands, exactly nine swords hang one above another on the dark wall, a quilt with roses"
+  },
+  {
+   "id": "s10",
+   "seed": 190959,
+   "fromOldCard": false,
+   "scene": "Exactly ten swords stand upright in the ground in a row on a dark shore, a red cloak lies on the sand below them, a golden sunrise under a black sky, no body and no blood"
+  },
+  {
+   "id": "s11",
+   "seed": 190960,
+   "fromOldCard": true,
+   "scene": "A young page in a violet tunic stands on a windy hill and holds one sword up with both hands, birds and quick clouds"
+  },
+  {
+   "id": "s12",
+   "seed": 190961,
+   "fromOldCard": true,
+   "scene": "A knight in armour with a red cape gallops on a white horse against the wind, holds one raised sword, bent trees"
+  },
+  {
+   "id": "s13",
+   "seed": 190962,
+   "fromOldCard": true,
+   "scene": "A strict crowned queen in a long white gown and a cloud-patterned mantle on a stone throne, one upright sword in the right hand, the left hand reaches out, one bird above"
+  },
+  {
+   "id": "s14",
+   "seed": 190963,
+   "fromOldCard": true,
+   "scene": "A crowned king in a blue robe and a violet mantle faces us on a high stone throne, one sword slightly tilted in the right hand, clouds and cypress trees"
+  },
+  {
+   "id": "p01",
+   "seed": 190964,
+   "fromOldCard": true,
+   "scene": "A hand comes out of a cloud and holds one large gold coin with a five-pointed star, below a garden with white lilies and an arch of roses"
+  },
+  {
+   "id": "p02",
+   "seed": 190965,
+   "fromOldCard": true,
+   "scene": "A young man in a tall red hat dances and juggles exactly two gold star coins joined by a green ribbon in the shape of a figure eight, two ships on high waves"
+  },
+  {
+   "id": "p03",
+   "seed": 190966,
+   "fromOldCard": true,
+   "scene": "A young stonemason on a bench works in a gothic arch, a monk and a noble with a plan look at it, exactly three gold star coins carved in the arch"
+  },
+  {
+   "id": "p04",
+   "seed": 190967,
+   "fromOldCard": true,
+   "scene": "A crowned man sits on a stone seat and hugs one gold star coin, one is on his crown, two are under his feet, exactly four coins, a city behind"
+  },
+  {
+   "id": "p05",
+   "seed": 190968,
+   "fromOldCard": true,
+   "scene": "Two poor people in patched warm clothes, one with crutches, walk through the snow by a lit stained glass window with exactly five gold star coins in it"
+  },
+  {
+   "id": "p06",
+   "seed": 190969,
+   "fromOldCard": true,
+   "scene": "A merchant in a red robe holds scales and gives money to two kneeling people in cloaks, exactly six gold star coins in the air around him"
+  },
+  {
+   "id": "p07",
+   "seed": 190970,
+   "fromOldCard": true,
+   "scene": "A young farmer leans on a hoe and looks at a green bush with exactly seven gold star coins growing on it: six on the bush, one at his feet"
+  },
+  {
+   "id": "p08",
+   "seed": 190971,
+   "fromOldCard": true,
+   "scene": "A craftsman on a bench carves a star on a coin with a hammer and chisel, exactly eight gold star coins: five on a post, one in work, two on the ground"
+  },
+  {
+   "id": "p09",
+   "seed": 190972,
+   "fromOldCard": true,
+   "scene": "An elegant woman in a long golden dress with a flower pattern in a vineyard, a hooded falcon on her glove, exactly nine gold star coins among the grapes"
+  },
+  {
+   "id": "p10",
+   "seed": 190973,
+   "fromOldCard": true,
+   "scene": "An old man in a cloak embroidered with grapes strokes two white dogs at a stone arch, a couple with a child behind him, exactly ten gold star coins over the picture"
+  },
+  {
+   "id": "p11",
+   "seed": 190974,
+   "fromOldCard": true,
+   "scene": "A young page in a green tunic and a red hat in a flowering field holds up one gold star coin in both hands and looks at it"
+  },
+  {
+   "id": "p12",
+   "seed": 190975,
+   "fromOldCard": true,
+   "scene": "A knight in dark armour sits on a heavy still black horse and holds one gold star coin, a ploughed field behind"
+  },
+  {
+   "id": "p13",
+   "seed": 190976,
+   "fromOldCard": true,
+   "scene": "A crowned queen in a red and green gown on a throne in a rose garden looks at one gold star coin in her lap, a small rabbit in the grass"
+  },
+  {
+   "id": "p14",
+   "seed": 190977,
+   "fromOldCard": true,
+   "scene": "A crowned king in a robe embroidered with grapes on a throne with bull heads, one gold star coin on his knee, a sceptre in his hand, his castle behind"
+  }
+ ]
+}

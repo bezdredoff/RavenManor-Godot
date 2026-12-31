@@ -47,6 +47,11 @@ enabled=PackedStringArray("res://addons/vn_studio/plugin.cfg")
 
 theme/custom="res://assets/raven/ui/raven_theme.tres"
 
+[input_devices]
+
+; The eight ball is shaken together with the phone.
+sensors/enable_accelerometer=true
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

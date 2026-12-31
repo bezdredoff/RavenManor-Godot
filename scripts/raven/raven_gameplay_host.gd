@@ -427,6 +427,22 @@ func checkpoint_safe_anchor() -> Dictionary:
 	return _save_checkpoint(room, anchor)
 
 
+## Evelyn keeps a thing she has found. It changes nothing in the story.
+func record_find(flag_id: String) -> Dictionary:
+	if not _can_accept_input():
+		return _error("host-not-ready")
+	var loaded := _load_state()
+	if not loaded.get("ok", false):
+		return loaded
+	var result: Dictionary = Reducer.apply(state, {"eventId": "found-" + flag_id, "type": "story_flag_set", "flagId": flag_id})
+	if not result.get("ok", false):
+		return _error("find-reducer-rejected")
+	if not store.save_campaign(result.state):
+		return _save_failure("find-write-failed")
+	state = result.state
+	return {"ok": true}
+
+
 func _save_checkpoint(room: String, anchor: String) -> Dictionary:
 	var event := {"eventId": "game-loop-g2-position-%d-%s-%s" % [int(state.get("revision", 0)), room, anchor],
 		"type": "position_checkpoint", "roomId": room, "anchorId": anchor}

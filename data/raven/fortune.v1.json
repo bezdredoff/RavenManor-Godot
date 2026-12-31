@@ -1,0 +1,1790 @@
+{
+ "schemaVersion": 1,
+ "kind": "fortune_telling",
+ "provenance": "Meanings and answers were written for Raven Manor after the common reading of the Rider-Waite-Smith deck. The pictures are described in assets/raven/fortune/README.md.",
+ "answers": [
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Да",
+    "be": "Так",
+    "en": "Yes"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Без сомнений",
+    "be": "Без сумневаў",
+    "en": "No doubt"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Дом говорит «да»",
+    "be": "Дом кажа «так»",
+    "en": "The house says yes"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Всё к тому идёт",
+    "be": "Усё да таго ідзе",
+    "en": "It is on its way"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Действуйте смело",
+    "be": "Дзейнічайце смела",
+    "en": "Go ahead boldly"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Звёзды за вас",
+    "be": "Зоркі за вас",
+    "en": "The stars are with you"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Ворон кивает",
+    "be": "Крумкач ківае",
+    "en": "The raven nods"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Похоже, что да",
+    "be": "Падобна, што так",
+    "en": "It seems so"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Скорее да, чем нет",
+    "be": "Хутчэй так, чым не",
+    "en": "More yes than no"
+   }
+  },
+  {
+   "mood": "yes",
+   "text": {
+    "ru": "Свеча горит ровно: да",
+    "be": "Свечка гарыць роўна: так",
+    "en": "The candle burns steady: yes"
+   }
+  },
+  {
+   "mood": "maybe",
+   "text": {
+    "ru": "Спросите позже",
+    "be": "Спытайце пазней",
+    "en": "Ask again later"
+   }
+  },
+  {
+   "mood": "maybe",
+   "text": {
+    "ru": "Туман слишком густ",
+    "be": "Туман занадта густы",
+    "en": "The mist is too thick"
+   }
+  },
+  {
+   "mood": "maybe",
+   "text": {
+    "ru": "Ещё рано знать",
+    "be": "Яшчэ рана ведаць",
+    "en": "Too early to know"
+   }
+  },
+  {
+   "mood": "maybe",
+   "text": {
+    "ru": "Подумайте и спросите снова",
+    "be": "Падумайце і спытайце зноў",
+    "en": "Think and ask again"
+   }
+  },
+  {
+   "mood": "maybe",
+   "text": {
+    "ru": "Лучше пока промолчу",
+    "be": "Лепш пакуль памаўчу",
+    "en": "Better not say yet"
+   }
+  },
+  {
+   "mood": "no",
+   "text": {
+    "ru": "Нет",
+    "be": "Не",
+    "en": "No"
+   }
+  },
+  {
+   "mood": "no",
+   "text": {
+    "ru": "Не рассчитывайте",
+    "be": "Не разлічвайце",
+    "en": "Do not count on it"
+   }
+  },
+  {
+   "mood": "no",
+   "text": {
+    "ru": "Ворон качает головой",
+    "be": "Крумкач хітае галавой",
+    "en": "The raven shakes its head"
+   }
+  },
+  {
+   "mood": "no",
+   "text": {
+    "ru": "Скорее нет",
+    "be": "Хутчэй не",
+    "en": "Rather not"
+   }
+  },
+  {
+   "mood": "no",
+   "text": {
+    "ru": "Тени против",
+    "be": "Цені супраць",
+    "en": "The shadows are against it"
+   }
+  }
+ ],
+ "suits": {
+  "major": {
+   "ru": "Старший аркан: важный поворот, а не мелочь дня.",
+   "be": "Старэйшы аркан: важны паварот, а не дробязь дня.",
+   "en": "Major arcana: a real turning point, not a trifle."
+  },
+  "wands": {
+   "ru": "Жезлы говорят о деле, желании и смелости.",
+   "be": "Жэзлы гавораць пра справу, жаданне і смеласць.",
+   "en": "Wands speak of work, desire and courage."
+  },
+  "cups": {
+   "ru": "Кубки говорят о чувствах и близких людях.",
+   "be": "Кубкі гавораць пра пачуцці і блізкіх людзей.",
+   "en": "Cups speak of feelings and of those close to you."
+  },
+  "swords": {
+   "ru": "Мечи говорят о мыслях, словах и решениях.",
+   "be": "Мячы гавораць пра думкі, словы і рашэнні.",
+   "en": "Swords speak of thoughts, words and decisions."
+  },
+  "pentacles": {
+   "ru": "Пентакли говорят о доме, труде и достатке.",
+   "be": "Пентаклі гавораць пра дом, працу і дастатак.",
+   "en": "Pentacles speak of home, labour and means."
+  }
+ },
+ "spreads": [
+  {
+   "id": "one",
+   "name": {
+    "ru": "Карта дня",
+    "be": "Карта дня",
+    "en": "Card of the day"
+   },
+   "positions": [
+    {
+     "name": {
+      "ru": "Ваш ответ",
+      "be": "Ваш адказ",
+      "en": "Your answer"
+     },
+     "about": {
+      "ru": "О чём стоит подумать сегодня.",
+      "be": "Пра што варта падумаць сёння.",
+      "en": "What is worth thinking about today."
+     }
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "name": {
+    "ru": "Три карты",
+    "be": "Тры карты",
+    "en": "Three cards"
+   },
+   "positions": [
+    {
+     "name": {
+      "ru": "Прошлое",
+      "be": "Мінулае",
+      "en": "The past"
+     },
+     "about": {
+      "ru": "Что привело вас сюда.",
+      "be": "Што прывяло вас сюды.",
+      "en": "What has brought you here."
+     }
+    },
+    {
+     "name": {
+      "ru": "Настоящее",
+      "be": "Цяперашняе",
+      "en": "The present"
+     },
+     "about": {
+      "ru": "Что происходит сейчас.",
+      "be": "Што адбываецца цяпер.",
+      "en": "What is happening now."
+     }
+    },
+    {
+     "name": {
+      "ru": "Будущее",
+      "be": "Будучыня",
+      "en": "The future"
+     },
+     "about": {
+      "ru": "Куда всё движется, если ничего не менять.",
+      "be": "Куды ўсё рухаецца, калі нічога не мяняць.",
+      "en": "Where things are heading if nothing changes."
+     }
+    }
+   ]
+  }
+ ],
+ "together": {
+  "major": {
+   "ru": "Старших арканов здесь большинство. Вопрос важнее, чем кажется, и решать его лучше не спеша.",
+   "be": "Старэйшых арканаў тут большасць. Пытанне важнейшае, чым здаецца, і вырашаць яго лепш не спяшаючыся.",
+   "en": "Most of these are major arcana. The question matters more than it seems, so take your time with it."
+  },
+  "wands": {
+   "ru": "Жезлов больше всего. Ответ в действии: сделайте первый шаг.",
+   "be": "Жэзлаў больш за ўсё. Адказ у дзеянні: зрабіце першы крок.",
+   "en": "Wands prevail. The answer lies in action: take the first step."
+  },
+  "cups": {
+   "ru": "Кубков больше всего. Слушайте сердце и тех, кто вам дорог.",
+   "be": "Кубкаў больш за ўсё. Слухайце сэрца і тых, хто вам дарагі.",
+   "en": "Cups prevail. Listen to your heart and to those you love."
+  },
+  "swords": {
+   "ru": "Мечей больше всего. Нужны ясная голова и честный разговор.",
+   "be": "Мячоў больш за ўсё. Патрэбныя ясная галава і шчырая размова.",
+   "en": "Swords prevail. A clear head and an honest talk are needed."
+  },
+  "pentacles": {
+   "ru": "Пентаклей больше всего. Начните с простого и осязаемого: с дома, труда, денег.",
+   "be": "Пентакляў больш за ўсё. Пачніце з простага і адчувальнага: з дома, працы, грошай.",
+   "en": "Pentacles prevail. Begin with the simple and tangible: home, work, money."
+  },
+  "mixed": {
+   "ru": "Карты здесь разные: чувства, мысли и дела переплелись. Не ищите одну причину.",
+   "be": "Карты тут розныя: пачуцці, думкі і справы пераплёліся. Не шукайце адну прычыну.",
+   "en": "The cards are varied: feelings, thoughts and deeds are intertwined. Do not look for a single cause."
+  },
+  "reversed": {
+   "ru": "Перевёрнутых карт много: сила есть, но пока она обращена внутрь.",
+   "be": "Перавернутых карт шмат: сіла ёсць, але пакуль яна звернутая ўнутр.",
+   "en": "Many cards are reversed: the strength is there, but for now it is turned inward."
+  },
+  "close": {
+   "ru": "Карты не решают за вас. Они только подсказывают, о чём подумать.",
+   "be": "Карты не вырашаюць за вас. Яны толькі падказваюць, пра што падумаць.",
+   "en": "The cards do not decide for you. They only suggest what to think about."
+  }
+ },
+ "cards": [
+  {
+   "id": "m00",
+   "suit": "major",
+   "name": {
+    "ru": "Шут",
+    "be": "Блазан",
+    "en": "The Fool"
+   },
+   "upright": {
+    "ru": "Начало пути налегке. Можно сделать шаг, даже если весь маршрут ещё не виден.",
+    "be": "Пачатак шляху без цяжару. Можна зрабіць крок, нават калі ўвесь маршрут яшчэ не відаць.",
+    "en": "A light-hearted beginning. You may take the first step before the whole road is in sight."
+   },
+   "reversed": {
+    "ru": "Спешка или беспечность. Прежде чем прыгать, посмотрите под ноги.",
+    "be": "Спешка або бесклапотнасць. Перш чым скакаць, паглядзіце пад ногі.",
+    "en": "Haste or carelessness. Look where you stand before you leap."
+   }
+  },
+  {
+   "id": "m01",
+   "suit": "major",
+   "name": {
+    "ru": "Маг",
+    "be": "Маг",
+    "en": "The Magician"
+   },
+   "upright": {
+    "ru": "Всё нужное уже под рукой. Воля и умение превращают замысел в дело.",
+    "be": "Усё патрэбнае ўжо пад рукой. Воля і ўменне ператвараюць задуму ў справу.",
+    "en": "Everything you need is at hand. Will and skill turn an idea into a deed."
+   },
+   "reversed": {
+    "ru": "Силы уходят впустую, или кто-то пускает пыль в глаза. Проверьте, что стоит за словами.",
+    "be": "Сілы ідуць марна, або нехта пускае пыл у вочы. Праверце, што стаіць за словамі.",
+    "en": "Effort goes to waste, or someone is all show. Check what stands behind the words."
+   }
+  },
+  {
+   "id": "m02",
+   "suit": "major",
+   "name": {
+    "ru": "Верховная Жрица",
+    "be": "Вярхоўная Жрыца",
+    "en": "The High Priestess"
+   },
+   "upright": {
+    "ru": "Тихое знание. Ответ уже есть внутри, нужно только прислушаться.",
+    "be": "Ціхае веданне. Адказ ужо ёсць унутры, трэба толькі прыслухацца.",
+    "en": "Quiet knowledge. The answer is already within; you only need to listen."
+   },
+   "reversed": {
+    "ru": "Внутренний голос заглушён чужими мнениями, или важное пока скрыто.",
+    "be": "Унутраны голас заглушаны чужымі меркаваннямі, або важнае пакуль схавана.",
+    "en": "Other opinions drown out your inner voice, or something important is still hidden."
+   }
+  },
+  {
+   "id": "m03",
+   "suit": "major",
+   "name": {
+    "ru": "Императрица",
+    "be": "Імператрыца",
+    "en": "The Empress"
+   },
+   "upright": {
+    "ru": "Щедрость и рост. То, о чём заботятся, расцветает.",
+    "be": "Шчодрасць і рост. Тое, пра што клапоцяцца, расквітае.",
+    "en": "Abundance and growth. What is cared for comes into bloom."
+   },
+   "reversed": {
+    "ru": "Забота обо всех, кроме себя, или творческий застой. Пора восполнить силы.",
+    "be": "Клопат пра ўсіх, акрамя сябе, або творчы застой. Час аднавіць сілы.",
+    "en": "Caring for everyone but yourself, or a creative lull. Time to refill the well."
+   }
+  },
+  {
+   "id": "m04",
+   "suit": "major",
+   "name": {
+    "ru": "Император",
+    "be": "Імператар",
+    "en": "The Emperor"
+   },
+   "upright": {
+    "ru": "Порядок, опора и ясные правила. Хорошее время, чтобы взять ответственность.",
+    "be": "Парадак, апора і ясныя правілы. Добры час, каб узяць адказнасць.",
+    "en": "Order, support and clear rules. A good time to take responsibility."
+   },
+   "reversed": {
+    "ru": "Слишком жёсткая рука или, наоборот, нехватка твёрдости.",
+    "be": "Занадта жорсткая рука або, наадварот, недахоп цвёрдасці.",
+    "en": "Too heavy a hand or, on the contrary, too little firmness."
+   }
+  },
+  {
+   "id": "m05",
+   "suit": "major",
+   "name": {
+    "ru": "Иерофант",
+    "be": "Іерафант",
+    "en": "The Hierophant"
+   },
+   "upright": {
+    "ru": "Традиция и наставник. Полезно спросить того, кто уже прошёл этот путь.",
+    "be": "Традыцыя і настаўнік. Карысна спытаць таго, хто ўжо прайшоў гэты шлях.",
+    "en": "Tradition and a mentor. Ask someone who has walked this road before."
+   },
+   "reversed": {
+    "ru": "Чужие правила стали тесны. Можно искать свой собственный способ.",
+    "be": "Чужыя правілы сталі цесныя. Можна шукаць уласны спосаб.",
+    "en": "Other people's rules have grown tight. You may look for a way of your own."
+   }
+  },
+  {
+   "id": "m06",
+   "suit": "major",
+   "name": {
+    "ru": "Влюблённые",
+    "be": "Закаханыя",
+    "en": "The Lovers"
+   },
+   "upright": {
+    "ru": "Союз и выбор сердцем. Решение должно совпадать с тем, что вам дорого.",
+    "be": "Саюз і выбар сэрцам. Рашэнне павінна супадаць з тым, што вам дорага.",
+    "en": "Union and a choice of the heart. Decide in keeping with what you hold dear."
+   },
+   "reversed": {
+    "ru": "Разлад или выбор против себя. Скажите честно, чего хотите.",
+    "be": "Разлад або выбар супраць сябе. Скажыце шчыра, чаго хочаце.",
+    "en": "Discord, or a choice against yourself. Say honestly what you want."
+   }
+  },
+  {
+   "id": "m07",
+   "suit": "major",
+   "name": {
+    "ru": "Колесница",
+    "be": "Калясніца",
+    "en": "The Chariot"
+   },
+   "upright": {
+    "ru": "Движение вперёд и победа характера. Держите поводья крепко.",
+    "be": "Рух наперад і перамога характару. Трымайце лейцы моцна.",
+    "en": "Moving forward and winning by strength of character. Hold the reins firmly."
+   },
+   "reversed": {
+    "ru": "Силы тянут в разные стороны. Сначала выберите направление.",
+    "be": "Сілы цягнуць у розныя бакі. Спачатку выберыце кірунак.",
+    "en": "Forces pull in different directions. Choose where you are going first."
+   }
+  },
+  {
+   "id": "m08",
+   "suit": "major",
+   "name": {
+    "ru": "Сила",
+    "be": "Сіла",
+    "en": "Strength"
+   },
+   "upright": {
+    "ru": "Мягкость, которая сильнее напора. Терпение приручает даже льва.",
+    "be": "Мяккасць, якая мацнейшая за напор. Цярпенне прыручае нават льва.",
+    "en": "Gentleness that is stronger than force. Patience tames even a lion."
+   },
+   "reversed": {
+    "ru": "Сомнение в себе или вспышка гнева. Начните с доброты к себе.",
+    "be": "Сумненне ў сабе або ўспышка гневу. Пачніце з дабрыні да сябе.",
+    "en": "Self-doubt or a flash of anger. Begin by being kind to yourself."
+   }
+  },
+  {
+   "id": "m09",
+   "suit": "major",
+   "name": {
+    "ru": "Отшельник",
+    "be": "Пустэльнік",
+    "en": "The Hermit"
+   },
+   "upright": {
+    "ru": "Время побыть одному и посветить фонарём внутрь себя.",
+    "be": "Час пабыць аднаму і пасвяціць ліхтаром у сябе.",
+    "en": "A time to be alone and turn the lantern inward."
+   },
+   "reversed": {
+    "ru": "Одиночество затянулось. Кто-то будет рад вашему стуку в дверь.",
+    "be": "Адзінота зацягнулася. Нехта будзе рады вашаму стуку ў дзверы.",
+    "en": "Solitude has lasted too long. Someone would be glad to hear you knock."
+   }
+  },
+  {
+   "id": "m10",
+   "suit": "major",
+   "name": {
+    "ru": "Колесо Фортуны",
+    "be": "Кола Фартуны",
+    "en": "Wheel of Fortune"
+   },
+   "upright": {
+    "ru": "Поворот событий. Перемена уже началась, и в ней есть удача.",
+    "be": "Паварот падзей. Перамена ўжо пачалася, і ў ёй ёсць удача.",
+    "en": "A turn of events. Change has begun, and there is luck in it."
+   },
+   "reversed": {
+    "ru": "Полоса неудач или борьба с неизбежным. Колесо повернётся снова.",
+    "be": "Паласа няўдач або барацьба з непазбежным. Кола павернецца зноў.",
+    "en": "A run of bad luck, or a struggle with the inevitable. The wheel will turn again."
+   }
+  },
+  {
+   "id": "m11",
+   "suit": "major",
+   "name": {
+    "ru": "Справедливость",
+    "be": "Справядлівасць",
+    "en": "Justice"
+   },
+   "upright": {
+    "ru": "Честный итог. Поступки получают то, чего заслуживают.",
+    "be": "Сумленны вынік. Учынкі атрымліваюць тое, чаго заслугоўваюць.",
+    "en": "A fair outcome. Deeds receive what they deserve."
+   },
+   "reversed": {
+    "ru": "Перекос или неудобная правда. Взвесьте всё ещё раз.",
+    "be": "Перакос або нязручная праўда. Узважце ўсё яшчэ раз.",
+    "en": "Imbalance or an awkward truth. Weigh everything once more."
+   }
+  },
+  {
+   "id": "m12",
+   "suit": "major",
+   "name": {
+    "ru": "Повешенный",
+    "be": "Павешаны",
+    "en": "The Hanged Man"
+   },
+   "upright": {
+    "ru": "Пауза и новый взгляд. Иногда мир понятнее вверх ногами.",
+    "be": "Паўза і новы погляд. Часам свет зразумелейшы дагары нагамі.",
+    "en": "A pause and a new point of view. Sometimes the world is clearer upside down."
+   },
+   "reversed": {
+    "ru": "Ожидание без смысла или напрасная жертва. Можно уже спуститься.",
+    "be": "Чаканне без сэнсу або марная ахвяра. Можна ўжо спусціцца.",
+    "en": "Waiting without purpose or a needless sacrifice. You may come down now."
+   }
+  },
+  {
+   "id": "m13",
+   "suit": "major",
+   "name": {
+    "ru": "Смерть",
+    "be": "Смерць",
+    "en": "Death"
+   },
+   "upright": {
+    "ru": "Не беда, а завершение. Старое уходит и освобождает место новому.",
+    "be": "Не бяда, а завяршэнне. Старое сыходзіць і вызваляе месца новаму.",
+    "en": "Not misfortune but an ending. The old departs and makes room for the new."
+   },
+   "reversed": {
+    "ru": "Трудно отпустить то, что уже закончилось. Перемена ждёт вашего согласия.",
+    "be": "Цяжка адпусціць тое, што ўжо скончылася. Перамена чакае вашай згоды.",
+    "en": "It is hard to let go of what is already over. The change awaits your consent."
+   }
+  },
+  {
+   "id": "m14",
+   "suit": "major",
+   "name": {
+    "ru": "Умеренность",
+    "be": "Умеранасць",
+    "en": "Temperance"
+   },
+   "upright": {
+    "ru": "Мера и спокойное соединение разного. Не торопитесь, всё смешивается как надо.",
+    "be": "Мера і спакойнае спалучэнне рознага. Не спяшайцеся, усё змешваецца як трэба.",
+    "en": "Measure, and a calm blending of different things. Do not hurry; it is mixing well."
+   },
+   "reversed": {
+    "ru": "Крайности и суета. Верните себе ровный ритм.",
+    "be": "Крайнасці і мітусня. Вярніце сабе роўны рытм.",
+    "en": "Extremes and bustle. Find your even rhythm again."
+   }
+  },
+  {
+   "id": "m15",
+   "suit": "major",
+   "name": {
+    "ru": "Дьявол",
+    "be": "Д’ябал",
+    "en": "The Devil"
+   },
+   "upright": {
+    "ru": "Привязанность, которая держит крепче, чем кажется. Цепь можно снять.",
+    "be": "Прывязанасць, якая трымае мацней, чым здаецца. Ланцуг можна зняць.",
+    "en": "An attachment that holds tighter than it seems. The chain can be taken off."
+   },
+   "reversed": {
+    "ru": "Освобождение. Вы замечаете привычку и перестаёте ей служить.",
+    "be": "Вызваленне. Вы заўважаеце звычку і перастаяце ёй служыць.",
+    "en": "Release. You notice the habit and stop serving it."
+   }
+  },
+  {
+   "id": "m16",
+   "suit": "major",
+   "name": {
+    "ru": "Башня",
+    "be": "Вежа",
+    "en": "The Tower"
+   },
+   "upright": {
+    "ru": "Внезапное потрясение. Рушится то, что стояло на слабом основании.",
+    "be": "Раптоўнае ўзрушэнне. Бурыцца тое, што стаяла на слабой аснове.",
+    "en": "A sudden upheaval. What stood on weak ground comes down."
+   },
+   "reversed": {
+    "ru": "Кризис отложен или уже позади. Самое время укрепить фундамент.",
+    "be": "Крызіс адкладзены або ўжо ззаду. Самы час умацаваць падмурак.",
+    "en": "The crisis is postponed or already behind you. Time to mend the foundations."
+   }
+  },
+  {
+   "id": "m17",
+   "suit": "major",
+   "name": {
+    "ru": "Звезда",
+    "be": "Зорка",
+    "en": "The Star"
+   },
+   "upright": {
+    "ru": "Надежда и исцеление. После грозы небо особенно ясное.",
+    "be": "Надзея і гаенне. Пасля навальніцы неба асабліва яснае.",
+    "en": "Hope and healing. The sky is clearest after a storm."
+   },
+   "reversed": {
+    "ru": "Вера потускнела, но не погасла. Поищите один маленький добрый знак.",
+    "be": "Вера пацьмянела, але не згасла. Пашукайце адзін маленькі добры знак.",
+    "en": "Faith has dimmed but not gone out. Look for one small good sign."
+   }
+  },
+  {
+   "id": "m18",
+   "suit": "major",
+   "name": {
+    "ru": "Луна",
+    "be": "Месяц",
+    "en": "The Moon"
+   },
+   "upright": {
+    "ru": "Тени, сны и неясность. Не всё таково, каким кажется ночью.",
+    "be": "Цені, сны і няяснасць. Не ўсё такое, якім здаецца ўначы.",
+    "en": "Shadows, dreams and uncertainty. Not everything is what it seems at night."
+   },
+   "reversed": {
+    "ru": "Туман рассеивается, страхи оказываются меньше.",
+    "be": "Туман рассейваецца, страхі аказваюцца меншымі.",
+    "en": "The mist is lifting, and the fears turn out to be smaller."
+   }
+  },
+  {
+   "id": "m19",
+   "suit": "major",
+   "name": {
+    "ru": "Солнце",
+    "be": "Сонца",
+    "en": "The Sun"
+   },
+   "upright": {
+    "ru": "Радость, тепло и ясность. Одна из самых светлых карт колоды.",
+    "be": "Радасць, цяпло і яснасць. Адна з самых светлых карт калоды.",
+    "en": "Joy, warmth and clarity. One of the brightest cards in the deck."
+   },
+   "reversed": {
+    "ru": "Солнце за облаком: радость есть, но вы её пока не замечаете.",
+    "be": "Сонца за воблакам: радасць ёсць, але вы яе пакуль не заўважаеце.",
+    "en": "The sun is behind a cloud: the joy is there, you just do not see it yet."
+   }
+  },
+  {
+   "id": "m20",
+   "suit": "major",
+   "name": {
+    "ru": "Суд",
+    "be": "Суд",
+    "en": "Judgement"
+   },
+   "upright": {
+    "ru": "Пробуждение и зов. Пора подвести итог и ответить на него.",
+    "be": "Абуджэнне і кліч. Час падвесці вынік і адказаць на яго.",
+    "en": "Awakening and a call. Time to take stock and answer it."
+   },
+   "reversed": {
+    "ru": "Слишком строгий суд над собой или страх услышать зов.",
+    "be": "Занадта строгі суд над сабой або страх пачуць кліч.",
+    "en": "Judging yourself too harshly, or being afraid to hear the call."
+   }
+  },
+  {
+   "id": "m21",
+   "suit": "major",
+   "name": {
+    "ru": "Мир",
+    "be": "Свет",
+    "en": "The World"
+   },
+   "upright": {
+    "ru": "Круг замкнулся. Большое дело завершено, и можно порадоваться.",
+    "be": "Круг замкнуўся. Вялікая справа завершана, і можна парадавацца.",
+    "en": "The circle is complete. A great task is done, and you may rejoice."
+   },
+   "reversed": {
+    "ru": "До конца остался один шаг. Доделайте то, что отложили.",
+    "be": "Да канца застаўся адзін крок. Дарабіце тое, што адклалі.",
+    "en": "One step is left. Finish what you have put off."
+   }
+  },
+  {
+   "id": "w01",
+   "suit": "wands",
+   "name": {
+    "ru": "Туз Жезлов",
+    "be": "Туз Жэзлаў",
+    "en": "Ace of Wands"
+   },
+   "upright": {
+    "ru": "Искра и вдохновение. Идея просится в дело прямо сейчас.",
+    "be": "Іскра і натхненне. Ідэя просіцца ў справу проста цяпер.",
+    "en": "A spark and inspiration. The idea wants to be started right now."
+   },
+   "reversed": {
+    "ru": "Огонь не разгорается. Не хватает желания или подходящего момента.",
+    "be": "Агонь не разгараецца. Не хапае жадання або адпаведнага моманту.",
+    "en": "The fire will not catch. The wish or the right moment is missing."
+   }
+  },
+  {
+   "id": "w02",
+   "suit": "wands",
+   "name": {
+    "ru": "Двойка Жезлов",
+    "be": "Двойка Жэзлаў",
+    "en": "Two of Wands"
+   },
+   "upright": {
+    "ru": "Мир в ладонях и планы на будущее. Пора решить, куда смотреть дальше.",
+    "be": "Свет у далонях і планы на будучыню. Час вырашыць, куды глядзець далей.",
+    "en": "The world in your hands and plans ahead. Decide where to look next."
+   },
+   "reversed": {
+    "ru": "Страх выйти за порог. План хорош, но лежит в ящике.",
+    "be": "Страх выйсці за парог. План добры, але ляжыць у шуфлядзе.",
+    "en": "Fear of stepping outside. The plan is good but lies in a drawer."
+   }
+  },
+  {
+   "id": "w03",
+   "suit": "wands",
+   "name": {
+    "ru": "Тройка Жезлов",
+    "be": "Тройка Жэзлаў",
+    "en": "Three of Wands"
+   },
+   "upright": {
+    "ru": "Корабли уже в пути. Первые шаги сделаны, ждите отклика.",
+    "be": "Караблі ўжо ў дарозе. Першыя крокі зроблены, чакайце водгуку.",
+    "en": "The ships are on their way. The first steps are made; await an answer."
+   },
+   "reversed": {
+    "ru": "Задержки и отложенные вести. Проверьте, всё ли учтено.",
+    "be": "Затрымкі і адкладзеныя весткі. Праверце, ці ўсё ўлічана.",
+    "en": "Delays and late news. Check whether everything was considered."
+   }
+  },
+  {
+   "id": "w04",
+   "suit": "wands",
+   "name": {
+    "ru": "Четвёрка Жезлов",
+    "be": "Чацвёрка Жэзлаў",
+    "en": "Four of Wands"
+   },
+   "upright": {
+    "ru": "Праздник, дом и общая радость. Есть что отметить вместе.",
+    "be": "Свята, дом і агульная радасць. Ёсць што адзначыць разам.",
+    "en": "A celebration, a home and shared joy. There is something to mark together."
+   },
+   "reversed": {
+    "ru": "Радость тихая или домашний разлад. Дому нужно внимание.",
+    "be": "Радасць ціхая або хатні разлад. Дому патрэбна ўвага.",
+    "en": "Quiet joy or discord at home. The house needs attention."
+   }
+  },
+  {
+   "id": "w05",
+   "suit": "wands",
+   "name": {
+    "ru": "Пятёрка Жезлов",
+    "be": "Пяцёрка Жэзлаў",
+    "en": "Five of Wands"
+   },
+   "upright": {
+    "ru": "Спор и соревнование. Каждый тянет в свою сторону, но это проясняет дело.",
+    "be": "Спрэчка і спаборніцтва. Кожны цягне ў свой бок, але гэта праясняе справу.",
+    "en": "Argument and rivalry. Everyone pulls their own way, yet it clears things up."
+   },
+   "reversed": {
+    "ru": "Ссора затихает, или её прячут. Лучше поговорить спокойно.",
+    "be": "Сварка сціхае, або яе хаваюць. Лепш пагаварыць спакойна.",
+    "en": "The quarrel dies down or is being hidden. Better to talk calmly."
+   }
+  },
+  {
+   "id": "w06",
+   "suit": "wands",
+   "name": {
+    "ru": "Шестёрка Жезлов",
+    "be": "Шасцёрка Жэзлаў",
+    "en": "Six of Wands"
+   },
+   "upright": {
+    "ru": "Признание и победа. Ваш труд заметили.",
+    "be": "Прызнанне і перамога. Вашу працу заўважылі.",
+    "en": "Recognition and victory. Your work has been noticed."
+   },
+   "reversed": {
+    "ru": "Успех без похвалы или гордость раньше времени.",
+    "be": "Поспех без пахвалы або гонар раней часу.",
+    "en": "Success without praise, or pride before its time."
+   }
+  },
+  {
+   "id": "w07",
+   "suit": "wands",
+   "name": {
+    "ru": "Семёрка Жезлов",
+    "be": "Сямёрка Жэзлаў",
+    "en": "Seven of Wands"
+   },
+   "upright": {
+    "ru": "Защита своего места. Вы стоите выше и можете устоять.",
+    "be": "Абарона свайго месца. Вы стаіце вышэй і можаце выстаяць.",
+    "en": "Defending your ground. You stand higher and can hold it."
+   },
+   "reversed": {
+    "ru": "Усталость от обороны. Не каждый спор стоит сил.",
+    "be": "Стома ад абароны. Не кожная спрэчка вартая сіл.",
+    "en": "Weariness of defence. Not every argument is worth the strength."
+   }
+  },
+  {
+   "id": "w08",
+   "suit": "wands",
+   "name": {
+    "ru": "Восьмёрка Жезлов",
+    "be": "Васьмёрка Жэзлаў",
+    "en": "Eight of Wands"
+   },
+   "upright": {
+    "ru": "Быстрые вести и скорое движение. Всё сдвинулось с места.",
+    "be": "Хуткія весткі і імклівы рух. Усё зрушылася з месца.",
+    "en": "Swift news and quick movement. Everything is under way."
+   },
+   "reversed": {
+    "ru": "Заминка или спешка невпопад. Дайте событиям выровняться.",
+    "be": "Замінка або спешка неўпапад. Дайце падзеям выраўняцца.",
+    "en": "A hitch or ill-timed haste. Let events settle into step."
+   }
+  },
+  {
+   "id": "w09",
+   "suit": "wands",
+   "name": {
+    "ru": "Девятка Жезлов",
+    "be": "Дзявятка Жэзлаў",
+    "en": "Nine of Wands"
+   },
+   "upright": {
+    "ru": "Стойкость на последнем рубеже. Осталось немного, держитесь.",
+    "be": "Стойкасць на апошнім рубяжы. Засталося няшмат, трымайцеся.",
+    "en": "Endurance at the last line. Not much is left; hold on."
+   },
+   "reversed": {
+    "ru": "Настороженность истощает. Опустите посох и передохните.",
+    "be": "Насцярожанасць знясільвае. Апусціце посах і адпачніце.",
+    "en": "Being always on guard wears you out. Lower the staff and rest."
+   }
+  },
+  {
+   "id": "w10",
+   "suit": "wands",
+   "name": {
+    "ru": "Десятка Жезлов",
+    "be": "Дзясятка Жэзлаў",
+    "en": "Ten of Wands"
+   },
+   "upright": {
+    "ru": "Слишком тяжёлая ноша. Дело почти сделано, но нести всё одному не нужно.",
+    "be": "Занадта цяжкая ноша. Справа амаль зроблена, але несці ўсё аднаму не трэба.",
+    "en": "Too heavy a load. The work is nearly done, but you need not carry it all alone."
+   },
+   "reversed": {
+    "ru": "Пора сложить лишнее. Часть груза вообще не ваша.",
+    "be": "Час скласці лішняе. Частка грузу ўвогуле не ваша.",
+    "en": "Time to put down what is not needed. Part of the burden was never yours."
+   }
+  },
+  {
+   "id": "w11",
+   "suit": "wands",
+   "name": {
+    "ru": "Паж Жезлов",
+    "be": "Паж Жэзлаў",
+    "en": "Page of Wands"
+   },
+   "upright": {
+    "ru": "Любопытство и свежая весть. Хочется пробовать новое.",
+    "be": "Цікаўнасць і свежая вестка. Хочацца спрабаваць новае.",
+    "en": "Curiosity and fresh news. You want to try something new."
+   },
+   "reversed": {
+    "ru": "Начинание застряло на разговорах. Сделайте маленькую пробу.",
+    "be": "Пачынанне захрасла на размовах. Зрабіце маленькую спробу.",
+    "en": "A venture stuck in talk. Make one small attempt."
+   }
+  },
+  {
+   "id": "w12",
+   "suit": "wands",
+   "name": {
+    "ru": "Рыцарь Жезлов",
+    "be": "Рыцар Жэзлаў",
+    "en": "Knight of Wands"
+   },
+   "upright": {
+    "ru": "Порыв, дорога и приключение. Смелость сейчас к месту.",
+    "be": "Парыў, дарога і прыгода. Смеласць цяпер дарэчы.",
+    "en": "Impulse, the road and adventure. Boldness is welcome now."
+   },
+   "reversed": {
+    "ru": "Горячность. Сначала остудите голову, потом седлайте коня.",
+    "be": "Гарачнасць. Спачатку астудзіце галаву, потым сядлайце каня.",
+    "en": "Hot-headedness. Cool down first, then saddle the horse."
+   }
+  },
+  {
+   "id": "w13",
+   "suit": "wands",
+   "name": {
+    "ru": "Королева Жезлов",
+    "be": "Каралева Жэзлаў",
+    "en": "Queen of Wands"
+   },
+   "upright": {
+    "ru": "Тепло, уверенность и обаяние. Рядом с вами оживают другие.",
+    "be": "Цяпло, упэўненасць і абаянне. Побач з вамі ажываюць іншыя.",
+    "en": "Warmth, confidence and charm. Others come alive beside you."
+   },
+   "reversed": {
+    "ru": "Ревность или неуверенность за яркой улыбкой. Поддержите себя.",
+    "be": "Рэўнасць або няўпэўненасць за яркай усмешкай. Падтрымайце сябе.",
+    "en": "Jealousy or doubt behind a bright smile. Be on your own side."
+   }
+  },
+  {
+   "id": "w14",
+   "suit": "wands",
+   "name": {
+    "ru": "Король Жезлов",
+    "be": "Кароль Жэзлаў",
+    "en": "King of Wands"
+   },
+   "upright": {
+    "ru": "Видение и умение вести за собой. Думайте крупно.",
+    "be": "Бачанне і ўменне весці за сабой. Думайце шырока.",
+    "en": "Vision and the gift of leading. Think big."
+   },
+   "reversed": {
+    "ru": "Нетерпение и слишком высокая планка. Послушайте тех, кто рядом.",
+    "be": "Нецярпенне і занадта высокая планка. Паслухайце тых, хто побач.",
+    "en": "Impatience and too high a bar. Listen to those beside you."
+   }
+  },
+  {
+   "id": "c01",
+   "suit": "cups",
+   "name": {
+    "ru": "Туз Кубков",
+    "be": "Туз Кубкаў",
+    "en": "Ace of Cups"
+   },
+   "upright": {
+    "ru": "Сердце открывается. Новое чувство, дружба или примирение.",
+    "be": "Сэрца адкрываецца. Новае пачуццё, сяброўства або прымірэнне.",
+    "en": "The heart opens. A new feeling, a friendship or a reconciliation."
+   },
+   "reversed": {
+    "ru": "Чувства держат под крышкой. Дайте им выход, хотя бы в письме.",
+    "be": "Пачуцці трымаюць пад накрыўкай. Дайце ім выйсце, хаця б у лісце.",
+    "en": "Feelings are kept under a lid. Let them out, if only in a letter."
+   }
+  },
+  {
+   "id": "c02",
+   "suit": "cups",
+   "name": {
+    "ru": "Двойка Кубков",
+    "be": "Двойка Кубкаў",
+    "en": "Two of Cups"
+   },
+   "upright": {
+    "ru": "Взаимность. Двое встречаются на равных.",
+    "be": "Узаемнасць. Двое сустракаюцца на роўных.",
+    "en": "Mutual feeling. Two people meet as equals."
+   },
+   "reversed": {
+    "ru": "Недомолвки между близкими. Один честный разговор многое исправит.",
+    "be": "Недагаворкі паміж блізкімі. Адна шчырая размова шмат што выправіць.",
+    "en": "Things left unsaid between close ones. One honest talk will mend a lot."
+   }
+  },
+  {
+   "id": "c03",
+   "suit": "cups",
+   "name": {
+    "ru": "Тройка Кубков",
+    "be": "Тройка Кубкаў",
+    "en": "Three of Cups"
+   },
+   "upright": {
+    "ru": "Дружба и общий праздник. Радость растёт, когда ею делятся.",
+    "be": "Сяброўства і агульнае свята. Радасць расце, калі ёй дзеляцца.",
+    "en": "Friendship and a shared feast. Joy grows when it is shared."
+   },
+   "reversed": {
+    "ru": "Шум вместо близости или третий лишний. Выберите свой круг.",
+    "be": "Шум замест блізкасці або трэці лішні. Выберыце сваё кола.",
+    "en": "Noise instead of closeness, or one too many. Choose your circle."
+   }
+  },
+  {
+   "id": "c04",
+   "suit": "cups",
+   "name": {
+    "ru": "Четвёрка Кубков",
+    "be": "Чацвёрка Кубкаў",
+    "en": "Four of Cups"
+   },
+   "upright": {
+    "ru": "Скука и задумчивость. Вам предлагают чашу, а вы её не видите.",
+    "be": "Нуда і задуменнасць. Вам прапануюць келіх, а вы яго не бачыце.",
+    "en": "Boredom and brooding. A cup is offered, and you do not see it."
+   },
+   "reversed": {
+    "ru": "Интерес возвращается. Вы снова замечаете, что вам предлагают.",
+    "be": "Цікавасць вяртаецца. Вы зноў заўважаеце, што вам прапануюць.",
+    "en": "Interest returns. You notice again what is being offered."
+   }
+  },
+  {
+   "id": "c05",
+   "suit": "cups",
+   "name": {
+    "ru": "Пятёрка Кубков",
+    "be": "Пяцёрка Кубкаў",
+    "en": "Five of Cups"
+   },
+   "upright": {
+    "ru": "Грусть о потерянном. Но две чаши за спиной всё ещё полны.",
+    "be": "Смутак па страчаным. Але два келіхі за спінай усё яшчэ поўныя.",
+    "en": "Grief over what is lost. Yet two cups behind you are still full."
+   },
+   "reversed": {
+    "ru": "Принятие и возвращение. Можно обернуться и идти дальше.",
+    "be": "Прыняцце і вяртанне. Можна азірнуцца і ісці далей.",
+    "en": "Acceptance and return. You may turn round and walk on."
+   }
+  },
+  {
+   "id": "c06",
+   "suit": "cups",
+   "name": {
+    "ru": "Шестёрка Кубков",
+    "be": "Шасцёрка Кубкаў",
+    "en": "Six of Cups"
+   },
+   "upright": {
+    "ru": "Детство, память и старый добрый дом. Прошлое передаёт подарок.",
+    "be": "Дзяцінства, памяць і стары добры дом. Мінулае перадае падарунак.",
+    "en": "Childhood, memory and a dear old house. The past hands you a gift."
+   },
+   "reversed": {
+    "ru": "Слишком долго в воспоминаниях. Возьмите из них лучшее и вернитесь.",
+    "be": "Занадта доўга ва ўспамінах. Вазьміце з іх лепшае і вярніцеся.",
+    "en": "Too long among memories. Take the best of them and come back."
+   }
+  },
+  {
+   "id": "c07",
+   "suit": "cups",
+   "name": {
+    "ru": "Семёрка Кубков",
+    "be": "Сямёрка Кубкаў",
+    "en": "Seven of Cups"
+   },
+   "upright": {
+    "ru": "Много мечтаний и вариантов. Не все чаши настоящие.",
+    "be": "Шмат мараў і варыянтаў. Не ўсе келіхі сапраўдныя.",
+    "en": "Many dreams and options. Not every cup is real."
+   },
+   "reversed": {
+    "ru": "Туман рассеивается, выбор становится проще.",
+    "be": "Туман рассейваецца, выбар становіцца прасцейшы.",
+    "en": "The haze clears, and the choice becomes simpler."
+   }
+  },
+  {
+   "id": "c08",
+   "suit": "cups",
+   "name": {
+    "ru": "Восьмёрка Кубков",
+    "be": "Васьмёрка Кубкаў",
+    "en": "Eight of Cups"
+   },
+   "upright": {
+    "ru": "Уход ради большего. Вы оставляете то, что уже не радует.",
+    "be": "Сыход дзеля большага. Вы пакідаеце тое, што ўжо не радуе.",
+    "en": "Leaving for something greater. You part with what no longer gladdens you."
+   },
+   "reversed": {
+    "ru": "Уйти или остаться? Не решайте из страха.",
+    "be": "Сысці ці застацца? Не вырашайце са страху.",
+    "en": "To go or to stay? Do not decide out of fear."
+   }
+  },
+  {
+   "id": "c09",
+   "suit": "cups",
+   "name": {
+    "ru": "Девятка Кубков",
+    "be": "Дзявятка Кубкаў",
+    "en": "Nine of Cups"
+   },
+   "upright": {
+    "ru": "Карта исполнения желаний. Можно быть довольным собой.",
+    "be": "Карта спраўджання жаданняў. Можна быць задаволеным сабой.",
+    "en": "The wish card. You may be pleased with yourself."
+   },
+   "reversed": {
+    "ru": "Желание сбылось, а радости мало. Чего вы хотели на самом деле?",
+    "be": "Жаданне спраўдзілася, а радасці мала. Чаго вы хацелі насамрэч?",
+    "en": "The wish came true but brings little joy. What did you really want?"
+   }
+  },
+  {
+   "id": "c10",
+   "suit": "cups",
+   "name": {
+    "ru": "Десятка Кубков",
+    "be": "Дзясятка Кубкаў",
+    "en": "Ten of Cups"
+   },
+   "upright": {
+    "ru": "Счастье дома, мир и поддержка близких.",
+    "be": "Шчасце дома, мір і падтрымка блізкіх.",
+    "en": "Happiness at home, peace and the support of loved ones."
+   },
+   "reversed": {
+    "ru": "За красивой картинкой прячется обида. Начните с малого тепла.",
+    "be": "За прыгожай карцінкай хаваецца крыўда. Пачніце з малога цяпла.",
+    "en": "A hurt hides behind the pretty picture. Begin with a little warmth."
+   }
+  },
+  {
+   "id": "c11",
+   "suit": "cups",
+   "name": {
+    "ru": "Паж Кубков",
+    "be": "Паж Кубкаў",
+    "en": "Page of Cups"
+   },
+   "upright": {
+    "ru": "Нежная весть или неожиданная идея. Будьте открыты удивлению.",
+    "be": "Пяшчотная вестка або нечаканая ідэя. Будзьце адкрытыя здзіўленню.",
+    "en": "A tender message or an unexpected idea. Stay open to surprise."
+   },
+   "reversed": {
+    "ru": "Обидчивость или фантазии вместо дела. Улыбнитесь себе.",
+    "be": "Крыўдлівасць або фантазіі замест справы. Усміхніцеся сабе.",
+    "en": "Touchiness, or daydreams instead of deeds. Smile at yourself."
+   }
+  },
+  {
+   "id": "c12",
+   "suit": "cups",
+   "name": {
+    "ru": "Рыцарь Кубков",
+    "be": "Рыцар Кубкаў",
+    "en": "Knight of Cups"
+   },
+   "upright": {
+    "ru": "Предложение от сердца. Кто-то делает красивый шаг навстречу.",
+    "be": "Прапанова ад сэрца. Нехта робіць прыгожы крок насустрач.",
+    "en": "An offer from the heart. Someone takes a graceful step towards you."
+   },
+   "reversed": {
+    "ru": "Обещания красивее дел. Подождите поступка.",
+    "be": "Абяцанні прыгажэйшыя за справы. Пачакайце ўчынку.",
+    "en": "Promises prettier than deeds. Wait for the action."
+   }
+  },
+  {
+   "id": "c13",
+   "suit": "cups",
+   "name": {
+    "ru": "Королева Кубков",
+    "be": "Каралева Кубкаў",
+    "en": "Queen of Cups"
+   },
+   "upright": {
+    "ru": "Чуткость и сочувствие. Доверяйте тому, что чувствуете.",
+    "be": "Чуласць і спачуванне. Давярайце таму, што адчуваеце.",
+    "en": "Sensitivity and compassion. Trust what you feel."
+   },
+   "reversed": {
+    "ru": "Чужие переживания затопили ваши. Поставьте мягкую границу.",
+    "be": "Чужыя перажыванні затапілі вашы. Пастаўце мяккую мяжу.",
+    "en": "Other people's troubles have flooded yours. Set a gentle boundary."
+   }
+  },
+  {
+   "id": "c14",
+   "suit": "cups",
+   "name": {
+    "ru": "Король Кубков",
+    "be": "Кароль Кубкаў",
+    "en": "King of Cups"
+   },
+   "upright": {
+    "ru": "Спокойствие среди волн. Зрелое сердце и мудрый совет.",
+    "be": "Спакой сярод хваляў. Сталае сэрца і мудрая парада.",
+    "en": "Calm among the waves. A mature heart and wise counsel."
+   },
+   "reversed": {
+    "ru": "Чувства прячут за холодным лицом. Скажите о них вслух.",
+    "be": "Пачуцці хаваюць за халодным тварам. Скажыце пра іх уголас.",
+    "en": "Feelings hidden behind a cool face. Say them aloud."
+   }
+  },
+  {
+   "id": "s01",
+   "suit": "swords",
+   "name": {
+    "ru": "Туз Мечей",
+    "be": "Туз Мячоў",
+    "en": "Ace of Swords"
+   },
+   "upright": {
+    "ru": "Ясная мысль. Правда режет, но освобождает.",
+    "be": "Ясная думка. Праўда рэжа, але вызваляе.",
+    "en": "A clear thought. The truth cuts, but it sets you free."
+   },
+   "reversed": {
+    "ru": "Путаница в словах. Не принимайте решение, пока не поймёте вопрос.",
+    "be": "Блытаніна ў словах. Не прымайце рашэнне, пакуль не зразумееце пытанне.",
+    "en": "Confusion in words. Do not decide until you understand the question."
+   }
+  },
+  {
+   "id": "s02",
+   "suit": "swords",
+   "name": {
+    "ru": "Двойка Мечей",
+    "be": "Двойка Мячоў",
+    "en": "Two of Swords"
+   },
+   "upright": {
+    "ru": "Равновесие с завязанными глазами. Выбор отложен, но он есть.",
+    "be": "Раўнавага з завязанымі вачыма. Выбар адкладзены, але ён ёсць.",
+    "en": "Balance with eyes covered. The choice is put off, but it exists."
+   },
+   "reversed": {
+    "ru": "Повязка спадает. Придётся выбрать, и это к лучшему.",
+    "be": "Павязка спадае. Давядзецца выбраць, і гэта да лепшага.",
+    "en": "The blindfold slips. You will have to choose, and it is for the best."
+   }
+  },
+  {
+   "id": "s03",
+   "suit": "swords",
+   "name": {
+    "ru": "Тройка Мечей",
+    "be": "Тройка Мячоў",
+    "en": "Three of Swords"
+   },
+   "upright": {
+    "ru": "Боль и разочарование. Дайте себе время погрустить.",
+    "be": "Боль і расчараванне. Дайце сабе час пасумаваць.",
+    "en": "Pain and disappointment. Give yourself time to be sad."
+   },
+   "reversed": {
+    "ru": "Рана затягивается. Прощение понемногу возвращает лёгкость.",
+    "be": "Рана зацягваецца. Прабачэнне пакрысе вяртае лёгкасць.",
+    "en": "The wound is closing. Forgiveness slowly brings lightness back."
+   }
+  },
+  {
+   "id": "s04",
+   "suit": "swords",
+   "name": {
+    "ru": "Четвёрка Мечей",
+    "be": "Чацвёрка Мячоў",
+    "en": "Four of Swords"
+   },
+   "upright": {
+    "ru": "Отдых и тишина. Сон сейчас полезнее подвига.",
+    "be": "Адпачынак і цішыня. Сон цяпер карыснейшы за подзвіг.",
+    "en": "Rest and silence. Sleep is worth more than heroics now."
+   },
+   "reversed": {
+    "ru": "Пора вставать, или отдых всё ещё откладывают. Послушайте тело.",
+    "be": "Час уставаць, або адпачынак усё яшчэ адкладваюць. Паслухайце цела.",
+    "en": "Time to get up, or rest is still being put off. Listen to your body."
+   }
+  },
+  {
+   "id": "s05",
+   "suit": "swords",
+   "name": {
+    "ru": "Пятёрка Мечей",
+    "be": "Пяцёрка Мячоў",
+    "en": "Five of Swords"
+   },
+   "upright": {
+    "ru": "Победа, которая никого не радует. Стоит ли спор таких потерь?",
+    "be": "Перамога, якая нікога не радуе. Ці варта спрэчка такіх страт?",
+    "en": "A victory that pleases no one. Is the argument worth the loss?"
+   },
+   "reversed": {
+    "ru": "Желание помириться. Первый шаг дороже правоты.",
+    "be": "Жаданне памірыцца. Першы крок даражэйшы за рацыю.",
+    "en": "A wish to make peace. The first step matters more than being right."
+   }
+  },
+  {
+   "id": "s06",
+   "suit": "swords",
+   "name": {
+    "ru": "Шестёрка Мечей",
+    "be": "Шасцёрка Мячоў",
+    "en": "Six of Swords"
+   },
+   "upright": {
+    "ru": "Переправа к спокойному берегу. Самое трудное остаётся позади.",
+    "be": "Пераправа да спакойнага берага. Самае цяжкае застаецца ззаду.",
+    "en": "A crossing to a calmer shore. The hardest part is left behind."
+   },
+   "reversed": {
+    "ru": "Трудно отчалить. Старый груз тянет лодку назад.",
+    "be": "Цяжка адчаліць. Стары груз цягне лодку назад.",
+    "en": "It is hard to push off. Old baggage holds the boat back."
+   }
+  },
+  {
+   "id": "s07",
+   "suit": "swords",
+   "name": {
+    "ru": "Семёрка Мечей",
+    "be": "Сямёрка Мячоў",
+    "en": "Seven of Swords"
+   },
+   "upright": {
+    "ru": "Хитрость и недосказанность. Действуйте тихо, но честно.",
+    "be": "Хітрасць і недагаворанасць. Дзейнічайце ціха, але сумленна.",
+    "en": "Cunning and things left out. Act quietly, but honestly."
+   },
+   "reversed": {
+    "ru": "Тайное выходит наружу. Признаться легче, чем прятать.",
+    "be": "Таемнае выходзіць вонкі. Прызнацца лягчэй, чым хаваць.",
+    "en": "A secret comes out. It is easier to confess than to hide."
+   }
+  },
+  {
+   "id": "s08",
+   "suit": "swords",
+   "name": {
+    "ru": "Восьмёрка Мечей",
+    "be": "Васьмёрка Мячоў",
+    "en": "Eight of Swords"
+   },
+   "upright": {
+    "ru": "Кажется, что выхода нет. Но повязка держится слабо.",
+    "be": "Здаецца, што выйсця няма. Але павязка трымаецца слаба.",
+    "en": "It seems there is no way out. Yet the bonds are loose."
+   },
+   "reversed": {
+    "ru": "Вы видите проход между мечами. Можно идти.",
+    "be": "Вы бачыце праход паміж мячамі. Можна ісці.",
+    "en": "You see the gap between the swords. You may go."
+   }
+  },
+  {
+   "id": "s09",
+   "suit": "swords",
+   "name": {
+    "ru": "Девятка Мечей",
+    "be": "Дзявятка Мячоў",
+    "en": "Nine of Swords"
+   },
+   "upright": {
+    "ru": "Ночные тревоги. Утром они станут меньше, поговорите с кем-нибудь.",
+    "be": "Начныя трывогі. Раніцай яны паменшаюць, пагаварыце з кім-небудзь.",
+    "en": "Worries of the night. They shrink by morning; talk to someone."
+   },
+   "reversed": {
+    "ru": "Самая тёмная ночь проходит. Попросите поддержки, и станет легче.",
+    "be": "Самая цёмная ноч мінае. Папрасіце падтрымкі, і стане лягчэй.",
+    "en": "The darkest night is passing. Ask for support, and it will grow easier."
+   }
+  },
+  {
+   "id": "s10",
+   "suit": "swords",
+   "name": {
+    "ru": "Десятка Мечей",
+    "be": "Дзясятка Мячоў",
+    "en": "Ten of Swords"
+   },
+   "upright": {
+    "ru": "Конец трудной истории. Хуже уже не будет, на горизонте рассвет.",
+    "be": "Канец цяжкай гісторыі. Горш ужо не будзе, на гарызонце світанак.",
+    "en": "The end of a hard story. It will not get worse; dawn is on the horizon."
+   },
+   "reversed": {
+    "ru": "Медленное восстановление. Вы поднимаетесь, пусть и не сразу.",
+    "be": "Павольнае аднаўленне. Вы падымаецеся, хай і не адразу.",
+    "en": "Slow recovery. You are rising, if not all at once."
+   }
+  },
+  {
+   "id": "s11",
+   "suit": "swords",
+   "name": {
+    "ru": "Паж Мечей",
+    "be": "Паж Мячоў",
+    "en": "Page of Swords"
+   },
+   "upright": {
+    "ru": "Острый ум и вопросы. Наблюдайте и собирайте сведения.",
+    "be": "Востры розум і пытанні. Назірайце і збірайце звесткі.",
+    "en": "A sharp mind and questions. Watch and gather facts."
+   },
+   "reversed": {
+    "ru": "Сплетни или резкие слова. Проверьте, прежде чем повторять.",
+    "be": "Плёткі або рэзкія словы. Праверце, перш чым паўтараць.",
+    "en": "Gossip or harsh words. Check before you repeat them."
+   }
+  },
+  {
+   "id": "s12",
+   "suit": "swords",
+   "name": {
+    "ru": "Рыцарь Мечей",
+    "be": "Рыцар Мячоў",
+    "en": "Knight of Swords"
+   },
+   "upright": {
+    "ru": "Стремительный натиск. Цель видна, но берегите тех, кто рядом.",
+    "be": "Імклівы націск. Мэта бачная, але беражыце тых, хто побач.",
+    "en": "A swift charge. The goal is in sight, but mind those beside you."
+   },
+   "reversed": {
+    "ru": "Скачка без цели. Придержите коня.",
+    "be": "Скачка без мэты. Прытрымайце каня.",
+    "en": "Galloping without a goal. Rein in the horse."
+   }
+  },
+  {
+   "id": "s13",
+   "suit": "swords",
+   "name": {
+    "ru": "Королева Мечей",
+    "be": "Каралева Мячоў",
+    "en": "Queen of Swords"
+   },
+   "upright": {
+    "ru": "Честность и опыт. Ясный взгляд без лишних слов.",
+    "be": "Шчырасць і досвед. Ясны погляд без лішніх слоў.",
+    "en": "Honesty and experience. A clear eye and no wasted words."
+   },
+   "reversed": {
+    "ru": "Холодность или горечь. За острым словом прячется обида.",
+    "be": "Халоднасць або горыч. За вострым словам хаваецца крыўда.",
+    "en": "Coldness or bitterness. A hurt hides behind the sharp word."
+   }
+  },
+  {
+   "id": "s14",
+   "suit": "swords",
+   "name": {
+    "ru": "Король Мечей",
+    "be": "Кароль Мячоў",
+    "en": "King of Swords"
+   },
+   "upright": {
+    "ru": "Разум и справедливое решение. Опирайтесь на факты.",
+    "be": "Розум і справядлівае рашэнне. Абапірайцеся на факты.",
+    "en": "Reason and a fair decision. Rely on facts."
+   },
+   "reversed": {
+    "ru": "Ум без сердца или давление. Правота ещё не повод быть жестоким.",
+    "be": "Розум без сэрца або ціск. Рацыя яшчэ не падстава быць жорсткім.",
+    "en": "Mind without heart, or pressure. Being right is no reason to be cruel."
+   }
+  },
+  {
+   "id": "p01",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Туз Пентаклей",
+    "be": "Туз Пентакляў",
+    "en": "Ace of Pentacles"
+   },
+   "upright": {
+    "ru": "Крепкое начало: работа, деньги или дом. Семя уже в земле.",
+    "be": "Моцны пачатак: праца, грошы або дом. Насенне ўжо ў зямлі.",
+    "en": "A solid start: work, money or a home. The seed is in the ground."
+   },
+   "reversed": {
+    "ru": "Возможность ускользает, или почва не готова. Проверьте расчёты.",
+    "be": "Магчымасць выслізгвае, або глеба не гатовая. Праверце разлікі.",
+    "en": "A chance slips away, or the soil is not ready. Check your sums."
+   }
+  },
+  {
+   "id": "p02",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Двойка Пентаклей",
+    "be": "Двойка Пентакляў",
+    "en": "Two of Pentacles"
+   },
+   "upright": {
+    "ru": "Ловкость. Вы держите в воздухе несколько дел сразу.",
+    "be": "Спрыт. Вы трымаеце ў паветры некалькі спраў адразу.",
+    "en": "Nimbleness. You keep several matters in the air at once."
+   },
+   "reversed": {
+    "ru": "Слишком много шаров. Положите хотя бы один.",
+    "be": "Занадта шмат шароў. Пакладзіце хаця б адзін.",
+    "en": "Too many balls. Put at least one of them down."
+   }
+  },
+  {
+   "id": "p03",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Тройка Пентаклей",
+    "be": "Тройка Пентакляў",
+    "en": "Three of Pentacles"
+   },
+   "upright": {
+    "ru": "Мастерство и общая работа. Вместе получится лучше.",
+    "be": "Майстэрства і агульная праца. Разам атрымаецца лепш.",
+    "en": "Craft and work done together. It will turn out better as a team."
+   },
+   "reversed": {
+    "ru": "Каждый строит своё. Договоритесь о чертеже.",
+    "be": "Кожны будуе сваё. Дамоўцеся пра чарцёж.",
+    "en": "Everyone builds their own thing. Agree on the plan."
+   }
+  },
+  {
+   "id": "p04",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Четвёрка Пентаклей",
+    "be": "Чацвёрка Пентакляў",
+    "en": "Four of Pentacles"
+   },
+   "upright": {
+    "ru": "Бережливость и опора. Но крепко сжатая рука ничего не возьмёт.",
+    "be": "Ашчаднасць і апора. Але моцна сціснутая рука нічога не возьме.",
+    "en": "Thrift and security. Yet a tightly closed hand can take nothing."
+   },
+   "reversed": {
+    "ru": "Хватка слабеет: пора поделиться или, напротив, перестать тратить.",
+    "be": "Хватка слабее: час падзяліцца або, наадварот, перастаць траціць.",
+    "en": "The grip loosens: time to share or, on the contrary, to stop spending."
+   }
+  },
+  {
+   "id": "p05",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Пятёрка Пентаклей",
+    "be": "Пяцёрка Пентакляў",
+    "en": "Five of Pentacles"
+   },
+   "upright": {
+    "ru": "Нужда и холод. Помощь ближе, чем кажется: окно рядом светится.",
+    "be": "Нястача і холад. Дапамога бліжэй, чым здаецца: акно побач свеціцца.",
+    "en": "Want and cold. Help is nearer than it seems: the window beside you is lit."
+   },
+   "reversed": {
+    "ru": "Трудности отступают. Дверь, в которую вы стучали, открывается.",
+    "be": "Цяжкасці адступаюць. Дзверы, у якія вы стукалі, адчыняюцца.",
+    "en": "Hardship retreats. The door you knocked on is opening."
+   }
+  },
+  {
+   "id": "p06",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Шестёрка Пентаклей",
+    "be": "Шасцёрка Пентакляў",
+    "en": "Six of Pentacles"
+   },
+   "upright": {
+    "ru": "Щедрость и поддержка. Давать и принимать одинаково важно.",
+    "be": "Шчодрасць і падтрымка. Даваць і прымаць аднолькава важна.",
+    "en": "Generosity and support. Giving and receiving matter alike."
+   },
+   "reversed": {
+    "ru": "Помощь с условием или долг. Посмотрите, ровны ли весы.",
+    "be": "Дапамога з умовай або доўг. Паглядзіце, ці роўныя вагі.",
+    "en": "Help with strings attached, or a debt. See whether the scales are even."
+   }
+  },
+  {
+   "id": "p07",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Семёрка Пентаклей",
+    "be": "Сямёрка Пентакляў",
+    "en": "Seven of Pentacles"
+   },
+   "upright": {
+    "ru": "Терпение садовника. Оглядите посаженное и решите, как быть дальше.",
+    "be": "Цярпенне садоўніка. Агледзьце пасаджанае і вырашыце, як быць далей.",
+    "en": "A gardener's patience. Look over what you planted and decide what is next."
+   },
+   "reversed": {
+    "ru": "Нетерпение или труд не туда. Не всё стоит поливать.",
+    "be": "Нецярпенне або праца не туды. Не ўсё варта паліваць.",
+    "en": "Impatience or misplaced labour. Not everything is worth watering."
+   }
+  },
+  {
+   "id": "p08",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Восьмёрка Пентаклей",
+    "be": "Васьмёрка Пентакляў",
+    "en": "Eight of Pentacles"
+   },
+   "upright": {
+    "ru": "Усердие и ремесло. День за днём выходит всё лучше.",
+    "be": "Руплівасць і рамяство. Дзень за днём выходзіць усё лепш.",
+    "en": "Diligence and craft. Day by day it comes out better."
+   },
+   "reversed": {
+    "ru": "Работа ради работы или желание сделать идеально. Просто хорошо уже достаточно.",
+    "be": "Праца дзеля працы або жаданне зрабіць ідэальна. Проста добра ўжо дастаткова.",
+    "en": "Work for its own sake, or a wish for perfection. Good is good enough."
+   }
+  },
+  {
+   "id": "p09",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Девятка Пентаклей",
+    "be": "Дзявятка Пентакляў",
+    "en": "Nine of Pentacles"
+   },
+   "upright": {
+    "ru": "Достаток и самостоятельность. Наслаждайтесь своим садом.",
+    "be": "Дастатак і самастойнасць. Атрымлівайце асалоду ад свайго саду.",
+    "en": "Comfort and independence. Enjoy your garden."
+   },
+   "reversed": {
+    "ru": "Красиво, но одиноко, или траты не по силам.",
+    "be": "Прыгожа, але самотна, або выдаткі не па сілах.",
+    "en": "Beautiful but lonely, or spending beyond your means."
+   }
+  },
+  {
+   "id": "p10",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Десятка Пентаклей",
+    "be": "Дзясятка Пентакляў",
+    "en": "Ten of Pentacles"
+   },
+   "upright": {
+    "ru": "Семья, наследство и дом на поколения.",
+    "be": "Сям’я, спадчына і дом на пакаленні.",
+    "en": "Family, inheritance and a house for generations."
+   },
+   "reversed": {
+    "ru": "Споры о наследстве или о том, что считать домом. Говорите прямо.",
+    "be": "Спрэчкі пра спадчыну або пра тое, што лічыць домам. Гаварыце прама.",
+    "en": "Disputes over an inheritance or over what to call home. Speak plainly."
+   }
+  },
+  {
+   "id": "p11",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Паж Пентаклей",
+    "be": "Паж Пентакляў",
+    "en": "Page of Pentacles"
+   },
+   "upright": {
+    "ru": "Учёба и внимательность. Хорошая новость о деле.",
+    "be": "Вучоба і ўважлівасць. Добрая навіна пра справу.",
+    "en": "Study and attention. Good news about work."
+   },
+   "reversed": {
+    "ru": "Планы без практики. Начните с одного урока.",
+    "be": "Планы без практыкі. Пачніце з аднаго ўрока.",
+    "en": "Plans without practice. Begin with one lesson."
+   }
+  },
+  {
+   "id": "p12",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Рыцарь Пентаклей",
+    "be": "Рыцар Пентакляў",
+    "en": "Knight of Pentacles"
+   },
+   "upright": {
+    "ru": "Надёжность. Медленно, зато до конца.",
+    "be": "Надзейнасць. Павольна, затое да канца.",
+    "en": "Reliability. Slowly, but all the way."
+   },
+   "reversed": {
+    "ru": "Застой или скучная колея. Немного сверните с дороги.",
+    "be": "Застой або нудная каляіна. Крыху збочце з дарогі.",
+    "en": "Stagnation or a dull rut. Turn off the road a little."
+   }
+  },
+  {
+   "id": "p13",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Королева Пентаклей",
+    "be": "Каралева Пентакляў",
+    "en": "Queen of Pentacles"
+   },
+   "upright": {
+    "ru": "Практичная забота. Уют, который создают руками.",
+    "be": "Практычны клопат. Утульнасць, якую ствараюць рукамі.",
+    "en": "Practical care. Comfort made by hand."
+   },
+   "reversed": {
+    "ru": "Дом и дела вытеснили вас из вашего же дня. Оставьте час себе.",
+    "be": "Дом і справы выціснулі вас з вашага ж дня. Пакіньце гадзіну сабе.",
+    "en": "House and chores have crowded you out. Keep an hour for yourself."
+   }
+  },
+  {
+   "id": "p14",
+   "suit": "pentacles",
+   "name": {
+    "ru": "Король Пентаклей",
+    "be": "Кароль Пентакляў",
+    "en": "King of Pentacles"
+   },
+   "upright": {
+    "ru": "Устойчивость и хозяйская рука. Труд принёс плоды.",
+    "be": "Устойлівасць і гаспадарская рука. Праца прынесла плён.",
+    "en": "Stability and a master's hand. Labour has borne fruit."
+   },
+   "reversed": {
+    "ru": "Счёт важнее людей или упрямство. Богатство не только в золоте.",
+    "be": "Рахунак важнейшы за людзей або ўпартасць. Багацце не толькі ў золаце.",
+    "en": "Accounts before people, or stubbornness. Wealth is not only gold."
+   }
+  }
+ ]
+}
