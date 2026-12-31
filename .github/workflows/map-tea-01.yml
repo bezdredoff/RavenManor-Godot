@@ -1,13 +1,14 @@
 name: MAP-TEA-01 Hall Tea physical route review
 
+# Manual only (Actions -> Run workflow). To start it automatically again, add under "on":
+#   pull_request:
+#     paths:
+#       - "assets/raven/map/qa/drafts/map_tea_01_*"
+#       - "scripts/raven/map_tea_01_*"
+#       - "scenes/raven/tests/map_tea_01_*"
+#       - "tests/raven/map_tea_01_*"
+#       - ".github/workflows/map-tea-01.yml"
 on:
-  pull_request:
-    paths:
-      - "assets/raven/map/qa/drafts/map_tea_01_*"
-      - "scripts/raven/map_tea_01_*"
-      - "scenes/raven/tests/map_tea_01_*"
-      - "tests/raven/map_tea_01_*"
-      - ".github/workflows/map-tea-01.yml"
   workflow_dispatch:
 
 permissions:

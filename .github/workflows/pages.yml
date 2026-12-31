@@ -1,9 +1,10 @@
 name: Test and deploy Prototype Lab
 
+# Manual only (Actions -> Run workflow). To start it automatically again, add under "on":
+#   push:
+#     branches: [main]
+#   pull_request:
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
