@@ -191,7 +191,7 @@ jobs:
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           unzip -q templates.tpz -d template-unpack
           mv template-unpack/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
-      - name: Prepare Web-only 1024px VN portrait imports
+      - name: Prepare Web-only 1536px VN portrait imports
         shell: bash
         run: |
           set -euo pipefail

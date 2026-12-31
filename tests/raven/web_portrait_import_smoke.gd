@@ -1,7 +1,7 @@
 extends SceneTree
 ## Web CI only: verify actual Godot-imported textures, not merely .import text.
 const CATALOG = preload("res://data/raven/production/vn_character_catalog.json")
-const EXPECTED_MAX_SIDE := 1024
+const EXPECTED_MAX_SIDE := 1536
 const EXPECTED_COUNT := 62
 
 func _initialize() -> void:
@@ -51,8 +51,8 @@ func _initialize() -> void:
     if transparency_checked < 4:
         failures.append("Expected neutral portraits from all four characters")
     if failures.is_empty():
-        print("WEB PORTRAIT IMPORT PASS: %d textures, <= 1024px longest edge, alpha samples=%d." %
-            [checked, transparency_checked])
+        print("WEB PORTRAIT IMPORT PASS: %d textures, <= %dpx longest edge, alpha samples=%d." %
+            [checked, EXPECTED_MAX_SIDE, transparency_checked])
         quit(0)
     else:
         for failure in failures:

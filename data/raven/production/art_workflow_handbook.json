@@ -21253,6 +21253,96 @@
       "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
       "sourcePath": "assets/raven/map/props/painted/tarot_deck.png",
       "reuseReason": "The same thing enlarged twice for sharp screens. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-ADA-HANDS-CLASPED",
+      "image": "assets/raven/characters/ada/hands_clasped.webp",
+      "sha256": "d046fcdd8f07ebe76a59999f83489f529b8d785c27856805df2c26a3895e3599",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-EVELYN-ARMS-FOLDED",
+      "image": "assets/raven/characters/evelyn/arms_folded.webp",
+      "sha256": "59d3eb31b80068c8101a3c2ab933177f46c91245ba601e728c3f981bde1a79c8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-EVELYN-HAIR-TUCK",
+      "image": "assets/raven/characters/evelyn/hair_tuck.webp",
+      "sha256": "573e74975bcc8e2649bf8debe7801f461ae2da7ce913deacd4ae213db3041a63",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-EVELYN-HAND-ON-CHEST",
+      "image": "assets/raven/characters/evelyn/hand_on_chest.webp",
+      "sha256": "b8510472f9cd788471a2f1b0349bb41f7efcf8f8d185e9fa1edbc2b5f7d66b91",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-EVELYN-TEACUP",
+      "image": "assets/raven/characters/evelyn/teacup.webp",
+      "sha256": "9ae04833ceb5e9ec20e74a2a2e5a69abd2fd75f7efb5a535a1328f5e4d0e7196",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-FACES-ADA",
+      "image": "assets/raven/characters/faces/ada.webp",
+      "sha256": "0936ef9c1dbd0ee083e15d5036318cfc953bc05828cab090f06174ff56e5f306",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-FACES-EVELYN",
+      "image": "assets/raven/characters/faces/evelyn.webp",
+      "sha256": "6cb4d6ee2060ae5e2632e04e9f17264d00095cd2217d60c9e4d5327907cb9d97",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-FACES-LUCAS",
+      "image": "assets/raven/characters/faces/lucas.webp",
+      "sha256": "ae8c677fa53b3f98a15096ad9b2155103839283964517add6143f598d04cb93d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-FACES-ROWAN",
+      "image": "assets/raven/characters/faces/rowan.webp",
+      "sha256": "85512198978b0e1b4575394a619739724a47a2e58792aa0712aa4e08a588c9ed",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
+    },
+    {
+      "id": "RM-VN-LIVING-ROWAN-ARMS-FOLDED",
+      "image": "assets/raven/characters/rowan/arms_folded.webp",
+      "sha256": "621e3b24d9da4a2883c1d6fcdcd210d0029a185b4ab6b5525e989dcc6f34d2ed",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
+      "sourcePath": "tools/vn-faces/jobs.py",
+      "reuseReason": "VN-RUNTIME-03: drawn on the owner's ComfyUI (Qwen Image 2.1) over the accepted portraits with the prompts, masks and seeds of tools/vn-faces, packed by pack.py. Pending owner review."
     }
   ]
 }
