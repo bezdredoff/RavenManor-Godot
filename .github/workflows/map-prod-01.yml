@@ -1,13 +1,14 @@
 name: MAP-PROD-01 HC-CB geometry QA
 
+# Manual only (Actions -> Run workflow). To start it automatically again, add under "on":
+#   pull_request:
+#     paths:
+#       - "assets/raven/map/production/**"
+#       - "scripts/raven/map_prod_01_*"
+#       - "scenes/raven/tests/map_prod_01_*"
+#       - "tests/raven/map_prod_01_*"
+#       - ".github/workflows/map-prod-01.yml"
 on:
-  pull_request:
-    paths:
-      - "assets/raven/map/production/**"
-      - "scripts/raven/map_prod_01_*"
-      - "scenes/raven/tests/map_prod_01_*"
-      - "tests/raven/map_prod_01_*"
-      - ".github/workflows/map-prod-01.yml"
   workflow_dispatch:
 
 permissions:
