@@ -8,8 +8,11 @@ signal go_pressed
 signal resume_pressed
 signal pause_pressed
 signal cancel_pressed
+## One of the things Evelyn has found: "eight-ball" or "tarot".
+signal find_pressed(kind: String)
 
 const UI = preload("res://scripts/raven/raven_ui.gd")
+const Fortune = preload("res://scripts/raven/raven_fortune_screen.gd")
 const PAUSE = preload("res://assets/raven/ui/icons/pause.svg")
 const PLAY = preload("res://assets/raven/ui/icons/play.svg")
 const STOP = preload("res://assets/raven/ui/icons/stop.svg")
@@ -31,6 +34,8 @@ var cancel_button: Button
 var settings_button: Button
 var menu_button: Button
 var still := false
+## Things Evelyn has found, below the round buttons.
+var shelf: VBoxContainer
 var _chapter: Label
 var _bar: TextureProgressBar
 var _candle: TextureRect
@@ -113,6 +118,11 @@ func _build_top() -> void:
 	medal.add_child(_chapter)
 	settings_button = _object("settings", func() -> void: settings_pressed.emit())
 	menu_button = _object("home", func() -> void: menu_pressed.emit())
+	shelf = VBoxContainer.new()
+	shelf.name = "Finds"
+	shelf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shelf.add_theme_constant_override("separation", 8)
+	add_child(shelf)
 	status = Label.new()
 	status.name = "MapNews"
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -225,6 +235,8 @@ func fit() -> void:
 		button.size = button.custom_minimum_size
 	settings_button.position = Vector2(room - 50.0, 4.0)
 	menu_button.position = Vector2(room - 106.0, 4.0)
+	shelf.size = Vector2(50.0, 0.0)
+	shelf.position = Vector2(side + room - 50.0, top.offset_bottom + 46.0)
 	var plate := top.get_node("RoomPlate") as Control
 	plate.size.x = minf(212.0, room - 26.0 - 112.0)
 	heading.size.x = plate.size.x - 52.0
@@ -282,6 +294,23 @@ func show_progress(chapter: int, share: float) -> void:
 		create_tween().tween_property(_bar, "value", share, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
+func show_finds(kinds: Array[String], locale: String) -> void:
+	for kind in kinds:
+		var button := shelf.get_node_or_null(NodePath(kind)) as Button
+		if button == null:
+			button = Button.new()
+			button.name = kind
+			UI.make_object(button, "book", 50.0)
+			button.icon = Fortune.picture_of(kind)
+			button.add_theme_constant_override("icon_max_width", 40)
+			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+			button.custom_minimum_size = Vector2(50, 52)
+			button.pressed.connect(func() -> void: find_pressed.emit(kind))
+			shelf.add_child(button)
+		button.tooltip_text = Fortune.title_of(kind, locale)
+		button.accessibility_name = button.tooltip_text
+
+
 ## The card steps aside while Evelyn walks and springs back when she stops.
 func show_walking(moving: bool, can_go: bool) -> void:
 	var was_task := _task.visible
@@ -291,6 +320,7 @@ func show_walking(moving: bool, can_go: bool) -> void:
 	cancel_button.visible = moving
 	settings_button.visible = not moving
 	menu_button.visible = not moving
+	shelf.visible = not moving
 	_task.visible = not moving
 	_walk.visible = moving
 	if was_task == _task.visible and had_button == (go_button.visible or resume_button.visible):

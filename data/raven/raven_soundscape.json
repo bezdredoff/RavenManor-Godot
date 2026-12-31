@@ -102,6 +102,7 @@
     "knock": {"files": ["knock"]},
     "nails": {"files": ["nails"]},
     "glass": {"files": ["glass"]},
+    "slosh": {"files": ["slosh_1", "slosh_2", "slosh_3"], "haptic": [14]},
     "keys": {"files": ["keys"]},
     "cup": {"files": ["cup"]},
     "creak": {"files": ["creak"]},

@@ -31,7 +31,7 @@ New Raven-only code. The owner asked for a fresh start, and UPDS has no comparab
 - A tap on the floor sends Evelyn to that place, or to the nearest free one. A tap in another open room leads her through the doors. A tap in a closed room only says that she cannot go there. A tap on the way changes the goal.
 - Walks to doors, people and things take the same straight way. The signed plan stays byte-identical: the steps of a way are added to the room graph in memory and vanish with the next way.
 - A free place is never saved. Entering the garden from the conservatory saves the garden's safe place at once, so she no longer has to walk to the far side of the garden first.
-- She does not stop inside the two double doors, where the leaves would hide her.
+- She does not stop in doorways (GAME-UI-06).
 
 ## More to look at
 

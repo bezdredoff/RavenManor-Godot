@@ -2,28 +2,29 @@ name: Windows and Android test builds
 
 # Builds the game for Windows and Android and starts it on both systems.
 # No store key is used: every file is signed with a throwaway key, so a store
-# will not accept it. After a change in main, builds that started on both systems
+# will not accept it. When it is run on main, builds that started on both systems
 # replace the files of the "latest-build" release, which the README links to.
+# Manual only (Actions -> Run workflow). To start it automatically again, add under "on":
+#   push:
+#     branches: [main]
+#     paths-ignore:
+#       - "**.md"
+#       - "docs/**"
+#       - "dashboard/**"
+#       - "art-handbook/**"
+#       - "data/raven/production/progress/**"
+#   pull_request:
+#     paths:
+#       - ".github/workflows/release-builds.yml"
+#       - "export_presets.cfg"
+#       - "project.godot"
+#       - "scripts/raven/raven_back_button.gd"
+#       - "scripts/raven/raven_licenses_dialog.gd"
+#       - "scripts/raven/tools/android_launch_check.sh"
+#       - "scripts/raven/tools/windows_launch_check.ps1"
+#       - "scripts/raven/tools/compare_shots.py"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "dashboard/**"
-      - "art-handbook/**"
-      - "data/raven/production/progress/**"
-  pull_request:
-    paths:
-      - ".github/workflows/release-builds.yml"
-      - "export_presets.cfg"
-      - "project.godot"
-      - "scripts/raven/raven_back_button.gd"
-      - "scripts/raven/raven_licenses_dialog.gd"
-      - "scripts/raven/tools/android_launch_check.sh"
-      - "scripts/raven/tools/windows_launch_check.ps1"
-      - "scripts/raven/tools/compare_shots.py"
 
 permissions:
   contents: read
