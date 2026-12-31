@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw
 import jobs
 import prepare
 
@@ -32,6 +32,26 @@ def like(drawn, source, matte):
     result = drawn.copy()
     result[..., :3] = np.clip(drawn[..., :3] + np.median((source - drawn)[around][:, :3], axis=0), 0, 255)
     return result
+
+
+def largest(image):
+    """The biggest spot of a black and white picture; the shadow under the lip is another one."""
+    best, count = image, 0
+    left = image.copy()
+    while left.getbbox():
+        x, y = np.argwhere(np.asarray(left) > 0)[0][::-1]
+        ImageDraw.floodfill(left, (int(x), int(y)), 128)
+        spot = left.point(lambda v: 255 if v == 128 else 0)
+        size = spot.histogram()[255]
+        if size > count:
+            best, count = spot, size
+        left = left.point(lambda v: 0 if v == 128 else v)
+    return best
+
+
+def narrower(image, share, centre):
+    x, _ = centre
+    return image.transform(image.size, Image.AFFINE, (1 / share, 0, x - x / share, 0, 1, 0), Image.BICUBIC)
 
 
 class Sheet:
@@ -127,9 +147,21 @@ def main():
                 entry["lids"] = cut(lids, Image.fromarray(eyes))
                 entry["mouth"] = cut(lids, Image.fromarray(mouth))
             if emotion in jobs.SMILES.get(head, []):
-                smile = drawing(f"mouth_{head}_{emotion}", side)
+                key = f"{head}/{emotion}"
+                smile = drawing(f"mouth_{head}_{jobs.SMILE_FROM.get(key, emotion)}", side)
                 if smile is not None:
-                    entry["mouth"] = cut(like(smile, face, smile_mask), smile_mask)
+                    share = jobs.NARROWER.get(key, 1.0)
+                    centre = (spec["mouth"][0] - left, spec["mouth"][1] - top)
+                    smile = like(smile, face, smile_mask)
+                    # Only the lips themselves, so that a chin line or hair beside them is not moved.
+                    lips = Image.fromarray((np.abs(smile - face)[..., :3].max(axis=2) > 18).astype("uint8") * 255)
+                    lips = lips.filter(prepare.ImageFilter.MedianFilter(3)).filter(prepare.ImageFilter.MaxFilter(3))
+                    lips = largest(ImageChops.multiply(lips, smile_mask.point(lambda v: 255 if v > 8 else 0)))
+                    lips = lips.filter(prepare.ImageFilter.MaxFilter(5 if scale == 1 else 9))
+                    lips = lips.filter(prepare.ImageFilter.GaussianBlur(1.5 / scale))
+                    soft = narrower(ImageChops.multiply(lips, smile_mask), share, centre)
+                    smile = pixels(narrower(Image.fromarray(smile.round().astype("uint8"), "RGBA"), share, centre))
+                    entry["mouth"] = cut(smile, soft)
             patches[f"{target}/{emotion}"] = entry
 
     names = {"evelyn": "RM-CHAR-EVELYN", "ada": "RM-CHAR-ADA", "lucas": "RM-CHAR-LUCAS", "rowan": "RM-CHAR-ROWAN"}

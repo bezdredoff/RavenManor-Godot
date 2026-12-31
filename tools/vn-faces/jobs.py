@@ -73,8 +73,14 @@ SMILE = ("Edit this existing character illustration locally. Change only the mou
     "the lips are parted, {how}. The corners of the mouth stay raised and stay exactly where they are in the reference, the mouth keeps its width, its tilt and its place. "
     "One single mouth, clean skin around it, no second lip line. Keep the eyes, cheeks, nose, chin, {beard}face shape, skin colour, line weight and soft watercolor anime "
     "treatment exactly as in the reference. Preserve the original framing.")
+# ComfyUI draws these mouths wider than the closed smile; pack.py narrows them by so much.
+NARROWER = {"evelyn_base/embarrassed": 0.68, "evelyn_base/amused": 0.84, "evelyn_base/warm": 0.82, "evelyn_small/amused": 0.84,
+    "evelyn_wide/amused": 0.84, "evelyn_decide/warm": 0.84, "evelyn_gesture/amused": 0.84, "ada_base/warm": 0.9,
+    "lucas_base/polite_smile": 0.9, "lucas_base/embarrassed": 0.88}
+# Half a laugh came out as open as the whole one, so between two words Rowan laughs with the
+# talking mouth of his friendly smile.
+SMILE_FROM = {"rowan_base/laughing": "friendly"}
 SMILE_HOW = "a narrow opening along the whole smile with a thin even strip of the upper teeth"
-LAUGH_HOW = "the laughing mouth is now only half as open, still a broad joyful smile with the upper teeth showing"
 SMILE_NEGATIVE = ", two mouths, extra lip line, small round mouth, pursed lips, frown, tongue"
 
 FACE_NEGATIVE = ("different person, changed hairstyle, changed face shape, different head angle, extra eyes, asymmetrical deformed eyes, large open cartoon mouth, "

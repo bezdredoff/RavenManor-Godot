@@ -21302,7 +21302,7 @@
     {
       "id": "RM-VN-LIVING-FACES-ADA",
       "image": "assets/raven/characters/faces/ada.webp",
-      "sha256": "e59e1fee96b5b6edb518e174c2147269817f914049b0cb1311daa02bcccaf5cd",
+      "sha256": "0936ef9c1dbd0ee083e15d5036318cfc953bc05828cab090f06174ff56e5f306",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
       "sourcePath": "tools/vn-faces/jobs.py",
@@ -21311,7 +21311,7 @@
     {
       "id": "RM-VN-LIVING-FACES-EVELYN",
       "image": "assets/raven/characters/faces/evelyn.webp",
-      "sha256": "798890e0c24de6326099db4fd28b665d89e94867a085c928ba9463b858956018",
+      "sha256": "6cb4d6ee2060ae5e2632e04e9f17264d00095cd2217d60c9e4d5327907cb9d97",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
       "sourcePath": "tools/vn-faces/jobs.py",
@@ -21320,7 +21320,7 @@
     {
       "id": "RM-VN-LIVING-FACES-LUCAS",
       "image": "assets/raven/characters/faces/lucas.webp",
-      "sha256": "58f65f29033c3b7abb533e6f19aea9b9e3a865bae7630f4a83baf5a5a821e59c",
+      "sha256": "ae8c677fa53b3f98a15096ad9b2155103839283964517add6143f598d04cb93d",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
       "sourcePath": "tools/vn-faces/jobs.py",
@@ -21329,7 +21329,7 @@
     {
       "id": "RM-VN-LIVING-FACES-ROWAN",
       "image": "assets/raven/characters/faces/rowan.webp",
-      "sha256": "eb275734b19f6dc414bbb80ead16a81c854e93bc07bb57215cd1338cae754fc1",
+      "sha256": "85512198978b0e1b4575394a619739724a47a2e58792aa0712aa4e08a588c9ed",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
       "sourceCommit": "234839ac27a8030c58346fc42046ac2425317229",
       "sourcePath": "tools/vn-faces/jobs.py",

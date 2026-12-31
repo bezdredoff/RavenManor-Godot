@@ -102,12 +102,13 @@ def main():
                 add(f"lids_{key}_{emotion}", cut, mask(head, "lids"), jobs.LIDS.format(extra=extra), jobs.FACE_NEGATIVE, (11,))
         elif smiles:
             for emotion in jobs.SMILES.get(key, []):
+                if f"{key}/{emotion}" in jobs.SMILE_FROM:
+                    continue
                 if emotion in jobs.NEW.get(key, {}):
                     cut = Image.open(chosen / f"face_{key}_{emotion}.png").convert("RGBA")
                 else:
                     cut = Image.open(ART / f"{who}/base_{emotion}.webp").convert("RGBA").crop(box(head)).resize((WORK, WORK), Image.LANCZOS)
-                how = jobs.LAUGH_HOW if emotion == "laughing" else jobs.SMILE_HOW
-                add(f"mouth_{key}_{emotion}", cut, mask(head, "smile"), jobs.SMILE.format(how=how, beard="stubble, " if who == "rowan" else ""),
+                add(f"mouth_{key}_{emotion}", cut, mask(head, "smile"), jobs.SMILE.format(how=jobs.SMILE_HOW, beard="stubble, " if who == "rowan" else ""),
                     jobs.FACE_NEGATIVE + jobs.SMILE_NEGATIVE, (11, 23))
         else:
             for emotion in jobs.NEW.get(key, {}):
