@@ -7,10 +7,10 @@
     104.0,
     260.92
   ],
-  "heightPx": 245.3,
+  "heightPx": 245.0,
   "walkFrames": 16,
   "idleFrames": 8,
   "gestureFrames": 14,
-  "cyclePx": 152.8,
+  "cyclePx": 142.24,
   "source": "scripts/raven/tools/map_cast"
 }

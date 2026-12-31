@@ -16,7 +16,8 @@ New Raven-only code. The owner asked for a fresh start, and UPDS has no comparab
 
 ## Movement
 
-- Evelyn, Ada, Rowan and Lucas are new figures, modelled and rendered in `scripts/raven/tools/map_cast` to sheets in `assets/raven/chibi/map_cast`: five drawn directions (the rest are mirrored), a 16-frame step tied to the distance walked, breathing, blinking and a wave.
+- Evelyn, Ada, Rowan and Lucas are new figures. The first ones, rendered from 3D models, were turned down by the owner on 2026-12-31; of three drawn styles the owner chose "to match the drawing of the house". ChatGPT drew the sheets from the accepted portraits, `scripts/raven/tools/map_cast` turns them into `assets/raven/chibi/map_cast`: five directions (the left side is mirrored), a 16-frame step tied to the distance walked, breathing, blinking and a wave. Figures with a thing in the hands have one view.
+- A balloon that the top panel would press onto a face steps aside.
 - The signed actor still walks the authored route at the approved speed. `raven_map_walker.gd` follows it, rounds the corners and turns gradually.
 - The camera stands closer, looks ahead of the walk, leans in at the destination, glides after a finger and can be pinched. The room card and the task card step aside during the walk.
 - Doors swing with weight. Lamps flicker, dust and fireflies drift, the fountain runs. Reduced motion stops all of it.

@@ -7,7 +7,7 @@ const BEHIND_ACTOR := 7 # Evelyn is drawn at 8, the door foreground at 12.
 const BEFORE_ACTOR := 9
 const NOTICE_REACH := 120.0
 const GREET_REACH := 64.0
-const TALL := {"rowan": 82.0, "lucas": 81.0, "ada": 74.0}
+const TALL := {"rowan": 87.0, "lucas": 88.0, "ada": 81.0}
 
 var _greeted := false
 

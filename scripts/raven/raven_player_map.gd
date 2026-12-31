@@ -84,6 +84,8 @@ const TARGET_GAP := 4.0
 ## point stands on the point itself, or over the head of whoever is there.
 const DOOR_DROP := 4.0
 const OVER_HEAD := 84.0
+## Half the width of a head on the map.
+const FACE_HALF := 15.0
 const HEAD_REACH := 46.0
 ## The bathroom sign hangs over the bathroom itself, the keepsake one over its trunk.
 const STORY_LIFT := {"RM-HS-003": 88.0, "RM-HS-004": 40.0}
@@ -557,15 +559,19 @@ func _world_button(coords: Variant, caption: String, action: Callable, enabled: 
 	var floor_point := Vector2(float(coords[0]), float(coords[1]))
 	var picture: Texture2D = UI.object_picture(_story_picture(hotspot))
 	var tip := floor_point - Vector2(0.0, float(STORY_LIFT.get(hotspot, 0.0)))
+	var in_person := false
 	for person: Dictionary in Source.people():
 		if hotspot in person.hotspots and str(person.roomId) == _room_id and Source.present_in(person, host.state):
 			picture = load("res://assets/raven/ui/busts/%s.webp" % FACES.get(str(person.characterId), "evelyn_round"))
 			tip = Vector2(float(person.position[0]), float(person.position[1]) - OVER_HEAD)
+			in_person = true
 			break
 	if enabled:
 		_beacon.show_at(floor_point)
 	var button := Marks.story(caption, picture, enabled)
 	button.set_meta("tip", tip)
+	if in_person:
+		button.set_meta("face", tip)
 	button.set_meta("floor", floor_point)
 	_add_target(button, action, enabled)
 
@@ -622,6 +628,15 @@ func _layout_targets(delta: float) -> void:
 		var home := tip - Vector2(size.x * 0.5, size.y)
 		var last := (bottom_right - size).max(top_left)
 		var rect := Rect2(home.clamp(top_left, last), size)
+		# Pressed down by the top panel, the balloon would cover the face it belongs to.
+		if button.has_meta("face") and rect.end.y > button.get_meta("face").y + 6.0:
+			var face: Vector2 = button.get_meta("face")
+			var aside := (Marks.PIN_SIZE.x * 0.5) * size_on_map + FACE_HALF
+			var way := -1.0 if feet.x > face.x else 1.0
+			if face.x + way * aside - size.x * 0.5 < top_left.x or face.x + way * aside + size.x * 0.5 > bottom_right.x:
+				way = -way
+			if absf(rect.get_center().x - face.x) < aside:
+				rect.position.x = face.x + way * aside - size.x * 0.5
 		# Step away from taken space; go upwards if the bottom panel is close.
 		var direction := -1.0 if rect.end.y + TARGET_GAP > last.y else 1.0
 		for _attempt in placed.size():

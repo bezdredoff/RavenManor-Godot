@@ -1,15 +1,17 @@
 extends Node2D
-## A person on the manor map: a small rendered figure that turns, walks, breathes,
+## A person on the manor map: a small drawn figure that turns, walks, breathes,
 ## blinks and waves. The node stands at the feet. It only shows what it is told;
 ## routes, rooms and the save belong to raven_gameplay_host.gd.
 ##
 ## Sheets come from scripts/raven/tools/map_cast. A row is a direction (towards the
 ## viewer, half right, right, half away, away); the left side is the mirror image.
+## Whoever holds a thing has the first row alone.
 const FOLDER := "res://assets/raven/chibi/map_cast/"
 const CAST := preload("res://assets/raven/chibi/map_cast/cast.json")
 ## Pixels of the house from the soles to the top of the head.
-const HEIGHT := 76.0
+const HEIGHT := 82.0
 const ROWS := 5
+const POINTING_LEFT := ["lucas_explain", "lucas_folder_present"]
 const TURN_SPEED := 11.0
 const FADE_SECONDS := 0.10
 const IDLE_SECONDS := 3.4
@@ -31,6 +33,8 @@ var _angle := 0.0
 var _wanted := 0.0
 var _row := 0
 var _mirrored := false
+## The one drawn view points to the left, an open hand for example.
+var _points_left := false
 var _phase := 0.0
 var _walking := false
 var _time := 0.0
@@ -47,6 +51,8 @@ func dress(sheet: String, height: float = HEIGHT) -> void:
 		_walk = load(FOLDER + sheet + "_walk.webp")
 		_gesture = load(FOLDER + sheet + "_gesture.webp")
 	_rows = int(_idle.get_height() / cell().y)
+	_points_left = sheet in POINTING_LEFT
+	_mirrored = _points_left
 	_scale = height / float(CAST.data.heightPx)
 	_shadow = Sprite2D.new()
 	_shadow.name = "Shadow"
@@ -160,6 +166,8 @@ func _choose_row() -> void:
 		row = roundi(exact)
 	row = clampi(row, 0, _rows - 1)
 	if row == _row and (mirrored == _mirrored or row in [0, ROWS - 1]):
+		if _points_left and mirrored != _mirrored:
+			_keep_ghost()
 		_mirrored = mirrored
 		return
 	_keep_ghost()
@@ -202,7 +210,10 @@ func _show() -> void:
 				column = int(at) % frames
 				next = (column + 1) % frames
 				blend = at - floorf(at)
-	var side := -1.0 if _mirrored else 1.0
+	# Seen from the front or the back, or holding a thing, she is drawn one way only.
+	var side := -1.0 if _mirrored and _row > 0 and _row < ROWS - 1 else 1.0
+	if _points_left:
+		side = 1.0 if _mirrored else -1.0
 	_pose.region_rect = Rect2(Vector2(column, row) * size, size)
 	_pose.scale = Vector2(side * (2.0 - _hop), _hop) * _scale if not still else Vector2(side, 1.0) * _scale
 	# Either the last pose melts away or the next breath comes in.
