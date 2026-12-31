@@ -16,6 +16,7 @@ func _run() -> void:
 	await _check_ball()
 	await _check_tarot()
 	await _check_finds()
+	await _check_menu()
 	print("Raven fortune smoke passed")
 	quit()
 
@@ -42,7 +43,7 @@ func _check_words() -> void:
 			entries.append_array([place.name, place.about])
 	for item: Dictionary in Source.finds():
 		assert(Fortune.KINDS.has(item.opens))
-		entries.append_array([item.title, item.text])
+		entries.append_array([item.title, item.text, item.menuLocked, item.menuWaiting])
 	for entry: Dictionary in entries:
 		for language: String in LANGUAGES:
 			assert(not str(entry.get(language, "")).strip_edges().is_empty(), "No %s text: %s" % [language, entry])
@@ -202,3 +203,64 @@ func _find(id: String, prop: String, count: int) -> void:
 	assert(map.notice.get_script().resource_path == Fortune.KINDS[item.opens])
 	map.notice._back_button.pressed.emit()
 	assert(not is_instance_valid(map.notice))
+
+
+## The main menu keeps both things locked until they are found.
+func _check_menu() -> void:
+	map.queue_free()
+	# Nothing yet, then the ball waits in the bedroom, then both are found.
+	var fresh := await _menu(Snapshot.fresh())
+	_check_locked(fresh, 0, "menuLocked", ["close"])
+	_check_locked(fresh, 1, "menuLocked", ["close"])
+	fresh.queue_free()
+	var waiting := await _menu(_at("done"))
+	_check_locked(waiting, 0, "menuWaiting", ["continue", "close"])
+	_check_locked(waiting, 1, "menuLocked", ["continue", "close"])
+	waiting.queue_free()
+	var state := _at("done")
+	for item: Dictionary in Source.finds():
+		state.storyFlags.append(item.flagId)
+	var open := await _menu(state)
+	for index in 2:
+		var button: Button = open.find_buttons[index]
+		assert(not button.get_node("Lock").visible)
+		button.pressed.emit()
+		assert(open.overlay.get_script().resource_path == Fortune.KINDS[Source.finds()[index].opens])
+		assert(open.go_back() and not is_instance_valid(open.overlay) and button.has_focus())
+	assert(not open.go_back(), "With nothing open the menu leaves Back to the game")
+	open._show_settings()
+	assert(not open.find_buttons[0].is_visible_in_tree(), "Settings cover the finds")
+	open._close_settings()
+	open.queue_free()
+
+
+func _menu(state: Dictionary) -> Control:
+	assert(Store.new(storage).save_campaign(state))
+	var menu: Control = load("res://scenes/raven/main_menu.tscn").instantiate()
+	menu.store = Store.new(storage)
+	root.add_child(menu)
+	for size: Vector2i in SCREENS:
+		root.size = size
+		for language: String in LANGUAGES:
+			menu.prefs.set_locale(language)
+			await process_frame
+			await process_frame
+			var screen := root.get_visible_rect()
+			for button: Button in menu.find_buttons:
+				var rect := button.get_global_rect()
+				assert(screen.encloses(rect) and rect.size.x >= 44.0 and rect.size.y >= 44.0, "%s %s" % [rect, screen])
+				assert(not rect.intersects(menu.big_slot.get_global_rect()) and not rect.intersects(menu.logo.get_global_rect()))
+	root.size = SCREENS[0]
+	menu.prefs.set_locale("ru")
+	await process_frame
+	return menu
+
+
+func _check_locked(menu: Control, index: int, words: String, actions: Array) -> void:
+	var button: Button = menu.find_buttons[index]
+	assert(button.get_node("Lock").visible and not button.disabled)
+	button.pressed.emit()
+	assert(menu.overlay.find_child("MapNoticeText", true, false).text == Source.finds()[index][words].ru)
+	for action in ["continue", "close"]:
+		assert((menu.overlay.find_child("MapNotice_" + action, true, false) != null) == (action in actions))
+	assert(menu.go_back() and not is_instance_valid(menu.overlay))

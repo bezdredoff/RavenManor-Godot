@@ -8,6 +8,11 @@ const Preferences = preload("res://scripts/shared/upds/player_preferences.gd")
 const Onboarding = preload("res://scripts/raven/raven_onboarding_dialog.gd")
 const Licenses = preload("res://scripts/raven/raven_licenses_dialog.gd")
 const MapEntry = preload("res://scripts/raven/raven_player_map_entry.gd")
+const Source = preload("res://scripts/raven/manor_navigation_source.gd")
+const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
+const Notice = preload("res://scripts/raven/raven_map_notice.gd")
+const Fortune = preload("res://scripts/raven/raven_fortune_screen.gd")
+const LOCK = preload("res://assets/raven/ui/icons/lock.svg")
 const SLICE := "res://scenes/raven/vertical_slice.tscn"
 const LAB := "res://scenes/raven/prototype_launcher.tscn"
 const NORMAL_GAME_ROUTE_META := "raven_normal_gameplay_from_menu"
@@ -56,6 +61,12 @@ var settings_container: CenterContainer
 var confirm: ConfirmationDialog
 var onboarding_dialog: Window
 var _start_after_guide := false
+## Things found in the manor, on both sides of Evelyn. Until then they are
+## locked and a touch tells how to get them.
+var finds: Array = Source.finds()
+var find_buttons: Array[Button] = []
+## The card or the fortune-telling game over the menu.
+var overlay: Control
 
 func _ready() -> void:
 	audio_runtime = get_node("/root/RavenAudio")
@@ -115,6 +126,8 @@ func _ready() -> void:
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	spacer.resized.connect(_place_figure)
 	column.add_child(spacer)
+	for item: Dictionary in finds:
+		_add_find(item)
 	# One big action moves the player on; the rest are things on a shelf.
 	big_slot = CenterContainer.new()
 	column.add_child(big_slot)
@@ -174,6 +187,7 @@ func _layout() -> void:
 	tagline.visible = not compact
 	shelf.add_theme_constant_override("separation", 2 if narrow else 3)
 	_dress_actions()
+	_dress_finds()
 	_place_figure()
 
 
@@ -223,6 +237,83 @@ func _place_figure() -> void:
 	var tall := room.size.y * 1.42
 	figure.size = Vector2(tall * 0.56, tall)
 	figure.position = Vector2((size.x - figure.size.x) * 0.5, room.position.y + 4.0)
+	# In the free space on both sides of her.
+	for index in find_buttons.size():
+		var button := find_buttons[index]
+		button.size = button.get_combined_minimum_size()
+		button.position = Vector2(spacer.size.x * (0.16 if index == 0 else 0.84) - button.size.x * 0.5, spacer.size.y - button.size.y - 4.0)
+
+
+func _add_find(item: Dictionary) -> void:
+	var button := Button.new()
+	button.name = "Find_" + str(item.opens)
+	button.pressed.connect(func() -> void: audio_runtime.play_effect("uiClick"))
+	button.pressed.connect(_open_find.bind(item))
+	var lock := UI.picture(LOCK, Vector2.ZERO)
+	lock.name = "Lock"
+	button.add_child(lock)
+	spacer.add_child(button)
+	find_buttons.append(button)
+
+
+## Size and words, then the lock on what is not found yet.
+func _dress_finds() -> void:
+	var state: Dictionary = store.load_campaign()
+	var side := 56.0 if size.x <= 340.0 else 72.0
+	for index in find_buttons.size():
+		var button := find_buttons[index]
+		var kind := str(finds[index].opens)
+		var found := _is_found(finds[index], state)
+		button.text = Fortune.title_of(kind, prefs.locale)
+		UI.make_object(button, "book", side, 12 if side < 60.0 else 14)
+		button.icon = Fortune.picture_of(kind)
+		button.custom_minimum_size.x = side + 28.0
+		var shade := Color.WHITE if found else Color(0.36, 0.3, 0.46)
+		for state_name in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+			button.add_theme_color_override("icon_%s_color" % state_name, shade)
+		(button.get_node("Disc") as TextureRect).modulate = Color.WHITE if found else Color(0.6, 0.55, 0.7)
+		var lock := button.get_node("Lock") as TextureRect
+		lock.visible = not found
+		lock.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		lock.offset_left = -side * 0.25
+		lock.offset_right = side * 0.25
+		lock.offset_top = side * 0.24
+		lock.offset_bottom = side * 0.74
+	spacer.custom_minimum_size.y = find_buttons[0].custom_minimum_size.y + 8.0
+
+
+func _is_found(item: Dictionary, state: Dictionary) -> bool:
+	return state.get("storyFlags", []).has(str(item.flagId))
+
+
+## A found thing opens its game at once, another one tells where to look for it.
+func _open_find(item: Dictionary) -> void:
+	if is_instance_valid(overlay):
+		return
+	var state: Dictionary = store.load_campaign()
+	if _is_found(item, state):
+		overlay = Fortune.open(str(item.opens), prefs, audio_runtime)
+		add_child(overlay)
+		overlay.closed.connect(_close_overlay.bind(item))
+		return
+	var words: Dictionary = item.menuWaiting if Source.present_in(item, state) else item.menuLocked
+	var actions := ["continue", "close"] if _snapshot_has_progress(state) else ["close"]
+	overlay = Notice.new()
+	overlay.name = "LockedFind"
+	add_child(overlay)
+	overlay.setup(Fortune.title_of(str(item.opens), prefs.locale), str(words.get(prefs.locale, words.ru)),
+		actions.map(func(action: String) -> Array: return [action, _tr(1) if action == "continue" else Guidance.action(action, prefs.locale)]))
+	overlay.pop(bool(prefs.accessibility.reducedMotion))
+	overlay.action_selected.connect(func(action: String) -> void:
+		_close_overlay(item)
+		if action == "continue":
+			_continue_game())
+
+
+func _close_overlay(item: Dictionary) -> void:
+	overlay.queue_free()
+	overlay = null
+	find_buttons[finds.find(item)].grab_focus()
 
 
 func _tr(index: int) -> String:
@@ -270,6 +361,8 @@ func _refresh() -> void:
 	if chapter.visible:
 		chapter.text = "%s %s" % [CHAPTER.get(prefs.locale, CHAPTER.ru), ["I", "II", "III", "IV", "V", "VI"][int(Later.chapter_progress(store.load_campaign()).chapter) - 1]]
 	_dress_actions()
+	_dress_finds()
+	_place_figure()
 	_refresh_save_status()
 	confirm.title = _tr(0)
 	confirm.dialog_text = _tr(4)
@@ -487,8 +580,13 @@ func _close_settings() -> void:
 			break
 
 
-## Android Back: settings close first; false lets the caller leave the game.
+## Android Back: a card, a game or settings close first; false lets the caller leave the game.
 func go_back() -> bool:
+	if is_instance_valid(overlay):
+		if overlay.has_method("go_back"):
+			return overlay.go_back()
+		overlay.action_selected.emit("close")
+		return true
 	if not is_instance_valid(settings_container):
 		return false
 	_close_settings()

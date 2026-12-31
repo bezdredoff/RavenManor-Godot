@@ -4207,6 +4207,16 @@
         "ru": "Закатился к самой стене. Если задать вопрос и потрясти, шар ответит. Теперь он с вами: ищите его справа на экране.",
         "be": "Закаціўся да самай сцяны. Калі задаць пытанне і патрэсці, шар адкажа. Цяпер ён з вамі: шукайце яго справа на экране.",
         "en": "It has rolled right up to the wall. Ask a question, shake it, and the ball will answer. It stays with you now: look for it on the right of the screen."
+      },
+      "menuLocked": {
+        "ru": "Пройдите главу I. Когда Эвелин приведёт спальню в порядок, шар найдётся прямо в комнате.",
+        "be": "Прайдзіце раздзел I. Калі Эвелін прывядзе спальню ў парадак, шар знойдзецца проста ў пакоі.",
+        "en": "Play through chapter I. When Evelyn puts the bedroom in order, the ball will turn up right in the room."
+      },
+      "menuWaiting": {
+        "ru": "Шар уже ждёт вас. Он лежит в спальне на полу, у нижнего края ковра.",
+        "be": "Шар ужо чакае вас. Ён ляжыць у спальні на падлозе, каля ніжняга краю дывана.",
+        "en": "The ball is already waiting for you. It lies on the bedroom floor, by the lower edge of the carpet."
       }
     },
     {
@@ -4235,6 +4245,16 @@
         "ru": "Лежала среди бумаг на полке. Углы потёрты, но все карты на месте. Теперь колода с вами: ищите её справа на экране.",
         "be": "Ляжала сярод папер на паліцы. Куты пацёртыя, але ўсе карты на месцы. Цяпер калода з вамі: шукайце яе справа на экране.",
         "en": "It lay among the papers on the shelf. The corners are worn, but every card is here. The deck stays with you now: look for it on the right of the screen."
+      },
+      "menuLocked": {
+        "ru": "Пройдите главу III. Когда Эвелин починит полку в библиотеке, среди бумаг найдётся колода.",
+        "be": "Прайдзіце раздзел III. Калі Эвелін адрамантуе паліцу ў бібліятэцы, сярод папер знойдзецца калода.",
+        "en": "Play through chapter III. When Evelyn repairs the library shelf, the deck will turn up among the papers."
+      },
+      "menuWaiting": {
+        "ru": "Колода уже ждёт вас. Она лежит в библиотеке, на полках у левой стены.",
+        "be": "Калода ўжо чакае вас. Яна ляжыць у бібліятэцы, на паліцах каля левай сцяны.",
+        "en": "The deck is already waiting for you. It lies in the library, on the shelves by the left wall."
       }
     }
   ]
