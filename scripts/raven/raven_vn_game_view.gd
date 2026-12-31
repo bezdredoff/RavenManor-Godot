@@ -13,6 +13,23 @@ const ICON_MENU = preload("res://assets/raven/ui/icons/menu.svg")
 const ICON_HISTORY = preload("res://assets/raven/ui/icons/history.svg")
 const ICON_SETTINGS = preload("res://assets/raven/ui/icons/settings.svg")
 
+## Signature gestures: `body` is a drawing shown for a moment over the drawings in `over`;
+## when that does not fit, `react` is a movement instead.
+const GESTURES := {
+	"evelyn_hair_tuck": {"body": "hair_tuck", "over": ["base"], "react": "tilt"},
+	"evelyn_note_glance": {"react": "glance"},
+	"evelyn_firm_exhale": {"react": "sigh"},
+	"ada_apron_reach": {"body": "apron_reach", "over": ["base", "hands_clasped"], "react": "glance"},
+	"ada_precise_straighten": {"react": "straighten"},
+	"ada_long_paused_blink": {"react": "long_blink"},
+	"lucas_glasses_adjust": {"body": "glasses_adjust", "over": ["closed_folder", "explain"], "react": "nod"},
+	"lucas_page_align": {"react": "glance"},
+	"lucas_deliberate_pause": {"react": "long_blink"},
+	"rowan_sleeve_wipe": {"body": "sleeve_wipe", "over": ["base"], "react": "sway"},
+	"rowan_tool_lower": {"react": "nod"},
+	"rowan_weight_shift": {"react": "sway"},
+}
+
 const TITLE_SIZE := 21
 const TITLE_SIZE_MIN := 15
 
@@ -21,6 +38,7 @@ var background: TextureRect
 var missing_background: Label
 var actor_layer: Control
 var actors: Array[Dictionary] = []
+var _staged_cast: Array[Dictionary] = []
 var dialogue_panel: Panel
 var chapter: Label
 var header_menu: Button
@@ -94,6 +112,7 @@ func _build() -> void:
 
 	actor_layer = Control.new()
 	actor_layer.name = "VNActors"
+	actor_layer.clip_contents = true
 	actor_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(actor_layer)
 
@@ -354,6 +373,7 @@ func show_beat(beat_id: String, speaker: String, line_text: String, line_progres
 	pilot_note.text = ""
 	_layout()
 	_repaginate()
+	_perform_line()
 	_schedule_auto()
 	if _fx.configured():
 		_apply_fx_samples(_fx.step(0.0, _fx_skipping, _fx_reduced_motion))
@@ -377,23 +397,26 @@ func _fill_actors(beat_id: String, line_id: String = "") -> void:
 			actor["node"].queue_free()
 	actors.clear()
 	var moved := {}
-	for cast: Dictionary in Characters.cast_for_scene(beat_id, line_id):
+	_staged_cast = Characters.cast_for_scene(beat_id, line_id)
+	for cast: Dictionary in _staged_cast:
 		var character_id := str(cast.get("characterId", ""))
 		var slot := str(cast.get("slot", "center"))
 		var x := float(cast.get("x", PortraitLayout.slot_x(slot)))
 		var resolved: Dictionary = Characters.for_actor(cast)
 		var art: Texture2D = Characters.texture_for_entry(resolved.get("entry", {}))
+		var face: Dictionary = Characters.face_for(resolved.get("entry", {}), str(cast.get("emotion", "neutral")))
 		var visual: Control
 		if art != null and previous.has(character_id):
 			visual = previous[character_id]
 			previous.erase(character_id)
 			moved[visual] = visual.get_rect().get_center()
-			visual.change_pose(art)
+			visual.change_pose(art, face)
 		elif art != null:
 			visual = PortraitRig.new()
 			actor_layer.add_child(visual)
 			visual.set_reduced_motion(_fx_reduced_motion)
-			visual.enter(art, signf(snappedf(x - 0.5, 0.1)))
+			visual.enter(art, signf(snappedf(x - 0.5, 0.1)), face)
+			visual.set_listening(_listens(cast), true)
 		else:
 			var marker := _label(12, Color("f3daba"))
 			marker.text = "%s\nART PENDING" % character_id.trim_prefix("RM-CHAR-")
@@ -401,16 +424,62 @@ func _fill_actors(beat_id: String, line_id: String = "") -> void:
 			marker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			visual = marker
 			actor_layer.add_child(visual)
-		# Later in the cast is nearer to the reader.
+		# Later in the cast is nearer to the reader, and who speaks is nearest.
 		actor_layer.move_child(visual, -1)
 		actors.append({"node": visual, "slot": slot, "pilot": art != null,
 			"characterId": character_id, "asset": resolved.get("entry", {}), "exact": resolved.get("exact", false),
-			"x": x, "y": cast.get("y", 0.5)})
+			"x": x, "y": cast.get("y", 0.5), "cast": cast, "face": face})
+	for actor in actors:
+		if bool(actor["cast"].get("speaking", false)):
+			actor_layer.move_child(actor["node"], -1)
 	for gone: Control in previous.values():
 		gone.leave()
 	_layout_actors()
 	for visual: Control in moved:
 		visual.move_from(moved[visual] - visual.get_rect().get_center())
+
+
+## Only a line with a speaker on stage puts the others in the shade.
+func _listens(cast: Dictionary) -> bool:
+	return _speaker_on_stage() and not bool(cast.get("speaking", false))
+
+
+func _speaker_on_stage() -> bool:
+	return _staged_cast.any(func(cast: Dictionary) -> bool: return bool(cast.get("speaking", false)))
+
+
+## Light, reactions and gestures of the new line, once everybody has their place.
+func _perform_line() -> void:
+	for actor in actors:
+		if not actor["node"] is PortraitRig:
+			continue
+		var rig: PortraitRig = actor["node"]
+		var cast: Dictionary = actor["cast"]
+		rig.set_listening(_listens(cast))
+		if cast.has("react"):
+			rig.react(str(cast["react"]))
+		elif cast.has("gesture"):
+			_gesture(rig, actor, str(cast["gesture"]))
+
+
+## The signature gestures of character_performance.json. A drawn one needs free hands.
+func _gesture(rig: PortraitRig, actor: Dictionary, gesture: String) -> void:
+	var known: Dictionary = GESTURES.get(gesture, {})
+	var over: Array = known.get("over", [])
+	if actor["asset"].get("variant") in over or (over.has("base") and str(actor["asset"].get("variant", "")).begins_with("base_")):
+		var entry: Dictionary = Characters.body_entry(actor["characterId"], known["body"])
+		if not entry.is_empty():
+			rig.gesture(Characters.texture_for_entry(entry), Characters.face_for(entry, str(actor["cast"].get("emotion", "neutral"))))
+			return
+	rig.react(str(known.get("react", "")))
+
+
+## About as long as it takes to say the words on this page.
+func _talk_page() -> void:
+	for actor in actors:
+		if actor["node"] is PortraitRig:
+			var speaks: bool = bool(actor["cast"].get("speaking", false)) and not _fx_skipping
+			actor["node"].talk(clampf(dialogue.text.length() * 0.055, 0.5, 4.5) if speaks else 0.0)
 
 
 func _layout_actors() -> void:
@@ -434,7 +503,6 @@ func _layout() -> void:
 	(get_node("PendingArtBackground") as ColorRect).size = Vector2(w, h)
 	background.size = Vector2(w, h)
 	(get_node("VNReadabilityShade") as ColorRect).size = Vector2(w, h)
-	actor_layer.size = Vector2(w, h)
 	_layout_actors()
 	missing_background.position = Vector2(w * 0.05, h * 0.28)
 	missing_background.size = Vector2(w * 0.90, 70)
@@ -450,6 +518,8 @@ func _layout() -> void:
 	_place(chapter, layout.title)
 	_fit_title()
 	_place(dialogue_panel, layout.dialogue)
+	# Nobody shows below the panel, where the legs would come out again.
+	actor_layer.size = Vector2(w, (layout.dialogue as Rect2).end.y - 16.0)
 	_place(nameplate, layout.nameplate)
 	_place(dialogue, layout.text)
 	_place(progress, layout.progress)
@@ -510,6 +580,7 @@ func _show_page() -> void:
 	dialogue.text = Paging.continuation(_pages[_page_index], _page_index < _pages.size() - 1)
 	progress.text = _line_progress
 	if skip_button != null: skip_button.disabled = not _can_skip or _at_checkpoint
+	_talk_page()
 	_schedule_auto()
 
 

@@ -20,7 +20,7 @@ LIMIT_PARAMETER = re.compile(r"(?m)^process/size_limit=(\d+)$")
 COMPRESS_MODE = re.compile(r"(?m)^compress/mode=(\d+)$")
 SOURCE_PARAMETER = re.compile(r'(?m)^source_file="([^"]+)"$')
 EXPECTED_CURRENT_COUNT = 62
-WEB_MAX_SIDE = 1024
+WEB_MAX_SIDE = 1536
 
 
 def selected_paths(project: Path, expected_count: int = EXPECTED_CURRENT_COUNT) -> list[Path]:
