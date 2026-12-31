@@ -1300,6 +1300,32 @@
         12
       ],
       "texture": "res://assets/raven/map/props/painted/tea_cup.png"
+    },
+    {
+      "id": "PROP-EIGHT-BALL",
+      "roomId": "RM-ROOM-BEDROOM",
+      "requires": "RM-REST-001",
+      "until": "RM-FLAG-FOUND-EIGHT-BALL",
+      "worldRect": [
+        536,
+        508,
+        16,
+        16
+      ],
+      "texture": "res://assets/raven/map/props/painted/eight_ball.png"
+    },
+    {
+      "id": "PROP-TAROT-DECK",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "requires": "RM-REST-004",
+      "until": "RM-FLAG-FOUND-TAROT",
+      "worldRect": [
+        383,
+        690,
+        23,
+        21
+      ],
+      "texture": "res://assets/raven/map/props/painted/tarot_deck.png"
     }
   ],
   "paths": [
@@ -4152,6 +4178,64 @@
         744
       ],
       "figure": "res://assets/raven/chibi/cast/ada_keys.png"
+    }
+  ],
+  "finds": [
+    {
+      "id": "FIND-EIGHT-BALL",
+      "roomId": "RM-ROOM-BEDROOM",
+      "standAt": [
+        566,
+        500
+      ],
+      "worldRect": [
+        522,
+        494,
+        44,
+        44
+      ],
+      "requires": "RM-REST-001",
+      "until": "RM-FLAG-FOUND-EIGHT-BALL",
+      "flagId": "RM-FLAG-FOUND-EIGHT-BALL",
+      "opens": "eight-ball",
+      "title": {
+        "ru": "Шар-восьмёрка",
+        "be": "Шар-васьмёрка",
+        "en": "Eight ball"
+      },
+      "text": {
+        "ru": "Закатился к самой стене. Если задать вопрос и потрясти, шар ответит. Теперь он с вами: ищите его справа на экране.",
+        "be": "Закаціўся да самай сцяны. Калі задаць пытанне і патрэсці, шар адкажа. Цяпер ён з вамі: шукайце яго справа на экране.",
+        "en": "It has rolled right up to the wall. Ask a question, shake it, and the ball will answer. It stays with you now: look for it on the right of the screen."
+      }
+    },
+    {
+      "id": "FIND-TAROT",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "standAt": [
+        440,
+        706
+      ],
+      "worldRect": [
+        372,
+        678,
+        44,
+        44
+      ],
+      "requires": "RM-REST-004",
+      "until": "RM-FLAG-FOUND-TAROT",
+      "flagId": "RM-FLAG-FOUND-TAROT",
+      "opens": "tarot",
+      "title": {
+        "ru": "Колода Таро",
+        "be": "Калода Таро",
+        "en": "Tarot deck"
+      },
+      "text": {
+        "ru": "Лежала среди бумаг на полке. Углы потёрты, но все карты на месте. Теперь колода с вами: ищите её справа на экране.",
+        "be": "Ляжала сярод папер на паліцы. Куты пацёртыя, але ўсе карты на месцы. Цяпер калода з вамі: шукайце яе справа на экране.",
+        "en": "It lay among the papers on the shelf. The corners are worn, but every card is here. The deck stays with you now: look for it on the right of the screen."
+      }
     }
   ]
 }
