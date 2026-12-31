@@ -21223,7 +21223,7 @@
       "image": "assets/raven/map/props/painted/eight_ball.png",
       "sha256": "3bc58a0a6151288588731798ae514c2ff7dd3c8e40058d9b34e3db87abb574ef",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "PENDING",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
       "sourcePath": "assets/raven/map/props/eight_ball.svg",
       "reuseReason": "A thing to find on the map, drawn as SVG for Raven Manor and given the painted look by the map prop tools. Pending owner review."
     },
@@ -21232,7 +21232,7 @@
       "image": "assets/raven/map/crisp/props/eight_ball.webp",
       "sha256": "525c1063d602a5d298d1a742b4e1a7cd284c4f2b48de7b4442a5b2f570269d52",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "PENDING",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
       "sourcePath": "assets/raven/map/props/painted/eight_ball.png",
       "reuseReason": "The same thing enlarged twice for sharp screens. Pending owner review."
     },
@@ -21241,7 +21241,7 @@
       "image": "assets/raven/map/props/painted/tarot_deck.png",
       "sha256": "558859cc756b5217d1627b814c65723372517dd7e9fe51de39db42e4c10cedc3",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "PENDING",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
       "sourcePath": "assets/raven/map/props/tarot_deck.svg",
       "reuseReason": "A thing to find on the map, drawn as SVG for Raven Manor and given the painted look by the map prop tools. Pending owner review."
     },
@@ -21250,7 +21250,7 @@
       "image": "assets/raven/map/crisp/props/tarot_deck.webp",
       "sha256": "5bd90467fcef95b1198034198b94e83cffea2399e189489e124028608a103cf6",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "PENDING",
+      "sourceCommit": "edce0d652d76b08711153a252d530887cac83170",
       "sourcePath": "assets/raven/map/props/painted/tarot_deck.png",
       "reuseReason": "The same thing enlarged twice for sharp screens. Pending owner review."
     }
