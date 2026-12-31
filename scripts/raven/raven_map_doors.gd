@@ -5,6 +5,10 @@ extends Node2D
 ## The painting is a cutaway seen from above and from the south, so a leaf is a
 ## board standing on the floor line and raised by its height.
 const THICKNESS := 7.0
+const BEHIND_HER := 7
+const BEFORE_HER := 13
+## Half of the space that her body needs in a doorway.
+const DOORWAY := Vector2(16, 8)
 const OPEN_ANGLE := deg_to_rad(80.0)
 const SWING_SECONDS := 0.45
 const OUTLINE := Color("#24130d")
@@ -20,6 +24,7 @@ const Walls = preload("res://scripts/raven/raven_map_walls.gd")
 var spec: Dictionary = {}
 var openness := 0.0
 var _target := 0.0
+var _feet := Vector2.INF
 
 
 func setup(door: Dictionary) -> void:
@@ -63,9 +68,39 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
-## A shut leaf covers the wall art. An open one stands behind Evelyn (z 8).
+## Evelyn (z 8) stands before a leaf when her feet are nearer to the viewer than
+## the line on the floor where it stands, and behind it when they are farther.
+func stand_with(feet: Vector2) -> void:
+	_feet = feet
+	_apply_depth()
+
+
 func _apply_depth() -> void:
-	z_index = 13 if openness < 0.5 or bool(spec.get("alwaysFront", false)) else 7
+	z_index = BEHIND_HER if _is_before(_feet) else BEFORE_HER
+
+
+func _is_before(feet: Vector2) -> bool:
+	if feet == Vector2.INF:
+		return false
+	for leaf: Dictionary in spec.leaves:
+		var hinge := _vector(leaf.hinge)
+		var nearest := Geometry2D.get_closest_point_to_segment(feet, hinge, hinge + _along(leaf) * float(spec.length))
+		if feet.y < nearest.y - 0.5:
+			return false
+	return true
+
+
+## Whether somebody stands where the shut leaf would go through them.
+func is_in_doorway(feet: Vector2) -> bool:
+	return spec.leaves.any(func(leaf: Dictionary) -> bool:
+		var hinge := _vector(leaf.hinge)
+		var shut := Geometry2D.get_closest_point_to_segment(feet, hinge, hinge + _vector(leaf.closed) * float(spec.length))
+		return absf(feet.x - shut.x) < DOORWAY.x and absf(feet.y - shut.y) < DOORWAY.y)
+
+
+func _along(leaf: Dictionary) -> Vector2:
+	var angle := OPEN_ANGLE * _swing()
+	return _vector(leaf.closed) * cos(angle) + _vector(leaf.open) * sin(angle)
 
 
 func _draw() -> void:
@@ -95,8 +130,7 @@ func _swing() -> float:
 
 
 func _draw_leaf(leaf: Dictionary) -> void:
-	var angle := OPEN_ANGLE * _swing()
-	var along := _vector(leaf.closed) * cos(angle) + _vector(leaf.open) * sin(angle)
+	var along := _along(leaf)
 	var hinge := _vector(leaf.hinge)
 	var free := hinge + along * float(spec.length)
 	var up := Vector2(0, -float(spec.height))
