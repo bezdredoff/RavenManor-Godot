@@ -298,6 +298,7 @@ func _label(t: String, font_size: int) -> Label:
 
 func _button(t: String, pos: Vector2, dims: Vector2, callback: Callable, target_parent: Control = null) -> Button:
 	var button := Button.new()
+	button.add_theme_font_size_override("font_size", 14)
 	button.text = t
 	button.position = pos
 	button.size = dims

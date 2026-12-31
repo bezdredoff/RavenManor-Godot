@@ -3,7 +3,7 @@ extends Window
 ## Licence texts are legal documents, so they stay in English in every language.
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const FONT_LICENSES := "res://assets/raven/ui/fonts/%s-OFL.txt"
-const FONTS := {"Cormorant": "Cormorant", "EB Garamond": "EBGaramond", "Grenze Gotisch": "GrenzeGotisch"}
+const FONTS := {"Nunito": "Nunito", "Cormorant": "Cormorant", "EB Garamond": "EBGaramond", "Grenze Gotisch": "GrenzeGotisch"}
 const SOUND_LICENSE := "res://assets/raven/audio/FluidR3-LICENSE.txt"
 const COPY := {
 	"ru": ["Лицензии", "Игра сделана на движке Godot и использует свободные шрифты и звуки инструментов. Ниже их лицензии на английском языке.", "Назад", "Шрифты", "Движок Godot", "Части движка", "Тексты лицензий", "Музыка"],

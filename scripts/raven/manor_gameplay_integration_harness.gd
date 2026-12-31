@@ -4,8 +4,8 @@ extends Node2D
 ## This node composes only the existing authored `ManorRoomTransitionController`
 ## and owner-approved Evelyn (inheriting the existing `OnoeSegmentMover`).
 ## It owns no save, no Camera2D and no map coordinates.
-## Movement starts exclusively from authored hotspots/transitions; a screen or
-## ground point is always rejected. Camera and room changes are proposals for a
+## Movement starts from authored hotspots/transitions or a planned way over the
+## floor; a raw screen point is always rejected. Camera and room changes are proposals for a
 ## future host, and checkpoints are proposals the caller must persist through
 ## `raven_campaign_store.gd` + reducer.
 const Mover = preload("res://scripts/raven/onoe_segment_mover.gd") # Stable movement API.
@@ -81,6 +81,11 @@ func request_hotspot(hotspot_id: String) -> Dictionary:
 	return _measured(controller.request_room_hotspot(hotspot_id, actor))
 
 
+## Way over the free floor, already planned by raven_free_floor.gd.
+func lay_way(points: PackedVector2Array, goal: String = "") -> bool:
+	return _configured and controller.lay_way(points, goal, actor)
+
+
 func request_transition(transition_id: String) -> Dictionary:
 	if not _configured:
 		return _fail_dict("harness-not-configured")
@@ -98,8 +103,8 @@ func _measured(outcome: Dictionary) -> Dictionary:
 	return outcome
 
 
-## There is no free tap-to-move. Even a valid authored coordinate is rejected;
-## only an authored hotspot can start a route.
+## A raw screen point never moves anybody. A tap on the floor goes through
+## raven_gameplay_host.gd, which plans a way first and calls lay_way().
 func request_screen_point(_point: Vector2) -> Dictionary:
 	return {"ok": false, "error": "free-tap-to-move-disabled", "movement": false}
 

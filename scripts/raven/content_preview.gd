@@ -172,7 +172,7 @@ func _level(id: String) -> Dictionary:
 
 
 func _add_button(parent: Container, text: String, action: Callable) -> void:
-	var button := Button.new(); button.text = text; button.custom_minimum_size = Vector2(0, MobileLayout.MIN_TAP); button.size_flags_horizontal = Control.SIZE_EXPAND_FILL; button.pressed.connect(action); parent.add_child(button)
+	var button := Button.new(); button.text = text; button.add_theme_font_size_override("font_size", 14); button.custom_minimum_size = Vector2(0, MobileLayout.MIN_TAP); button.size_flags_horizontal = Control.SIZE_EXPAND_FILL; button.pressed.connect(action); parent.add_child(button)
 
 
 func _label(text: String, size: int, color: Color) -> Label:

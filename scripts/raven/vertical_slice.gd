@@ -110,7 +110,7 @@ func _ready() -> void:
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new(); bg.color = Color("0d1118", 0.8 if embedded_in_manor else 1.0); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
+	var bg := ColorRect.new(); bg.color = Color("160a29", 0.8 if embedded_in_manor else 1.0); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	campaign_backdrop = TextureRect.new()
 	campaign_backdrop.name = "RavenCampaignBackdrop"
 	campaign_backdrop.texture = load("res://assets/raven/vn_backgrounds/hall/evening_dusty.webp")
@@ -144,10 +144,10 @@ func _build_shell() -> void:
 	shell_back = Button.new()
 	shell_back.name = "RavenShellBack"
 	shell_back.custom_minimum_size = Vector2(MobileLayout.MIN_TAP, MobileLayout.MIN_TAP)
-	UI.set_icon(shell_back, ICON_BACK)
+	UI.make_round(shell_back, ICON_BACK, MobileLayout.MIN_TAP)
 	shell_back.pressed.connect(_leave_optional_campaign)
 	header.add_child(shell_back)
-	shell_title = _label(QA_TITLE, 24, Color("f3dca2"))
+	shell_title = _label(QA_TITLE, 24, UI.TITLE_COLOR)
 	shell_title.add_theme_font_override("font", UI.TITLE_FONT)
 	shell_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	shell_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -278,7 +278,7 @@ func _render() -> void:
 	var waits_for_map: bool = normal_game_flow and not embedded_in_manor and (str(step.get("id", "")) in Director.MAP_ACTION_STEPS or step.get("kind") == "done")
 	if waits_for_map:
 		display_title = Guidance.objective(step, str(preferences.locale))
-	body.add_child(_label(display_title, 20, Color("f0dfbd")))
+	body.add_child(_label(display_title, 20, UI.TITLE_COLOR))
 	match str(step.kind):
 		"map","restore","clue":
 			if not waits_for_map:
@@ -825,7 +825,7 @@ func _label(text: String, size: int, color: Color) -> Label:
 
 
 func _paragraph(text: String) -> Label:
-	var label := _label(text, 14, Color("d4ccbe")); label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; label.custom_minimum_size = Vector2(0, 54); return label
+	var label := _label(text, 15, UI.TEXT_COLOR); label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; label.custom_minimum_size = Vector2(0, 54); return label
 
 
 ## Recheck canonical source and save at the deferred scene-switch boundary.

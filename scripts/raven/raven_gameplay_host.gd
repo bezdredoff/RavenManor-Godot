@@ -1,7 +1,7 @@
 extends Node2D
 ## GAME-LOOP-01 G2: one gameplay/save orchestration boundary over the existing
 ## map transition harness, Raven reducer/store and VN/Match-3 vertical slice.
-## No authored geometry, new mover, second save or free tap-to-move.
+## No authored geometry, new mover or second save.
 ##
 ## A QA session REQUIRES an injected isolated storage adapter. Its room/anchor
 ## checkpoints are never written to production user:// storage. The canonical
@@ -16,7 +16,10 @@ const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const Reducer = preload("res://scripts/raven/raven_reducer.gd")
 const Ids = preload("res://scripts/raven/raven_ids.gd")
 const Dispatch = preload("res://scripts/raven/raven_vn_runtime_dispatch.gd")
+const FreeFloor = preload("res://scripts/raven/raven_free_floor.gd")
 const Slice = preload("res://scenes/raven/vertical_slice.tscn")
+## Steps out of a doorway into a room whose safe place is far from this door.
+const ENTRY_STEPS := 6
 
 signal room_changed(room: Dictionary)
 signal story_action_ready(result: Dictionary)
@@ -180,6 +183,7 @@ func request_story_hotspot(hotspot_id: String) -> Dictionary:
 	var graph = navigation.controller.room_graph(navigation.controller.room_id())
 	if graph == null or graph.interaction_anchor(map_id).is_empty():
 		return _error("hotspot-not-in-current-room")
+	_shorten_way(graph.interaction_anchor(map_id))
 	var outcome: Dictionary = navigation.request_hotspot(map_id)
 	if bool(outcome.get("ok", false)):
 		_pending_story = hotspot_id
@@ -196,7 +200,37 @@ func request_stop(stop_id: String) -> Dictionary:
 	var graph = navigation.controller.room_graph(navigation.controller.room_id())
 	if graph == null or graph.interaction_anchor(stop_id).is_empty():
 		return _error("stop-not-in-current-room")
+	_shorten_way(graph.interaction_anchor(stop_id))
 	return navigation.request_hotspot(stop_id)
+
+
+## Walk to the reachable place of this room nearest to a point of the house.
+## Nothing is saved: Continue starts from the last safe place, as before.
+func request_floor(point: Vector2) -> Dictionary:
+	if not _can_accept_input() or bool(source.get("draftOnly", true)):
+		return _error("host-not-ready")
+	if not _pending_story.is_empty() or not _pending_transition.is_empty() or not _pending_safe_entry.is_empty() or not _pending_runtime.is_empty() or not _presentation_step.is_empty():
+		return _error("action-already-pending")
+	if navigation.actor.has_active_segment() or not navigation.controller.ready_transition().is_empty():
+		return _error("action-already-pending")
+	var way := FreeFloor.path(navigation.controller.room_id(), navigation.actor.position, point, state)
+	if way.is_empty():
+		return {"ok": true, "status": "already-there"}
+	if not navigation.lay_way(way):
+		return _error("way-not-laid")
+	var result: Dictionary = navigation.request_hotspot(navigation.controller.FREE_STOP)
+	result["goal"] = way[-1]
+	return result
+
+
+## Every walk takes the straight way over the floor. The authored route remains
+## for the places the floor does not reach.
+func _shorten_way(anchor_id: String) -> void:
+	if bool(source.get("draftOnly", true)) or navigation.actor.has_active_segment() or anchor_id.is_empty():
+		return
+	var room: String = navigation.controller.room_id()
+	var goal: Vector2 = navigation.controller.room_graph(room).position(anchor_id)
+	navigation.lay_way(FreeFloor.path(room, navigation.actor.position, goal, state, true), anchor_id)
 
 
 ## Stable map anchor hotspot for a story hotspot in the current source.
@@ -215,6 +249,9 @@ func request_transition(transition_id: String) -> Dictionary:
 	var door_error := _door_gate_error(transition_id)
 	if not door_error.is_empty():
 		return _error(door_error)
+	for descriptor in source.contract.transitions:
+		if str(descriptor.id) == transition_id:
+			_shorten_way(str(descriptor.approachAnchorId))
 	var result: Dictionary = navigation.request_transition(transition_id)
 	if bool(result.get("ok", false)):
 		_pending_transition = transition_id
@@ -349,7 +386,18 @@ func commit_ready_transition() -> Dictionary:
 		if descriptor.id == result.transitionId and descriptor.has("destinationSafeAnchorId"):
 			var safe_id: String = str(descriptor.destinationSafeAnchorId)
 			var graph = navigation.controller.room_graph(str(descriptor.destinationRoomId))
-			var route: Dictionary = navigation.request_hotspot(str(graph.anchor(safe_id).get("hotspotId", "")))
+			var room_id := str(descriptor.destinationRoomId)
+			var way := FreeFloor.path(room_id, navigation.actor.position, graph.position(safe_id), state, true)
+			var route: Dictionary
+			if way.size() > ENTRY_STEPS * 2 and navigation.lay_way(way.slice(0, ENTRY_STEPS)):
+				# The safe place is across the room: the garden has one, by the house.
+				# Continue starts there, but she need not walk to it and back.
+				var saved := _save_checkpoint(room_id, safe_id)
+				if not saved.get("ok", false):
+					return saved
+				route = navigation.request_hotspot(navigation.controller.FREE_STOP)
+			else:
+				route = navigation.request_hotspot(str(graph.anchor(safe_id).get("hotspotId", "")))
 			if not route.get("ok", false):
 				return _save_failure("safe-entry-route-unavailable")
 			_pending_safe_entry = safe_id
@@ -376,6 +424,10 @@ func checkpoint_safe_anchor() -> Dictionary:
 		return _error("checkpoint-physical-footpoint-mismatch")
 	if state.get("lastRoomId") == room and state.get("lastSafeAnchorId") == anchor:
 		return {"ok": true, "status": "already-checkpointed"}
+	return _save_checkpoint(room, anchor)
+
+
+func _save_checkpoint(room: String, anchor: String) -> Dictionary:
 	var event := {"eventId": "game-loop-g2-position-%d-%s-%s" % [int(state.get("revision", 0)), room, anchor],
 		"type": "position_checkpoint", "roomId": room, "anchorId": anchor}
 	var result: Dictionary = Reducer.apply(state, event)
@@ -623,6 +675,7 @@ func request_runtime_hotspot(hotspot_id: String) -> Dictionary:
 	var gate_error := _runtime_hotspot_gate_error(hotspot_id)
 	if not gate_error.is_empty():
 		return _error(gate_error)
+	_shorten_way(navigation.controller.room_graph(navigation.controller.room_id()).interaction_anchor(hotspot_id))
 	var requested: Dictionary = navigation.request_hotspot(hotspot_id)
 	if bool(requested.get("ok", false)):
 		_pending_runtime = hotspot_id

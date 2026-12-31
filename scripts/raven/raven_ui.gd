@@ -6,21 +6,24 @@ const SCREEN_MARGIN := 40.0
 const WINDOW_PADDING := 10
 const CANDLE = preload("res://assets/raven/match3/gothic/candle.webp")
 const PORTRAIT_RATIO := 256.0 / 208.0
-const WINDOW_COLOR := Color("#1c1026")
-# One set of rules for every player screen (GAME-UI-03, GAME-UI-04). Interface:
-# raised plum enamel. Story: parchment. Burgundy: only the step that moves the
-# story on. Gold belongs to the logo and to things, not to frames. An action
-# that has a picture is that thing itself, with its name below. Cormorant carries titles and buttons, EB Garamond everything read.
-const RADIUS := 8
-const PLUM := Color("#1c1026f0")
-const EDGE := Color("#68507f")
-const BURGUNDY := Color("#7a1f38")
-const TITLE_COLOR := Color("#f3dca2")
-const TEXT_COLOR := Color("#f4e8d2")
-const INK := Color("#33202c")
-const INK_TITLE := Color("#5b2333")
+const WINDOW_COLOR := Color("#452a68")
+# One set of rules for every player screen (GAME-UI-05). Every surface is a dark
+# outline, a coloured rim and a bright glossy face, drawn by tools/ui_frames.py.
+# Green: the one step that moves the story on. Violet: any other action. Cream in
+# a wooden rim: everything read. Wine red: ribbons and counts. An action that has
+# a picture is that thing itself. Nunito carries all text; the gothic lettering
+# belongs to the logo.
+const RADIUS := 14
+const PLUM := Color("#38205af2")
+const EDGE := Color("#a582d4")
+const BURGUNDY := Color("#c42c50")
+const TITLE_COLOR := Color("#ffe9b0")
+const TEXT_COLOR := Color("#fff7e5")
+const INK := Color("#4a2a1c")
+const INK_TITLE := Color("#8c2040")
+const DARK := Color("#1e0d35")
 const TITLE_FONT := preload("res://assets/raven/ui/fonts/title_font.tres")
-const STORY_FONT := preload("res://assets/raven/ui/fonts/EBGaramond-Medium.ttf")
+const STORY_FONT := preload("res://assets/raven/ui/fonts/Nunito-Bold.ttf")
 const LAB_QUERY := "lab"
 
 
@@ -98,8 +101,8 @@ static func make_object(button: Button, object: String, size: float, font_size: 
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	button.add_theme_constant_override("h_separation", 0)
-	button.add_theme_constant_override("outline_size", 6)
-	button.add_theme_color_override("font_outline_color", Color("#1a0a14d0"))
+	button.add_theme_constant_override("outline_size", 7)
+	button.add_theme_color_override("font_outline_color", DARK)
 	button.add_theme_font_size_override("font_size", font_size)
 	button.custom_minimum_size = Vector2(maxf(size, 44.0), maxf(size, 44.0) + (font_size * 1.3 if not button.text.is_empty() else 0.0))
 	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
@@ -118,7 +121,24 @@ static func make_object(button: Button, object: String, size: float, font_size: 
 	disc.offset_left = -size * 0.5
 	disc.offset_right = size * 0.5
 	disc.offset_top = 0.0
-	disc.offset_bottom = size
+	disc.offset_bottom = size * 100.0 / 96.0
+
+
+## A round action with a plain white sign: pause, stop, settings.
+static func make_round(button: Button, sign_icon: Texture2D, size: float, face: String = "disc") -> void:
+	button.icon = sign_icon
+	button.expand_icon = true
+	button.text = ""
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(size, size)
+	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		var style := StyleBoxTexture.new()
+		style.texture = load("res://assets/raven/ui/frames/%s.svg" % face)
+		style.set_content_margin_all(size * 0.27)
+		if state == "pressed":
+			style.modulate_color = Color(0.86, 0.86, 0.86)
+		button.add_theme_stylebox_override(state, style)
+	springy(button)
 
 
 ## How many are left, on the shoulder of a round action.
@@ -131,9 +151,9 @@ static func set_badge(button: Button, count: int, size: float) -> void:
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		badge.add_theme_font_override("font", TITLE_FONT)
-		badge.add_theme_font_size_override("font_size", 18)
-		badge.add_theme_color_override("font_color", Color("#fff3d2"))
-		var plate := panel(Color("#a32647"), Color("#1a0d26"))
+		badge.add_theme_font_size_override("font_size", 16)
+		badge.add_theme_color_override("font_color", Color.WHITE)
+		var plate := panel(Color("#e2405f"), Color.WHITE)
 		plate.set_border_width_all(2)
 		plate.set_corner_radius_all(13)
 		badge.add_theme_stylebox_override("normal", plate)
@@ -148,6 +168,9 @@ static func set_badge(button: Button, count: int, size: float) -> void:
 
 ## A pressed action gives way under the finger and springs back.
 static func springy(button: Button) -> void:
+	if button.has_meta("springy"):
+		return
+	button.set_meta("springy", true)
 	button.button_down.connect(_press.bind(button, 0.92, 0.06))
 	button.button_up.connect(_press.bind(button, 1.0, 0.22))
 
@@ -178,6 +201,51 @@ static func candles(done: int, total: int, size: float) -> HBoxContainer:
 		candle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(candle)
 	return row
+
+
+## The wine-red band with the name of a card. It keeps long names on one line.
+static func ribbon(title: String, width: float, node_name: String = "Title") -> TextureRect:
+	var band := TextureRect.new()
+	band.name = "Ribbon"
+	band.texture = load("res://assets/raven/ui/frames/ribbon.svg")
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.custom_minimum_size = Vector2(width, 70.0)
+	var heading := Label.new()
+	heading.name = node_name
+	heading.text = title
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	heading.add_theme_font_override("font", TITLE_FONT)
+	heading.add_theme_color_override("font_color", TEXT_COLOR)
+	heading.add_theme_color_override("font_outline_color", Color("#6b0f2c"))
+	heading.add_theme_constant_override("outline_size", 6)
+	var room := width * 0.68
+	var natural := TITLE_FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x
+	var letters := clampi(int(27.0 * room / maxf(1.0, natural)), 17, 27)
+	heading.add_theme_font_size_override("font_size", letters)
+	heading.add_theme_constant_override("line_spacing", -5)
+	# What still does not fit goes on two short lines.
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if natural * letters / 27.0 > room else TextServer.AUTOWRAP_OFF
+	band.add_child(heading)
+	heading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	heading.offset_left = width * 0.14
+	heading.offset_right = -width * 0.14
+	heading.offset_bottom = -9.0
+	return band
+
+
+## A card jumps out of the dark a little too large and settles.
+static func pop_in(shade: CanvasItem, card: Control, still: bool) -> void:
+	if still:
+		return
+	shade.modulate.a = 0.0
+	card.scale = Vector2.ONE * 0.7
+	card.resized.connect(func() -> void: card.pivot_offset = card.size * 0.5)
+	var tween := card.create_tween().set_parallel()
+	tween.tween_property(shade, "modulate:a", 1.0, 0.16)
+	tween.tween_property(card, "scale", Vector2.ONE, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Head and shoulders from the accepted art, or a round cameo ("ada_round").

@@ -10,6 +10,7 @@ const Later = preload("res://scripts/raven/raven_later_chapters.gd")
 const People = preload("res://scripts/raven/raven_map_people.gd")
 const Storm = preload("res://scripts/raven/raven_map_storm.gd")
 const Guidance = preload("res://scripts/raven/raven_map_guidance.gd")
+const Walls = preload("res://scripts/raven/raven_map_walls.gd")
 const Notice = preload("res://scripts/raven/raven_map_notice.gd")
 const Bridge = preload("res://scripts/raven/raven_hotspot_gameplay_bridge.gd")
 const Store = preload("res://scripts/raven/raven_campaign_store.gd")
@@ -18,9 +19,13 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const Doors = preload("res://scripts/raven/raven_map_doors.gd")
+const FreeFloor = preload("res://scripts/raven/raven_free_floor.gd")
 const Beacon = preload("res://scripts/raven/raven_map_beacon.gd")
-const ICON_ARROW = preload("res://assets/raven/ui/icons/arrow.svg")
-const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
+const Walker = preload("res://scripts/raven/raven_map_walker.gd")
+const Marks = preload("res://scripts/raven/raven_map_marks.gd")
+const Glint = preload("res://scripts/raven/raven_map_glint.gd")
+const Life = preload("res://scripts/raven/raven_map_life.gd")
+const Hud = preload("res://scripts/raven/raven_map_hud.gd")
 
 const MENU := "res://scenes/raven/main_menu.tscn"
 const LABELS := {
@@ -75,13 +80,20 @@ const HOTSPOT_NAMES := {
 	"RM-HS-DIARY": {"ru": "Дневник", "be": "Дзённік", "en": "Diary"},
 	"RM-HS-UNTOUCHED-CUP": {"ru": "Чашка чая", "be": "Кубак гарбаты", "en": "Cup of tea"},
 }
-const TARGET_BUTTON_SIZE := Vector2(136, 50)
-const TARGET_BUTTON_GAP := 6.0
-## Buttons sit just below the target's floor point, so they do not hide Evelyn
-## when she stands there. The bathroom button is drawn over the bathroom itself,
-## and the keepsake button above its trunk.
-const TARGET_BUTTON_DROP := 12.0
-const HOTSPOT_BUTTON_DROP := {"RM-HS-003": -132.0, "RM-HS-004": -84.0}
+const TARGET_GAP := 4.0
+## How far below or above a floor point its sign hangs. The balloon of a story
+## point stands on the point itself, or over the head of whoever is there.
+const DOOR_DROP := 4.0
+const OVER_HEAD := 84.0
+## Half the width of a head on the map.
+const FACE_HALF := 15.0
+const HEAD_REACH := 46.0
+## The bathroom sign hangs over the bathroom itself, the keepsake one over its trunk.
+const STORY_LIFT := {"RM-HS-003": 88.0, "RM-HS-004": 40.0}
+## What the balloon shows when nobody waits there. A repair is a hammer.
+const STORY_PICTURES := {"RM-HS-005": "home", "RM-HS-002": "hammer", "RM-HS-003": "hammer",
+	"RM-HS-LEDGER": "book", "RM-HS-ALBUM": "book", "RM-HS-OLD-LETTERS": "book", "RM-HS-DIARY": "book",
+	"RM-HS-LIBRARY-WINDOW": "book"}
 const SAVE_PROBLEM := 13
 const TREETOPS := 220.0
 const ROOM_NAMES := {
@@ -100,10 +112,7 @@ const STEP_HOTSPOTS := {"access": "RM-HS-005", "restore1": "RM-HS-002",
 const HOTSPOT_ROOMS := {"RM-HS-005": "RM-ROOM-CORRIDOR", "RM-HS-002": "RM-ROOM-BEDROOM",
 	"RM-HS-003": "RM-ROOM-CORRIDOR", "RM-HS-004": "RM-ROOM-BEDROOM"}
 const LOOK_SIZE := 44.0
-const LENS_SIZE := 34.0
-const OBJECT_SIZE := 60.0
 const FACES := {"RM-CHAR-ADA": "ada_round", "RM-CHAR-ROWAN": "rowan_round", "RM-CHAR-LUCAS": "lucas_round"}
-const HUD_WIDTH := 640.0
 ## Evelyn is this close to a doorway when its leaf starts to move.
 const DOOR_REACH := 64.0
 ## Evelyn gathers speed over a few steps and slows down before her stop.
@@ -111,7 +120,18 @@ const PACE_START := 0.4
 const PACE_SECONDS := 0.35
 const SLOW_DOWN_PX := 18.0
 ## How quickly the camera catches up with her, per second.
-const CAMERA_FOLLOW := 7.0
+const CAMERA_FOLLOW := 5.0
+## The view stands closer than the plan of the house and the player may change that.
+const CLOSER := 1.24
+const PINCH_MIN := 0.72
+const PINCH_MAX := 1.55
+const WHEEL_STEP := 1.1
+## It looks a little ahead of a walk and leans in when she meets somebody.
+const LOOK_AHEAD := 0.42
+const LEAN_IN := 1.10
+const LEAN_REACH := 70.0
+## A flick lets the map glide on.
+const GLIDE_STOP := 5.0
 const LANDING_FADE := 0.25
 ## The floor line of the raised landing, in pixels of the door layer.
 const LANDING_FRONT := 480.0
@@ -144,6 +164,14 @@ var _presentation_dismissed := false
 var _ready_for_input := false
 var _room_id := ""
 var _zoom := 1.0
+var hud: Hud
+var _walker: Walker
+var _life: Life
+var _pinch := 1.0
+var _lean := 1.0
+var _ahead := Vector2.ZERO
+var _glide := Vector2.ZERO
+var _touches := {}
 var _hud_top: Control
 var _hud_bottom: Control
 var _door_art: Node2D
@@ -151,8 +179,8 @@ var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
 var _beacon: Beacon
-var _task_face: TextureRect
-var _candle_slot: MarginContainer
+## Where Evelyn was sent by a tap on the floor.
+var _mark: Beacon
 var _people: Node2D
 ## Only during the dark hours.
 var _storm: Node2D
@@ -166,7 +194,11 @@ var _pace := PACE_START
 var _camera_ready := false
 var _press := Vector2.INF
 var _dragging := false
+## A finger that went down on the picture and not on a button.
+var _tap := Vector2.INF
 var _steps := 0
+var _middle := Vector2.ZERO
+var _middle_room := ""
 
 
 func _ready() -> void:
@@ -194,6 +226,10 @@ func _ready() -> void:
 	_beacon = Beacon.new()
 	_beacon.name = "Beacon"
 	add_child(_beacon)
+	_mark = Beacon.new()
+	_mark.name = "WalkMark"
+	_mark.scale_down = 0.6
+	add_child(_mark)
 	_looks = Node2D.new()
 	_looks.name = "Looks"
 	_looks.z_index = 13
@@ -204,6 +240,14 @@ func _ready() -> void:
 	targets = Node2D.new()
 	targets.z_index = 14 # Above the z 12 door foreground, which must not cover buttons.
 	add_child(targets)
+	_life = Life.new()
+	_life.name = "Life"
+	add_child(_life)
+	_walker = Walker.new()
+	_walker.name = "Evelyn"
+	_walker.z_index = 8
+	_walker.dress("evelyn")
+	add_child(_walker)
 	camera = Camera2D.new()
 	add_child(camera)
 	camera.make_current()
@@ -226,6 +270,8 @@ func _ready() -> void:
 	if not bool(start.get("ok", false)):
 		_hold(str(start.get("error", "map-start-refused")))
 		return
+	# The approved actor keeps walking the route; the walker is what the player sees.
+	host.navigation.actor.visible = false
 	host.save_refused.connect(_on_save_refused)
 	host.room_changed.connect(func(_room: Dictionary) -> void: call_deferred("_refresh_room"))
 	prefs.locale_changed.connect(func(_locale: String) -> void: _refresh_room())
@@ -243,90 +289,27 @@ func _build_hud() -> void:
 		insets = MobileLayout.native_safe_insets(
 			get_viewport().get_visible_rect().size, DisplayServer.screen_get_size(),
 			DisplayServer.get_display_safe_area())
-	var surface := Control.new()
-	surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui_layer.add_child(surface)
-	var top := PanelContainer.new()
-	top.anchor_right = 1.0
-	top.offset_left = 8.0
-	top.offset_top = 8.0 + insets.y
-	top.offset_right = -8.0
-	var band := UI.framed("panel_plum", 22.0, 10.0)
-	band.content_margin_right = 16.0
-	top.add_theme_stylebox_override("panel", band)
-	surface.add_child(top)
-	_hud_top = top
-	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 12)
-	top.add_child(top_row)
-	# Whoever the task comes from looks out of the card.
-	_task_face = UI.bust("evelyn_round", Vector2(70, 70))
-	_task_face.name = "MapTaskFace"
-	_task_face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top_row.add_child(_task_face)
-	var top_column := VBoxContainer.new()
-	top_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top_column.add_theme_constant_override("separation", 1)
-	top_row.add_child(top_column)
-	var title_row := HBoxContainer.new()
-	top_column.add_child(title_row)
-	heading = Label.new()
-	heading.add_theme_font_override("font", UI.TITLE_FONT)
-	heading.add_theme_color_override("font_color", UI.TITLE_COLOR)
-	heading.add_theme_font_size_override("font_size", 22)
-	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.clip_text = true
-	title_row.add_child(heading)
-	_candle_slot = MarginContainer.new()
-	_candle_slot.name = "MapChapterCandles"
-	title_row.add_child(_candle_slot)
-	status = Label.new()
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.add_theme_font_size_override("font_size", 14)
-	top_column.add_child(status)
-	objective = Label.new()
-	objective.name = "MapObjective"
-	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objective.add_theme_font_size_override("font_size", 17)
-	objective.add_theme_color_override("font_color", UI.TEXT_COLOR)
-	top_column.add_child(objective)
-	var bottom := MarginContainer.new()
-	bottom.anchor_left = 0.0
-	bottom.anchor_right = 1.0
-	bottom.anchor_top = 1.0
-	bottom.anchor_bottom = 1.0
-	bottom.offset_left = 8.0
-	bottom.offset_right = -8.0
-	bottom.offset_top = -10.0 - insets.w
-	bottom.offset_bottom = -10.0 - insets.w
-	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	surface.add_child(bottom)
-	_hud_bottom = bottom
-	# One row: walking controls while Evelyn moves, the rest when she stands.
-	var controls := HBoxContainer.new()
-	controls.custom_minimum_size.y = OBJECT_SIZE + 20.0
-	controls.add_theme_constant_override("separation", 8)
-	bottom.add_child(controls)
-	menu_button = _hud_object(controls, _copy(5), "home", _request_menu)
-	var middle := HBoxContainer.new()
-	middle.alignment = BoxContainer.ALIGNMENT_CENTER
-	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	middle.add_theme_constant_override("separation", 8)
-	controls.add_child(middle)
-	resume_button = _hud_button(middle, _copy(6), _resume_presentation)
-	UI.make_primary(resume_button)
-	resume_button.visible = false
-	_go_button = _hud_button(middle, _copy(16), _go_to_objective)
-	_go_button.name = "MapGoToObjective"
-	_go_button.custom_minimum_size = Vector2(150, 60)
-	_go_button.add_theme_font_size_override("font_size", 27)
-	UI.make_primary(_go_button)
-	pause_button = _hud_button(middle, _copy(1), _toggle_pause)
-	cancel_button = _hud_button(middle, _copy(3), _cancel)
-	settings_button = _hud_object(controls, _copy(4), "settings", _show_settings)
-	_fit_hud()
+	hud = Hud.new()
+	hud.still = bool(prefs.accessibility.reducedMotion)
+	ui_layer.add_child(hud)
+	hud.build(insets)
+	_hud_top = hud.top
+	_hud_bottom = hud.bottom
+	heading = hud.heading
+	status = hud.status
+	objective = hud.objective
+	_go_button = hud.go_button
+	resume_button = hud.resume_button
+	pause_button = hud.pause_button
+	cancel_button = hud.cancel_button
+	settings_button = hud.settings_button
+	menu_button = hud.menu_button
+	hud.menu_pressed.connect(_request_menu)
+	hud.settings_pressed.connect(_show_settings)
+	hud.go_pressed.connect(_go_to_objective)
+	hud.resume_pressed.connect(_resume_presentation)
+	hud.pause_pressed.connect(_toggle_pause)
+	hud.cancel_pressed.connect(_cancel)
 	_refresh_controls()
 	settings = SettingsDialog.new()
 	settings.setup(prefs, audio_runtime)
@@ -336,40 +319,9 @@ func _build_hud() -> void:
 	ui_layer.add_child(settings)
 
 
-## On a wide window the panels stay a readable width instead of covering the map.
 func _fit_hud() -> void:
-	if _hud_top == null or _hud_bottom == null:
-		return
-	var side := maxf(8.0, (get_viewport_rect().size.x - HUD_WIDTH) * 0.5)
-	# A narrow phone keeps the card low: the garden lies right under it.
-	var narrow := get_viewport_rect().size.x < 360.0
-	_task_face.custom_minimum_size = Vector2.ONE * (52.0 if narrow else 70.0)
-	objective.add_theme_font_size_override("font_size", 15 if narrow else 17)
-	for panel: Control in [_hud_top, _hud_bottom]:
-		panel.offset_left = side
-		panel.offset_right = -side
-
-
-func _hud_object(parent: Control, caption: String, object: String, action: Callable) -> Button:
-	var button := Button.new()
-	button.text = caption
-	UI.make_object(button, object, OBJECT_SIZE, 15)
-	button.custom_minimum_size.x = 82.0
-	button.size_flags_vertical = Control.SIZE_SHRINK_END
-	button.pressed.connect(action)
-	parent.add_child(button)
-	return button
-
-
-func _hud_button(parent: Control, caption: String, action: Callable) -> Button:
-	var button := Button.new()
-	button.text = caption
-	button.custom_minimum_size = Vector2(112, 52)
-	button.size_flags_vertical = Control.SIZE_SHRINK_END
-	UI.springy(button)
-	button.pressed.connect(action)
-	parent.add_child(button)
-	return button
+	if hud != null:
+		hud.fit()
 
 
 func _copy(index: int) -> String:
@@ -401,15 +353,20 @@ func _refresh_room() -> bool:
 	camera.limit_top = int(bounds[1])
 	camera.limit_right = int(float(bounds[0]) + float(bounds[2]))
 	camera.limit_bottom = int(float(bounds[1]) + float(bounds[3]))
+	if path == Walls.ORIGINAL.resource_path:
+		texture = Walls.PAINTING
 	background.texture = texture
 	background.position = Vector2(float(bounds[0]), float(bounds[1]))
 	background.scale = Vector2(float(bounds[2]), float(bounds[3])) / texture.get_size()
 	_grow_treetops(texture)
 	_zoom = clampf(float(visual.get("cameraZoom", 1.0)), 0.1, 4.0)
+	if _life.get_child_count() == 0:
+		_life.still = bool(prefs.accessibility.reducedMotion)
+		_life.setup(background.position)
 	if str(visual.get("artLayer", "")) in ["hc-cb-v3", "hc-cb-v4"]:
 		# V4 preserves the same renderer/layer contract with owner-corrected door art.
 		if not is_instance_valid(_door_art):
-			var layer = load("res://scripts/raven/map_prod_01_hc_cb_art.gd")
+			var layer := Walls
 			_door_art = layer.new()
 			_door_art.z_index = 2
 			add_child(_door_art)
@@ -442,9 +399,9 @@ func _grow_treetops(texture: Texture2D) -> void:
 		_treetops.z_index = -10
 		add_child(_treetops)
 	_treetops.texture = texture
-	_treetops.region_rect = Rect2(0.0, 0.0, texture.get_size().x, TREETOPS)
 	_treetops.scale = background.scale
-	_treetops.position = background.position - Vector2(0.0, TREETOPS * background.scale.y)
+	_treetops.region_rect = Rect2(0.0, 0.0, texture.get_size().x, TREETOPS / background.scale.y)
+	_treetops.position = background.position - Vector2(0.0, TREETOPS)
 
 
 func _refresh_ui_copy() -> void:
@@ -453,23 +410,19 @@ func _refresh_ui_copy() -> void:
 		if status.text in [LABELS.ru[index], LABELS.be[index], LABELS.en[index]]:
 			status.text = _copy(index)
 			break
-	pause_button.text = _copy(2) if _paused else _copy(1)
-	cancel_button.text = _copy(3)
-	settings_button.text = _copy(4)
-	menu_button.text = _copy(5)
+	for entry: Array in [[pause_button, 2 if _paused else 1], [cancel_button, 3], [settings_button, 4], [menu_button, 5]]:
+		entry[0].tooltip_text = _copy(entry[1])
+		entry[0].accessibility_name = _copy(entry[1])
 	resume_button.text = _copy(6)
 	_refresh_objective()
 
 
 func _refresh_objective() -> void:
-	objective.text = Guidance.objective(host.current_activity(), str(prefs.locale))
-	objective.visible = not objective.text.is_empty()
 	_go_button.text = _copy(16)
-	_task_face.texture = load("res://assets/raven/ui/busts/%s.webp" % _task_giver())
-	for child in _candle_slot.get_children():
-		_candle_slot.remove_child(child)
-		child.queue_free()
-	_candle_slot.add_child(UI.candles(Later.candles(host.state), 5, 36.0))
+	hud.show_task(Guidance.objective(host.current_activity(), str(prefs.locale)),
+		load("res://assets/raven/ui/busts/%s.webp" % _task_giver()))
+	var progress := Later.chapter_progress(host.state)
+	hud.show_progress(int(progress.chapter), float(progress.done) / maxf(1.0, progress.total))
 	_refresh_controls()
 
 
@@ -486,7 +439,7 @@ func _resize_camera() -> void:
 	if camera == null:
 		return
 	var viewport_width := get_viewport_rect().size.x
-	camera.zoom = Vector2.ONE * _zoom * clampf(viewport_width / 390.0, 1.0, 1.1)
+	camera.zoom = Vector2.ONE * _zoom * CLOSER * _pinch * _lean * clampf(viewport_width / 390.0, 1.0, 1.1)
 
 
 ## Things the story put into the rooms. A searched one stays open, and that is
@@ -510,7 +463,7 @@ func _refresh_props() -> void:
 		var sprite := Sprite2D.new()
 		sprite.name = str(prop.id)
 		sprite.centered = false
-		sprite.texture = load(str(prop.texture if prop.has("texture") else prop.openTexture if searched else prop.closedTexture))
+		sprite.texture = Walls.sharp(str(prop.texture if prop.has("texture") else prop.openTexture if searched else prop.closedTexture))
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		var area: Array = prop.worldRect
 		sprite.position = Vector2(float(area[0]), float(area[1]))
@@ -570,7 +523,7 @@ func _rebuild_targets() -> void:
 			if Later.next_step(host.state) == scene_step:
 				_world_button(anchor.get("position", []),
 					str(HOTSPOT_NAMES[hotspot_id].get(str(prefs.locale), _copy(6))),
-					Callable(self, "_request_runtime").bind(hotspot_id), true)
+					Callable(self, "_request_runtime").bind(hotspot_id), true, hotspot_id)
 			continue
 		_add_story_button(anchor)
 	for transition in host.source.get("contract", {}).get("transitions", []):
@@ -586,9 +539,8 @@ func _rebuild_targets() -> void:
 		for anchor in room_data.get("graph", {}).get("anchors", []):
 			if str(anchor.get("id", "")) == approach:
 				var transition_id := str(transition.get("id", ""))
-				_world_button(anchor.get("position", []), room_label,
-					Callable(self, "_request_door").bind(transition_id), unlocked,
-					TARGET_BUTTON_DROP, ICON_ARROW)
+				_door_button(anchor.get("position", []), room_label,
+					Callable(self, "_request_door").bind(transition_id), unlocked)
 				break
 
 
@@ -606,91 +558,123 @@ func _add_story_button(anchor: Dictionary) -> void:
 			continue
 		var caption := str(HOTSPOT_NAMES[story_id].get(str(prefs.locale), story_id))
 		_world_button(anchor.get("position", []), caption,
-			Callable(self, "_request_story").bind(story_id), allowed,
-			float(HOTSPOT_BUTTON_DROP.get(story_id, TARGET_BUTTON_DROP)))
+			Callable(self, "_request_story").bind(story_id), allowed, story_id)
 
 
-func _world_button(coords: Variant, caption: String, action: Callable, enabled: bool,
-		drop: float = TARGET_BUTTON_DROP, icon: Texture2D = null) -> void:
+## The place of the story: a balloon with whoever or whatever waits there.
+func _world_button(coords: Variant, caption: String, action: Callable, enabled: bool, hotspot: String = "") -> void:
 	if not coords is Array or coords.size() != 2:
 		return
-	var button := Button.new()
-	button.text = caption
-	# A door is a quiet sign; the place of the story is the one burgundy button.
-	var story := icon == null and enabled
-	if story:
-		_beacon.show_at(Vector2(float(coords[0]), float(coords[1])))
-	button.add_theme_font_size_override("font_size", 19 if story else 17)
-	# The Web font has no arrow or lock glyph, so both are drawn icons.
-	if icon != null or not enabled:
-		UI.set_icon(button, icon if enabled else ICON_LOCK, 16)
-	button.custom_minimum_size = TARGET_BUTTON_SIZE
-	button.position = Vector2(float(coords[0]) - TARGET_BUTTON_SIZE.x * 0.5, float(coords[1]) + drop)
-	button.set_meta("home", button.position)
-	_add_plate(button, story, enabled)
-	# Visual dimming alone still leaves a focusable/clickable button. A locked
-	# authored target must be disabled for touch, keyboard and accessibility.
+	var floor_point := Vector2(float(coords[0]), float(coords[1]))
+	var picture: Texture2D = UI.object_picture(_story_picture(hotspot))
+	var tip := floor_point - Vector2(0.0, float(STORY_LIFT.get(hotspot, 0.0)))
+	var in_person := false
+	for person: Dictionary in Source.people():
+		if hotspot in person.hotspots and str(person.roomId) == _room_id and Source.present_in(person, host.state):
+			picture = load("res://assets/raven/ui/busts/%s.webp" % FACES.get(str(person.characterId), "evelyn_round"))
+			tip = Vector2(float(person.position[0]), float(person.position[1]) - OVER_HEAD)
+			in_person = true
+			break
+	if enabled:
+		_beacon.show_at(floor_point)
+	var button := Marks.story(caption, picture, enabled)
+	button.set_meta("tip", tip)
+	if in_person:
+		button.set_meta("face", tip)
+	button.set_meta("floor", floor_point)
+	_add_target(button, action, enabled)
+
+
+func _door_button(coords: Variant, caption: String, action: Callable, enabled: bool) -> void:
+	if not coords is Array or coords.size() != 2:
+		return
+	var button := Marks.door(caption, enabled)
+	button.set_meta("tip", Vector2(float(coords[0]), float(coords[1]) + DOOR_DROP + button.size.y))
+	_add_target(button, action, enabled)
+
+
+func _story_picture(hotspot: String) -> String:
+	for step: Dictionary in Later.STEPS:
+		if step.has("restoration") and str(step.hotspot) == hotspot:
+			return "hammer"
+	return str(STORY_PICTURES.get(hotspot, "lens"))
+
+
+## A locked target must be disabled for touch, keyboard and accessibility too.
+func _add_target(button: Button, action: Callable, enabled: bool) -> void:
+	button.position = button.get_meta("tip") - Vector2(button.size.x * 0.5, button.size.y)
 	button.disabled = not enabled
+	button.pressed.connect(func() -> void: audio_runtime.play_effect("uiClick"))
 	button.pressed.connect(action)
 	targets.add_child(button)
 
 
-## The finger gets the whole button, the painting loses only the sign: the
-## visible plate is as wide as its words.
-func _add_plate(button: Button, story: bool, enabled: bool) -> void:
-	var font := button.get_theme_font("font", "Button")
-	var words := font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
-		button.get_theme_font_size("font_size")).x + (22.0 if button.icon != null else 0.0)
-	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var plate := Panel.new()
-	plate.name = "Plate"
-	plate.show_behind_parent = true
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var inside := Vector2(clampf(words + 30.0, 64.0, TARGET_BUTTON_SIZE.x), 42.0 if story else 34.0)
-	plate.size = inside
-	plate.position = (TARGET_BUTTON_SIZE - inside) * 0.5
-	var around := StyleBoxEmpty.new()
-	around.content_margin_left = plate.position.x + 10.0
-	around.content_margin_right = plate.position.x + 10.0
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		button.add_theme_stylebox_override(state, around)
-	var fill := UI.BURGUNDY if story else Color(UI.PLUM, 0.86)
-	var edge := Color("#e79ab0") if story else UI.EDGE if enabled else Color("#6d6070")
-	plate.add_theme_stylebox_override("panel", UI.panel(fill, edge))
-	button.add_child(plate)
-	if enabled:
-		button.button_down.connect(func() -> void: plate.modulate = Color(1.3, 1.25, 1.3))
-		button.button_up.connect(func() -> void: plate.modulate = Color.WHITE)
-
-
-## A room is wider than a portrait phone and the player cannot pan the camera.
-## Keep every target on screen: one that lies outside the view is pinned to the
-## nearest edge between the two HUD panels, and buttons never cover each other.
-func _layout_targets() -> void:
+## A room is wider than a portrait phone. Keep every target on screen: one that
+## lies outside the view is pinned to the nearest edge between the two HUD panels,
+## its arrow shows the way, and signs never cover each other.
+func _layout_targets(delta: float) -> void:
 	var to_world := get_viewport().get_canvas_transform().affine_inverse()
-	var top_left: Vector2 = to_world * Vector2(8.0, _hud_top.get_global_rect().end.y + 8.0)
+	var top_left: Vector2 = to_world * Vector2(8.0, _hud_top.get_global_rect().end.y + 6.0)
 	var bottom_right: Vector2 = to_world * Vector2(get_viewport_rect().size.x - 8.0,
-		_hud_bottom.get_global_rect().position.y - 8.0)
-	var last := bottom_right - TARGET_BUTTON_SIZE
-	var feet: Vector2 = host.navigation.actor.position
-	var body := Rect2(feet - Vector2(14, 62), Vector2(28, 64))
+		_hud_bottom.get_global_rect().position.y - 6.0)
+	# The world is drawn larger, so the signs are drawn smaller and keep their size.
+	var size_on_map := minf(1.0, 1.0 / camera.zoom.x)
+	var feet: Vector2 = _walker.position
+	var body := Rect2(feet - Vector2(16, 76), Vector2(32, 78))
+	var calm: bool = bool(prefs.accessibility.reducedMotion)
+	var time := Time.get_ticks_msec() * 0.001
 	var placed: Array[Rect2] = []
-	for button in targets.get_children():
-		if button.is_queued_for_deletion() or not button.has_meta("home"):
+	for button: Button in targets.get_children():
+		if button.is_queued_for_deletion() or not button.has_meta("tip"):
 			continue
-		var home: Vector2 = button.get_meta("home")
-		var rect := Rect2(home.clamp(top_left, last.max(top_left)), TARGET_BUTTON_SIZE)
+		button.scale = Vector2.ONE * size_on_map
+		var size := button.size * size_on_map
+		var tip: Vector2 = button.get_meta("tip")
+		# Over her head while she stands at the point herself.
+		if button.has_meta("floor") and tip.distance_to(button.get_meta("floor")) < 60.0:
+			var near: float = 1.0 - smoothstep(HEAD_REACH * 0.5, HEAD_REACH, feet.distance_to(button.get_meta("floor")))
+			tip = tip.lerp(feet - Vector2(0.0, OVER_HEAD), near)
+		var home := tip - Vector2(size.x * 0.5, size.y)
+		var last := (bottom_right - size).max(top_left)
+		var rect := Rect2(home.clamp(top_left, last), size)
+		# Pressed down by the top panel, the balloon would cover the face it belongs to.
+		if button.has_meta("face") and rect.end.y > button.get_meta("face").y + 6.0:
+			var face: Vector2 = button.get_meta("face")
+			var aside := (Marks.PIN_SIZE.x * 0.5) * size_on_map + FACE_HALF
+			var way := -1.0 if feet.x > face.x else 1.0
+			if face.x + way * aside - size.x * 0.5 < top_left.x or face.x + way * aside + size.x * 0.5 > bottom_right.x:
+				way = -way
+			if absf(rect.get_center().x - face.x) < aside:
+				rect.position.x = face.x + way * aside - size.x * 0.5
 		# Step away from taken space; go upwards if the bottom panel is close.
-		var direction := -1.0 if rect.position.y + TARGET_BUTTON_SIZE.y + TARGET_BUTTON_GAP > last.y else 1.0
+		var direction := -1.0 if rect.end.y + TARGET_GAP > last.y else 1.0
 		for _attempt in placed.size():
 			for other in placed:
 				if rect.intersects(other):
-					rect.position.y = other.position.y + direction * (TARGET_BUTTON_SIZE.y + TARGET_BUTTON_GAP)
+					rect.position.y = other.position.y + (other.size.y + TARGET_GAP if direction > 0.0 else -rect.size.y - TARGET_GAP)
 		placed.append(rect)
 		button.position = rect.position
-		# A button must not hide Evelyn while she passes behind it.
+		var away := home + size * 0.5 - rect.get_center()
+		Marks.point(button, away if away.length() > 12.0 else tip - Vector2(0, DOOR_DROP + size.y) - _room_middle())
+		var picture := button.get_node("Body") as Control
+		if button.has_meta("floor") and not calm:
+			picture.position.y = -3.0 * absf(sin(time * 2.6))
+		# A sign must not hide Evelyn while she passes behind it.
 		var in_the_way: bool = _moving and rect.intersects(body)
-		button.modulate.a = move_toward(button.modulate.a, 0.25 if in_the_way else 0.95, 0.06)
+		button.modulate.a = move_toward(button.modulate.a, 0.0 if in_the_way else 1.0, delta * 4.0)
+
+
+## The middle of what one can do in this room; the arrows at its doors point away from it.
+func _room_middle() -> Vector2:
+	if _room_id != _middle_room:
+		_middle_room = _room_id
+		_middle = Vector2.ZERO
+		for room: Dictionary in host.source.contract.rooms:
+			if str(room.id) == _room_id:
+				var anchors: Array = room.graph.anchors
+				for anchor: Dictionary in anchors:
+					_middle += Vector2(float(anchor.position[0]), float(anchor.position[1])) / anchors.size()
+	return _middle
 
 
 func _request_story(hotspot_id: String) -> void:
@@ -703,12 +687,16 @@ func _request_door(transition_id: String) -> void:
 
 func _request_look(item: Dictionary) -> void:
 	# The card opens only after Evelyn has reached the thing.
-	_start(func() -> Dictionary: return host.request_stop(str(item.stopHotspotId)),
+	# A stop is a place of the plan; "standAt" is any free floor beside the thing.
+	_start(func() -> Dictionary:
+		return host.request_floor(Vector2(float(item.standAt[0]), float(item.standAt[1]))) if item.has("standAt") \
+			else host.request_stop(str(item.stopHotspotId)),
 		[_show_look.bind(item)])
 
 
 func _show_look(item: Dictionary) -> void:
 	var locale := str(prefs.locale)
+	_walker.attend(Rect2(float(item.worldRect[0]), float(item.worldRect[1]), float(item.worldRect[2]), float(item.worldRect[3])).get_center())
 	audio_runtime.play_effect("dossier")
 	_open_notice([item.title.get(locale, item.title.ru), item.text.get(locale, item.text.ru)], ["close"])
 
@@ -730,6 +718,42 @@ func _start(request: Callable, then: Array[Callable] = []) -> void:
 
 func _accept_request_from(request: Callable) -> void:
 	_accept_request(request.call())
+
+
+## A tap on the floor. Another open room is reached through its doors, a closed one
+## is only named. Rooms may change under a running walk, so the way is chosen late.
+func _walk_to(point: Vector2) -> void:
+	if not _can_choose():
+		return
+	if _moving:
+		_legs = [_walk_to.bind(point)]
+		if not host.leaving_doorway():
+			host.cancel()
+		return
+	var room := FreeFloor.room_at(point, _room_id)
+	if room.is_empty():
+		return
+	var then: Array[Callable] = []
+	if room != _room_id:
+		for transition_id: String in _route_through_doors(_room_id, room):
+			then.append(_accept_request_from.bind(func() -> Dictionary: return host.request_transition(transition_id)))
+		if then.is_empty():
+			_set_status(_copy(9))
+			return
+	then.append(_step_to.bind(point))
+	_mark.still = bool(prefs.accessibility.reducedMotion)
+	_mark.show_at(point if room != _room_id else Vector2.INF)
+	_legs = then
+	_next_leg()
+
+
+func _step_to(point: Vector2) -> void:
+	var result: Dictionary = host.request_floor(point)
+	if str(result.get("status", "")) == "already-there":
+		_mark.show_at(Vector2.INF)
+		return
+	_accept_request(result)
+	_mark.show_at(result.get("goal", Vector2.INF))
 
 
 ## Lead Evelyn to the next story point through every open door on the way.
@@ -797,6 +821,7 @@ func _accept_request(result: Dictionary) -> void:
 		return
 	_moving = true
 	_pan = Vector2.ZERO
+	_glide = Vector2.ZERO
 	_refresh_controls()
 	_set_status(_copy(0))
 
@@ -839,20 +864,24 @@ func _process(delta: float) -> void:
 		_refresh_controls()
 	if not _moving:
 		_pace = PACE_START
+		if _legs.is_empty() and _mark.visible:
+			_mark.show_at(Vector2.INF)
 	if is_instance_valid(host.navigation.actor):
+		_walker.still = bool(prefs.accessibility.reducedMotion)
+		_walker.follow(host.navigation.actor.position, _moving and not _paused, delta)
 		_hear_steps()
 		_follow(delta)
 		_cover_with_landing(delta)
 		for figure in _people.get_children():
-			figure.stand_with(host.navigation.actor.position, delta, bool(prefs.accessibility.reducedMotion))
+			figure.stand_with(_walker.position, delta, bool(prefs.accessibility.reducedMotion))
 		if is_instance_valid(_storm):
-			_storm.light(host.navigation.actor.position, _lamps, delta, bool(prefs.accessibility.reducedMotion))
-		_layout_targets()
+			_storm.light(_walker.position, _lamps, delta, bool(prefs.accessibility.reducedMotion))
+		_layout_targets(delta)
 		_layout_looks()
 		_refresh_doors(true)
 	# A wide window shows the dimmed house on both sides of a scene or a level.
 	var covered := is_instance_valid(overlay)
-	for item in [_hud_top, _hud_bottom, targets, _looks, _people]:
+	for item in [_hud_top, _hud_bottom, targets, _looks, _people, _walker, _life]:
 		if item.visible == covered:
 			item.visible = not covered
 	if covered:
@@ -905,6 +934,7 @@ func _open_notice(copy: Array, actions: Array) -> void:
 	ui_layer.add_child(notice)
 	notice.setup(copy[0], copy[1], actions.map(func(action: String) -> Array:
 		return [action, Guidance.action(action, str(prefs.locale))]))
+	notice.pop(bool(prefs.accessibility.reducedMotion))
 	notice.action_selected.connect(_close_notice)
 
 
@@ -968,7 +998,8 @@ func _toggle_pause() -> void:
 		return
 	_paused = not _paused
 	host.set_paused(_paused)
-	pause_button.text = _copy(2) if _paused else _copy(1)
+	hud.show_paused(_paused)
+	pause_button.tooltip_text = _copy(2) if _paused else _copy(1)
 
 
 func _show_settings() -> void:
@@ -1007,7 +1038,8 @@ func _hold(reason: String) -> void:
 	_moving = false
 	push_warning("Manor map stopped: " + reason)
 	_hud_top.show()
-	_hud_bottom.show()
+	# An empty task card would only look broken; the words above say what to do.
+	_hud_bottom.visible = not _room_id.is_empty()
 	_set_status(_copy(SAVE_PROBLEM if reason.contains("save") else 7))
 	_refresh_controls()
 	if is_instance_valid(pause_button):
@@ -1030,15 +1062,10 @@ func _report_problem(code: String) -> void:
 
 
 func _refresh_controls() -> void:
-	pause_button.visible = _moving
-	cancel_button.visible = _moving
-	settings_button.visible = not _moving
-	menu_button.visible = not _moving
+	var can_go := false
 	if host != null and _ready_for_input:
-		var activity: Dictionary = host.current_activity()
-		_go_button.visible = not _moving and str(activity.get("kind", "")) not in ["vn", "vn_production", "match3", "done"]
-	else:
-		_go_button.visible = false
+		can_go = not _moving and str(host.current_activity().get("kind", "")) not in ["vn", "vn_production", "match3", "done"]
+	hud.show_walking(_moving, can_go)
 
 
 func _request_runtime(hotspot_id: String) -> void:
@@ -1090,14 +1117,16 @@ func _rebuild_looks() -> void:
 		button.position = area.get_center() - size * 0.5
 		button.size = size
 		button.tooltip_text = str(item.title.get(str(prefs.locale), item.title.ru))
-		button.mouse_filter = Control.MOUSE_FILTER_PASS
+		button.mouse_filter = Control.MOUSE_FILTER_STOP
 		for state in ["normal", "hover", "pressed", "focus"]:
 			button.add_theme_stylebox_override(state, _look_style(state))
 		button.pressed.connect(_request_look.bind(item))
-		var lens := UI.picture(UI.object_picture("lens"), Vector2.ONE * LENS_SIZE)
-		lens.size = Vector2.ONE * LENS_SIZE
-		lens.position = (size - lens.size) * 0.5
-		button.add_child(lens)
+		var glint := Glint.new()
+		glint.name = "Glint"
+		glint.still = bool(prefs.accessibility.reducedMotion)
+		glint.size = Vector2(34, 34)
+		glint.position = (size - glint.size) * 0.5
+		button.add_child(glint)
 		_looks.add_child(button)
 
 
@@ -1105,10 +1134,10 @@ func _look_style(state: String) -> StyleBox:
 	if state == "normal":
 		return StyleBoxEmpty.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.95, 0.8, 0.45, 0.16 if state != "pressed" else 0.3)
-	style.border_color = Color("#f0d9a8")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
+	style.bg_color = Color(1.0, 0.93, 0.68, 0.12 if state != "pressed" else 0.34)
+	style.set_corner_radius_all(16)
+	style.shadow_color = Color(1.0, 0.86, 0.5, 0.18 if state != "pressed" else 0.4)
+	style.shadow_size = 6
 	return style
 
 
@@ -1117,7 +1146,7 @@ func _layout_looks() -> void:
 	var taken: Array[Rect2] = []
 	for button in targets.get_children():
 		if not button.is_queued_for_deletion():
-			taken.append(Rect2(button.position, TARGET_BUTTON_SIZE))
+			taken.append(Rect2(button.position, button.size * button.scale))
 	for look in _looks.get_children():
 		var lens := Rect2(look.position + look.size * 0.5 - Vector2(13, 13), Vector2(26, 26))
 		look.visible = not taken.any(func(rect: Rect2) -> bool: return rect.intersects(lens))
@@ -1132,20 +1161,19 @@ func _walking_pace(delta: float) -> float:
 
 
 ## Evelyn walks under the landing on her way to the corridor. In front of it she
-## must be whole; without this the wall cut off her head there. The painting
+## must be whole, and she never stops unseen behind it. The painting
 ## below shows the same wall, so nothing but Evelyn changes when the layer fades.
 func _cover_with_landing(delta: float) -> void:
 	if not is_instance_valid(_door_foreground):
 		return
 	var feet: float = host.navigation.actor.position.y - _door_foreground.position.y
 	_door_foreground.modulate.a = move_toward(_door_foreground.modulate.a,
-		0.0 if feet > LANDING_FRONT else 1.0, delta / LANDING_FADE)
+		0.0 if feet > LANDING_FRONT or not _moving else 1.0, delta / LANDING_FADE)
 
 
 ## A step sounds when the drawn foot meets the floor, twice in a walk cycle.
 func _hear_steps() -> void:
-	var body: Node = host.navigation.actor.visual()
-	var steps := floori((body.phase() - 0.125) * 2.0) if body.has_method("phase") else 0
+	var steps := floori(_walker.phase() * 2.0) if _walker.is_walking() else _steps
 	if steps != _steps and _moving and not _paused:
 		audio_runtime.step()
 	_steps = steps
@@ -1154,17 +1182,40 @@ func _hear_steps() -> void:
 ## The view glides after Evelyn. A hand on the map moves it at once.
 func _follow(delta: float) -> void:
 	camera.limit_top = int(background.position.y - minf(_hud_top.get_global_rect().end.y / camera.zoom.y, TREETOPS))
+	camera.limit_bottom = int(background.position.y + background.texture.get_size().y * background.scale.y)
+	var calm := bool(prefs.accessibility.reducedMotion)
+	_lean_in(delta, calm)
+	if not _dragging and _glide.length() > GLIDE_STOP and not _moving and not calm:
+		_pan -= _glide * delta
+		_glide *= exp(-4.2 * delta)
+	_ahead = _ahead.lerp(_walker.velocity * LOOK_AHEAD if _moving and not calm else Vector2.ZERO, 1.0 - exp(-2.2 * delta))
 	var goal := _camera_focus()
-	if _dragging or not _camera_ready or bool(prefs.accessibility.reducedMotion):
+	if _dragging or not _camera_ready or calm:
 		camera.position = goal
 	else:
 		camera.position = camera.position.lerp(goal, 1.0 - exp(-CAMERA_FOLLOW * delta))
 	_camera_ready = true
 
 
+## The view comes a little closer when she stands with somebody.
+func _lean_in(delta: float, calm: bool) -> void:
+	var wanted := 1.0
+	if not _moving and _pan == Vector2.ZERO and not calm:
+		for person: Node2D in _people.get_children():
+			if person.position.distance_to(_walker.position) < LEAN_REACH:
+				wanted = LEAN_IN
+	var next := lerpf(_lean, wanted, 1.0 - exp(-3.0 * delta))
+	if absf(next - _lean) > 0.0002:
+		_lean = next
+		_resize_camera()
+
+
 func _camera_focus() -> Vector2:
-	var feet: Vector2 = host.navigation.actor.position
-	var half := get_viewport_rect().size / camera.zoom * 0.5
+	# The middle of the free part of the screen, between the two panels.
+	var screen := get_viewport_rect().size
+	var free := (_hud_top.get_global_rect().end.y + _hud_bottom.get_global_rect().position.y) * 0.5
+	var feet: Vector2 = _walker.position + _ahead + Vector2(0.0, (screen.y * 0.5 - free) / camera.zoom.y - 30.0)
+	var half := screen / camera.zoom * 0.5
 	var low := Vector2(camera.limit_left, camera.limit_top) + half
 	var high := (Vector2(camera.limit_right, camera.limit_bottom) - half).max(low)
 	if _pan == Vector2.ZERO:
@@ -1174,12 +1225,34 @@ func _camera_focus() -> Vector2:
 	return feet.clamp(low, high) + _pan
 
 
+func _zoom_by(amount: float) -> void:
+	_pinch = clampf(_pinch * amount, PINCH_MIN, PINCH_MAX)
+	_resize_camera()
+
+
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventScreenTouch:
 		if event.pressed:
-			var on_map: bool = event.position.y > _hud_top.get_global_rect().end.y \
-				and event.position.y < _hud_bottom.get_global_rect().position.y
-			_press = event.position if on_map and _can_request() else Vector2.INF
+			_touches[event.index] = event.position
+		else:
+			_touches.erase(event.index)
+	elif event is InputEventScreenDrag and _touches.has(event.index):
+		if _touches.size() == 2 and _can_choose_while_dragging():
+			var points: Array = _touches.values()
+			var before: float = points[0].distance_to(points[1])
+			_touches[event.index] = event.position
+			points = _touches.values()
+			if before > 20.0:
+				_dragging = true
+				_zoom_by(points[0].distance_to(points[1]) / before)
+		_touches[event.index] = event.position
+	elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if _can_choose_while_dragging():
+			_zoom_by(WHEEL_STEP if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / WHEEL_STEP)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_press = event.position if _on_map(event.position) and _can_request() else Vector2.INF
+			_glide = Vector2.ZERO
 		else:
 			_press = Vector2.INF
 			# The button under the hand sees this release after us. It must still
@@ -1188,5 +1261,27 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _press != Vector2.INF:
 		if not _dragging and event.position.distance_to(_press) > DRAG_THRESHOLD:
 			_dragging = true
-		if _dragging:
+		if _dragging and _touches.size() < 2:
 			_pan -= event.relative / camera.zoom
+			_glide = _glide.lerp((event.velocity if event.velocity != Vector2.ZERO else Vector2.ZERO) / camera.zoom, 0.5)
+
+
+## Buttons take their own taps first; what is left was meant for the house itself.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is not InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if event.pressed:
+		_tap = event.position if _on_map(event.position) else Vector2.INF
+		return
+	var tapped: bool = _tap != Vector2.INF and event.position.distance_to(_tap) <= DRAG_THRESHOLD and _touches.size() < 2
+	_tap = Vector2.INF
+	if tapped and not _dragging:
+		_walk_to(get_canvas_transform().affine_inverse() * event.position)
+
+
+func _on_map(at: Vector2) -> bool:
+	return at.y > _hud_top.get_global_rect().end.y and at.y < _hud_bottom.get_global_rect().position.y
+
+
+func _can_choose_while_dragging() -> bool:
+	return _ready_for_input and not is_instance_valid(overlay) and not is_instance_valid(notice) and not settings.visible

@@ -1,0 +1,16 @@
+{
+  "cell": [
+    208,
+    304
+  ],
+  "feet": [
+    104.0,
+    260.92
+  ],
+  "heightPx": 245.0,
+  "walkFrames": 16,
+  "idleFrames": 8,
+  "gestureFrames": 14,
+  "cyclePx": 142.24,
+  "source": "scripts/raven/tools/map_cast"
+}
