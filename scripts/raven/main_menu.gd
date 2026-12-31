@@ -73,7 +73,7 @@ func _ready() -> void:
 	var veil := TextureRect.new()
 	var gradient := Gradient.new()
 	gradient.offsets = PackedFloat32Array([0.0, 0.42, 0.72, 1.0])
-	gradient.colors = PackedColorArray([Color("#150b1fe0"), Color("#1c102659"), Color("#1c1026a6"), Color("#120819f5")])
+	gradient.colors = PackedColorArray([Color("#24123cb8"), Color("#3820551f"), Color("#2a18447a"), Color("#1e0d35f0")])
 	var veil_texture := GradientTexture2D.new()
 	veil_texture.gradient = gradient
 	veil_texture.fill_to = Vector2(0.0, 1.0)
@@ -105,10 +105,10 @@ func _ready() -> void:
 	tagline.name = "Tagline"
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tagline.add_theme_color_override("font_color", Color("#f0dfbd"))
+	tagline.add_theme_color_override("font_color", UI.TEXT_COLOR)
 	tagline.add_theme_font_override("font", UI.STORY_FONT)
-	tagline.add_theme_color_override("font_outline_color", Color("#150b1f"))
-	tagline.add_theme_constant_override("outline_size", 5)
+	tagline.add_theme_color_override("font_outline_color", UI.DARK)
+	tagline.add_theme_constant_override("outline_size", 7)
 	column.add_child(tagline)
 	spacer = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -123,7 +123,9 @@ func _ready() -> void:
 	chapter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	chapter.add_theme_font_override("font", UI.STORY_FONT)
 	chapter.add_theme_font_size_override("font_size", 19)
-	chapter.add_theme_color_override("font_color", Color("#f0dfbd"))
+	chapter.add_theme_color_override("font_color", UI.TEXT_COLOR)
+	chapter.add_theme_color_override("font_outline_color", UI.DARK)
+	chapter.add_theme_constant_override("outline_size", 6)
 	column.add_child(chapter)
 	shelf = HBoxContainer.new()
 	shelf.name = "Shelf"
@@ -138,7 +140,7 @@ func _ready() -> void:
 	message = Label.new()
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	message.add_theme_color_override("font_color", Color("#ffe6c2"))
+	message.add_theme_color_override("font_color", UI.TITLE_COLOR)
 	column.add_child(message)
 	# UPDS main_menu.gd keeps a persistent save-status line below the actions.
 	save_status = Label.new()
@@ -146,7 +148,7 @@ func _ready() -> void:
 	save_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	save_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	save_status.add_theme_font_size_override("font_size", 13)
-	save_status.add_theme_color_override("font_color", Color("#ffe6c2"))
+	save_status.add_theme_color_override("font_color", UI.TITLE_COLOR)
 	save_status.visible = false
 	column.add_child(save_status)
 	confirm = ConfirmationDialog.new()
@@ -170,7 +172,7 @@ func _layout() -> void:
 	logo.custom_minimum_size.y = 92.0 if narrow else 150.0 if compact else 218.0
 	tagline.add_theme_font_size_override("font_size", 14 if narrow else 19)
 	tagline.visible = not compact
-	shelf.add_theme_constant_override("separation", 4 if narrow else 10)
+	shelf.add_theme_constant_override("separation", 2 if narrow else 3)
 	_dress_actions()
 	_place_figure()
 
@@ -195,12 +197,13 @@ func _dress_actions() -> void:
 		if big:
 			_make_big(button)
 		else:
-			UI.make_object(button, OBJECTS[str(button.name)], 52.0 if narrow else 62.0, 13 if narrow else 15)
-			button.custom_minimum_size.x = 66.0 if narrow else 76.0
+			UI.make_object(button, OBJECTS[str(button.name)], 56.0 if narrow else 72.0, 12 if narrow else 14)
+			button.custom_minimum_size.x = 66.0 if narrow else 80.0
 
 
 func _make_big(button: Button) -> void:
 	button.icon = null
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 	var disc := button.get_node_or_null("Disc")
 	if disc != null:
 		button.remove_child(disc)
@@ -209,8 +212,8 @@ func _make_big(button: Button) -> void:
 		button.remove_theme_stylebox_override(state)
 	UI.make_primary(button)
 	button.add_theme_stylebox_override("disabled", button.get_theme_stylebox("normal"))
-	button.add_theme_font_size_override("font_size", 30)
-	button.custom_minimum_size = Vector2(minf(270.0, size.x - 60.0), 56.0 if size.y <= 760.0 else 68.0)
+	button.add_theme_font_size_override("font_size", 32)
+	button.custom_minimum_size = Vector2(minf(286.0, size.x - 60.0), 56.0 if size.y <= 760.0 else 76.0)
 
 
 ## Evelyn stands between the logo and the big button, where there is room.
@@ -419,7 +422,7 @@ func _show_settings() -> void:
 	preview_music.text = _tr(16)
 	preview_music.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_music.custom_minimum_size.y = 38.0 if size.y < 640.0 else 44.0
-	preview_music.add_theme_font_size_override("font_size", 13)
+	preview_music.add_theme_font_size_override("font_size", 12)
 	preview_music.pressed.connect(audio_runtime.preview_music)
 	previews.add_child(preview_music)
 	var preview_effects := Button.new()
@@ -427,7 +430,7 @@ func _show_settings() -> void:
 	preview_effects.text = _tr(17)
 	preview_effects.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_effects.custom_minimum_size.y = 38.0 if size.y < 640.0 else 44.0
-	preview_effects.add_theme_font_size_override("font_size", 13)
+	preview_effects.add_theme_font_size_override("font_size", 12)
 	preview_effects.pressed.connect(audio_runtime.preview_effects)
 	previews.add_child(preview_effects)
 	# Licences share the row with Back: the settings already fill a short phone.
@@ -444,6 +447,7 @@ func _show_settings() -> void:
 	back.pressed.connect(_close_settings)
 	for button: Button in [licenses, back]:
 		button.custom_minimum_size.y = 52
+		button.add_theme_font_size_override("font_size", 18)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		actions.add_child(button)
 
@@ -459,8 +463,9 @@ func _show_licenses() -> void:
 func _settings_heading(value: String) -> void:
 	var heading := Label.new()
 	heading.text = value
-	heading.add_theme_color_override("font_color", Color("#f0d9a8"))
+	heading.add_theme_color_override("font_color", UI.TITLE_COLOR)
 	settings_panel.add_child(heading)
+
 
 func _update_audio(patch: Dictionary) -> void:
 	if prefs.update_audio(patch) != OK:

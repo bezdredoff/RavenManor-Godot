@@ -39,7 +39,7 @@ func _run() -> void:
 
 
 func _trunk() -> String:
-	return (map.get_node("StoryProps/PROP-CHILD-TRUNK") as Sprite2D).texture.resource_path
+	return (map.get_node("StoryProps/PROP-CHILD-TRUNK") as Sprite2D).texture.resource_path.get_basename()
 
 
 func _play_chapter(locale: String) -> void:
@@ -102,10 +102,10 @@ func _play_chapter(locale: String) -> void:
 	_expect("clue", locale)
 	_enter_bedroom()
 	await _assert_targets_reachable()
-	assert(_trunk().ends_with("child_trunk_closed.png"), "The trunk is shut until it is searched")
+	assert(_trunk().ends_with("child_trunk_closed"), "The trunk is shut until it is searched")
 	_tap("RM-HS-004", locale)
 	assert(map.host.navigation.controller.confirmed_anchor() == "RM-NAV-HS-004", "Evelyn walks to the trunk itself, not to the bedroom work point")
-	assert(_trunk().ends_with("child_trunk_open.png"), "The searched trunk stays open")
+	assert(_trunk().ends_with("child_trunk_open"), "The searched trunk stays open")
 	assert(_saved().recordedClues == ["RM-CLUE-01-CHILDHOOD-OBJECT"])
 	assert(not is_instance_valid(map.overlay), "The night scene waits for the keepsake card")
 	_close_notice("RM-HS-004", locale)
@@ -247,7 +247,7 @@ func _assert_targets_reachable() -> void:
 	var rects: Array[Rect2] = []
 	for child in map.targets.get_children():
 		if child is Button and not child.is_queued_for_deletion():
-			var rect: Rect2 = to_screen * Rect2(child.position, child.size)
+			var rect: Rect2 = to_screen * (child.get_transform() * Rect2(Vector2.ZERO, child.size))
 			assert(rect.position.x >= 0.0 and rect.end.x <= float(root.size.x)
 				and rect.position.y >= top and rect.end.y <= bottom,
 				"Button outside the playable view: %s %s" % [child.text, rect])

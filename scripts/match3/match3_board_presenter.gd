@@ -21,12 +21,12 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 # UPDS board surface: dark glass over the room, a thin grid and no colour behind
 # the items, so every item is told apart by its own silhouette and colour.
 const CELL_GAP := 3
-const CELL_FILL := Color("4a2f5a47")
+const CELL_FILL := Color("8a62c83d")
 const CELL_FILL_BLOCKED := Color("120a1ab8")
 const CELL_FILL_SELECTED := Color("e3bd6a66")
 const TITLE_FONT = preload("res://assets/raven/ui/fonts/title_font.tres")
 const DONE_ICON = preload("res://assets/raven/ui/icons/check.svg")
-const CELL_LINE := Color("7a5f9440")
+const CELL_LINE := Color("a582d438")
 
 # Timing and curves of UPDS match3_screen.gd (UPDS-godot@3deed62, blob 76b42df3).
 const SWAP_SECONDS := 0.15
@@ -307,6 +307,9 @@ func _build() -> void:
 	motion_button.custom_minimum_size.y = MobileLayout.MIN_TAP
 	motion_button.pressed.connect(toggle_motion)
 	toolbar.add_child(motion_button)
+	# Two captions side by side have to fit a 320 px phone.
+	for button: Button in [help_button, motion_button]:
+		button.add_theme_font_size_override("font_size", 14)
 	retry_button = Button.new()
 	retry_button.name = "RetryButton"
 	retry_button.text = str(skin.get("retry", "Попробовать снова"))
@@ -343,8 +346,8 @@ func _build() -> void:
 	help_panel.name = "Match3HelpPanel"
 	help_panel.visible = false
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("1c1026")
-	panel_style.border_color = Color("68507f")
+	panel_style.bg_color = Color("452a68")
+	panel_style.border_color = Color("a582d4")
 	panel_style.set_border_width_all(1)
 	panel_style.set_corner_radius_all(8)
 	panel_style.set_content_margin_all(12)
@@ -360,7 +363,7 @@ func _build() -> void:
 		paragraph.text = str(skin.get(key, ""))
 		paragraph.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		paragraph.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		paragraph.add_theme_color_override("font_color", Color("e9ddca"))
+		paragraph.add_theme_color_override("font_color", Color("fff7e5"))
 		paragraph.add_theme_font_size_override("font_size", 20 if key == "help_title" else 16)
 		help_content.add_child(paragraph)
 	var close_button := Button.new()
@@ -422,7 +425,7 @@ func show_goal_rows(slot: Container) -> void:
 		var label := Label.new()
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.add_theme_font_override("font", TITLE_FONT)
-		label.add_theme_color_override("font_color", Color("#fff3d2"))
+		label.add_theme_color_override("font_color", Color("#fff7e5"))
 		label.add_theme_font_size_override("font_size", 26)
 		cell.add_child(label)
 		goal_labels.append(label)
@@ -1554,7 +1557,7 @@ func _box(look: String) -> StyleBoxFlat:
 	if _box_styles.has(look):
 		return _box_styles[look]
 	var style := StyleBoxFlat.new()
-	style.set_corner_radius_all(4)
+	style.set_corner_radius_all(8)
 	style.bg_color = CELL_FILL
 	style.border_color = CELL_LINE
 	style.set_border_width_all(1)

@@ -9,12 +9,13 @@ const OPEN_ANGLE := deg_to_rad(80.0)
 const SWING_SECONDS := 0.45
 const OUTLINE := Color("#24130d")
 const SIDE := Color("#5c2f1a")
-const FACE := Color("#86492a")
-const PANEL := Color("#6d3820")
-const LIGHT := Color("#b8733f")
-const BRASS := Color("#f0c468")
+const FACE := [Color("#b06a39"), Color("#7c4122")]
+const PANEL := [Color("#683419"), Color("#8d4d2a")]
+const LIGHT := Color("#e0a064")
+const SHADE := Color("#3c1c10")
+const BRASS := Color("#ffd257")
 
-const PAINTING = preload("res://a_detailed_top_down_isometric_game_map_illustratio.png")
+const Walls = preload("res://scripts/raven/raven_map_walls.gd")
 
 var spec: Dictionary = {}
 var openness := 0.0
@@ -77,7 +78,7 @@ func _draw() -> void:
 func _draw_opening() -> void:
 	if spec.has("floorPatch"):
 		var patch: Dictionary = spec.floorPatch
-		draw_texture_rect_region(PAINTING, _rect(patch.rect), _rect(patch.source))
+		Walls.cut(self, _rect(patch.rect), _rect(patch.source))
 	elif bool(spec.get("alwaysFront", false)):
 		var first := _vector(spec.leaves[0].hinge)
 		var width := absf(_vector(spec.leaves[-1].hinge).x - first.x)
@@ -85,8 +86,16 @@ func _draw_opening() -> void:
 		draw_rect(Rect2(first - Vector2(0, 7), Vector2(width, 7)), Color("#6b3a20"))
 
 
+## The leaf gives way at once and swings a little past its rest.
+func _swing() -> float:
+	if openness <= 0.0 or openness >= 1.0:
+		return openness
+	var rest := openness - 1.0
+	return clampf(1.0 + 2.2 * rest * rest * rest + 1.2 * rest * rest, 0.0, 1.08)
+
+
 func _draw_leaf(leaf: Dictionary) -> void:
-	var angle := OPEN_ANGLE * smoothstep(0.0, 1.0, openness)
+	var angle := OPEN_ANGLE * _swing()
 	var along := _vector(leaf.closed) * cos(angle) + _vector(leaf.open) * sin(angle)
 	var hinge := _vector(leaf.hinge)
 	var free := hinge + along * float(spec.length)
@@ -101,17 +110,29 @@ func _draw_leaf(leaf: Dictionary) -> void:
 	# The board facing the viewer, with two panels and a handle at its free edge.
 	if absf(free.x - hinge.x) > 4.0:
 		var offset := Vector2(0, THICKNESS * 0.35)
-		_quad(hinge + offset, free + offset, up, 0.0, 1.0, 0.0, 1.0, FACE)
-		_quad(hinge + offset, free + offset, up, 0.14, 0.86, 0.10, 0.44, PANEL)
-		_quad(hinge + offset, free + offset, up, 0.14, 0.86, 0.54, 0.90, PANEL)
-		draw_line(hinge + offset + up, free + offset + up, LIGHT, 1.5, true)
-		draw_circle(hinge.lerp(free, 0.88) + offset + up * 0.48, 2.0, BRASS)
+		var from := hinge + offset
+		var to := free + offset
+		_quad(from, to, up, 0.0, 1.0, 0.0, 1.0, FACE)
+		for board: Array in [[0.10, 0.42], [0.53, 0.90]]:
+			_quad(from, to, up, 0.14, 0.86, board[0], board[1], PANEL)
+			var low: Vector2 = up * board[0]
+			var high: Vector2 = up * board[1]
+			var left := from.lerp(to, 0.14)
+			var right := from.lerp(to, 0.86)
+			# A sunk panel: its upper edge lies in the shade, its lower one in the light.
+			draw_polyline(PackedVector2Array([left + low, left + high, right + high]), SHADE, 1.2, true)
+			draw_polyline(PackedVector2Array([left + low, right + low, right + high]), LIGHT, 1.0, true)
+		draw_line(from + up, to + up, LIGHT, 1.6, true)
+		var knob := hinge.lerp(free, 0.90) + offset + up * 0.47
+		draw_circle(knob + Vector2(0.4, 1.0), 2.9, OUTLINE, true, -1.0, true)
+		draw_circle(knob, 2.3, BRASS, true, -1.0, true)
+		draw_circle(knob - Vector2(0.7, 0.8), 0.8, Color.WHITE, true, -1.0, true)
 	else:
 		# Seen edge-on: planks, iron bands and a ring.
 		var top := minf(hinge.y, free.y) + up.y * 0.35
 		var bottom := maxf(hinge.y, free.y)
 		var left := hinge.x - THICKNESS * 0.5 + 1.5
-		draw_rect(Rect2(left, top, THICKNESS - 3.0, bottom - top), FACE)
+		draw_rect(Rect2(left, top, THICKNESS - 3.0, bottom - top), FACE[1])
 		for share in [0.18, 0.82]:
 			var y := lerpf(top, bottom, share)
 			draw_line(Vector2(left - 1.0, y), Vector2(left + THICKNESS - 2.0, y), BRASS, 2.0)
@@ -120,10 +141,12 @@ func _draw_leaf(leaf: Dictionary) -> void:
 	draw_polyline(hull, OUTLINE, 1.5, true)
 
 
-func _quad(from: Vector2, to: Vector2, up: Vector2, left: float, right: float, low: float, high: float, color: Color) -> void:
+## The board is lit from the lamps above: `shades` run from its top to its foot.
+func _quad(from: Vector2, to: Vector2, up: Vector2, left: float, right: float, low: float, high: float, shades: Array) -> void:
 	var a := from.lerp(to, left)
 	var b := from.lerp(to, right)
-	draw_colored_polygon(PackedVector2Array([a + up * low, b + up * low, b + up * high, a + up * high]), color)
+	draw_polygon(PackedVector2Array([a + up * low, b + up * low, b + up * high, a + up * high]),
+		PackedColorArray([shades[1], shades[1], shades[0], shades[0]]))
 
 
 func _rect(value: Array) -> Rect2:

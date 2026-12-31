@@ -48,7 +48,8 @@ func setup(source_preferences: RefCounted, runtime: Variant) -> void:
 	_done = Button.new()
 	_done.name = "RavenSettingsDone"
 	_done.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_done.custom_minimum_size.y = 48
+	_done.custom_minimum_size.y = 54
+	UI.make_primary(_done)
 	_done.pressed.connect(hide)
 	root.add_child(_done)
 	language = OptionButton.new()

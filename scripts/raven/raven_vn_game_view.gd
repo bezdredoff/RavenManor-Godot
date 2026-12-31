@@ -52,6 +52,7 @@ var _pages: Array[String] = []
 var _page_index := 0
 var _paging_box_size := Vector2.ZERO
 var controls_panel: Panel
+var _more: TextureRect
 var _interaction_blocked := false
 var _last_input_msec := -1000
 var safe_insets := Vector4.ZERO
@@ -74,7 +75,7 @@ func _ready() -> void:
 func _build() -> void:
 	var dark := ColorRect.new()
 	dark.name = "PendingArtBackground"
-	dark.color = Color("25202a")
+	dark.color = UI.DARK
 	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dark)
 
@@ -105,12 +106,12 @@ func _build() -> void:
 	missing_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(missing_background)
 
-	var heading := ColorRect.new()
+	var heading := Panel.new()
 	heading.name = "VNHeadingBar"
-	heading.color = Color("#1c1026e6")
+	heading.add_theme_stylebox_override("panel", UI.framed("pill", 16.0, 0.0))
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(heading)
-	chapter = _label(TITLE_SIZE, Color("f3dca2"))
+	chapter = _label(TITLE_SIZE, UI.TITLE_COLOR)
 	chapter.name = "VNSceneTitle"
 	chapter.add_theme_font_override("font", UI.TITLE_FONT)
 	chapter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -118,25 +119,26 @@ func _build() -> void:
 	chapter.autowrap_mode = TextServer.AUTOWRAP_OFF
 	chapter.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	chapter.clip_text = true
+	chapter.add_theme_constant_override("line_spacing", -4)
 	add_child(chapter)
 	# UPDS-godot scripts/vn/vn_screen.gd: top-level VN actions stay in the
 	# header, separate from the lower dialogue/nameplate shell.
 	header_menu = Button.new()
 	header_menu.name = "VNHeaderMenu"
-	UI.set_icon(header_menu, ICON_MENU)
+	UI.make_round(header_menu, ICON_MENU, 44.0)
 	header_menu.tooltip_text = "Menu"
 	header_menu.pressed.connect(func() -> void:
 		if _menu_callback.is_valid(): _menu_callback.call())
 	add_child(header_menu)
 	header_history = Button.new()
 	header_history.name = "VNHeaderHistory"
-	UI.set_icon(header_history, ICON_HISTORY)
+	UI.make_round(header_history, ICON_HISTORY, 44.0)
 	header_history.tooltip_text = "History"
 	header_history.pressed.connect(_show_history)
 	add_child(header_history)
 	header_settings = Button.new()
 	header_settings.name = "VNHeaderSettings"
-	UI.set_icon(header_settings, ICON_SETTINGS)
+	UI.make_round(header_settings, ICON_SETTINGS, 44.0)
 	header_settings.tooltip_text = "Settings"
 	header_settings.pressed.connect(func() -> void:
 		if _settings_callback.is_valid(): _settings_callback.call())
@@ -147,14 +149,14 @@ func _build() -> void:
 	dialogue_panel.add_theme_stylebox_override("panel", UI.ornate_frame("parchment"))
 	add_child(dialogue_panel)
 
-	nameplate = _label(20, Color("f8e6bd"))
+	nameplate = _label(20, UI.TEXT_COLOR)
 	nameplate.add_theme_font_override("font", UI.TITLE_FONT)
 	nameplate.name = "VNSpeaker"
 	nameplate.clip_text = true
 	nameplate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nameplate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nameplate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	nameplate.add_theme_stylebox_override("normal", UI.panel(UI.BURGUNDY, Color("#33091a")))
+	nameplate.add_theme_stylebox_override("normal", UI.framed("plate_wine", 16.0, 0.0))
 	dialogue_panel.add_child(nameplate)
 
 	dialogue = _label(20, UI.INK)
@@ -164,18 +166,22 @@ func _build() -> void:
 	dialogue.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	dialogue_panel.add_child(dialogue)
 
-	progress = _label(14, Color("665044"))
+	progress = _label(13, Color("#a1734d"))
 	progress.name = "VNLineProgress"
-	# Centred, so the counter stays clear of the corner ornament.
-	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# In the upper corner, across from the name, clear of the words.
+	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	dialogue_panel.add_child(progress)
+	_more = UI.picture(preload("res://assets/raven/ui/icons/play.svg"), Vector2(18, 18))
+	_more.name = "VNMore"
+	_more.modulate = UI.INK_TITLE
+	dialogue_panel.add_child(_more)
 	# UPDS _build_controls: independent bottom strip, outside the text panel.
 	controls_panel = Panel.new()
 	controls_panel.name = "VNControls"
 	var strip := StyleBoxFlat.new()
-	strip.bg_color = Color("1c1026")
+	strip.bg_color = Color("#2f1b4c")
 	strip.border_color = UI.EDGE
-	strip.border_width_top = 1
+	strip.border_width_top = 2
 	controls_panel.add_theme_stylebox_override("panel", strip)
 	add_child(controls_panel)
 
@@ -248,6 +254,9 @@ func clear_reviewed_fx() -> void:
 
 
 func _process(delta: float) -> void:
+	# The small sign that the page can be turned keeps nudging the reader.
+	_more.pivot_offset = _more.size * 0.5
+	_more.scale = Vector2.ONE * (1.0 if _fx_reduced_motion else 1.0 + 0.14 * sin(Time.get_ticks_msec() * 0.005))
 	if not _fx.configured():
 		return
 	_apply_fx_samples(_fx.step(delta, _fx_skipping, _fx_reduced_motion))
@@ -434,7 +443,7 @@ func _layout() -> void:
 		insets = MobileLayout.native_safe_insets(get_viewport().get_visible_rect().size,
 			DisplayServer.screen_get_size(), DisplayServer.get_display_safe_area())
 	var layout: Dictionary = ShellLayout.geometry(Vector2(w, h), insets)
-	_place(get_node("VNHeadingBar"), layout.header)
+	_place(get_node("VNHeadingBar"), (layout.title as Rect2).grow_individual(0, -3, 0, -3))
 	_place(header_menu, layout.menu)
 	_place(header_settings, layout.settings)
 	_place(header_history, layout.history)
@@ -444,9 +453,10 @@ func _layout() -> void:
 	_place(nameplate, layout.nameplate)
 	_place(dialogue, layout.text)
 	_place(progress, layout.progress)
+	_place(_more, Rect2(layout.dialogue.size - Vector2(44, 40), Vector2(18, 18)))
 	_place(controls_panel, layout.controls)
 	for button: Button in [skip_button, auto_button, next_button]:
-		button.add_theme_font_size_override("font_size", 16 if w <= 340 else 20)
+		button.add_theme_font_size_override("font_size", 14 if w <= 340 else 20)
 	_place(skip_button, layout.buttons[0])
 	_place(auto_button, layout.buttons[1])
 	_place(next_button, layout.buttons[2])

@@ -79,7 +79,7 @@ func setup(locale: String) -> void:
 		heading.text = str(section[0])
 		heading.add_theme_font_override("font", UI.TITLE_FONT)
 		heading.add_theme_font_size_override("font_size", 23)
-		heading.add_theme_color_override("font_color", Color("#f0d9a8"))
+		heading.add_theme_color_override("font_color", UI.TITLE_COLOR)
 		heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_content.add_child(heading)
 		var body := Label.new()
@@ -90,7 +90,8 @@ func setup(locale: String) -> void:
 	_close = Button.new()
 	_close.name = "RavenOnboardingClose"
 	_close.text = str(COPY[_locale].close)
-	_close.custom_minimum_size.y = 44
+	_close.custom_minimum_size.y = 54
+	UI.make_primary(_close)
 	_close.pressed.connect(_close_guide)
 	root.add_child(_close)
 	hide()

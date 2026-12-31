@@ -28,8 +28,8 @@ static func geometry(size: Vector2, insets: Vector4 = Vector4.ZERO) -> Dictionar
 		"title": Rect2(origin + Vector2(56, 5), Vector2(maxf(1, w - 162), 44)),
 		"dialogue": Rect2(origin + Vector2(margin, top), Vector2(panel_width, panel_height)),
 		"nameplate": Rect2(14, -28, minf(200, panel_width - 28), 38),
-		"text": Rect2(text_margin, 34, maxf(1, panel_width - 2 * text_margin), panel_height - 65),
-		"progress": Rect2(text_margin, panel_height - 28, panel_width - 2 * text_margin, 22),
+		"text": Rect2(text_margin, 34, maxf(1, panel_width - 2 * text_margin), panel_height - 56),
+		"progress": Rect2(text_margin, 15, panel_width - 2 * text_margin, 18),
 		"controls": Rect2(origin + Vector2(0, h - controls_height), Vector2(w, controls_height)),
 		"buttons": buttons,
 	}

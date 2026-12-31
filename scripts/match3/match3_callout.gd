@@ -3,8 +3,10 @@ extends CenterContainer
 ## of the level. Adapted from UPDS _show_match_feedback, in the manor's colours.
 
 const TITLE_FONT = preload("res://assets/raven/ui/fonts/title_font.tres")
-const FILLS := {"chain": Color("#7a1f38f2"), "special": Color("#4b2a6bf2"), "reject": Color("#2a1722f2"),
-	"win": Color("#8f1f3ff5"), "loss": Color("#2a1722f5")}
+const UI = preload("res://scripts/raven/raven_ui.gd")
+## A happy word stands on its own in fat letters; a plain message gets a plate.
+const LETTERS := {"chain": Color("#ffe066"), "special": Color("#ffb3f0"), "win": Color("#fff2a8")}
+const OUTLINES := {"chain": Color("#8c1240"), "special": Color("#4b1a8a"), "win": Color("#9c1c40")}
 const LARGE := ["chain", "special", "win"]
 
 var _panel: PanelContainer
@@ -22,28 +24,25 @@ func _init() -> void:
 	_label = Label.new()
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.add_theme_font_override("font", TITLE_FONT)
-	_label.add_theme_color_override("font_color", Color("#fbeac0"))
-	_label.add_theme_color_override("font_outline_color", Color("#1a0d18"))
-	_label.add_theme_constant_override("outline_size", 5)
 	_panel.add_child(_label)
 
 
 ## `seconds` 0 keeps the word until the next one.
 func show_text(text: String, kind: String, seconds: float, still: bool) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = FILLS.get(kind, FILLS.chain)
-	style.border_color = Color("#f0d8dc")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.shadow_color = Color("#0a0510aa")
-	style.shadow_size = 12
-	style.content_margin_left = 20
-	style.content_margin_right = 20
-	style.content_margin_top = 6
-	style.content_margin_bottom = 9
-	_panel.add_theme_stylebox_override("panel", style)
+	var large := kind in LARGE
+	var plate: StyleBox = StyleBoxEmpty.new() if large else UI.framed("pill", 16.0, 10.0)
+	plate.content_margin_left = 20
+	plate.content_margin_right = 20
+	_panel.add_theme_stylebox_override("panel", plate)
 	_label.text = text
-	_label.add_theme_font_size_override("font_size", 32 if kind in LARGE else 21)
+	_label.add_theme_font_size_override("font_size", 44 if large else 21)
+	_label.add_theme_color_override("font_color", LETTERS.get(kind, UI.TEXT_COLOR))
+	_label.add_theme_color_override("font_outline_color", OUTLINES.get(kind, UI.DARK))
+	_label.add_theme_constant_override("outline_size", 16 if large else 4)
+	_label.add_theme_color_override("font_shadow_color", Color("#1605298c") if large else Color.TRANSPARENT)
+	_label.add_theme_constant_override("shadow_offset_y", 4)
+	_label.add_theme_constant_override("shadow_outline_size", 16)
+	_label.add_theme_constant_override("line_spacing", -8)
 	# Wrap only a sentence that would not fit; a short word keeps its own width.
 	var widest := maxf(120.0, size.x - 56.0)
 	var natural := TITLE_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _label.get_theme_font_size("font_size")).x + 8.0
@@ -62,9 +61,9 @@ func show_text(text: String, kind: String, seconds: float, still: bool) -> void:
 	else:
 		_panel.pivot_offset = _panel.get_combined_minimum_size() * 0.5
 		_panel.modulate.a = 0.0 if fresh else 1.0
-		_tween.tween_method(_grow, 0.72 if fresh else 0.9, 1.08, 0.11)
+		_tween.tween_method(_grow, 0.4 if fresh else 0.9, 1.16, 0.13)
 		_tween.parallel().tween_property(_panel, "modulate:a", 1.0, 0.08)
-		_tween.tween_method(_grow, 1.08, 1.0, 0.09)
+		_tween.tween_method(_grow, 1.16, 1.0, 0.12)
 	if seconds > 0.0:
 		_tween.tween_interval(seconds)
 		_tween.tween_property(_panel, "modulate:a", 0.0, 0.0 if still else 0.14)

@@ -7,7 +7,7 @@ const ICON_CHECK = preload("res://assets/raven/ui/icons/check.svg")
 const ICON_LOCK = preload("res://assets/raven/ui/icons/lock.svg")
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const COLUMNS := 4
-const LEVEL_SIZE := 66.0
+const LEVEL_SIZE := 72.0
 const RETURN_COPY := {"ru": "В главное меню", "be": "У галоўнае меню", "en": "To Main Menu"}
 const STATUS_COPY := "Дополнительные уровни. Историю они не меняют"
 const INTRO_COPY := "Разбирайте вещи поместья в удобном порядке. Пройденный уровень открывает следующий."
@@ -71,7 +71,7 @@ static func render_list(body: VBoxContainer, levels: Array, completed: Array,
 	var intro := Label.new()
 	intro.text = str(copy.intro)
 	intro.add_theme_font_size_override("font_size", 14)
-	intro.add_theme_color_override("font_color", Color("d4ccbe"))
+	intro.add_theme_color_override("font_color", UI.TEXT_COLOR)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro.custom_minimum_size = Vector2(0, 54)
 	body.add_child(intro)
@@ -96,27 +96,27 @@ static func render_list(body: VBoxContainer, levels: Array, completed: Array,
 		button.tooltip_text = caption
 		button.accessibility_name = caption
 		button.disabled = not unlocked
-		button.custom_minimum_size = Vector2(LEVEL_SIZE, LEVEL_SIZE)
-		button.add_theme_font_size_override("font_size", 28)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		button.custom_minimum_size = Vector2(LEVEL_SIZE, LEVEL_SIZE * 1.04)
+		button.add_theme_font_size_override("font_size", 30)
 		for state in ["normal", "hover", "pressed", "disabled"]:
 			button.add_theme_stylebox_override(state, _disc(bool(entry.isNext), unlocked))
 		# The Web font has no check mark or lock glyph, so the state is an icon.
 		if completed_level or not unlocked:
-			UI.set_icon(button, ICON_CHECK if completed_level else ICON_LOCK, 16)
-			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
-			button.expand_icon = true
-			button.add_theme_constant_override("h_separation", 0)
+			var sign_picture := UI.picture(ICON_CHECK if completed_level else ICON_LOCK, Vector2(18, 18))
+			sign_picture.name = "Sign"
+			button.add_child(sign_picture)
+			sign_picture.position = Vector2((LEVEL_SIZE - 18.0) * 0.5, LEVEL_SIZE - 25.0)
 	_button(body, str(RETURN_COPY.get(locale, RETURN_COPY.ru)) if from_main_menu else str(copy.return_story), on_leave)
 
 
-static func _disc(next: bool, unlocked: bool) -> StyleBoxFlat:
-	var disc := UI.panel(UI.BURGUNDY if next else Color("#3d2857") if unlocked else Color("#1c1026c0"),
-		Color("#e79ab0") if next else UI.EDGE)
-	disc.set_corner_radius_all(int(LEVEL_SIZE * 0.5))
-	disc.set_border_width_all(3 if next else 1)
-	disc.content_margin_bottom = 7.0
-	disc.content_margin_top = 4.0
+## Green calls to play, violet is already open, grey waits behind its lock.
+static func _disc(next: bool, unlocked: bool) -> StyleBoxTexture:
+	var disc := UI.framed("disc_green" if next else "disc", 0.0, 0.0)
+	if not unlocked:
+		disc.modulate_color = Color(0.45, 0.42, 0.52, 0.9)
+	disc.content_margin_bottom = 8.0
+	disc.content_margin_top = 2.0
 	return disc
 
 

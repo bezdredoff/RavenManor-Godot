@@ -14,7 +14,7 @@
 
 Ссылки не меняются: после каждого изменения игры в `main` за ними появляется новая сборка. Если браузер показывает старую версию, обновите страницу. Это тестовые сборки: Windows и Android могут предупредить о неизвестном издателе, а на Android перед новой версией нужно удалить старую вместе с её сохранением.
 
-![Меню, карта поместья, уровень и победа](docs/images/screens.webp)
+![Карта поместья, сад, сцена, карточка уровня, уровень и меню](docs/images/screens.webp)
 
 _In English: [play in the browser](https://bezdredoff.github.io/RavenManor-Godot/), or take the latest [Windows](https://github.com/bezdredoff/RavenManor-Godot/releases/download/latest-build/RavenManor.exe) and [Android](https://github.com/bezdredoff/RavenManor-Godot/releases/download/latest-build/RavenManor.apk) test builds. The links always lead to the newest build of `main`._
 

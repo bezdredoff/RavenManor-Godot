@@ -25,5 +25,9 @@ exports/
 *.import
 # VN portrait import settings are authored (lossless + mipmaps); caches stay in .godot/.
 !assets/raven/characters/**/*.webp.import
+# The frames are DPITexture, so they stay sharp at any pixel density.
+!assets/raven/ui/frames/*.svg.import
+!assets/raven/chibi/map_cast/*.webp.import
+!assets/raven/map/crisp/**/*.webp.import
 *.gd.uid
 __pycache__/

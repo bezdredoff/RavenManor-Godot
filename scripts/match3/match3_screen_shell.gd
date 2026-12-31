@@ -88,7 +88,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var wash := ColorRect.new()
 	wash.name = "UPDSMatch3BackdropWash"
-	wash.color = Color("#1a0f244d")
+	wash.color = Color("#1a0f2433")
 	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	surface.add_child(wash)
 	wash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -118,7 +118,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	var goal_card := MarginContainer.new()
 	goal_card.name = "UPDSGoalCard"
 	goal_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	goal_card.custom_minimum_size.y = 74 if narrow else 86
+	goal_card.custom_minimum_size.y = 72 if narrow else 80
 	goal_card.add_theme_constant_override("margin_left", 6)
 	hud.add_child(goal_card)
 	var goal_slot := HBoxContainer.new()
@@ -128,7 +128,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	goal_card.add_child(goal_slot)
 	var stage_card := PanelContainer.new()
 	stage_card.name = "UPDSMovesCard"
-	stage_card.custom_minimum_size = Vector2(70, 80) if narrow else Vector2(82, 96)
+	stage_card.custom_minimum_size = Vector2(70, 78) if narrow else Vector2(80, 88)
 	stage_card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var shield := UI.framed("moves_shield", 0.0, 4.0)
 	stage_card.add_theme_stylebox_override("panel", shield)
@@ -137,7 +137,7 @@ static func build(host: Control, level: Dictionary, locale: String,
 	moves_slot.name = "UPDSMovesContent"
 	moves_slot.add_theme_constant_override("separation", -10)
 	stage_card.add_child(moves_slot)
-	var speaker := UI.bust("evelyn_calm", Vector2(96, 74) if narrow else Vector2(124, 94))
+	var speaker := UI.bust("evelyn_calm", Vector2(96, 74) if narrow else Vector2(120, 86))
 	speaker.name = "UPDSMatch3Speaker"
 	speaker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	speaker.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -167,11 +167,11 @@ static func build(host: Control, level: Dictionary, locale: String,
 	# UPDS lets a character comment on the board; here Evelyn sorts the house.
 	var bark_card := PanelContainer.new()
 	bark_card.name = "UPDSMatch3Bark"
-	bark_card.custom_minimum_size.y = 40 if narrow else 44
-	var bubble := UI.framed("bubble", 18.0, 3.0)
+	bark_card.custom_minimum_size.y = 38 if narrow else 42
+	var bubble := UI.framed("bubble", 18.0, 1.0)
 	bubble.content_margin_left = 14.0
 	bubble.content_margin_right = 14.0
-	bubble.content_margin_bottom = 6.0
+	bubble.content_margin_bottom = 5.0
 	bark_card.add_theme_stylebox_override("panel", bubble)
 	var bark_margin := MarginContainer.new()
 	bark_margin.add_theme_constant_override("margin_left", 7)
@@ -182,9 +182,9 @@ static func build(host: Control, level: Dictionary, locale: String,
 	bark_slot.alignment = BoxContainer.ALIGNMENT_CENTER
 	bark_slot.name = "UPDSMatch3BarkContent"
 	bark_card.add_child(bark_slot)
-	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 13 if narrow else 15, INK)
+	var fiction := _label(bark_slot, "UPDSMatch3Fiction", fiction_text if not fiction_text.is_empty() else str(level.get("fiction", "")), 13 if narrow else 14, INK)
 	fiction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	fiction.add_theme_constant_override("line_spacing", -3)
+	fiction.add_theme_constant_override("line_spacing", -5)
 	var feedback_slot := VBoxContainer.new()
 	feedback_slot.name = "UPDSMatch3Feedback"
 	bark_slot.add_child(feedback_slot)
@@ -208,16 +208,16 @@ static func build(host: Control, level: Dictionary, locale: String,
 	tray.name = "UPDSMatch3Tray"
 	page.add_child(tray)
 	var cloth := Panel.new()
-	var cloth_style := UI.panel(Color("#261536f2"), Color("#6d4f86"))
+	var cloth_style := UI.panel(Color("#2f1b4cf5"), UI.EDGE)
 	cloth_style.set_border_width_all(0)
-	cloth_style.border_width_top = 1
+	cloth_style.border_width_top = 2
 	cloth_style.set_corner_radius_all(0)
 	cloth.add_theme_stylebox_override("panel", cloth_style)
 	tray.add_child(cloth)
 	var tools := HBoxContainer.new()
 	tools.name = "UPDSMatch3HeaderActions"
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
-	tools.custom_minimum_size.y = 80 if narrow else 90
+	tools.custom_minimum_size.y = 78 if narrow else 84
 	tools.add_theme_constant_override("separation", 3 if narrow else 7)
 	tray.add_child(tools)
 	var small := 44.0
@@ -268,7 +268,7 @@ static func adopt_board(board: Variant, slots: Dictionary, host: Control) -> voi
 	board.objective.reparent(slots.goal_slot)
 	board.objective.add_theme_color_override("font_color", INK)
 	board.objective.add_theme_font_size_override("font_size", 15)
-	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 38 if slots.narrow else 46, UI.TITLE_COLOR)
+	board.moves_label = _label(slots.moves_slot, "UPDSMovesValue", "", 36 if slots.narrow else 42, UI.TITLE_COLOR)
 	board.moves_label.add_theme_font_override("font", UI.TITLE_FONT)
 	board.moves_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var moves_title := _label(slots.moves_slot, "UPDSMovesHeading", str(slots.copy.moves), 14, Color("#f6dcc0"))

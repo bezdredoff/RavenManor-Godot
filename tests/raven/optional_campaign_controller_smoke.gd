@@ -60,7 +60,7 @@ func _run() -> void:
 	var buttons: Array[Button] = _buttons(first)
 	assert(buttons.size() == 23, "22 optional levels plus return action")
 	assert(buttons[0].tooltip_text == "Уровень 01 · Играть" and not buttons[0].disabled)
-	assert(buttons[1].tooltip_text == "Уровень 02" and buttons[1].disabled and buttons[1].icon == Campaign.ICON_LOCK)
+	assert(buttons[1].tooltip_text == "Уровень 02" and buttons[1].disabled and buttons[1].get_node("Sign").texture == Campaign.ICON_LOCK)
 	assert(buttons[22].text == "Вернуться к истории")
 	buttons[0].pressed.emit()
 	assert(started == ["RM-LVL-101"], "Level callback must preserve authored level ID")
@@ -77,7 +77,7 @@ func _run() -> void:
 	assert(progress == ["RM-LVL-101", "RM-LVL-102"], "Status model mutated firstClearLevels")
 	var menu := _render(progress, "be", true)
 	var menu_buttons := _buttons(menu)
-	assert(menu_buttons[0].tooltip_text == "Узровень 01 · Паўтарыць" and menu_buttons[0].icon == Campaign.ICON_CHECK and not menu_buttons[0].disabled)
+	assert(menu_buttons[0].tooltip_text == "Узровень 01 · Паўтарыць" and menu_buttons[0].get_node("Sign").texture == Campaign.ICON_CHECK and not menu_buttons[0].disabled)
 	assert(menu_buttons[2].tooltip_text == "Узровень 03 · Гуляць" and not menu_buttons[2].disabled)
 	assert(menu_buttons[3].tooltip_text == "Узровень 04" and menu_buttons[3].disabled)
 	assert(menu_buttons[22].text == "У галоўнае меню")
@@ -101,7 +101,7 @@ func _run() -> void:
 	assert((english.get_child(0) as Label).text == str(Campaign.UI_COPY.en.intro))
 	assert(english_buttons[0].tooltip_text == "Level 01 · Replay", "English complete labels must be translated")
 	for index in range(22):
-		assert(english_buttons[index].icon == Campaign.ICON_CHECK, "Every completed entry must carry the check icon")
+		assert(english_buttons[index].get_node("Sign").texture == Campaign.ICON_CHECK, "Every completed entry must carry the check icon")
 		assert(english_buttons[index].tooltip_text.begins_with("Level "), "Every English completed entry must be translated")
 	english.queue_free()
 	await process_frame

@@ -242,4 +242,4 @@ func _assert_figures_stand_like_evelyn() -> void:
 	assert(person.z_index > actor.z_index, "A nearer person must cover Evelyn")
 	var figure: Sprite2D = person.get_node("Figure")
 	person.stand_with(actor.position, 1.0, true)
-	assert(is_equal_approx(figure.scale.x, figure.scale.y), "Reduced motion must stop breathing")
+	assert(is_equal_approx(absf(figure.scale.x), figure.scale.y), "Reduced motion must stop breathing")
