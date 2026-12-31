@@ -1,5 +1,6 @@
 extends SceneTree
 ## Editor-only preview routing, future-state ART PENDING and safe exact selection.
+const PortraitLayout = preload("res://scripts/raven/raven_vn_portrait_layout.gd")
 const Store = preload("res://addons/vn_studio/editor/raven_story_store.gd")
 const Designer = preload("res://addons/vn_studio/editor/raven_stage_designer.gd")
 const Resolver = preload("res://scripts/raven/raven_vn_backgrounds.gd")
@@ -42,8 +43,7 @@ func _run() -> void:
 	assert(designer._bg_image.texture.get_width() == 1080)
 	assert(designer._bg_image.texture.get_height() == 1920)
 	assert(designer._canvas.custom_minimum_size == designer.REFERENCE_SIZE)
-	assert(is_equal_approx(designer._card_size.x, designer.REFERENCE_SIZE.x * 0.60)) # three actors, same as gameplay
-	assert(is_equal_approx(designer._card_size.y, designer.REFERENCE_SIZE.y * 0.73))
+	assert(designer._card_size.is_equal_approx(PortraitLayout.actor_size(designer.REFERENCE_SIZE, 3)), "Three actors must be as large as in the game")
 	var full_actor_dimensions: Vector2 = designer._card_size
 	designer._on_portrait_scale(0.35)
 	assert(designer._card_size == full_actor_dimensions, "Tool thumbnails must not alter stage portraits")
