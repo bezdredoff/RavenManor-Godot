@@ -20087,155 +20087,155 @@
     {
       "id": "RM-MAP-CAST-ADA-BASE-NEUTRAL-IDLE",
       "image": "assets/raven/chibi/map_cast/ada_base_neutral_idle.webp",
-      "sha256": "7e6ede01a04034c82d5f9d3b848bbd25a6a01c6e9c7b493f5f0dbb464225696b",
+      "sha256": "7111b1766d07911cfd1b9b672f731de7532c92c4c616c55fdf13fede6e7ad17b",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ADA-KEYS-IDLE",
       "image": "assets/raven/chibi/map_cast/ada_keys_idle.webp",
-      "sha256": "9dac0151908c266c59e804284e5a5f55666750331668f0821e94b3b7e97c6c77",
+      "sha256": "af54a015db63924f31e06aa333a9f0ec41f513040ed8e7a7c4278ac0b617051a",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ADA-LANTERN-IDLE",
       "image": "assets/raven/chibi/map_cast/ada_lantern_idle.webp",
-      "sha256": "ca2ed7f63078c63665f6366450090497075ad1c74aed8ede2cb7dd65cbbb42ae",
+      "sha256": "ef23968b98e97f66043530e9c64c8555d032f2bf3b2182be6cacf00bda46dfe9",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ADA-LETTERS-BUNDLE-IDLE",
       "image": "assets/raven/chibi/map_cast/ada_letters_bundle_idle.webp",
-      "sha256": "e6a20da97ac93103988b2f4bf8c1c33726589ab1a10027e4c1d61048b5427ccf",
+      "sha256": "59dec967f468c74c1bb61c5abcf8d89a0f1044a34109cd5ce474b79fd533c817",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ADA-OFFER-TRAY-IDLE",
       "image": "assets/raven/chibi/map_cast/ada_offer_tray_idle.webp",
-      "sha256": "482b750ff3e93f8a4200933f0941a2f44660837460ebb513022f42e5b1a43a37",
+      "sha256": "e15d14cda92893d5c160f33ef9426683ef7270d92c6bd1fa2f874c6089eb9226",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ADA-TEACUP-IDLE",
       "image": "assets/raven/chibi/map_cast/ada_teacup_idle.webp",
-      "sha256": "8ec2945a8275b667b8e7826305beb69e96554efa4b1cb6590b37675815dc3d76",
+      "sha256": "5dc558a26076d9e2173413bd3484a8fd47248152d4fbed9e4fe282773887a8c8",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-EVELYN-GESTURE",
       "image": "assets/raven/chibi/map_cast/evelyn_gesture.webp",
-      "sha256": "3999f161d5858b5c4264de4076906d69258c85a070db4c119b254e6f6db2d5be",
+      "sha256": "63dc4c9e58fe4d8a804a4913a9ebcf5d144eb162bb6fbcb926258e7d8c64936d",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-EVELYN-IDLE",
       "image": "assets/raven/chibi/map_cast/evelyn_idle.webp",
-      "sha256": "931f75b79c67e8b9e5ddb9b87f6e2c141b2fb6d8bf352d65c50a87a417036492",
+      "sha256": "19a458b27379844e8953f8c0bf8a929251e8c8829abb30b4ab490ab0e9a8885a",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-EVELYN-WALK",
       "image": "assets/raven/chibi/map_cast/evelyn_walk.webp",
-      "sha256": "54618fa5e5f191204fad913377189958779eb95c4b010b3d90eb02a9b13172f7",
+      "sha256": "7628cf5cc40d886de653f0039353a7f92e5172bfceff7d20f84920395a8f0cc8",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-LUCAS-CLOSED-FOLDER-IDLE",
       "image": "assets/raven/chibi/map_cast/lucas_closed_folder_idle.webp",
-      "sha256": "6db3336777c9ca08af1cc36ecb4c860ee9f6cc9bac9d698139cc3e9b415e12c1",
+      "sha256": "d0a582c30f82598cd2cb10f7f32445b6a0fc7884cf864917ff4387ddbd713c30",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-LUCAS-EXPLAIN-IDLE",
       "image": "assets/raven/chibi/map_cast/lucas_explain_idle.webp",
-      "sha256": "973d249cf815ae94418205a6019c2cb477d1cd6f7a986dafb3521655ba6eaf0f",
+      "sha256": "1c1238054df628e5989334923a34f8fdc56c141991d0daa89d8309dd74dd1033",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-LUCAS-FOLDER-PRESENT-IDLE",
       "image": "assets/raven/chibi/map_cast/lucas_folder_present_idle.webp",
-      "sha256": "973d249cf815ae94418205a6019c2cb477d1cd6f7a986dafb3521655ba6eaf0f",
+      "sha256": "fc6dff69649dd7526656ef1258619a1e280b423c08dc16ca7f37a8f2d9c92221",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ROWAN-BASE-NEUTRAL-IDLE",
       "image": "assets/raven/chibi/map_cast/rowan_base_neutral_idle.webp",
-      "sha256": "9465da6d686ccac70e79649c619eb4e746bc3b354f2b9a1b30389c5c7acb3b1c",
+      "sha256": "82aa4d7306644df6c109ca5c19ee364ac91437d93a085ef70580c50d7439c803",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ROWAN-CHILDHOOD-BOX-IDLE",
       "image": "assets/raven/chibi/map_cast/rowan_childhood_box_idle.webp",
-      "sha256": "5706aa0aeb5f03e7467d0fe832e77207739bb3225425af7ce7f4b59aaaf0e8ec",
+      "sha256": "dc894ffd8c20a128b266724baf0c23d8cfb96f7edd0105210c1fbda4ba58782c",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ROWAN-GARDEN-GLOVES-IDLE",
       "image": "assets/raven/chibi/map_cast/rowan_garden_gloves_idle.webp",
-      "sha256": "461df318d0978dc2038f3229ddf3efdf89a575e201670b67fb269beb9b934211",
+      "sha256": "9d9c0d571f19da2427b06c40343bc5027983e6d4b2f2b95c9094dd86dcfb107b",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ROWAN-THERMOS-MUG-IDLE",
       "image": "assets/raven/chibi/map_cast/rowan_thermos_mug_idle.webp",
-      "sha256": "781e25ba87114d7f2346b70671a0470489d07b1933a989723f9c7c1e067464b1",
+      "sha256": "1a9eea3def8482d5d9379d18e90d3e76ecbbe0355dbf921ded5394e4d9f2943a",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CAST-ROWAN-TOOLBOX-IDLE",
       "image": "assets/raven/chibi/map_cast/rowan_toolbox_idle.webp",
-      "sha256": "6879397fe0fdd59174b3f946b26c301bf722e4ce12f5661ec66cfd4f576421cb",
+      "sha256": "128e06ab08c42fca1024344bf528007c416c150e6a84fd3dcce123bf5b72b57c",
       "sourceRepository": "bezdredoff/RavenManor-Godot",
-      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourceCommit": "3058587b3103cecd71d058716ca6de1dcd69f9cb",
       "sourcePath": "scripts/raven/tools/map_cast/make.py",
-      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+      "reuseReason": "GAME-UI-05: built by code from sheets drawn by ChatGPT image generation from the accepted portraits. Pending owner review."
     },
     {
       "id": "RM-MAP-CRISP-FIRST-FLOOR",
