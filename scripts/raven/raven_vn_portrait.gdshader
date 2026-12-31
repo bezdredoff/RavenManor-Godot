@@ -1,9 +1,9 @@
 shader_type canvas_item;
-// One character drawing that is alive: the chest rises, the head moves on the neck, and
+// One character drawing that is alive: a sigh lifts the chest, a nod moves the head, and
 // an expression, closed eyelids and an open mouth are laid over the face. Everything on
 // the face is read at the same moved point, so it can never slide off.
 
-uniform float lift = 0.0;            // breathing, part of the picture height
+uniform float lift = 0.0;            // chest of a sigh, part of the picture height
 uniform vec2 head = vec2(0.0);       // head shift, part of the picture size
 uniform sampler2D faces : source_color, filter_linear_mipmap, hint_default_transparent;
 uniform vec4 face_at = vec4(0.0);    // place on the drawing: x, y, width, height

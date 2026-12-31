@@ -14,7 +14,7 @@ HEADS = {
     "evelyn_gesture": {"file": "evelyn/relaxed_gesture.webp", "eyes": [(1010, 455), (1143, 430)], "mouth": (1093, 542), "side": 600, "unit": 1.7},
     "ada_base": {"file": "ada/base_neutral.webp", "eyes": [(519, 237), (576, 235)], "mouth": (547, 292), "side": 320, "unit": 0.95},
     "lucas_base": {"file": "lucas/base_neutral.webp", "eyes": [(496, 185), (559, 182)], "mouth": (532, 242), "side": 320, "unit": 0.95},
-    "rowan_base": {"file": "rowan/base_neutral.webp", "eyes": [(495, 205), (555, 198)], "mouth": (542, 260), "side": 320, "unit": 0.95},
+    "rowan_base": {"file": "rowan/base_neutral.webp", "eyes": [(495, 205), (555, 198)], "mouth": (542, 260), "side": 320, "unit": 0.95, "smile": (37, 22, 5)},
 }
 
 # Expressions that are already accepted: only eyes and mouth are drawn for them.
@@ -62,6 +62,21 @@ LIDS = ("Edit this existing character illustration locally. Change only the eyel
     "the upper eyelids are lowered over the eyes, the closed lash line is a soft dark curve at the height of the lower half of the eye, no iris and no white of the eye visible. "
     "The mouth is slightly open in the middle of a spoken word, a small natural dark opening. Keep the eyebrows, the mood of the face, the face shape, nose, hair, ears{extra}, "
     "skin colour, line weight and soft watercolor anime treatment exactly as in the reference. Preserve the original framing.")
+# A smile is wider than the mouth of LIDS, so its talking mouth is drawn apart and keeps smiling.
+SMILES = {
+    "evelyn_base": ["amused", "warm", "embarrassed"], "evelyn_small": ["amused"], "evelyn_wide": ["amused"],
+    "evelyn_decide": ["warm"], "evelyn_gesture": ["amused"], "ada_base": ["dry_amused", "warm"],
+    "lucas_base": ["polite_smile", "dry_amused", "warm", "embarrassed"],
+    "rowan_base": ["wry", "friendly", "nostalgic", "embarrassed", "laughing"],
+}
+SMILE = ("Edit this existing character illustration locally. Change only the mouth. The same person goes on smiling with the same smile while saying a word: "
+    "the lips are parted, {how}. The corners of the mouth stay raised and stay exactly where they are in the reference, the mouth keeps its width, its tilt and its place. "
+    "One single mouth, clean skin around it, no second lip line. Keep the eyes, cheeks, nose, chin, {beard}face shape, skin colour, line weight and soft watercolor anime "
+    "treatment exactly as in the reference. Preserve the original framing.")
+SMILE_HOW = "a narrow opening along the whole smile with a thin even strip of the upper teeth"
+LAUGH_HOW = "the laughing mouth is now only half as open, still a broad joyful smile with the upper teeth showing"
+SMILE_NEGATIVE = ", two mouths, extra lip line, small round mouth, pursed lips, frown, tongue"
+
 FACE_NEGATIVE = ("different person, changed hairstyle, changed face shape, different head angle, extra eyes, asymmetrical deformed eyes, large open cartoon mouth, "
     "vampire fangs, glowing eyes, wrinkles, heavy makeup, 3d render, photorealism, text, watermark")
 

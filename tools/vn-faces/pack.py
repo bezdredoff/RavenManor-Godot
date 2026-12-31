@@ -3,7 +3,7 @@
 per character, the extra arm poses, and data/raven/production/vn_faces.json.
 python tools/vn-faces/pack.py <folder with the chosen drawings>
 
-The folder holds face_<head>_<emotion>.png, lids_<head>_<emotion>.png and body_<name>.png.
+The folder holds face_<head>_<emotion>.png, lids_<head>_<emotion>.png, mouth_<head>_<emotion>.png and body_<name>.png.
 A missing drawing is reported and left out; the game then shows the accepted face."""
 import json
 import sys
@@ -100,6 +100,7 @@ def main():
 
         face_mask = prepare.mask(spec, "face").resize((side, side), Image.LANCZOS)
         lids_mask = np.asarray(prepare.mask(spec, "lids").resize((side, side), Image.LANCZOS))
+        smile_mask = prepare.mask(spec, "smile").resize((side, side), Image.LANCZOS)
         line = round((max(e[1] for e in spec["eyes"]) + spec["mouth"][1]) / 2) - top
         eyes, mouth = lids_mask.copy(), lids_mask.copy()
         eyes[line:] = 0
@@ -125,6 +126,10 @@ def main():
                 lids = like(lids, face, Image.fromarray(lids_mask))
                 entry["lids"] = cut(lids, Image.fromarray(eyes))
                 entry["mouth"] = cut(lids, Image.fromarray(mouth))
+            if emotion in jobs.SMILES.get(head, []):
+                smile = drawing(f"mouth_{head}_{emotion}", side)
+                if smile is not None:
+                    entry["mouth"] = cut(like(smile, face, smile_mask), smile_mask)
             patches[f"{target}/{emotion}"] = entry
 
     names = {"evelyn": "RM-CHAR-EVELYN", "ada": "RM-CHAR-ADA", "lucas": "RM-CHAR-LUCAS", "rowan": "RM-CHAR-ROWAN"}

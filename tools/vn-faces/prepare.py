@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cuts the inputs and masks for ComfyUI and writes ready API graphs to <out>/graphs.
 python tools/vn-faces/prepare.py <out>            first round
-python tools/vn-faces/prepare.py <out> --lids <folder of chosen new faces>   blink and talk for them"""
+python tools/vn-faces/prepare.py <out> --lids <folder of chosen new faces>   blink and talk for them
+python tools/vn-faces/prepare.py <out> --smiles <same folder>   talking mouths of the smiling faces"""
 import json
 import sys
 from pathlib import Path
@@ -32,6 +33,9 @@ def mask(head, kind):
         d.polygon([(px * k, py * k) for px, py in [
             (ax - 25 * u, ay - 27 * u), (bx + 25 * u, by - 27 * u), (bx + 27 * u, by + 17 * u),
             (mx + 27 * u, my + 9 * u), (mx, my + 17 * u), (mx - 27 * u, my + 9 * u), (ax - 27 * u, ay + 17 * u)]], fill=255)
+    elif kind == "smile":
+        rx, ry, up = head.get("smile", (35, 17, 2))
+        d.ellipse([(mx - rx * u) * k, (my - (ry + up) * u) * k, (mx + rx * u) * k, (my + (ry - up) * u) * k], fill=255)
     else:
         eye = head.get("eye", (25, 13))
         for ex, ey, rx, ry in [(ax, ay, *eye), (bx, by, *eye), (mx, my, 22, 12)]:
@@ -72,6 +76,7 @@ def graph(name, prompt, negative, seed, body=False):
 def main():
     out = Path(sys.argv[1])
     chosen = Path(sys.argv[3]) if len(sys.argv) > 3 else None
+    smiles = "--smiles" in sys.argv
     for sub in ("input", "graphs"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     listed = []
@@ -95,6 +100,15 @@ def main():
                 file = head["file"] if emotion == "neutral" else f"{who}/base_{emotion}.webp"
                 cut = Image.open(ART / file).convert("RGBA").crop(box(head)).resize((WORK, WORK), Image.LANCZOS)
                 add(f"lids_{key}_{emotion}", cut, mask(head, "lids"), jobs.LIDS.format(extra=extra), jobs.FACE_NEGATIVE, (11,))
+        elif smiles:
+            for emotion in jobs.SMILES.get(key, []):
+                if emotion in jobs.NEW.get(key, {}):
+                    cut = Image.open(chosen / f"face_{key}_{emotion}.png").convert("RGBA")
+                else:
+                    cut = Image.open(ART / f"{who}/base_{emotion}.webp").convert("RGBA").crop(box(head)).resize((WORK, WORK), Image.LANCZOS)
+                how = jobs.LAUGH_HOW if emotion == "laughing" else jobs.SMILE_HOW
+                add(f"mouth_{key}_{emotion}", cut, mask(head, "smile"), jobs.SMILE.format(how=how, beard="stubble, " if who == "rowan" else ""),
+                    jobs.FACE_NEGATIVE + jobs.SMILE_NEGATIVE, (11, 23))
         else:
             for emotion in jobs.NEW.get(key, {}):
                 add(f"lids_{key}_{emotion}", Image.open(chosen / f"face_{key}_{emotion}.png").convert("RGBA"), mask(head, "lids"),

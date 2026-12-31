@@ -52,7 +52,7 @@ func _run() -> void:
 	for frame in range(168):
 		rig._process(1.0 / 60.0)
 		var step := motion.position.y - last
-		assert(absf(step) < 0.25, "Breathing must not jump")
+		assert(absf(step) < 0.4, "Breathing must not jump")
 		if absf(step) > 0.0001 and signf(step) != direction:
 			turns += 1
 			direction = signf(step)

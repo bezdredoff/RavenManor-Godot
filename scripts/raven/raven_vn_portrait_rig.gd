@@ -9,14 +9,20 @@ extends Control
 
 const PortraitShader = preload("res://scripts/raven/raven_vn_portrait.gdshader")
 
-const BREATH_CYCLE_SECONDS := 3.2
-## Parts of the character height: the whole body, and the chest on top of that.
-const BREATH_AMPLITUDE := 0.0025
+const CssMotion = preload("res://scripts/ui/css_motion.gd")
+
+## Breathing exactly as in UPDS: the whole figure floats up and down as one piece, in
+## step with everybody else on stage. The head and the chest get nothing of their own
+## on top of it, or the calm wave turns into twitching.
+const BREATH_CYCLE_SECONDS := 2.8
+const BREATH_AMPLITUDE := 0.018
+## How far a sigh moves the chest, in parts of the character height.
 const CHEST_AMPLITUDE := 0.0042
 const ENTER_SECONDS := 0.24
 const ENTER_DISTANCE := 36.0
 const FACE_SECONDS := 0.18
 const BLINK_SECONDS := 0.12
+const MOUTH_SECONDS := 0.05
 const LONG_BLINK_SECONDS := 0.55
 const FOCUS_SECONDS := 0.25
 const LISTENER_TINT := Color(0.76, 0.74, 0.80)
@@ -41,13 +47,14 @@ var _react_head := Vector2.ZERO
 var _react_breath := 0.0
 var _focus_scale := 1.0
 var _lean := 1.0
-var _breath_seconds := 0.0
-var _life_seconds := randf() * 60.0
+var _breath_seconds := fposmod(Time.get_ticks_msec() / 1000.0, BREATH_CYCLE_SECONDS)
 var _blink_left := randf_range(1.2, 4.0)
 var _lids_closed := false
 var _talk_left := 0.0
 var _mouth_left := 0.0
 var _mouth_open := false
+## 0 closed, 1 open. The lips take a moment to get there instead of snapping.
+var _mouth := 0.0
 var _listening := false
 var _reduced_motion := false
 var _stage_tween: Tween
@@ -71,9 +78,9 @@ func _process(delta: float) -> void:
 	if _reduced_motion:
 		return
 	_breath_seconds = fposmod(_breath_seconds + delta, BREATH_CYCLE_SECONDS)
-	_life_seconds += delta
 	_blink(delta)
 	_talk(delta)
+	_mouth = move_toward(_mouth, 1.0 if _mouth_open else 0.0, delta / MOUTH_SECONDS)
 	_place()
 
 
@@ -155,8 +162,8 @@ func react(kind: String) -> void:
 	t.tween_interval(0.12)
 	match kind:
 		"hop":
-			_ease(t, "_react_shift:y", -size.y * 0.018, 0.12)
-			_ease(t, "_react_shift:y", 0.0, 0.16, Tween.EASE_IN)
+			_ease(t, "_react_shift:y", -size.y * 0.03, 0.12, Tween.EASE_OUT)
+			_ease(t, "_react_shift:y", 0.0, 0.14, Tween.EASE_IN)
 		"shake":
 			for part: float in [1.0, -0.85, 0.6, -0.3, 0.0]:
 				_ease(t, "_react_head:x", 0.0075 * part, 0.11)
@@ -232,6 +239,7 @@ func set_reduced_motion(reduced: bool) -> void:
 		_motion.modulate.a = 1.0
 		_talk_left = 0.0
 		_mouth_open = false
+		_mouth = 0.0
 		_lids_closed = false
 	_place()
 
@@ -262,7 +270,7 @@ func _talk(delta: float) -> void:
 	_mouth_left -= delta
 	if _mouth_left <= 0.0:
 		_mouth_open = not _mouth_open
-		_mouth_left = randf_range(0.08, 0.17) if _mouth_open else randf_range(0.06, 0.2)
+		_mouth_left = randf_range(0.1, 0.2) if _mouth_open else randf_range(0.1, 0.26)
 
 
 func _stop_reaction() -> void:
@@ -345,17 +353,14 @@ func _set_stage_shift(shift: Vector2) -> void:
 	_place()
 
 
+## 0 at the bottom, 1 at the top; CSS ease-in-out on the way up and on the way down.
+func _breath_wave() -> float:
+	var way := _breath_seconds / (BREATH_CYCLE_SECONDS * 0.5)
+	return CssMotion.cubic_bezier(way if way <= 1.0 else 2.0 - way, 0.42, 0.0, 0.58, 1.0)
+
+
 func _place() -> void:
-	var breath := 0.0
-	var head := Vector2.ZERO
-	if not _reduced_motion:
-		breath = 0.5 - 0.5 * cos(TAU * _breath_seconds / BREATH_CYCLE_SECONDS)
-		# Nobody holds the head perfectly still; who speaks moves it a little more.
-		head = Vector2(sin(_life_seconds * 0.53) + 0.6 * sin(_life_seconds * 0.91 + 1.7),
-			0.7 * sin(_life_seconds * 0.71 + 0.4)) * 0.0011
-		if _talk_left > 0.0:
-			head += Vector2(sin(_life_seconds * 3.1), sin(_life_seconds * 4.7)) * 0.0009
-		head += _react_head
+	var breath := 0.0 if _reduced_motion else _breath_wave()
 	_motion.position = _stage_shift + _react_shift + Vector2(0.0, -size.y * BREATH_AMPLITUDE * breath)
 	var drawings: Array[TextureRect] = [_art]
 	if _old_art != null:
@@ -365,10 +370,10 @@ func _place() -> void:
 		drawing.pivot_offset = Vector2(size.x * 0.5, size.y * 0.6)
 		drawing.scale = Vector2.ONE * _focus_scale * _lean
 		var shown := drawing.material as ShaderMaterial
-		shown.set_shader_parameter("lift", CHEST_AMPLITUDE * (breath + _react_breath))
-		shown.set_shader_parameter("head", head)
+		shown.set_shader_parameter("lift", CHEST_AMPLITUDE * _react_breath)
+		shown.set_shader_parameter("head", _react_head)
 		shown.set_shader_parameter("lids", 1.0 if _lids_closed else 0.0)
-		shown.set_shader_parameter("mouth", 1.0 if _mouth_open else 0.0)
+		shown.set_shader_parameter("mouth", _mouth)
 
 
 func _fit_art() -> void:
