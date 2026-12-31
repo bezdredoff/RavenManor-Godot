@@ -26,7 +26,7 @@ Core loop: short VN scene → selected hotspot → sorting/cleaning/clearing/fin
 
 `RM-VS-01`: Hall → Corridor → Bedroom access independent from bathroom repair; authored graph routing; 3 Match-3 first-clear rewards (2/2/2); bedroom restoration cost 2; bathroom specialist vignette cost 4; clue and Ada scenes; first night and persisted resume.
 
-Constraints: no free tap-to-move, only authored hotspot/door routes in the accepted slice. Doors may remain visually open once unlocked. Bathroom may be a corridor-side vignette. Onoe art is owned/authorized only as a technical placeholder, not canonical Evelyn. Preserve stable `RM-*` IDs, separately designed VN vs mildly-chibi map characters, coherent style gating and provenance before bulk art.
+Constraints: free walking on the player map by RM-DEC-032; doors and story places keep their authored gates. Doors may remain visually open once unlocked. Bathroom may be a corridor-side vignette. Onoe art is owned/authorized only as a technical placeholder, not canonical Evelyn. Preserve stable `RM-*` IDs, separately designed VN vs mildly-chibi map characters, coherent style gating and provenance before bulk art.
 
 ## Production context update — 2026-10-27
 

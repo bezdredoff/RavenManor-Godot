@@ -57,7 +57,7 @@ Hard repairs are performed by appropriate specialists. Current examples include 
 
 ## Navigation and story state
 
-- No free tap-to-move in the accepted slice.
+- Free walking on the player map (RM-DEC-032); a story place still acts only when Evelyn arrives at it.
 - The player chooses a door, hotspot or target; Evelyn travels along authored navigation anchors.
 - Story gates decide whether an edge/hotspot is available; the navigation solver does not own narrative sequencing.
 - Door visuals may remain open/disappear after unlock, but the logical portal and persisted gate remain authoritative.

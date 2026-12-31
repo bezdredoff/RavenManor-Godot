@@ -185,6 +185,13 @@ func _look_at_everything() -> void:
 		map.notice.find_child("MapNotice_close", true, false).pressed.emit()
 		assert(not is_instance_valid(map.notice) and _progress() == before, "Looking must not change progress")
 		looked[item.id] = true
+		if item.has("standAt"):
+			var place := Vector2(float(item.standAt[0]), float(item.standAt[1]))
+			assert(map.host.navigation.actor.position.distance_to(place) < 8.0, "She must stand by " + item.id)
+			button.pressed.emit()
+			_settle()
+			assert(is_instance_valid(map.notice), "A second look opens the card at once: " + item.id)
+			map.notice.find_child("MapNotice_close", true, false).pressed.emit()
 
 
 func _progress() -> Array:

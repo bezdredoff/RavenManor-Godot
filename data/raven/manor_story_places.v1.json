@@ -3107,6 +3107,760 @@
         "be": "Дрэва ўпала побач з аранжарэяй. Дах не зачапіла.",
         "en": "The tree came down beside the conservatory. It missed the roof."
       }
+    },
+    {
+      "id": "LOOK-HALL-PALMS",
+      "roomId": "RM-ROOM-HALL",
+      "standAt": [
+        872,
+        844
+      ],
+      "worldRect": [
+        804,
+        796,
+        48,
+        80
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Лавр в кадке",
+        "be": "Лаўр у кадцы",
+        "en": "Laurel in a tub"
+      },
+      "text": {
+        "ru": "Земля влажная. Кто-то поливал его, пока дом стоял пустым.",
+        "be": "Зямля вільготная. Нехта паліваў яго, пакуль дом стаяў пусты.",
+        "en": "The soil is damp. Someone kept watering it while the house stood empty."
+      }
+    },
+    {
+      "id": "LOOK-HALL-CANDELABRA",
+      "roomId": "RM-ROOM-HALL",
+      "standAt": [
+        1116,
+        778
+      ],
+      "worldRect": [
+        1124,
+        784,
+        44,
+        76
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Высокий канделябр",
+        "be": "Высокі кандэлябр",
+        "en": "Tall candelabra"
+      },
+      "text": {
+        "ru": "Старый воск счищен, свечи новые. К приезду готовились.",
+        "be": "Стары воск счышчаны, свечкі новыя. Да прыезду рыхтаваліся.",
+        "en": "The old wax is scraped off and the candles are new. Someone prepared for the arrival."
+      }
+    },
+    {
+      "id": "LOOK-HALL-EAST-STAIRS",
+      "roomId": "RM-ROOM-HALL",
+      "standAt": [
+        1044,
+        718
+      ],
+      "worldRect": [
+        1081,
+        598,
+        58,
+        150
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Правая лестница",
+        "be": "Правая лесвіца",
+        "en": "Right-hand stairs"
+      },
+      "text": {
+        "ru": "Третья ступенька скрипит даже от прикосновения. Без мастера сюда нельзя.",
+        "be": "Трэцяя прыступка рыпіць нават ад дотыку. Без майстра сюды нельга.",
+        "en": "The third step creaks at a touch. Nobody should climb here before a builder has looked."
+      }
+    },
+    {
+      "id": "LOOK-HALL-PORTAL-PLANT",
+      "roomId": "RM-ROOM-HALL",
+      "standAt": [
+        1038,
+        700
+      ],
+      "worldRect": [
+        1032,
+        634,
+        48,
+        62
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Растение под лестницей",
+        "be": "Расліна пад лесвіцай",
+        "en": "Plant under the stairs"
+      },
+      "text": {
+        "ru": "Все листья тянутся к двери, туда, откуда приходит свет.",
+        "be": "Усё лісце цягнецца да дзвярэй, адкуль прыходзіць святло.",
+        "en": "Every leaf leans towards the door, where the light comes in."
+      }
+    },
+    {
+      "id": "LOOK-CORRIDOR-WINDOW-WEST",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "standAt": [
+        884,
+        436
+      ],
+      "worldRect": [
+        856,
+        366,
+        54,
+        56
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Окно в сад",
+        "be": "Акно ў сад",
+        "en": "Garden window"
+      },
+      "text": {
+        "ru": "Отсюда видны розы. На подоконнике ни пылинки.",
+        "be": "Адсюль відаць ружы. На падаконніку ні пылінкі.",
+        "en": "The roses can be seen from here. There is not a speck of dust on the sill."
+      }
+    },
+    {
+      "id": "LOOK-CORRIDOR-LANTERN",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "standAt": [
+        1076,
+        444
+      ],
+      "worldRect": [
+        1054,
+        388,
+        46,
+        48
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Настенный фонарь",
+        "be": "Насценны ліхтар",
+        "en": "Wall lantern"
+      },
+      "text": {
+        "ru": "Стекло протёрто, фитиль подрезан. В этом крыле снова ходят люди.",
+        "be": "Шкло працёртае, кнот падрэзаны. У гэтым крыле зноў ходзяць людзі.",
+        "en": "The glass is wiped and the wick is trimmed. People walk in this wing again."
+      }
+    },
+    {
+      "id": "LOOK-CORRIDOR-PANEL",
+      "roomId": "RM-ROOM-CORRIDOR",
+      "standAt": [
+        828,
+        508
+      ],
+      "worldRect": [
+        788,
+        464,
+        46,
+        46
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Лампа у поворота",
+        "be": "Лямпа каля павароту",
+        "en": "Lamp at the corner"
+      },
+      "text": {
+        "ru": "Светлый прямоугольник на стене. Раньше здесь висела картина.",
+        "be": "Светлы прастакутнік на сцяне. Раней тут вісела карціна.",
+        "en": "There is a pale rectangle on the wall. A picture used to hang here."
+      }
+    },
+    {
+      "id": "LOOK-BEDROOM-TABLE",
+      "roomId": "RM-ROOM-BEDROOM",
+      "standAt": [
+        460,
+        520
+      ],
+      "worldRect": [
+        386,
+        488,
+        52,
+        44
+      ],
+      "requires": "RM-REST-001",
+      "until": "",
+      "title": {
+        "ru": "Круглый столик",
+        "be": "Круглы столік",
+        "en": "Round table"
+      },
+      "text": {
+        "ru": "Маленький букет в простой чашке. От него в комнате уютнее.",
+        "be": "Маленькі букет у простым кубку. З ім у пакоі ўтульней.",
+        "en": "A small posy in a plain cup. It makes the room feel kinder."
+      }
+    },
+    {
+      "id": "LOOK-BEDROOM-CURTAINS",
+      "roomId": "RM-ROOM-BEDROOM",
+      "standAt": [
+        622,
+        398
+      ],
+      "worldRect": [
+        612,
+        338,
+        44,
+        60
+      ],
+      "requires": "RM-REST-001",
+      "until": "",
+      "title": {
+        "ru": "Бархатные шторы",
+        "be": "Аксамітныя шторы",
+        "en": "Velvet curtains"
+      },
+      "text": {
+        "ru": "Тяжёлые и тёплые. Если задёрнуть, ветра совсем не слышно.",
+        "be": "Цяжкія і цёплыя. Калі зашмаргнуць, ветру зусім не чуваць.",
+        "en": "Heavy and warm. With them drawn the wind cannot be heard at all."
+      }
+    },
+    {
+      "id": "LOOK-BEDROOM-BENCH",
+      "roomId": "RM-ROOM-BEDROOM",
+      "standAt": [
+        490,
+        518
+      ],
+      "worldRect": [
+        441,
+        484,
+        48,
+        44
+      ],
+      "requires": "RM-REST-001",
+      "until": "",
+      "title": {
+        "ru": "Скамеечка",
+        "be": "Лавачка",
+        "en": "Little bench"
+      },
+      "text": {
+        "ru": "Сюда удобно положить завтрашнее платье. Или просто сесть и помолчать.",
+        "be": "Сюды зручна пакласці заўтрашнюю сукенку. Або проста сесці і памаўчаць.",
+        "en": "A good place for tomorrow’s dress. Or for sitting quietly a while."
+      }
+    },
+    {
+      "id": "LOOK-BATHROOM-PLANT",
+      "roomId": "RM-ROOM-BATHROOM",
+      "standAt": [
+        754,
+        390
+      ],
+      "worldRect": [
+        674,
+        296,
+        54,
+        34
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Папоротник",
+        "be": "Папараць",
+        "en": "Fern"
+      },
+      "text": {
+        "ru": "Ему здесь нравится: тепло, пар и никакого сквозняка.",
+        "be": "Яму тут падабаецца: цёпла, пара і ніякага скразняку.",
+        "en": "It likes it here: warmth, steam and no draught."
+      }
+    },
+    {
+      "id": "LOOK-BATHROOM-SHELF",
+      "roomId": "RM-ROOM-BATHROOM",
+      "standAt": [
+        708,
+        420
+      ],
+      "worldRect": [
+        656,
+        390,
+        44,
+        60
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Узкая полка",
+        "be": "Вузкая паліца",
+        "en": "Narrow shelf"
+      },
+      "text": {
+        "ru": "Пустые флаконы и сложенные полотенца. От сырости не осталось и запаха.",
+        "be": "Пустыя флаконы і складзеныя ручнікі. Ад вільгаці не засталося і паху.",
+        "en": "Empty bottles and folded towels. Not even the smell of damp is left."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-HEARTH",
+      "roomId": "RM-ROOM-KITCHEN",
+      "standAt": [
+        1472,
+        748
+      ],
+      "worldRect": [
+        1498,
+        688,
+        56,
+        60
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Очаг",
+        "be": "Ачаг",
+        "en": "Hearth"
+      },
+      "text": {
+        "ru": "Огонь разведён на дровах. Кухня понемногу прогревается.",
+        "be": "Агонь разведзены на дровах. Кухня патроху праграваецца.",
+        "en": "A wood fire. The kitchen is slowly getting warm."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-CRATES",
+      "roomId": "RM-ROOM-KITCHEN",
+      "standAt": [
+        1434,
+        804
+      ],
+      "worldRect": [
+        1450,
+        780,
+        66,
+        46
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Ящики у стены",
+        "be": "Скрыні ля сцяны",
+        "en": "Crates by the wall"
+      },
+      "text": {
+        "ru": "Лук, морковь и мешочек сушёных яблок. Голодной здесь не останешься.",
+        "be": "Цыбуля, морква і мяшэчак сушаных яблыкаў. Галоднай тут не застанешся.",
+        "en": "Onions, carrots and a bag of dried apples. Nobody goes hungry here."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-WASHTUB",
+      "roomId": "RM-ROOM-KITCHEN",
+      "standAt": [
+        1258,
+        660
+      ],
+      "worldRect": [
+        1224,
+        611,
+        44,
+        46
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Медный таз",
+        "be": "Медны таз",
+        "en": "Copper basin"
+      },
+      "text": {
+        "ru": "В таком варят варенье. Дно тёмное, значит, им часто пользовались.",
+        "be": "У такім вараць варэнне. Дно цёмнае, значыць, ім часта карысталіся.",
+        "en": "The kind used for making jam. The bottom is dark, so it was used often."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-WINDOW",
+      "roomId": "RM-ROOM-KITCHEN",
+      "standAt": [
+        1418,
+        804
+      ],
+      "worldRect": [
+        1428,
+        828,
+        52,
+        44
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Окно кухни",
+        "be": "Акно кухні",
+        "en": "Kitchen window"
+      },
+      "text": {
+        "ru": "На раме карандашные чёрточки. Кто-то отмечал, как растёт рассада.",
+        "be": "На раме рыскі алоўкам. Нехта адзначаў, як расце расада.",
+        "en": "Pencil marks on the frame. Someone kept track of growing seedlings."
+      }
+    },
+    {
+      "id": "LOOK-KITCHEN-FUSES",
+      "roomId": "RM-ROOM-KITCHEN",
+      "standAt": [
+        1284,
+        636
+      ],
+      "worldRect": [
+        1234,
+        568,
+        46,
+        42
+      ],
+      "requires": "RM-REST-003",
+      "until": "",
+      "title": {
+        "ru": "Электрощит",
+        "be": "Электрашчыт",
+        "en": "Fuse box"
+      },
+      "text": {
+        "ru": "Новые предохранители и подписи электрика. Теперь понятно, что за что отвечает.",
+        "be": "Новыя засцерагальнікі і подпісы электрыка. Цяпер зразумела, што за што адказвае.",
+        "en": "New fuses, labelled by the electrician. Now it is clear what each one does."
+      }
+    },
+    {
+      "id": "LOOK-ARCHIVE-LONG-SHELF",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "standAt": [
+        604,
+        650
+      ],
+      "worldRect": [
+        524,
+        558,
+        84,
+        54
+      ],
+      "requires": "RM-REST-004",
+      "until": "",
+      "title": {
+        "ru": "Длинная полка",
+        "be": "Доўгая паліца",
+        "en": "Long shelf"
+      },
+      "text": {
+        "ru": "Справочники по садам стоят на уровне глаз. Их брали чаще других.",
+        "be": "Даведнікі па садах стаяць на ўзроўні вачэй. Іх бралі часцей за іншыя.",
+        "en": "The gardening books stand at eye level. They were taken down more than the rest."
+      }
+    },
+    {
+      "id": "LOOK-ARCHIVE-READING-LAMP",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "standAt": [
+        628,
+        658
+      ],
+      "worldRect": [
+        612,
+        564,
+        46,
+        58
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Лампа для чтения",
+        "be": "Лямпа для чытання",
+        "en": "Reading lamp"
+      },
+      "text": {
+        "ru": "Свет падает точно на кресло. Место выбирали не случайно.",
+        "be": "Святло падае якраз на крэсла. Месца выбіралі не выпадкова.",
+        "en": "Its light falls right on the armchair. The place was chosen with care."
+      }
+    },
+    {
+      "id": "LOOK-ARCHIVE-CABINET",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "standAt": [
+        694,
+        724
+      ],
+      "worldRect": [
+        680,
+        604,
+        44,
+        70
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Книжный шкаф",
+        "be": "Кніжная шафа",
+        "en": "Bookcase"
+      },
+      "text": {
+        "ru": "Нижние дверцы заперты. Замки мелкие, такие ставят от детей.",
+        "be": "Ніжнія дзверцы замкнёныя. Замкі дробныя, такія ставяць ад дзяцей.",
+        "en": "The lower doors are locked. Small locks, the sort meant to keep children out."
+      }
+    },
+    {
+      "id": "LOOK-ARCHIVE-BAY-WINDOW",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "standAt": [
+        560,
+        840
+      ],
+      "worldRect": [
+        528,
+        844,
+        64,
+        46
+      ],
+      "requires": "RM-REST-005",
+      "until": "",
+      "title": {
+        "ru": "Эркер",
+        "be": "Эркер",
+        "en": "Bay window"
+      },
+      "text": {
+        "ru": "Рама больше не пропускает воду. Можно снова раскладывать здесь бумаги.",
+        "be": "Рама больш не прапускае ваду. Можна зноў раскладваць тут паперы.",
+        "en": "The frame no longer lets water in. Papers can be laid out here again."
+      }
+    },
+    {
+      "id": "LOOK-ARCHIVE-SMALL-CHAIR",
+      "roomId": "RM-ROOM-ARCHIVE",
+      "standAt": [
+        480,
+        818
+      ],
+      "worldRect": [
+        412,
+        784,
+        44,
+        44
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Низкое кресло",
+        "be": "Нізкае крэсла",
+        "en": "Low chair"
+      },
+      "text": {
+        "ru": "Слишком маленькое для взрослого. Отсюда удобно крутить глобус.",
+        "be": "Занадта малое для дарослага. Адсюль зручна круціць глобус.",
+        "en": "Too small for a grown-up. Just right for spinning the globe."
+      }
+    },
+    {
+      "id": "LOOK-GARDEN-LAMP",
+      "roomId": "RM-ROOM-GARDEN",
+      "standAt": [
+        828,
+        252
+      ],
+      "worldRect": [
+        738,
+        162,
+        46,
+        80
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Садовый фонарь",
+        "be": "Садовы ліхтар",
+        "en": "Garden lamp"
+      },
+      "text": {
+        "ru": "Кованый столб в ржавчине, но огонь ровный. Роуэн следит за ним.",
+        "be": "Каваны слуп у іржы, але агонь роўны. Роўэн сочыць за ім.",
+        "en": "The iron post is rusty, but the flame is steady. Rowan looks after it."
+      }
+    },
+    {
+      "id": "LOOK-GARDEN-WEST-ROSES",
+      "roomId": "RM-ROOM-GARDEN",
+      "standAt": [
+        870,
+        232
+      ],
+      "worldRect": [
+        818,
+        156,
+        62,
+        60
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Старые розы",
+        "be": "Старыя ружы",
+        "en": "Old roses"
+      },
+      "text": {
+        "ru": "Стебли толщиной с палец. Этим кустам много лет.",
+        "be": "Сцёблы таўшчынёй з палец. Гэтым кустам шмат гадоў.",
+        "en": "Stems as thick as a finger. These bushes are many years old."
+      }
+    },
+    {
+      "id": "LOOK-GARDEN-ASTERS",
+      "roomId": "RM-ROOM-GARDEN",
+      "standAt": [
+        840,
+        312
+      ],
+      "worldRect": [
+        780,
+        254,
+        46,
+        44
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Поздние астры",
+        "be": "Познія астры",
+        "en": "Late asters"
+      },
+      "text": {
+        "ru": "Белые астры расцвели последними. Холод им нипочём.",
+        "be": "Белыя астры расцвілі апошнімі. Холад ім не страшны.",
+        "en": "The white asters were the last to bloom. The cold does not trouble them."
+      }
+    },
+    {
+      "id": "LOOK-GARDEN-YELLOW-BUSH",
+      "roomId": "RM-ROOM-GARDEN",
+      "standAt": [
+        1138,
+        312
+      ],
+      "worldRect": [
+        1154,
+        258,
+        48,
+        44
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Золотистый куст",
+        "be": "Залацісты куст",
+        "en": "Golden bush"
+      },
+      "text": {
+        "ru": "Он один светится в тени стены. На ветках свежие срезы.",
+        "be": "Ён адзін свеціцца ў цені сцяны. На галінках свежыя зрэзы.",
+        "en": "It alone glows in the shade of the wall. The branches are freshly cut."
+      }
+    },
+    {
+      "id": "LOOK-CONSERVATORY-LEMON",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "standAt": [
+        1458,
+        264
+      ],
+      "worldRect": [
+        1412,
+        176,
+        44,
+        74
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Лимонное дерево",
+        "be": "Лімоннае дрэва",
+        "en": "Lemon tree"
+      },
+      "text": {
+        "ru": "Листья пахнут, если их потереть. Плодов пока нет.",
+        "be": "Лісце пахне, калі яго пацерці. Пладоў пакуль няма.",
+        "en": "The leaves smell sweet when rubbed. No fruit yet."
+      }
+    },
+    {
+      "id": "LOOK-CONSERVATORY-HYDRANGEAS",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "standAt": [
+        1538,
+        234
+      ],
+      "worldRect": [
+        1556,
+        158,
+        64,
+        40
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Синие гортензии",
+        "be": "Сінія гартэнзіі",
+        "en": "Blue hydrangeas"
+      },
+      "text": {
+        "ru": "Самое яркое пятно в оранжерее. Земля в ящике только что полита.",
+        "be": "Самая яркая пляма ў аранжарэі. Зямля ў скрыні толькі што палітая.",
+        "en": "The brightest spot in the conservatory. The soil has just been watered."
+      }
+    },
+    {
+      "id": "LOOK-CONSERVATORY-EAST-TREE",
+      "roomId": "RM-ROOM-CONSERVATORY",
+      "standAt": [
+        1638,
+        274
+      ],
+      "worldRect": [
+        1646,
+        182,
+        48,
+        76
+      ],
+      "requires": "",
+      "until": "",
+      "title": {
+        "ru": "Дерево у стекла",
+        "be": "Дрэва ля шкла",
+        "en": "Tree by the glass"
+      },
+      "text": {
+        "ru": "Макушка уже упирается в раму. Скоро ему понадобится место.",
+        "be": "Верхавіна ўжо ўпіраецца ў раму. Хутка яму спатрэбіцца месца.",
+        "en": "Its top already touches the frame. Soon it will need more room."
+      }
     }
   ],
   "people": [

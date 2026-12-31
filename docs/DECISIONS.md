@@ -7,7 +7,7 @@ Updated 2026-11-17 (new decisions appended below). These decisions override conf
 | RM-DEC-001 | Preserve Stage 1 v0.5 narrative, cozy gothic anime, six chapters, stable IDs. |
 | RM-DEC-002 | Stage 2 v0.2 geometry: entry → hall → west corridor → bedroom/bathroom/kitchen; library from hall; conservatory from kitchen/service side; first floor only. |
 | RM-DEC-003 | Closed future floors and wings are explained by unsafe structure/utilities and electrical wiring, not arbitrary magic locks. |
-| RM-DEC-004 | No free tap-to-move. Only hotspot/door/target interaction; natural-looking movement along authored navigation graph. Supersedes earlier free-movement recommendations. |
+| RM-DEC-004 | **Superseded for the player map by RM-DEC-032.** No free tap-to-move. Only hotspot/door/target interaction; natural-looking movement along authored navigation graph. Supersedes earlier free-movement recommendations. |
 | RM-DEC-005 | Once unlocked, doors may remain open or visually disappear; retain logical portal, occlusion, accessibility and persistence. No repeated open/close animation required. |
 | RM-DEC-006 | Bedroom accessibility independent from bathroom repair. Bedroom work occurs after entry. Supersedes outdated Stage 1/2 slice-gate sequence. |
 | RM-DEC-007 | Bathroom can be an exterior corridor-side focus vignette in first integrated slice. |
@@ -61,3 +61,10 @@ See [canonical progression](production/GAME_PROGRESSION_CONTRACT_RU.md) and [con
 | RM-DEC-031 | The owner explicitly marked **step 1 HC/CB V4 visual review `APPROVE`** and gave provisional agreement to proceed beyond step 2 toward a narrowly scoped **G2 production activation PR** on 2026-11-17. Approved V4 means the original golden CB door/floor remain unchanged; HC connects the north wall under the original raised staircase landing; Evelyn uses the already approved walker and original foreground masks. This authorizes a **draft activation candidate and exact-head CI testing**, not automatic merging, full structural headroom certification or final phone/device/G2 release acceptance. Step 2 remains provisional until reproducible real-device evidence; all unverified tests must remain `NOT_RUN`. Preserve the original first-floor bitmap, gameplay/save authority and existing story gates. No change to Chapter II–III canonical scene readiness or 0/7 missing portrait status. |
 
 **G2 release gate:** production-positive New Game → opening VN → Hall → Corridor → Bedroom → Corridor → Hall → VN/Match-3 → Continue must pass on the activation PR without in-memory approval fixture. Review phone/browser evidence and exact-head CI before an owner-authorized merge. An owner-accepted V4 render is not a phone measurement.
+
+
+## Owner-approved free walking — 2026-12-31
+
+| ID | Decision |
+|---|---|
+| RM-DEC-032 | The owner asked for free walking on the player map, and then for more things to look at. A tap on any reachable floor sends Evelyn there around the furniture; a tap in another open room leads her through its doors. Closed doors stay closed, story places still act only when she arrives at them, and a free place is never saved: Continue starts from the last safe anchor. Supersedes RM-DEC-004 for the player map; the QA scenes and `request_screen_point` stay hotspot-only. |

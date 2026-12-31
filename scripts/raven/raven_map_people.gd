@@ -24,7 +24,7 @@ func setup(person: Dictionary) -> void:
 	touch.size = Vector2(56, 92)
 	touch.position = Vector2(-28, -86)
 	touch.focus_mode = Control.FOCUS_NONE
-	touch.mouse_filter = Control.MOUSE_FILTER_PASS
+	touch.mouse_filter = Control.MOUSE_FILTER_STOP
 	for state in ["normal", "hover", "pressed", "focus"]:
 		touch.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	touch.button_down.connect(hop)

@@ -19,6 +19,7 @@ const MobileLayout = preload("res://scripts/match3/match3_mobile_layout.gd")
 
 const UI = preload("res://scripts/raven/raven_ui.gd")
 const Doors = preload("res://scripts/raven/raven_map_doors.gd")
+const FreeFloor = preload("res://scripts/raven/raven_free_floor.gd")
 const Beacon = preload("res://scripts/raven/raven_map_beacon.gd")
 const Walker = preload("res://scripts/raven/raven_map_walker.gd")
 const Marks = preload("res://scripts/raven/raven_map_marks.gd")
@@ -178,6 +179,8 @@ var _door_foreground: Node2D
 var _doors: Node2D
 var _looks: Node2D
 var _beacon: Beacon
+## Where Evelyn was sent by a tap on the floor.
+var _mark: Beacon
 var _people: Node2D
 ## Only during the dark hours.
 var _storm: Node2D
@@ -191,6 +194,8 @@ var _pace := PACE_START
 var _camera_ready := false
 var _press := Vector2.INF
 var _dragging := false
+## A finger that went down on the picture and not on a button.
+var _tap := Vector2.INF
 var _steps := 0
 var _middle := Vector2.ZERO
 var _middle_room := ""
@@ -221,6 +226,10 @@ func _ready() -> void:
 	_beacon = Beacon.new()
 	_beacon.name = "Beacon"
 	add_child(_beacon)
+	_mark = Beacon.new()
+	_mark.name = "WalkMark"
+	_mark.scale_down = 0.6
+	add_child(_mark)
 	_looks = Node2D.new()
 	_looks.name = "Looks"
 	_looks.z_index = 13
@@ -678,7 +687,10 @@ func _request_door(transition_id: String) -> void:
 
 func _request_look(item: Dictionary) -> void:
 	# The card opens only after Evelyn has reached the thing.
-	_start(func() -> Dictionary: return host.request_stop(str(item.stopHotspotId)),
+	# A stop is a place of the plan; "standAt" is any free floor beside the thing.
+	_start(func() -> Dictionary:
+		return host.request_floor(Vector2(float(item.standAt[0]), float(item.standAt[1]))) if item.has("standAt") \
+			else host.request_stop(str(item.stopHotspotId)),
 		[_show_look.bind(item)])
 
 
@@ -706,6 +718,42 @@ func _start(request: Callable, then: Array[Callable] = []) -> void:
 
 func _accept_request_from(request: Callable) -> void:
 	_accept_request(request.call())
+
+
+## A tap on the floor. Another open room is reached through its doors, a closed one
+## is only named. Rooms may change under a running walk, so the way is chosen late.
+func _walk_to(point: Vector2) -> void:
+	if not _can_choose():
+		return
+	if _moving:
+		_legs = [_walk_to.bind(point)]
+		if not host.leaving_doorway():
+			host.cancel()
+		return
+	var room := FreeFloor.room_at(point, _room_id)
+	if room.is_empty():
+		return
+	var then: Array[Callable] = []
+	if room != _room_id:
+		for transition_id: String in _route_through_doors(_room_id, room):
+			then.append(_accept_request_from.bind(func() -> Dictionary: return host.request_transition(transition_id)))
+		if then.is_empty():
+			_set_status(_copy(9))
+			return
+	then.append(_step_to.bind(point))
+	_mark.still = bool(prefs.accessibility.reducedMotion)
+	_mark.show_at(point if room != _room_id else Vector2.INF)
+	_legs = then
+	_next_leg()
+
+
+func _step_to(point: Vector2) -> void:
+	var result: Dictionary = host.request_floor(point)
+	if str(result.get("status", "")) == "already-there":
+		_mark.show_at(Vector2.INF)
+		return
+	_accept_request(result)
+	_mark.show_at(result.get("goal", Vector2.INF))
 
 
 ## Lead Evelyn to the next story point through every open door on the way.
@@ -816,6 +864,8 @@ func _process(delta: float) -> void:
 		_refresh_controls()
 	if not _moving:
 		_pace = PACE_START
+		if _legs.is_empty() and _mark.visible:
+			_mark.show_at(Vector2.INF)
 	if is_instance_valid(host.navigation.actor):
 		_walker.still = bool(prefs.accessibility.reducedMotion)
 		_walker.follow(host.navigation.actor.position, _moving and not _paused, delta)
@@ -1067,7 +1117,7 @@ func _rebuild_looks() -> void:
 		button.position = area.get_center() - size * 0.5
 		button.size = size
 		button.tooltip_text = str(item.title.get(str(prefs.locale), item.title.ru))
-		button.mouse_filter = Control.MOUSE_FILTER_PASS
+		button.mouse_filter = Control.MOUSE_FILTER_STOP
 		for state in ["normal", "hover", "pressed", "focus"]:
 			button.add_theme_stylebox_override(state, _look_style(state))
 		button.pressed.connect(_request_look.bind(item))
@@ -1111,14 +1161,14 @@ func _walking_pace(delta: float) -> float:
 
 
 ## Evelyn walks under the landing on her way to the corridor. In front of it she
-## must be whole; without this the wall cut off her head there. The painting
+## must be whole, and she never stops unseen behind it. The painting
 ## below shows the same wall, so nothing but Evelyn changes when the layer fades.
 func _cover_with_landing(delta: float) -> void:
 	if not is_instance_valid(_door_foreground):
 		return
 	var feet: float = host.navigation.actor.position.y - _door_foreground.position.y
 	_door_foreground.modulate.a = move_toward(_door_foreground.modulate.a,
-		0.0 if feet > LANDING_FRONT else 1.0, delta / LANDING_FADE)
+		0.0 if feet > LANDING_FRONT or not _moving else 1.0, delta / LANDING_FADE)
 
 
 ## A step sounds when the drawn foot meets the floor, twice in a walk cycle.
@@ -1201,9 +1251,7 @@ func _input(event: InputEvent) -> void:
 			_zoom_by(WHEEL_STEP if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / WHEEL_STEP)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			var on_map: bool = event.position.y > _hud_top.get_global_rect().end.y \
-				and event.position.y < _hud_bottom.get_global_rect().position.y
-			_press = event.position if on_map and _can_request() else Vector2.INF
+			_press = event.position if _on_map(event.position) and _can_request() else Vector2.INF
 			_glide = Vector2.ZERO
 		else:
 			_press = Vector2.INF
@@ -1216,6 +1264,23 @@ func _input(event: InputEvent) -> void:
 		if _dragging and _touches.size() < 2:
 			_pan -= event.relative / camera.zoom
 			_glide = _glide.lerp((event.velocity if event.velocity != Vector2.ZERO else Vector2.ZERO) / camera.zoom, 0.5)
+
+
+## Buttons take their own taps first; what is left was meant for the house itself.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is not InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if event.pressed:
+		_tap = event.position if _on_map(event.position) else Vector2.INF
+		return
+	var tapped: bool = _tap != Vector2.INF and event.position.distance_to(_tap) <= DRAG_THRESHOLD and _touches.size() < 2
+	_tap = Vector2.INF
+	if tapped and not _dragging:
+		_walk_to(get_canvas_transform().affine_inverse() * event.position)
+
+
+func _on_map(at: Vector2) -> bool:
+	return at.y > _hud_top.get_global_rect().end.y and at.y < _hud_bottom.get_global_rect().position.y
 
 
 func _can_choose_while_dragging() -> bool:

@@ -5,6 +5,7 @@ const LIGHT := Color("#ffe2a6")
 
 var place := Vector2.INF
 var still := false
+var scale_down := 1.0
 var _time := 0.0
 
 
@@ -23,7 +24,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if place == Vector2.INF:
 		return
-	draw_set_transform(place, 0.0, Vector2(1.0, RADIUS.y / RADIUS.x))
+	draw_set_transform(place, 0.0, Vector2(1.0, RADIUS.y / RADIUS.x) * scale_down)
 	# A soft pool of light, and rings that run outwards from it one after another.
 	for step in 6:
 		draw_circle(Vector2.ZERO, RADIUS.x * (0.9 - step * 0.14), Color(LIGHT, 0.055))

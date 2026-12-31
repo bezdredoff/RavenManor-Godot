@@ -5,6 +5,9 @@ extends RefCounted
 const Graph = preload("res://scripts/raven/manor_navigation_graph.gd")
 const RouteSession = preload("res://scripts/raven/manor_route_session.gd")
 const FOOT_TOLERANCE := 0.25
+## Steps of a way over the free floor. They live only until the next one is laid.
+const FREE_WAY := "FREE-"
+const FREE_STOP := "FREE-STOP"
 
 signal transition_ready(result: Dictionary)
 signal transition_completed(result: Dictionary)
@@ -24,6 +27,7 @@ var _session
 var _pending_id := ""
 var _ready_id := ""
 var _next_token := 0
+var _way_serial := 0
 var _active_token := 0
 var _active_to := ""
 var _safe_hold := false
@@ -229,6 +233,39 @@ func request_room_hotspot(hotspot_id: String, actor) -> Dictionary:
 	if not checked.is_empty():
 		return _reject("", checked)
 	return _session.request_hotspot(hotspot_id)
+
+
+## Lay a way over the free floor from the feet, in short steps. The last step is
+## `goal`, a stop of this room, or a new one named FREE_STOP. Older ways vanish.
+func lay_way(points: PackedVector2Array, goal: String, actor) -> bool:
+	if _session == null or _safe_hold or _active_token != 0 or not _pending_id.is_empty() or not _ready_id.is_empty() \
+			or points.is_empty() or not _verify_actor(actor).is_empty():
+		return false
+	if not goal.is_empty() and (not _graph.has_anchor(goal) or _graph.position(goal).distance_to(points[-1]) > FOOT_TOLERANCE):
+		return false
+	var here: String = _session.current_anchor()
+	var data: Dictionary = _room_data[_room_id]
+	data.anchors = data.anchors.filter(func(item: Dictionary) -> bool:
+		return not str(item.id).begins_with(FREE_WAY) or str(item.id) == here)
+	data.edges = data.edges.filter(func(item: Dictionary) -> bool:
+		return not str(item.from).begins_with(FREE_WAY) and not str(item.to).begins_with(FREE_WAY))
+	for item: Dictionary in data.anchors:
+		if str(item.id) == here and here.begins_with(FREE_WAY):
+			item.erase("hotspotId")
+	_way_serial += 1
+	var previous := here
+	for index in points.size():
+		var last := index == points.size() - 1
+		var id := goal if last and not goal.is_empty() else "%s%d-%03d" % [FREE_WAY, _way_serial, index]
+		if id != goal:
+			var step := {"id": id, "roomId": _room_id, "position": [points[index].x, points[index].y], "kind": "waypoint"}
+			if last:
+				step.hotspotId = FREE_STOP
+			data.anchors.append(step)
+		data.edges.append({"from": previous, "to": id})
+		previous = id
+	_graph.rebuild({"unlockedDoors": _unlocked_doors, "completedRestorations": []}, data)
+	return true
 
 
 func request_transition(transition_id: String, actor) -> Dictionary:
