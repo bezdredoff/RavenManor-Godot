@@ -64,12 +64,19 @@ def main():
     catalog = json.loads((ROOT / "data/raven/production/vn_character_catalog.json").read_text())["entries"]
     sheets, patches, missing = {}, {}, []
 
-    def drawing(name, size):
+    def drawing(name, size, spot=None):
         file = chosen / f"{name}.png"
         if not file.exists():
             missing.append(name)
             return None
-        return pixels(Image.open(file).convert("RGBA").resize((size, size), Image.LANCZOS))
+        image = Image.open(file).convert("RGBA")
+        if spot and name.startswith("lids"):
+            a, b, c, d = spot
+            skin = np.median(np.asarray(image)[b:d, a - 6:a], axis=(0, 1)).round().astype(int)
+            soft = Image.new("L", image.size)
+            soft.paste(255, spot)
+            image.paste(tuple(int(v) for v in skin), (0, 0), soft.filter(prepare.ImageFilter.GaussianBlur(3)))
+        return pixels(image.resize((size, size), Image.LANCZOS))
 
     for head, spec in jobs.HEADS.items():
         who = head.split("_")[0]
@@ -113,7 +120,7 @@ def main():
                 face = pixels(Image.open(ART / f"{who}/base_{emotion}.webp").crop(prepare.box(spec)))
                 if emotion != "neutral":
                     entry["face"] = cut(face, face_mask)
-            lids = drawing(f"lids_{head}_{emotion}", side)
+            lids = drawing(f"lids_{head}_{emotion}", side, spec.get("retouch"))
             if lids is not None:
                 lids = like(lids, face, Image.fromarray(lids_mask))
                 entry["lids"] = cut(lids, Image.fromarray(eyes))

@@ -33,7 +33,8 @@ def mask(head, kind):
             (ax - 25 * u, ay - 27 * u), (bx + 25 * u, by - 27 * u), (bx + 27 * u, by + 17 * u),
             (mx + 27 * u, my + 9 * u), (mx, my + 17 * u), (mx - 27 * u, my + 9 * u), (ax - 27 * u, ay + 17 * u)]], fill=255)
     else:
-        for ex, ey, rx, ry in [(ax, ay, 25, 13), (bx, by, 25, 13), (mx, my, 22, 12)]:
+        eye = head.get("eye", (25, 13))
+        for ex, ey, rx, ry in [(ax, ay, *eye), (bx, by, *eye), (mx, my, 22, 12)]:
             d.ellipse([(ex - rx * u) * k, (ey - ry * u) * k, (ex + rx * u) * k, (ey + ry * u) * k], fill=255)
     return im.resize((WORK, WORK), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6))
 
@@ -88,7 +89,8 @@ def main():
         if chosen is None:
             source = Image.open(ART / head["file"]).convert("RGBA").crop(box(head)).resize((WORK, WORK), Image.LANCZOS)
             for emotion, what in jobs.NEW.get(key, {}).items():
-                add(f"face_{key}_{emotion}", source, mask(head, "face"), jobs.FACE.format(what=what, extra=extra), jobs.FACE_NEGATIVE, (11, 23))
+                add(f"face_{key}_{emotion}", source, mask(head, "face"), jobs.FACE.format(what=what, extra=extra),
+                    jobs.FACE_NEGATIVE + jobs.MORE_NEGATIVE.get(emotion, ""), jobs.SOFT_SEEDS if emotion in jobs.MORE_NEGATIVE else (11, 23))
             for emotion in jobs.ACCEPTED[key]:
                 file = head["file"] if emotion == "neutral" else f"{who}/base_{emotion}.webp"
                 cut = Image.open(ART / file).convert("RGBA").crop(box(head)).resize((WORK, WORK), Image.LANCZOS)

@@ -3,12 +3,14 @@ mouth for blinking and talking, and new arm poses. Read by prepare.py; see READM
 
 # Eyes and mouth in pixels of the accepted full-size drawing. `side` is the square cut out
 # around the face; `unit` scales the masks (the 2048 px drawings of Evelyn are larger).
+# `eye` widens the mask of the closed eyes where the usual one left a trace of the open eye;
+# `retouch` is a spot of the closed eyes, in the 1152 px cut, that pack.py paints over with the skin beside it.
 HEADS = {
     "evelyn_base": {"file": "evelyn/base_neutral.webp", "eyes": [(508, 230), (582, 220)], "mouth": (550, 278), "side": 320, "unit": 1.0},
     "evelyn_curious": {"file": "evelyn/base_curious.webp", "eyes": [(512, 236), (585, 217)], "mouth": (556, 278), "side": 320, "unit": 1.0},
-    "evelyn_small": {"file": "evelyn/investigate_small.webp", "eyes": [(993, 488), (1118, 513)], "mouth": (1023, 600), "side": 600, "unit": 1.7},
-    "evelyn_wide": {"file": "evelyn/investigate_wide.webp", "eyes": [(1005, 493), (1132, 525)], "mouth": (1038, 605), "side": 600, "unit": 1.7},
-    "evelyn_decide": {"file": "evelyn/decide.webp", "eyes": [(960, 455), (1098, 435)], "mouth": (1035, 547), "side": 600, "unit": 1.7},
+    "evelyn_small": {"file": "evelyn/investigate_small.webp", "eyes": [(993, 488), (1118, 513)], "mouth": (1023, 600), "side": 600, "unit": 1.7, "eye": (30, 18)},
+    "evelyn_wide": {"file": "evelyn/investigate_wide.webp", "eyes": [(1005, 493), (1132, 525)], "mouth": (1038, 605), "side": 600, "unit": 1.7, "eye": (30, 18)},
+    "evelyn_decide": {"file": "evelyn/decide.webp", "eyes": [(960, 455), (1098, 435)], "mouth": (1035, 547), "side": 600, "unit": 1.7, "eye": (30, 16), "retouch": (620, 464, 650, 513)},
     "evelyn_gesture": {"file": "evelyn/relaxed_gesture.webp", "eyes": [(1010, 455), (1143, 430)], "mouth": (1093, 542), "side": 600, "unit": 1.7},
     "ada_base": {"file": "ada/base_neutral.webp", "eyes": [(519, 237), (576, 235)], "mouth": (547, 292), "side": 320, "unit": 0.95},
     "lucas_base": {"file": "lucas/base_neutral.webp", "eyes": [(496, 185), (559, 182)], "mouth": (532, 242), "side": 320, "unit": 0.95},
@@ -25,9 +27,10 @@ ACCEPTED = {
     "evelyn_small": ["neutral"], "evelyn_wide": ["neutral"], "evelyn_decide": ["neutral"], "evelyn_gesture": ["neutral"],
 }
 
-SURPRISED = "genuinely surprised: eyes wide open with small irises, both eyebrows raised high, lips parted in a small round 'oh'"
+# The first wording of these two gave a frightened face and strong blush lines, so it was softened.
+SURPRISED = "mild pleasant surprise: almond eyes opened a little wider than usual, eyebrows slightly raised, lips just parted; calm and friendly, no white visible around the iris"
 WARM = "a warm sincere smile: soft happy eyes, relaxed eyebrows, clearly smiling closed lips, faint blush"
-EMBARRASSED = "embarrassed: eyes glancing aside and down, eyebrows raised together, a small awkward uneven smile, visible pink blush across the cheeks"
+EMBARRASSED = "slightly embarrassed: eyes glancing aside, eyebrows a little raised together, a small awkward uneven smile, a very faint even pink tint on the cheeks"
 SAD = "quietly sad: lowered moist eyes, inner eyebrows raised, corners of the closed lips turned down"
 LOOK_DOWN = " The head stays bowed and the eyes keep looking down at the hands."
 
@@ -37,11 +40,11 @@ NEW = {
     "evelyn_small": {
         "worried": "worried: inner eyebrows raised and drawn together, tense lips." + LOOK_DOWN,
         "amused": "amused: a small lively smile, soft eyes, one eyebrow slightly raised." + LOOK_DOWN,
-        "surprised": "surprised by what she sees: eyes wider open, eyebrows raised, lips parted." + LOOK_DOWN},
+        "surprised": SURPRISED + "." + LOOK_DOWN},
     "evelyn_wide": {
         "worried": "worried: inner eyebrows raised and drawn together, tense lips." + LOOK_DOWN,
         "amused": "amused: a small lively smile, soft eyes, one eyebrow slightly raised." + LOOK_DOWN,
-        "surprised": "surprised by what she sees: eyes wider open, eyebrows raised, lips parted." + LOOK_DOWN},
+        "surprised": SURPRISED + "." + LOOK_DOWN},
     "evelyn_decide": {
         "determined": "determined: focused eyes, eyebrows slightly lowered, firm closed lips with a hint of a smile",
         "warm": WARM, "worried": "worried: inner eyebrows raised and drawn together, tense closed lips"},
@@ -61,6 +64,9 @@ LIDS = ("Edit this existing character illustration locally. Change only the eyel
     "skin colour, line weight and soft watercolor anime treatment exactly as in the reference. Preserve the original framing.")
 FACE_NEGATIVE = ("different person, changed hairstyle, changed face shape, different head angle, extra eyes, asymmetrical deformed eyes, large open cartoon mouth, "
     "vampire fangs, glowing eyes, wrinkles, heavy makeup, 3d render, photorealism, text, watermark")
+
+MORE_NEGATIVE = {"surprised": ", round bulging eyes, sclera above the iris, fear, shock", "embarrassed": ", red cheeks, strong blush, blush lines"}
+SOFT_SEEDS = (31, 47)  # the redrawn ones; everything else was drawn with 11 and 23
 
 BODY = ("Edit this existing character illustration locally. Change only the arms, the hands and the immediate contact area to the following action: {what} "
     "Exactly two arms and two hands, correct anatomy, natural fingers. Keep the face, hairstyle, head position, body proportions, {clothes}, "
