@@ -20083,6 +20083,438 @@
       "sourceCommit": "2db78917c2fbf7b40828bf87430d4d3f7b0953d5",
       "sourcePath": "scripts/raven/tools/ui_objects/busts.py",
       "reuseReason": "GAME-UI-04: cropped by busts.py from the accepted character art; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-BASE-NEUTRAL-IDLE",
+      "image": "assets/raven/chibi/map_cast/ada_base_neutral_idle.webp",
+      "sha256": "7e6ede01a04034c82d5f9d3b848bbd25a6a01c6e9c7b493f5f0dbb464225696b",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-KEYS-IDLE",
+      "image": "assets/raven/chibi/map_cast/ada_keys_idle.webp",
+      "sha256": "9dac0151908c266c59e804284e5a5f55666750331668f0821e94b3b7e97c6c77",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-LANTERN-IDLE",
+      "image": "assets/raven/chibi/map_cast/ada_lantern_idle.webp",
+      "sha256": "ca2ed7f63078c63665f6366450090497075ad1c74aed8ede2cb7dd65cbbb42ae",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-LETTERS-BUNDLE-IDLE",
+      "image": "assets/raven/chibi/map_cast/ada_letters_bundle_idle.webp",
+      "sha256": "e6a20da97ac93103988b2f4bf8c1c33726589ab1a10027e4c1d61048b5427ccf",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-OFFER-TRAY-IDLE",
+      "image": "assets/raven/chibi/map_cast/ada_offer_tray_idle.webp",
+      "sha256": "482b750ff3e93f8a4200933f0941a2f44660837460ebb513022f42e5b1a43a37",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ADA-TEACUP-IDLE",
+      "image": "assets/raven/chibi/map_cast/ada_teacup_idle.webp",
+      "sha256": "8ec2945a8275b667b8e7826305beb69e96554efa4b1cb6590b37675815dc3d76",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-EVELYN-GESTURE",
+      "image": "assets/raven/chibi/map_cast/evelyn_gesture.webp",
+      "sha256": "3999f161d5858b5c4264de4076906d69258c85a070db4c119b254e6f6db2d5be",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-EVELYN-IDLE",
+      "image": "assets/raven/chibi/map_cast/evelyn_idle.webp",
+      "sha256": "931f75b79c67e8b9e5ddb9b87f6e2c141b2fb6d8bf352d65c50a87a417036492",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-EVELYN-WALK",
+      "image": "assets/raven/chibi/map_cast/evelyn_walk.webp",
+      "sha256": "54618fa5e5f191204fad913377189958779eb95c4b010b3d90eb02a9b13172f7",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-CLOSED-FOLDER-IDLE",
+      "image": "assets/raven/chibi/map_cast/lucas_closed_folder_idle.webp",
+      "sha256": "6db3336777c9ca08af1cc36ecb4c860ee9f6cc9bac9d698139cc3e9b415e12c1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-EXPLAIN-IDLE",
+      "image": "assets/raven/chibi/map_cast/lucas_explain_idle.webp",
+      "sha256": "973d249cf815ae94418205a6019c2cb477d1cd6f7a986dafb3521655ba6eaf0f",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-LUCAS-FOLDER-PRESENT-IDLE",
+      "image": "assets/raven/chibi/map_cast/lucas_folder_present_idle.webp",
+      "sha256": "973d249cf815ae94418205a6019c2cb477d1cd6f7a986dafb3521655ba6eaf0f",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-BASE-NEUTRAL-IDLE",
+      "image": "assets/raven/chibi/map_cast/rowan_base_neutral_idle.webp",
+      "sha256": "9465da6d686ccac70e79649c619eb4e746bc3b354f2b9a1b30389c5c7acb3b1c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-CHILDHOOD-BOX-IDLE",
+      "image": "assets/raven/chibi/map_cast/rowan_childhood_box_idle.webp",
+      "sha256": "5706aa0aeb5f03e7467d0fe832e77207739bb3225425af7ce7f4b59aaaf0e8ec",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-GARDEN-GLOVES-IDLE",
+      "image": "assets/raven/chibi/map_cast/rowan_garden_gloves_idle.webp",
+      "sha256": "461df318d0978dc2038f3229ddf3efdf89a575e201670b67fb269beb9b934211",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-THERMOS-MUG-IDLE",
+      "image": "assets/raven/chibi/map_cast/rowan_thermos_mug_idle.webp",
+      "sha256": "781e25ba87114d7f2346b70671a0470489d07b1933a989723f9c7c1e067464b1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CAST-ROWAN-TOOLBOX-IDLE",
+      "image": "assets/raven/chibi/map_cast/rowan_toolbox_idle.webp",
+      "sha256": "6879397fe0fdd59174b3f946b26c301bf722e4ce12f5661ec66cfd4f576421cb",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "scripts/raven/tools/map_cast/make.py",
+      "reuseReason": "GAME-UI-05: rendered with Blender from models written in code; no generation. Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-FIRST-FLOOR",
+      "image": "assets/raven/map/crisp/first_floor_2x.webp",
+      "sha256": "0e0ae3fad2d3ba17d716d1d4a655f5b84d1253ab934b62c8a426d116579566af",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "a_detailed_top_down_isometric_game_map_illustratio.png",
+      "reuseReason": "GAME-UI-05: the approved painting enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-BATH-LEAK",
+      "image": "assets/raven/map/crisp/props/bath_leak.webp",
+      "sha256": "3bcf89e0453706015a75e08ff89573b6661882b4bb6628fa4c300f33672dba71",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/bath_leak.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-BED-COVER",
+      "image": "assets/raven/map/crisp/props/bed_cover.webp",
+      "sha256": "eb56b8102c6fe7e033a0086b2a56a02a7d4d8ac0a29e4d753feb86920e251e64",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/bed_cover.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-BEDROOM-BOXES",
+      "image": "assets/raven/map/crisp/props/bedroom_boxes.webp",
+      "sha256": "df576dc99c8210c4ed68c0d1a2e9752d3d1010494dc8afbc4cb98cfb1b019dfa",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/bedroom_boxes.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-CHILD-MAP",
+      "image": "assets/raven/map/crisp/props/child_map.webp",
+      "sha256": "596b5404f8682057747eeb1157e47b8279dc9e91c9432ee9630efc23cd0d6e10",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/child_map.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-CHILD-TRUNK-CLOSED",
+      "image": "assets/raven/map/crisp/props/child_trunk_closed.webp",
+      "sha256": "878e3021914ef073db25634d003469ac8c81aa17369e0dc53edccb87a712d728",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/child_trunk_closed.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-CHILD-TRUNK-OPEN",
+      "image": "assets/raven/map/crisp/props/child_trunk_open.webp",
+      "sha256": "a1666b7d2806ae0e545e299b5d1685a3812f2e7cc75bf6791a610f155a393e76",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/child_trunk_open.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-CONSERVATORY-BENCH",
+      "image": "assets/raven/map/crisp/props/conservatory_bench.webp",
+      "sha256": "96af39e175986175ece83ea09be795e319bf5acf57b470fc85cfbef220dce402",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/conservatory_bench.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-CONSERVATORY-BROKEN",
+      "image": "assets/raven/map/crisp/props/conservatory_broken.webp",
+      "sha256": "55003d9a6ee102d41d43d55b0700714e86154664610e047934bf1c556b8be628",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/conservatory_broken.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-CONSERVATORY-INSIDE",
+      "image": "assets/raven/map/crisp/props/conservatory_inside.webp",
+      "sha256": "28fd07257038986ec53d5f89de8cfc008dd349d50b8a9ec87a635d6fc6ce7974",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/conservatory_inside.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-DIARY",
+      "image": "assets/raven/map/crisp/props/diary.webp",
+      "sha256": "fd4c292f9d5acec8d418e21c4c8b908d4b61280a18c4fce1f29daf2b6e24a360",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/diary.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-DOOR-CRATES",
+      "image": "assets/raven/map/crisp/props/door_crates.webp",
+      "sha256": "1d9e8256a2f35ddb23beefc3d893899778817b379fc65f3acfa6a0372c577bf8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/door_crates.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-ESTATE-PAPERS",
+      "image": "assets/raven/map/crisp/props/estate_papers.webp",
+      "sha256": "2aa9aeeb145208a2ed859038268b1ece389c1de44e11eea28b034dbaca6d7617",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/estate_papers.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-ESTATE-PLAN",
+      "image": "assets/raven/map/crisp/props/estate_plan.webp",
+      "sha256": "0748a6d5f224c542d68fa3ce151d3312252d6af216c7eb925591752a3f5a1066",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/estate_plan.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-FALLEN-TREE",
+      "image": "assets/raven/map/crisp/props/fallen_tree.webp",
+      "sha256": "a3ac26819beca04a45e3683d1adf85310385034b37a159476aefc5804a90b290",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/fallen_tree.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-FUSE-BOX-OFF",
+      "image": "assets/raven/map/crisp/props/fuse_box_off.webp",
+      "sha256": "f0ea4d77cdf0a675a99b2fe8704e1d5b1c340da8f97150f66641c57a058f8219",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/fuse_box_off.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-FUSE-BOX-ON",
+      "image": "assets/raven/map/crisp/props/fuse_box_on.webp",
+      "sha256": "9a6ec75a32f11d0ff6555a6f86f1a4d4b699e741b30d9adc853206ddc65604b5",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/fuse_box_on.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-GARDEN-BARRIER",
+      "image": "assets/raven/map/crisp/props/garden_barrier.webp",
+      "sha256": "a6a07034cbf680ae1803c8a8321e3a179a460b2619ed8c37914109ba075f7381",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/garden_barrier.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-GARDEN-PATH",
+      "image": "assets/raven/map/crisp/props/garden_path.webp",
+      "sha256": "436727a28d81e793525c6f6740eb72784ff3036a4b6e9e2fa505f3d3fc04ffca",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/garden_path.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-HOUSEHOLD-LEDGER",
+      "image": "assets/raven/map/crisp/props/household_ledger.webp",
+      "sha256": "6264e041b5db1d5d19e8f8e538df00889ee4a85fc21f124e2594d9b7c680c452",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/household_ledger.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-KITCHEN-BOXES",
+      "image": "assets/raven/map/crisp/props/kitchen_boxes.webp",
+      "sha256": "21cb0a5ea0357114ac998753c4d9b3c65c48089465e19131cec4b1b877943673",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/kitchen_boxes.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-LETTER-LINE",
+      "image": "assets/raven/map/crisp/props/letter_line.webp",
+      "sha256": "9f9ed64172524d2109686ce64ec6c5c922c49ff5b8097562c76fb84023fe8ceb",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/letter_line.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-LIBRARY-PAPERS",
+      "image": "assets/raven/map/crisp/props/library_papers.webp",
+      "sha256": "92f604f450a9d7a24974e4234d20ed1993bcffb15644030e5f4a68e054ee02a8",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/library_papers.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-OLD-LETTERS",
+      "image": "assets/raven/map/crisp/props/old_letters.webp",
+      "sha256": "6f2cf8a8f658ef07b26da855a4347478107980e3662a5cb85f20a3cf9723826c",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/old_letters.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-POSTCARDS",
+      "image": "assets/raven/map/crisp/props/postcards.webp",
+      "sha256": "cf4f65ee6d46fc0a40915ab41b439ff44e23062e8ecef2843d912ed845fb055b",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/postcards.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-SHELF-LOOSE",
+      "image": "assets/raven/map/crisp/props/shelf_loose.webp",
+      "sha256": "582cd374caf68f0f440d52cfbcf478586bc54d8f67e7ecdccbc1ca5c259833fc",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/shelf_loose.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-STORM-LANTERN",
+      "image": "assets/raven/map/crisp/props/storm_lantern.webp",
+      "sha256": "c0860ba115d8a49d4197966692bd009688a7e6b810613a92784849acd1db726e",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/storm_lantern.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-TEA-CUP",
+      "image": "assets/raven/map/crisp/props/tea_cup.webp",
+      "sha256": "fa3efc25ffb1ec1197ec7acfe0045635be68c30ed7c3b1ec77bcb9a73564d42e",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/tea_cup.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-TREASURE-BOX",
+      "image": "assets/raven/map/crisp/props/treasure_box.webp",
+      "sha256": "49d559ea5c4f1fc0bfb13f15eb14aa6ac0f7fafb76ee34ff4eb7e4c696d17c1d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/treasure_box.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-WET-DOCUMENTS",
+      "image": "assets/raven/map/crisp/props/wet_documents.webp",
+      "sha256": "b4ba3d69eb1264316101b240b1786d3101f7ba6bf66624692c0d9a45addf8de1",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/wet_documents.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
+    },
+    {
+      "id": "RM-MAP-CRISP-WET-WINDOW",
+      "image": "assets/raven/map/crisp/props/wet_window.webp",
+      "sha256": "398f55b368faaeab75479800f3a9897e99ae6363aa5fd6238c27f75ded6f3e2d",
+      "sourceRepository": "bezdredoff/RavenManor-Godot",
+      "sourceCommit": "ace72c434b31abd4d016776162823e6de67b0a91",
+      "sourcePath": "assets/raven/map/props/painted/wet_window.png",
+      "reuseReason": "GAME-UI-05: the story thing enlarged twice by sharpen_map.py (Real-ESRGAN). Pending owner review."
     }
   ]
 }

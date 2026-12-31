@@ -7,5 +7,7 @@ screens: Real-ESRGAN `realesrgan-x4plus-anime` (BSD-3-Clause) to 4x, reduced to
 
 `props` holds the things of the story from `../props`, made the same way at 2x.
 
+`scripts/raven/tools/sharpen_map.py` makes both.
+
 Only the player map shows it. Geometry, hashes and editors use the original.
 Candidate until owner review.
